@@ -1,0 +1,44 @@
+{
+  "Model": "Mech_Rakete",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 150,
+    "TerminalVelocityWater": 150,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 48,
+  "HitSphere": {
+    "Radius": 0.4
+  },
+  "SpawnOffset": {
+    "X": -0.5,
+    "Y": 0.35,
+    "Z": -0.9
+  },
+  "SpawnRotationOffset": {
+    "Yaw": -0.3,
+    "Pitch": -1.91,
+    "Roll": 0
+  },
+  "LaunchLocalSoundEventId": "SFX_HytaleBuddy_Mech_Rakete",
+  "LaunchWorldSoundEventId": "SFX_HytaleBuddy_Mech_Rakete",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "Mech_Raketen_Explosion",
+        "Mech_Geschoss_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "Mech_Raketen_Explosion",
+        "Mech_Geschoss_Weg"
+      ]
+    }
+  }
+}

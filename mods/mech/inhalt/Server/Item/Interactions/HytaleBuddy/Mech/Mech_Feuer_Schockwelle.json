@@ -1,0 +1,44 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "RunTime": 0.36,
+      "Effects": {
+        "ItemAnimationId": "Stampfen"
+      }
+    },
+    {
+      "Type": "Explode",
+      "Config": {
+        "DamageEntities": false,
+        "DamageBlocks": false,
+        "DetonateExplosiveBlocks": false,
+        "Particles": [
+          {
+            "SystemId": "Explosion_Medium",
+            "Scale": 2
+          }
+        ],
+        "SoundEventId": "SFX_HytaleBuddy_Mech_Schockwelle"
+      }
+    },
+    {
+      "Type": "Selector",
+      "RunTime": 0.1,
+      "Selector": {
+        "Id": "AOECircle",
+        "Range": 7
+      },
+      "HitEntity": {
+        "Interactions": [
+          "Mech_Schock_Schaden"
+        ]
+      }
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 1.2
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "Mech_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "ApplyForce",
+    "Direction": {
+      "X": 0,
+      "Y": 1,
+      "Z": 0
+    },
+    "Force": 17,
+    "ChangeVelocityType": "Set",
+    "Effects": {
+      "WorldSoundEventId": "SFX_HytaleBuddy_Mech_Duesen",
+      "LocalSoundEventId": "SFX_HytaleBuddy_Mech_Duesen"
+    },
+    "Next": {
+      "Type": "Simple",
+      "RunTime": 0.2
+    }
+  }
+}

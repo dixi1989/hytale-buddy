@@ -1,0 +1,114 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "Effects": {
+        "WorldSoundEventId": "SFX_HytaleBuddy_Mech_Wechseln",
+        "LocalSoundEventId": "SFX_HytaleBuddy_Mech_Wechseln"
+      }
+    },
+    {
+      "Type": "ApplyEffect",
+      "EffectId": "Mech_Drin",
+      "Entity": "User"
+    },
+    {
+      "Type": "EffectCondition",
+      "EntityEffectIds": [
+        "Mech_Waffe_Laser"
+      ],
+      "Match": "All",
+      "Entity": "User",
+      "Next": {
+        "Type": "Serial",
+        "Interactions": [
+          {
+            "Type": "ClearEntityEffect",
+            "EntityEffectId": "Mech_Waffe_Laser",
+            "Entity": "User"
+          },
+          {
+            "Type": "ApplyEffect",
+            "EffectId": "Mech_Waffe_Raketen",
+            "Entity": "User"
+          }
+        ]
+      },
+      "Failed": {
+        "Type": "EffectCondition",
+        "EntityEffectIds": [
+          "Mech_Waffe_Raketen"
+        ],
+        "Match": "All",
+        "Entity": "User",
+        "Next": {
+          "Type": "Serial",
+          "Interactions": [
+            {
+              "Type": "ClearEntityEffect",
+              "EntityEffectId": "Mech_Waffe_Raketen",
+              "Entity": "User"
+            },
+            {
+              "Type": "ApplyEffect",
+              "EffectId": "Mech_Waffe_Flammen",
+              "Entity": "User"
+            }
+          ]
+        },
+        "Failed": {
+          "Type": "EffectCondition",
+          "EntityEffectIds": [
+            "Mech_Waffe_Flammen"
+          ],
+          "Match": "All",
+          "Entity": "User",
+          "Next": {
+            "Type": "Serial",
+            "Interactions": [
+              {
+                "Type": "ClearEntityEffect",
+                "EntityEffectId": "Mech_Waffe_Flammen",
+                "Entity": "User"
+              },
+              {
+                "Type": "ApplyEffect",
+                "EffectId": "Mech_Waffe_Schockwelle",
+                "Entity": "User"
+              }
+            ]
+          },
+          "Failed": {
+            "Type": "EffectCondition",
+            "EntityEffectIds": [
+              "Mech_Waffe_Schockwelle"
+            ],
+            "Match": "All",
+            "Entity": "User",
+            "Next": {
+              "Type": "Serial",
+              "Interactions": [
+                {
+                  "Type": "ClearEntityEffect",
+                  "EntityEffectId": "Mech_Waffe_Schockwelle",
+                  "Entity": "User"
+                },
+                {
+                  "Type": "ApplyEffect",
+                  "EffectId": "Mech_Waffe_Laser",
+                  "Entity": "User"
+                }
+              ]
+            },
+            "Failed": {
+              "Type": "ApplyEffect",
+              "EffectId": "Mech_Waffe_Laser",
+              "Entity": "User"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Projectile",
+      "Config": "Mech_Rakete_1",
+      "Lifetime": 4,
+      "Effects": {
+        "ItemAnimationId": "Raketen"
+      },
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.13
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "Mech_Rakete_2",
+      "Lifetime": 4,
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.13
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "Mech_Rakete_3",
+      "Lifetime": 4,
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.13
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "Mech_Rakete_4",
+      "Lifetime": 4,
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 1.4
+      }
+    }
+  ]
+}

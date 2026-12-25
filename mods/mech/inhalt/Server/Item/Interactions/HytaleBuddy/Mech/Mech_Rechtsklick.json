@@ -1,0 +1,15 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "Mech_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "Condition",
+    "Crouching": true,
+    "Next": "Mech_Aussteigen",
+    "Failed": "Mech_Wechseln"
+  },
+  "Failed": "Mech_Hinstellen"
+}

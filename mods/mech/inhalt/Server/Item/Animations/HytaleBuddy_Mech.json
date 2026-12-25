@@ -1,0 +1,45 @@
+{
+  "Parent": "Item",
+  "Animations": {
+    "Laser_L": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Mech/Laser_L.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Mech/Laser_L.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.04,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Laser_R": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Mech/Laser_R.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Mech/Laser_R.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.04,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Raketen": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Mech/Raketen.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Mech/Raketen.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.04,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Flammen": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Mech/Flammen.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Mech/Flammen.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.04,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Stampfen": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Mech/Stampfen.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Mech/Stampfen.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.04,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    }
+  }
+}

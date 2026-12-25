@@ -1,0 +1,10 @@
+{
+  "RequireNewClick": true,
+  "Cooldown": {
+    "Id": "Mech_Duesen",
+    "Cooldown": 1.5
+  },
+  "Interactions": [
+    "Mech_Duesensprung"
+  ]
+}
