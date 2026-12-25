@@ -19,6 +19,14 @@ HAUPT = Path(__file__).resolve().parent.parent
 DOCS = HAUPT / "docs"
 e = html.escape
 
+# Kategorien in der Reihenfolge der Seite. In mod.json steht der Schlüssel, zum Beispiel "kategorie": "fahrzeuge".
+# Auf der Seite erscheinen nur Kategorien, in denen es schon Mods gibt.
+KATEGORIEN = {
+    "fahrzeuge": "Fahrzeuge",
+    "waffen": "Waffen",
+    "welten": "Welten und Landschaften",
+}
+
 
 def zip_bauen(inhalt, ziel):
     with zipfile.ZipFile(ziel, "w", zipfile.ZIP_DEFLATED) as z:
@@ -45,6 +53,8 @@ def lade_mods():
         mod = json.loads(beschreibung.read_text(encoding="utf-8"))
         manifest = json.loads((ordner / "inhalt/manifest.json").read_text(encoding="utf-8"))
         mod.update(id=ordner.name, mod_name=manifest["Name"], version=manifest["Version"])
+        if mod.get("kategorie") not in KATEGORIEN:
+            raise SystemExit(f"{beschreibung}: \"kategorie\" muss eine davon sein: {', '.join(KATEGORIEN)}")
         mod["zip"] = f"{manifest['Name']}-{manifest['Version']}.zip"
         ziel = DOCS / "downloads" / mod["zip"]
         if ziel.exists():
@@ -56,7 +66,7 @@ def lade_mods():
         bild.save(DOCS / "bilder" / f"{ordner.name}.webp", quality=88)
         mod["breite"], mod["hoehe"] = bild.size
         mods.append(mod)
-    return sorted(mods, key=lambda m: (m["reihenfolge"], m["name"]))
+    return sorted(mods, key=lambda m: (list(KATEGORIEN).index(m["kategorie"]), m["reihenfolge"], m["name"]))
 
 
 PFEIL = ('<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" '
@@ -70,23 +80,29 @@ def abschnitt(m):
 <article class="mod" id="{m['id']}" style="--f:{e(m['farbe'])}">
   <div class="bild"><img src="bilder/{m['id']}.webp" width="{m['breite']}" height="{m['hoehe']}" alt="{e(m['bildtext'])}"></div>
   <div>
-    <h3>{e(m['name'])}</h3>
+    <h4>{e(m['name'])}</h4>
     <p class="kurz">{e(m['kurz'])}</p>
     <a class="knopf" href="downloads/{e(m['zip'])}" download>{PFEIL}{e(m['name'])} herunterladen</a>
     <p class="klein" style="margin-top:10px">Neueste Version {e(m['version'])}, {m['kb']} KB. {e(m['status'])}.</p>
-    <h4>Steuerung</h4>
+    <h5>Steuerung</h5>
     <dl>{bedienung}</dl>
     {hinweise}
-    <h4>So bekommst du das im Spiel</h4>
+    <h5>So bekommst du das im Spiel</h5>
     <ul>
       <li><b>Kreativmodus:</b> {e(m['kreativ'])}</li>
       <li><b>Mit Befehl:</b> Chat öffnen und <code>{e(m['befehl'])}</code> eingeben. Fehlen die Rechte, vorher <code>/op self</code> eingeben.</li>
       <li><b>Selbst bauen:</b> {e(m['bauen'])}</li>
     </ul>
-    <h4>Wieder entfernen</h4>
+    <h5>Wieder entfernen</h5>
     <p>{e(m['entfernen'])}</p>
   </div>
 </article>"""
+
+
+def gruppen(mods):
+    """Mods nach Kategorie, ohne leere Kategorien: [(Schlüssel, Titel, Mods), ...]"""
+    alle = [(k, titel, [m for m in mods if m["kategorie"] == k]) for k, titel in KATEGORIEN.items()]
+    return [g for g in alle if g[2]]
 
 
 def main():
@@ -98,12 +114,16 @@ def main():
         f"{hashlib.sha256((DOCS / 'downloads' / m['zip']).read_bytes()).hexdigest()} {m['mod_name']} {m['version']} {m['zip']}\n"
         for m in mods), encoding="utf-8")
     seite = (HAUPT / "werkzeuge/seite.html").read_text(encoding="utf-8")
-    seite = seite.replace("<!--MODS-->", "".join(map(abschnitt, mods)))
+    seite = seite.replace("<!--MODS-->", "".join(
+        f'\n<section class="gruppe" id="{k}" aria-labelledby="t-{k}"><h3 id="t-{k}">{e(titel)}</h3>{"".join(map(abschnitt, liste))}</section>'
+        for k, titel, liste in gruppen(mods)))
+    seite = seite.replace("<!--KATEGORIEN-->", "".join(
+        f'<li><a href="#{k}">{e(titel)} <span>({len(liste)})</span></a></li>' for k, titel, liste in gruppen(mods)))
     seite = seite.replace("<!--PFEIL-->", PFEIL)
     (DOCS / "index.html").write_text(seite, encoding="utf-8")
 
-    zeilen = ["| Mod | Was sie macht | Stand | Download |", "| --- | --- | --- | --- |"]
-    zeilen += [f"| [{m['name']}](mods/{m['id']}) | {m['kurz']} | {m['status']} | [{m['zip']}](docs/downloads/{m['zip']}) |" for m in mods]
+    zeilen = ["| Kategorie | Mod | Was sie macht | Stand | Download |", "| --- | --- | --- | --- | --- |"]
+    zeilen += [f"| {KATEGORIEN[m['kategorie']]} | [{m['name']}](mods/{m['id']}) | {m['kurz']} | {m['status']} | [{m['zip']}](docs/downloads/{m['zip']}) |" for m in mods]
     readme = HAUPT / "README.md"
     text = readme.read_text(encoding="utf-8")
     text = re.sub(r"(<!-- MODS -->\n).*?(<!-- /MODS -->)", lambda t: t[1] + "\n".join(zeilen) + "\n" + t[2], text, flags=re.S)

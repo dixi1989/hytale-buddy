@@ -3,10 +3,10 @@
 Selbst gemachte Mods für Hytale 0.8, jeweils mit fertiger ZIP-Datei und dem Code dazu.
 
 <!-- MODS -->
-| Mod | Was sie macht | Stand | Download |
-| --- | --- | --- | --- |
-| [Laserblaster](mods/laserblaster) | Eine starke Laserwaffe, die keine Munition braucht. | Im Spiel getestet | [Laserblaster-1.0.0.zip](docs/downloads/Laserblaster-1.0.0.zip) |
-| [Sportwagen](mods/sportwagen) | Ein roter Sportwagen, mit dem du durch die Welt fahren kannst. | Neu, im Spiel noch nicht getestet | [Sportwagen-1.0.0.zip](docs/downloads/Sportwagen-1.0.0.zip) |
+| Kategorie | Mod | Was sie macht | Stand | Download |
+| --- | --- | --- | --- | --- |
+| Fahrzeuge | [Sportwagen](mods/sportwagen) | Ein roter Sportwagen, mit dem du durch die Welt fahren kannst. | Neu, im Spiel noch nicht getestet | [Sportwagen-1.0.0.zip](docs/downloads/Sportwagen-1.0.0.zip) |
+| Waffen | [Laserblaster](mods/laserblaster) | Eine starke Laserwaffe, die keine Munition braucht. | Im Spiel getestet | [Laserblaster-1.0.0.zip](docs/downloads/Laserblaster-1.0.0.zip) |
 <!-- /MODS -->
 
 **Am einfachsten:** über die [Übersichtsseite](https://dixi1989.github.io/hytale-buddy/). Auf dem Steam Deck und auf Linux-PCs installiert und aktualisiert dieser Befehl alle Mods:
@@ -34,7 +34,7 @@ Die Skripte in `quellen/` sind Arbeitsskripte mit festen Pfaden (`/home/user/bui
 
 ## Neue Mod hinzufügen
 
-1. Ordner `mods/<name>/` anlegen, den Mod-Inhalt nach `inhalt/` legen und eine `mod.json` nach dem Muster der anderen Mods schreiben.
+1. Ordner `mods/<name>/` anlegen, den Mod-Inhalt nach `inhalt/` legen und eine `mod.json` nach dem Muster der anderen Mods schreiben. `"kategorie"` ist `fahrzeuge`, `waffen` oder `welten`. Weitere Kategorien kommen in `KATEGORIEN` oben in `werkzeuge/bauen.py` dazu.
 2. Vorschaubild erzeugen: `python3 werkzeuge/vorschau.py MODELL TEXTUR mods/<name>/vorschau.png`
 3. Alles bauen: `python3 werkzeuge/bauen.py`
 
