@@ -1,0 +1,44 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Projectile",
+      "Config": "Mech_Flamme_1",
+      "Lifetime": 0.55,
+      "Effects": {
+        "ItemAnimationId": "Flammen"
+      },
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.07
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "Mech_Flamme_2",
+      "Lifetime": 0.55,
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.07
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "Mech_Flamme_3",
+      "Lifetime": 0.55,
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.07
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "Mech_Flamme_4",
+      "Lifetime": 0.55,
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.07
+      }
+    }
+  ]
+}
