@@ -1,0 +1,36 @@
+{
+  "Model": "Laserblaster_Laser_Super",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 120,
+    "TerminalVelocityWater": 120,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 90,
+  "SpawnOffset": {
+    "X": 0.2,
+    "Y": -0.2,
+    "Z": 1.2
+  },
+  "LaunchLocalSoundEventId": "SFX_Laserblaster_Super",
+  "LaunchWorldSoundEventId": "SFX_Laserblaster_Super",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "Laserblaster_Explosion",
+        "Laserblaster_Strahl_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "Laserblaster_Explosion",
+        "Laserblaster_Strahl_Weg"
+      ]
+    }
+  }
+}

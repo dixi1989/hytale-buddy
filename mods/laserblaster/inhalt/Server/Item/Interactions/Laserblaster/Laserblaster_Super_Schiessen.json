@@ -1,0 +1,12 @@
+{
+  "Type": "Projectile",
+  "Config": "Projectile_Config_Laserblaster_Super",
+  "Lifetime": 3,
+  "Effects": {
+    "ItemAnimationId": "Shoot"
+  },
+  "Next": {
+    "Type": "Simple",
+    "RunTime": 0.4
+  }
+}

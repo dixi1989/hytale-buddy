@@ -1,0 +1,35 @@
+{
+  "Model": "Laserblaster_Laser_Rot",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 120,
+    "TerminalVelocityWater": 120,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 120,
+  "SpawnOffset": {
+    "X": 0.2,
+    "Y": -0.2,
+    "Z": 1.2
+  },
+  "LaunchLocalSoundEventId": "SFX_Laserblaster_Schuss",
+  "LaunchWorldSoundEventId": "SFX_Laserblaster_Schuss",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "Laserblaster_Schaden",
+        "Laserblaster_Strahl_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "Laserblaster_Strahl_Weg"
+      ]
+    }
+  }
+}

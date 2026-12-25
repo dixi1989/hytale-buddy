@@ -1,0 +1,22 @@
+{
+  "Type": "Explode",
+  "Config": {
+    "DamageEntities": true,
+    "DamageBlocks": false,
+    "DetonateExplosiveBlocks": false,
+    "EntityDamageRadius": 5,
+    "EntityDamage": 150,
+    "EntityDamageFalloff": 0.5,
+    "Knockback": {
+      "Type": "Point",
+      "Force": 12,
+      "VelocityY": 6
+    },
+    "Particles": [
+      {
+        "SystemId": "Explosion_Medium",
+        "Scale": 1
+      }
+    ]
+  }
+}

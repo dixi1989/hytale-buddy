@@ -1,0 +1,22 @@
+{
+  "name": "Sportwagen",
+  "reihenfolge": 2,
+  "kurz": "Ein roter Sportwagen, mit dem ihr durch die Welt fahren könnt.",
+  "status": "Neu, im Spiel noch nicht getestet",
+  "farbe": "#ffc629",
+  "schrift": "#1d1a12",
+  "bildtext": "Der Sportwagen: roter offener Wagen mit weißen Streifen und großem Heckflügel",
+  "befehl": "/give Vehicle_Sportwagen",
+  "kreativ": "Im Inventar nach „Sportwagen“ suchen.",
+  "bauen": "An der Werkbank im Bereich Überleben, für 20 Eisenbarren.",
+  "bedienung": [
+    ["Rechtsklick", "Stellt den Wagen auf den Boden. Am besten auf eine freie, ebene Fläche."],
+    ["F", "Einsteigen und aussteigen."],
+    ["Lauftasten und Maus", "Fahren und lenken. Mit der Sprinttaste gebt ihr Vollgas."]
+  ],
+  "hinweise": [
+    "In jedem Auto sitzt nur eine Person. Das kleine Auto in der Hand wird nicht verbraucht, ihr könnt also mehrere hinstellen.",
+    "Steht ein Auto im Weg, schlagt es ein paarmal, dann verschwindet es."
+  ],
+  "entfernen": "Zuerst alle geparkten Autos kaputt schlagen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen."
+}

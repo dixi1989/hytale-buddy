@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hytale-Mods zum Herunterladen</title>
+<meta name="description" content="Selbst gemachte Mods für Hytale 0.8 mit Download und Installationsanleitung.">
+<link rel="icon" href="bilder/sportwagen.webp">
+<style>
+@font-face{font-family:Lilita;src:url(schrift/lilita-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#5a3a22;color:#14233a;font:17px/1.55 system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip}
+h1,h2,h3,.knopf{font-family:Lilita,"Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:24px}
+p{margin:0 0 12px}img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.innen{max-width:1180px;margin:auto}
+.kopf{position:relative;background:linear-gradient(#58b7f5,#c9ecff);padding:clamp(28px,4vw,56px) 0 0;overflow:hidden}
+.kopf .titel{position:relative;z-index:2;width:min(1180px,100% - 2*max(5vw,16px));margin:auto}
+.kopf .titel p{font-size:19px;max-width:34em;margin:12px 0 18px}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;background:#14233a;color:#fff;text-decoration:none;font-weight:600}
+nav a:hover{background:#28436b}
+.szene{position:relative;height:clamp(250px,40vw,480px);margin-top:-20px}
+.szene svg{position:absolute;inset:0;width:100%;height:100%}
+.szene .auto{position:absolute;width:clamp(230px,42vw,560px);right:7%;bottom:5%}
+.mod{background:var(--f);color:var(--s)}
+.mod .innen{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.mod:nth-of-type(even) .bild{order:2}
+.kurz{font-size:20px;margin:10px 0 20px}
+.klein{font-size:15px;margin:10px 0 22px}
+.knopf{display:inline-flex;align-items:center;min-height:56px;padding:12px 24px;font-size:22px;background:#d9141e;color:#fff;text-decoration:none;box-shadow:0 6px 0 #8a0a11}
+.knopf:hover{background:#ec2630}.knopf:active{transform:translateY(4px);box-shadow:0 2px 0 #8a0a11}
+dl{margin:0 0 14px}dt{font-weight:700}dd{margin:0 0 10px}
+details{border-top:2px solid color-mix(in srgb,currentColor 35%,transparent)}
+summary{cursor:pointer;font-weight:700;padding:11px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere;user-select:all}
+.hilfe{background:#2f6b2a;color:#fff}
+.hilfe h2{margin-bottom:28px}
+.schritte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,52px)}
+.schritte h3{margin-bottom:12px}
+.pfad{display:block;background:#17380f;padding:12px 14px;margin:0 0 12px}
+.probleme{margin-top:32px}
+footer.band{padding-block:28px}
+footer{background:#5a3a22;color:#fff;font-size:15px}footer p{margin:0;max-width:44em}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #14233a}
+@media(max-width:760px){.mod .innen,.schritte{grid-template-columns:minmax(0,1fr)}.mod:nth-of-type(even) .bild{order:0}.szene .auto{right:4%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="titel">
+    <h1>Unsere Hytale-Mods</h1>
+    <p>Selbst gemacht für Hytale 0.8. Datei herunterladen, in den Mods-Ordner legen, losspielen.</p>
+    <nav aria-label="Mods"><!--LINKS--><a href="#installieren">Installieren</a></nav>
+  </div>
+  <div class="szene">
+    <svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#fff" d="M90 90h50V65h90v25h60v35H90zM820 60h40V35h110v25h40v30H820z"/>
+      <path fill="#a5d8c9" d="M0 300h80v-60h70v-50h110v40h60v50h90v-70h80v-50h130v60h70v50h110v-80h90v-40h120v60h80v50h110v270H0z"/>
+      <path fill="#6dbb74" d="M0 350h140v-40h120v-35h140v45h160v35h170v-55h150v-35h170v50h150v235H0z"/>
+      <path fill="#57a75f" d="M260 275h140v14H260zM880 265h170v14H880zM140 310h120v14H140z"/>
+      <path fill="#7a4a2a" d="M190 250h24v110h-24z"/><path fill="#5d371e" d="M206 250h8v110h-8z"/>
+      <path fill="#2f8a3d" d="M130 170h144v90H130zM154 130h96v40h-96z"/><path fill="#43a64f" d="M130 170h144v18H130zM154 130h96v16h-96z"/><path fill="#23702f" d="M250 188h24v72h-24z"/>
+      <path fill="#55b544" d="M0 360h1200v120H0z"/><path fill="#6fce58" d="M0 360h1200v14H0z"/>
+      <path fill="#469a38" d="M60 400h50v12H60zM330 430h70v12h-70zM470 390h40v12h-40zM1100 400h60v12h-60zM230 455h40v12h-40z"/>
+      <path fill="#fff" d="M330 398h8v-8h8v8h8v8h-8v8h-8v-8h-8z"/><path fill="#ffc629" d="M80 440h8v-8h8v8h8v8h-8v8h-8v-8h-8z"/>
+    </svg>
+    <img class="auto" src="bilder/sportwagen.webp" width="1000" height="726" alt="">
+  </div>
+</header>
+<main><!--MODS-->
+<section class="band hilfe" id="installieren">
+  <div class="innen">
+    <h2>So installiert ihr eine Mod</h2>
+    <div class="schritte">
+      <div>
+        <h3>1. Herunterladen</h3>
+        <p>Auf den roten Knopf klicken. Die ZIP-Datei landet meistens im Ordner „Downloads“.</p>
+        <p>Nicht entpacken, die Datei bleibt so, wie sie ist.</p>
+        <p>Auf dem Steam Deck vorher die Einschalttaste gedrückt halten und „Zum Desktop wechseln“ wählen.</p>
+      </div>
+      <div>
+        <h3>2. In den Mods-Ordner legen</h3>
+        <p><b>PC:</b> Im Hytale-Launcher die Einstellungen öffnen, auf „Open directory“ klicken, dann „UserData“ und „Mods“ öffnen.</p>
+        <p><b>Steam Deck:</b> Den Dateimanager Dolphin öffnen, Strg+L drücken und diesen Pfad einfügen. Er gilt, wenn der Launcher als Flatpak installiert ist.</p>
+        <code class="pfad">~/.var/app/com.hypixel.HytaleLauncher/data/Hytale/UserData/Mods</code>
+        <p>Die Bildschirmtastatur kommt mit Steam-Taste + X.</p>
+      </div>
+      <div>
+        <h3>3. In der Welt einschalten</h3>
+        <p><b>Neue Welt:</b> „Worlds“, dann „Create World“. Auf das Zahnrad klicken, die Mod anhaken, „Apply Settings“, dann „Create World“.</p>
+        <p><b>Vorhandene Welt:</b> Rechtsklick auf die Welt, die Mod anhaken, „Save World Settings“.</p>
+        <p>Probiert neue Mods zuerst in einer Testwelt aus.</p>
+      </div>
+    </div>
+    <div class="probleme">
+      <details><summary>Die Mod steht nicht in der Liste</summary><p>Liegt die ZIP-Datei direkt in „Mods“ und nicht in einem Unterordner? Danach Hytale neu starten.</p></details>
+      <details><summary>Die Welt startet nicht</summary><p>Den Haken bei der Mod wieder entfernen und die Welt noch einmal starten.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band"><div class="innen"><p>Inoffizielles Fan-Projekt. Es gehört nicht zu Hypixel Studios und wird nicht von Hypixel Studios unterstützt.</p></div></footer>
+</body>
+</html>
