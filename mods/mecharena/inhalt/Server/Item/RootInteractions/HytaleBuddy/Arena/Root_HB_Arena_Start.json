@@ -1,0 +1,10 @@
+{
+  "RequireNewClick": true,
+  "Cooldown": {
+    "Id": "HB_Arena_Start",
+    "Cooldown": 1
+  },
+  "Interactions": [
+    "HB_Arena_Start"
+  ]
+}

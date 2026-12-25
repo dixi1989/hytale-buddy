@@ -1,0 +1,22 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "RunTime": 0.35,
+      "Effects": {
+        "ItemPlayerAnimationsId": "HB_Arena_Bots",
+        "ItemAnimationId": "Schuetze_Angriff"
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "HB_Arena_Laser",
+      "Lifetime": 3
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 0.2
+    }
+  ]
+}

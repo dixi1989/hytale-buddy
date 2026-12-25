@@ -1,0 +1,306 @@
+{
+  "Model": "NPC/HytaleBuddy/Arena/Schuetze/Model.blockymodel",
+  "Texture": "NPC/HytaleBuddy/Arena/Textur.png",
+  "EyeHeight": 1.4,
+  "MinScale": 1,
+  "MaxScale": 1,
+  "HitBox": {
+    "Min": {
+      "X": -0.45,
+      "Y": 0,
+      "Z": -0.45
+    },
+    "Max": {
+      "X": 0.45,
+      "Y": 1.75,
+      "Z": 0.45
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimFloat": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimSink": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FlyIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "CrouchSlide": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FallFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Fly": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FlyFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FlyBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "JumpFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimJump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Rennen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Rennen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Rennen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Rennen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Schuetze/Tod.blockyanim",
+          "BlendingDuration": 0.15,
+          "Looping": false
+        }
+      ]
+    }
+  },
+  "Light": {
+    "Radius": 3,
+    "Color": "#ff5030"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_Arena_Titan",
+  "MaxHealth": 5000,
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Hostile",
+  "DefaultNPCAttitude": "Ignore",
+  "ApplySeparation": true,
+  "SeparationDistance": 3.8,
+  "SpawnLockTime": 0.3,
+  "DeathAnimationTime": 1.0,
+  "DeathParticles": "Explosion_Medium",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 3.4,
+      "Acceleration": 14,
+      "Gravity": 20,
+      "MaxFallSpeed": 20,
+      "MaxRotationSpeed": 160
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 5.2
+      },
+      "HeadMotion": {
+        "Type": "Aim"
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 3.4,
+        "SlowDownDistance": 4.9,
+        "AbortDistance": 120,
+        "MaxPathLength": 300,
+        "MaxTotalNodes": 3000,
+        "MaxOpenNodes": 800
+      },
+      "Actions": [
+        {
+          "Type": "Attack",
+          "Attack": "Root_HB_Arena_Titan_Angriff",
+          "AttackPauseRange": [
+            1.2,
+            1.8
+          ],
+          "AimingTimeRange": [
+            0.3,
+            0.6
+          ],
+          "MeleeConeAngle": 90
+        }
+      ]
+    },
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 40
+      },
+      "HeadMotion": {
+        "Type": "Aim",
+        "Spread": 1.5,
+        "HitProbability": 0.5
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 3.4,
+        "SlowDownDistance": 4.9,
+        "AbortDistance": 120,
+        "MaxPathLength": 300,
+        "MaxTotalNodes": 3000,
+        "MaxOpenNodes": 800
+      },
+      "Actions": [
+        {
+          "Type": "Attack",
+          "Attack": "Root_HB_Arena_Titan_Raketen",
+          "AttackPauseRange": [
+            3.5,
+            5.0
+          ],
+          "AimingTimeRange": [
+            0.3,
+            0.6
+          ],
+          "LineOfSight": true,
+          "MeleeConeAngle": 25
+        }
+      ]
+    },
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 120
+      },
+      "HeadMotion": {
+        "Type": "Watch"
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 3.4,
+        "SlowDownDistance": 4.9,
+        "AbortDistance": 120,
+        "MaxPathLength": 300,
+        "MaxTotalNodes": 3000,
+        "MaxOpenNodes": 800
+      }
+    },
+    {
+      "Sensor": {
+        "Type": "Any"
+      },
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ],
+  "NameTranslationKey": "server.npcRoles.HB_Arena_Titan.name"
+}

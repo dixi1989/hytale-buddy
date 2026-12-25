@@ -1,0 +1,95 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_Arena_Schuetze",
+  "MaxHealth": 150,
+  "KnockbackScale": 0.6,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Hostile",
+  "DefaultNPCAttitude": "Ignore",
+  "ApplySeparation": true,
+  "SeparationDistance": 1.7,
+  "SpawnLockTime": 0.3,
+  "DeathAnimationTime": 1.0,
+  "DeathParticles": "Explosion_Medium",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 4.5,
+      "Acceleration": 14,
+      "Gravity": 20,
+      "MaxFallSpeed": 20,
+      "MaxRotationSpeed": 300
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 20
+      },
+      "HeadMotion": {
+        "Type": "Aim",
+        "Spread": 1.5,
+        "HitProbability": 0.5
+      },
+      "BodyMotion": {
+        "Type": "MaintainDistance",
+        "DesiredDistanceRange": [
+          9,
+          15
+        ],
+        "StrafingDurationRange": [
+          1,
+          2
+        ],
+        "StrafingFrequencyRange": [
+          2,
+          4
+        ]
+      },
+      "Actions": [
+        {
+          "Type": "Attack",
+          "Attack": "Root_HB_Arena_Schuetze_Angriff",
+          "AttackPauseRange": [
+            1.4,
+            2.4
+          ],
+          "AimingTimeRange": [
+            0.3,
+            0.6
+          ],
+          "LineOfSight": true,
+          "MeleeConeAngle": 20
+        }
+      ]
+    },
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 120
+      },
+      "HeadMotion": {
+        "Type": "Watch"
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 14,
+        "SlowDownDistance": 15.5,
+        "AbortDistance": 120,
+        "MaxPathLength": 300,
+        "MaxTotalNodes": 3000,
+        "MaxOpenNodes": 800
+      }
+    },
+    {
+      "Sensor": {
+        "Type": "Any"
+      },
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ],
+  "NameTranslationKey": "server.npcRoles.HB_Arena_Schuetze.name"
+}

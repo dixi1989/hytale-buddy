@@ -1,0 +1,42 @@
+{
+  "Model": "HB_Arena_Laser",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 100,
+    "TerminalVelocityWater": 100,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 32,
+  "HitSphere": {
+    "Radius": 0.25
+  },
+  "SpawnOffset": {
+    "X": 0.35,
+    "Y": -0.35,
+    "Z": -0.7
+  },
+  "SpawnRotationOffset": {
+    "Yaw": 0,
+    "Pitch": 0,
+    "Roll": 0
+  },
+  "LaunchWorldSoundEventId": "SFX_HB_Arena_Laser",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "HB_Arena_Lasertreffer",
+        "HB_Arena_Geschoss_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "HB_Arena_Geschoss_Weg"
+      ]
+    }
+  }
+}

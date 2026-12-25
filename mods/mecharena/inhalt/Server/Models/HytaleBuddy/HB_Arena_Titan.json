@@ -1,0 +1,319 @@
+{
+  "Model": "NPC/HytaleBuddy/Arena/Titan/Model.blockymodel",
+  "Texture": "NPC/HytaleBuddy/Arena/Textur.png",
+  "EyeHeight": 4.16,
+  "MinScale": 1,
+  "MaxScale": 1,
+  "HitBox": {
+    "Min": {
+      "X": -1.5,
+      "Y": 0,
+      "Z": -1.5
+    },
+    "Max": {
+      "X": 1.5,
+      "Y": 5.2,
+      "Z": 1.5
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimFloat": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimSink": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FlyIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "CrouchSlide": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FallFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Fly": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FlyFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FlyBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "JumpFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimJump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Gehen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Gehen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Gehen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Gehen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Gehen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Gehen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Gehen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Gehen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Gehen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Rennen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Rennen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Rennen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Rennen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_HB_Arena_Stampfen"
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Arena/Titan/Tod.blockyanim",
+          "BlendingDuration": 0.15,
+          "Looping": false
+        }
+      ]
+    }
+  },
+  "Light": {
+    "Radius": 6,
+    "Color": "#ff5030"
+  }
+}

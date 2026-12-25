@@ -11,6 +11,7 @@ Homemade mods for Hytale 0.8, each with a ready-to-use file to download and its 
 | Vehicles | [Flying Mech](mods/flugmech) | A mech with wings and thrusters: climb in, fly freely and fire lasers, rockets and bombs. | New, not yet tested in the game | [Flugmech-1.0.0.jar](docs/downloads/Flugmech-1.0.0.jar) |
 | Weapons | [Laser Blaster](mods/laserblaster) | A powerful laser weapon that needs no ammo. | Tested in the game | [Laserblaster-1.0.0.zip](docs/downloads/Laserblaster-1.0.0.zip) |
 | Worlds and landscapes | [Race Track](mods/rennstrecke) | A world of its own with a race track, high mountains, waterfalls, fields and a big villa with a pool and palm trees. | New, not yet tested in the game | [Rennstrecke-1.0.0.zip](docs/downloads/Rennstrecke-1.0.0.zip) |
+| Worlds and landscapes | [Mech Arena](mods/mecharena) | A world of its own with a big arena: get into the Mech and fight 10 waves of robots. Every wave you clear earns you a badge. | New, not yet tested in the game | [MechArena-1.0.0.jar](docs/downloads/MechArena-1.0.0.jar) |
 | Devices for your base | [Mod Spawner](mods/modspawner) | A device for your base that gives you items from all your mods, no Creative Mode needed. | New, not yet tested in the game | [ModSpawner-1.0.0.jar](docs/downloads/ModSpawner-1.0.0.jar) |
 <!-- /MODS -->
 

@@ -1,0 +1,31 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "RunTime": 0.28,
+      "Effects": {
+        "ItemPlayerAnimationsId": "HB_Arena_Bots",
+        "ItemAnimationId": "Titan_Raketen"
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "HB_Arena_Rakete_L",
+      "Lifetime": 5
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 0.17
+    },
+    {
+      "Type": "Projectile",
+      "Config": "HB_Arena_Rakete_R",
+      "Lifetime": 5
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 0.3
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Mech Arena",
+  "name_de": "Mech-Arena",
+  "kategorie": "welten",
+  "reihenfolge": 2,
+  "kurz": "A world of its own with a big arena: get into the Mech and fight 10 waves of robots. Every wave you clear earns you a badge.",
+  "status": "New, not yet tested in the game",
+  "farbe": "#8a4fc4",
+  "bildtext": "Round arena with blue and orange stands. The giant purple Titan with a crown stands in the middle, with smaller robots around it. Below are ten badges in bronze, silver, gold and diamond",
+  "befehl": "/give Fahrkarte_Mecharena",
+  "kreativ": "Search the inventory for “Ticket” (“Fahrkarte” if your game is set to German).",
+  "bauen": "At the workbench, in the Survival section, for 1 iron bar.",
+  "bedienung": [
+    ["Right click", "With the ticket in your hand, you travel to the arena. You arrive in the hall."],
+    ["F", "The start button begins the fight and puts you in the Mech right away. At the blue gate in the hall, you travel back home."],
+    ["Left click", "Fire the Mech's weapon."],
+    ["Short right click", "Switch weapons."],
+    ["Q", "Jet jump."]
+  ],
+  "hinweise": [
+    "You also need the Mech mod. Tick both mods in your world.",
+    "Robots do not attack anyone in Creative Mode. The command /gamemode adventure starts the real fight.",
+    "You cannot die in the arena. If you are defeated, you are healed, return to the hall and can try the same wave again.",
+    "The Titan is waiting in wave 10. After that, you start again at wave 1.",
+    "You can play together. Then more robots come, and everyone gets the badge.",
+    "If you cannot find the gate, the command /instances exit also takes you home."
+  ],
+  "vor_entfernen": "Vorher im Spiel durch das blaue Tor nach Hause reisen. Gewonnene Abzeichen funktionieren danach nicht mehr.",
+  "entfernen": "First travel home through the blue gate. Then untick the mod in your world and delete the JAR file from the Mods folder. Badges you have won stop working after that."
+}

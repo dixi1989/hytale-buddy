@@ -1,0 +1,31 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "RunTime": 0.28,
+      "Effects": {
+        "ItemPlayerAnimationsId": "HB_Arena_Bots",
+        "ItemAnimationId": "Krabbler_Angriff",
+        "WorldSoundEventId": "SFX_HB_Arena_Biss"
+      }
+    },
+    {
+      "Type": "Selector",
+      "RunTime": 0.1,
+      "Selector": {
+        "Id": "AOECircle",
+        "Range": 2.6
+      },
+      "HitEntity": {
+        "Interactions": [
+          "HB_Arena_Biss"
+        ]
+      }
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 0.2
+    }
+  ]
+}
