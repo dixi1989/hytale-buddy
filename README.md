@@ -1,6 +1,6 @@
 # Hytale-Mods
 
-Selbst gemachte Mods für Hytale 0.8, jeweils mit fertiger ZIP-Datei und dem Code dazu.
+Selbst gemachte Mods für Hytale 0.8, jeweils mit fertiger Datei zum Herunterladen und dem Code dazu.
 
 <!-- MODS -->
 | Kategorie | Mod | Was sie macht | Stand | Download |
@@ -10,6 +10,7 @@ Selbst gemachte Mods für Hytale 0.8, jeweils mit fertiger ZIP-Datei und dem Cod
 | Fahrzeuge | [Mech](mods/mech) | Ein über drei Blöcke hoher Kampfmech zum Einsteigen, mit vier Waffen und Düsensprung. | Neu, im Spiel noch nicht getestet | [Mech-1.0.0.zip](docs/downloads/Mech-1.0.0.zip) |
 | Waffen | [Laserblaster](mods/laserblaster) | Eine starke Laserwaffe, die keine Munition braucht. | Im Spiel getestet | [Laserblaster-1.0.0.zip](docs/downloads/Laserblaster-1.0.0.zip) |
 | Welten und Landschaften | [Rennstrecke](mods/rennstrecke) | Eine eigene Welt mit Rennstrecke, hohen Bergen, Wasserfällen, Feldern und einer großen Villa mit Pool und Palmen. | Neu, im Spiel noch nicht getestet | [Rennstrecke-1.0.0.zip](docs/downloads/Rennstrecke-1.0.0.zip) |
+| Geräte für die Basis | [Mod-Spawner](mods/modspawner) | Ein Gerät für deine Basis, das dir Gegenstände aus allen deinen Mods gibt, ganz ohne Kreativmodus. | Neu, im Spiel noch nicht getestet | [ModSpawner-1.0.0.jar](docs/downloads/ModSpawner-1.0.0.jar) |
 <!-- /MODS -->
 
 **Am einfachsten:** über die [Übersichtsseite](https://dixi1989.github.io/hytale-buddy/). Auf dem Steam Deck und auf Linux-PCs zeigt dieser Befehl alle Mods zum Installieren, Aktualisieren und Entfernen:
@@ -20,9 +21,9 @@ curl -fsSL https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/ins
 
 Er ist nur einmal nötig. Danach liegt der Starter „Hytale-Mods“ auf dem Desktop und im Startmenü. Er lädt jedes Mal die neueste Fassung. Ohne Fragen geht es mit `| bash -s -- --alle`.
 
-**Einzeln herunterladen:** In der Tabelle auf die ZIP-Datei klicken, dann rechts auf das Symbol „Download raw file“. Die Datei nicht entpacken.
+**Einzeln herunterladen:** In der Tabelle auf die Datei klicken, dann rechts auf das Symbol „Download raw file“. Die Datei nicht entpacken.
 
-**Von Hand installieren:** ZIP-Datei in den Ordner `UserData/Mods` von Hytale legen und die Mod in den Einstellungen der Welt anhaken.
+**Von Hand installieren:** Die Datei in den Ordner `UserData/Mods` von Hytale legen und die Mod in den Einstellungen der Welt anhaken.
 
 ## Was liegt wo?
 
@@ -33,9 +34,9 @@ Er ist nur einmal nötig. Danach liegt der Starter „Hytale-Mods“ auf dem Des
 | `mods/<mod>/quellen/` | Skripte, die Modelle, Texturen, Klänge und Spieldaten erzeugen und prüfen |
 | `docs/` | Die Übersichtsseite mit den fertigen Downloads |
 | `docs/installieren.sh` | Die Mod-Verwaltung für Steam Deck und Linux-PC, liest `docs/downloads/katalog.txt` |
-| `werkzeuge/` | Baut ZIP-Dateien, Vorschaubilder und die Übersichtsseite |
+| `werkzeuge/` | Baut die fertigen Mod-Dateien, Vorschaubilder und die Übersichtsseite |
 
-Die Skripte in `quellen/` sind Arbeitsskripte, meist mit festen Pfaden (`/home/user/build`). Zum Bauen der ZIP-Dateien und der Seite werden sie nicht gebraucht.
+Die Skripte in `quellen/` sind Arbeitsskripte, meist mit festen Pfaden (`/home/user/build`). Zum Bauen der fertigen Dateien und der Seite werden sie nicht gebraucht.
 
 ## Neue Mod hinzufügen
 

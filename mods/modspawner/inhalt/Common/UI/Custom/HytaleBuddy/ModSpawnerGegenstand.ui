@@ -1,0 +1,7 @@
+// Eine Kachel für einen Gegenstand
+Group { Anchor: (Width: 132, Height: 132);
+ Button #Knopf { Anchor: (Left: 0, Top: 0, Width: 124, Height: 124); Style: (Default: (Background: #24394a), Hovered: (Background: #34546c), Pressed: (Background: #1f86b5));
+  ItemIcon #Symbol { Anchor: (Left: 28, Top: 8, Width: 68, Height: 68); HitTestVisible: false; }
+  Label #Name { Text: ""; Anchor: (Left: 4, Right: 4, Top: 78, Height: 42); Style: (FontSize: 13, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true); HitTestVisible: false; }
+ }
+}
