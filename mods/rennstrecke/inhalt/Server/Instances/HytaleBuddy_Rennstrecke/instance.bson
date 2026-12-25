@@ -1,0 +1,78 @@
+{
+  "Version": 5,
+  "DisplayName": "Rennstrecke",
+  "Seed": 1,
+  "SpawnProvider": {
+    "Id": "Global",
+    "SpawnPoint": {
+      "X": -29.5,
+      "Y": 81.1,
+      "Z": -13.5,
+      "Pitch": 0,
+      "Yaw": 0,
+      "Roll": 0
+    }
+  },
+  "WorldGen": {
+    "Type": "Flat",
+    "Tint": "#5b9e28",
+    "Layers": [
+      {
+        "From": 0,
+        "To": 1,
+        "BlockType": "Rock_Bedrock",
+        "Environment": "Env_Zone1_Plains"
+      },
+      {
+        "From": 1,
+        "To": 77,
+        "BlockType": "Rock_Stone",
+        "Environment": "Env_Zone1_Plains"
+      },
+      {
+        "From": 77,
+        "To": 80,
+        "BlockType": "Soil_Dirt",
+        "Environment": "Env_Zone1_Plains"
+      },
+      {
+        "From": 80,
+        "To": 81,
+        "BlockType": "Soil_Grass",
+        "Environment": "Env_Zone1_Plains"
+      },
+      {
+        "From": 81,
+        "To": 320,
+        "Environment": "Env_Zone1_Plains"
+      }
+    ]
+  },
+  "ChunkStorage": {
+    "Type": "Hytale"
+  },
+  "IsSpawningNPC": false,
+  "ForcedWeather": "Zone1_Sunny",
+  "DaytimeDurationSeconds": 2400,
+  "NighttimeDurationSeconds": 300,
+  "GameTime": "0001-01-01T08:30:00Z",
+  "DisabledFluidTickers": [
+    "Fluid=Water"
+  ],
+  "DeleteOnUniverseStart": false,
+  "DeleteOnRemove": false,
+  "Plugin": {
+    "Instance": {
+      "RemovalConditions": [],
+      "InheritWorldSettings": true,
+      "InstanceKey": "HytaleBuddy_Rennstrecke",
+      "Discovery": {
+        "TitleKey": "server.hb.rennstrecke.titel",
+        "SubtitleKey": "server.hb.rennstrecke.untertitel",
+        "Display": true,
+        "AlwaysDisplay": true,
+        "Duration": 4
+      }
+    }
+  }
+}

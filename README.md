@@ -8,6 +8,7 @@ Selbst gemachte Mods für Hytale 0.8, jeweils mit fertiger ZIP-Datei und dem Cod
 | Fahrzeuge | [Sportwagen](mods/sportwagen) | Ein roter Sportwagen, mit dem du durch die Welt fahren kannst. | Neu, im Spiel noch nicht getestet | [Sportwagen-1.0.0.zip](docs/downloads/Sportwagen-1.0.0.zip) |
 | Fahrzeuge | [Traktor](mods/traktor) | Ein grüner Traktor mit riesigen Hinterrädern, der gemütlich durch die Welt tuckert. | Neu, im Spiel noch nicht getestet | [Traktor-1.0.0.zip](docs/downloads/Traktor-1.0.0.zip) |
 | Waffen | [Laserblaster](mods/laserblaster) | Eine starke Laserwaffe, die keine Munition braucht. | Im Spiel getestet | [Laserblaster-1.0.0.zip](docs/downloads/Laserblaster-1.0.0.zip) |
+| Welten und Landschaften | [Rennstrecke](mods/rennstrecke) | Eine eigene Welt mit Rennstrecke, hohen Bergen, Wasserfällen, Feldern und einer großen Villa mit Pool und Palmen. | Neu, im Spiel noch nicht getestet | [Rennstrecke-1.0.0.zip](docs/downloads/Rennstrecke-1.0.0.zip) |
 <!-- /MODS -->
 
 **Am einfachsten:** über die [Übersichtsseite](https://dixi1989.github.io/hytale-buddy/). Auf dem Steam Deck und auf Linux-PCs installiert und aktualisiert dieser Befehl alle Mods:

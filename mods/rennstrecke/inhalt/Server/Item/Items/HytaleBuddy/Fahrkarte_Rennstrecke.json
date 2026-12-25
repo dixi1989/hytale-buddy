@@ -1,0 +1,38 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Fahrkarte_Rennstrecke.name",
+    "Description": "server.items.Fahrkarte_Rennstrecke.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 10,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/HytaleBuddy/Fahrkarte.blockymodel",
+  "Texture": "Items/HytaleBuddy/Fahrkarte_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Fahrkarte_Rennstrecke.png",
+  "Interactions": {
+    "Secondary": "Root_HB_Rennstrecke_Reise"
+  },
+  "Recipe": {
+    "TimeSeconds": 2,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}
