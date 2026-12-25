@@ -1,11 +1,11 @@
 items.Vehicle_Mech.name = Mech
 items.Vehicle_Mech.description = Rechtsklick auf den Boden stellt einen Mech hin, dann einsteigen. Im Mech: Linksklick schießt, Rechtsklick wechselt die Waffe, Ducken und Rechtsklick auf den Boden zum Aussteigen.
 npcRoles.Mech.name = Mech
-interactionHints.mech = [{key}] drücken zum Einsteigen
+interactionHints.mech = [{key}] drücken zum Einsteigen. Aussteigen: Rechtsklick halten.
 mech.waffe.Laser = Doppellaser
 mech.waffe.Raketen = Raketen
 mech.waffe.Flammen = Flammenwerfer
 mech.waffe.Schockwelle = Schockwelle
 mech.brand = Brennt
 mech.hinweis = Stell den Mech mit Rechtsklick auf den Boden und steig dann ein.
-mech.boden = Zum Aussteigen auf den Boden vor dir schauen, ducken und rechtsklicken.
+mech.eingepackt = Der Mech ist wieder in deiner Hand. Mit Rechtsklick auf den Boden stellst du ihn neu hin.

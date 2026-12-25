@@ -1,50 +1,52 @@
 {
-  "Type": "SpawnNPC",
-  "EntityId": "Mech",
-  "SpawnOffset": {
-    "X": 0,
-    "Y": 0.5,
-    "Z": 0
-  },
-  "AlternateSpawnMaxSearchDistance": 4,
-  "RequireFullCubeClearance": false,
-  "RunTime": 0.1,
-  "Effects": {
-    "WorldSoundEventId": "SFX_HytaleBuddy_Mech_Aussteigen",
-    "LocalSoundEventId": "SFX_HytaleBuddy_Mech_Aussteigen"
-  },
-  "Next": {
-    "Type": "Serial",
-    "Interactions": [
-      {
-        "Type": "ClearEntityEffect",
-        "EntityEffectId": "Mech_Waffe_Laser",
-        "Entity": "User"
-      },
-      {
-        "Type": "ClearEntityEffect",
-        "EntityEffectId": "Mech_Waffe_Raketen",
-        "Entity": "User"
-      },
-      {
-        "Type": "ClearEntityEffect",
-        "EntityEffectId": "Mech_Waffe_Flammen",
-        "Entity": "User"
-      },
-      {
-        "Type": "ClearEntityEffect",
-        "EntityEffectId": "Mech_Waffe_Schockwelle",
-        "Entity": "User"
-      },
-      {
-        "Type": "ClearEntityEffect",
-        "EntityEffectId": "Mech_Drin",
-        "Entity": "User"
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "Effects": {
+        "WorldSoundEventId": "SFX_HytaleBuddy_Mech_Aussteigen",
+        "LocalSoundEventId": "SFX_HytaleBuddy_Mech_Aussteigen"
       }
-    ]
-  },
-  "Failed": {
-    "Type": "SendMessage",
-    "Key": "server.mech.boden"
-  }
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "Mech_Waffe_Laser",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "Mech_Waffe_Raketen",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "Mech_Waffe_Flammen",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "Mech_Waffe_Schockwelle",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "Mech_Drin",
+      "Entity": "User"
+    },
+    {
+      "Type": "SpawnNPC",
+      "EntityId": "Mech",
+      "SpawnOffset": {
+        "X": 0,
+        "Y": 0.5,
+        "Z": 0
+      },
+      "AlternateSpawnMaxSearchDistance": 4,
+      "RequireFullCubeClearance": false,
+      "Failed": {
+        "Type": "SendMessage",
+        "Key": "server.mech.eingepackt"
+      }
+    }
+  ]
 }

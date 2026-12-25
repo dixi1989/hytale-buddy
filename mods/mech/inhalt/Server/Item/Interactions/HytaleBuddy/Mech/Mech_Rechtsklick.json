@@ -9,7 +9,16 @@
     "Type": "Condition",
     "Crouching": true,
     "Next": "Mech_Aussteigen",
-    "Failed": "Mech_Wechseln"
+    "Failed": {
+      "Type": "Charging",
+      "AllowIndefiniteHold": false,
+      "DisplayProgress": true,
+      "FailOnDamage": false,
+      "Next": {
+        "0": "Mech_Wechseln",
+        "0.6": "Mech_Aussteigen"
+      }
+    }
   },
   "Failed": "Mech_Hinstellen"
 }
