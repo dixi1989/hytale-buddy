@@ -69,18 +69,22 @@ def abschnitt(m):
     return f"""
 <article class="mod" id="{m['id']}" style="--f:{e(m['farbe'])}">
   <div class="bild"><img src="bilder/{m['id']}.webp" width="{m['breite']}" height="{m['hoehe']}" alt="{e(m['bildtext'])}"></div>
-  <div class="text">
-    <h3 style="font-size:1.75rem">{e(m['name'])}</h3>
+  <div>
+    <h3>{e(m['name'])}</h3>
     <p class="kurz">{e(m['kurz'])}</p>
-    <p class="klein stand">Neueste Version {e(m['version'])}, {m['kb']} KB. {e(m['status'])}.</p>
     <a class="knopf" href="downloads/{e(m['zip'])}" download>{PFEIL}{e(m['name'])} herunterladen</a>
-    <details><summary>Steuerung</summary><dl>{bedienung}</dl>{hinweise}</details>
-    <details><summary>So bekommst du das im Spiel</summary>
-      <p><b>Kreativmodus:</b> {e(m['kreativ'])}</p>
-      <p><b>Mit Befehl:</b> Chat öffnen und <code>{e(m['befehl'])}</code> eingeben. Fehlen die Rechte, vorher <code>/op self</code> eingeben.</p>
-      <p><b>Selbst bauen:</b> {e(m['bauen'])}</p>
-    </details>
-    <details><summary>Wieder entfernen</summary><p>{e(m['entfernen'])}</p></details>
+    <p class="klein" style="margin-top:10px">Neueste Version {e(m['version'])}, {m['kb']} KB. {e(m['status'])}.</p>
+    <h4>Steuerung</h4>
+    <dl>{bedienung}</dl>
+    {hinweise}
+    <h4>So bekommst du das im Spiel</h4>
+    <ul>
+      <li><b>Kreativmodus:</b> {e(m['kreativ'])}</li>
+      <li><b>Mit Befehl:</b> Chat öffnen und <code>{e(m['befehl'])}</code> eingeben. Fehlen die Rechte, vorher <code>/op self</code> eingeben.</li>
+      <li><b>Selbst bauen:</b> {e(m['bauen'])}</li>
+    </ul>
+    <h4>Wieder entfernen</h4>
+    <p>{e(m['entfernen'])}</p>
   </div>
 </article>"""
 
