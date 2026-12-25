@@ -1,0 +1,53 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "Mech_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "EffectCondition",
+    "EntityEffectIds": [
+      "Mech_Waffe_Laser"
+    ],
+    "Match": "All",
+    "Entity": "User",
+    "Next": "Mech_Feuer_Laser",
+    "Failed": {
+      "Type": "EffectCondition",
+      "EntityEffectIds": [
+        "Mech_Waffe_Raketen"
+      ],
+      "Match": "All",
+      "Entity": "User",
+      "Next": "Mech_Feuer_Raketen",
+      "Failed": {
+        "Type": "EffectCondition",
+        "EntityEffectIds": [
+          "Mech_Waffe_Flammen"
+        ],
+        "Match": "All",
+        "Entity": "User",
+        "Next": "Mech_Feuer_Flammen",
+        "Failed": {
+          "Type": "EffectCondition",
+          "EntityEffectIds": [
+            "Mech_Waffe_Schockwelle"
+          ],
+          "Match": "All",
+          "Entity": "User",
+          "Next": "Mech_Feuer_Schockwelle",
+          "Failed": {
+            "Type": "ApplyEffect",
+            "EffectId": "Mech_Waffe_Laser",
+            "Entity": "User"
+          }
+        }
+      }
+    }
+  },
+  "Failed": {
+    "Type": "SendMessage",
+    "Key": "server.mech.hinweis"
+  }
+}

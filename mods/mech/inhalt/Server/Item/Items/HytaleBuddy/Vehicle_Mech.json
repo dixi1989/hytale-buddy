@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Vehicle_Mech.name",
+    "Description": "server.items.Vehicle_Mech.description"
+  },
+  "Categories": [
+    "Items.Weapons"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 60,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "HytaleBuddy_Mech",
+  "Model": "Items/Vehicles/HytaleBuddy/Mech_Item.blockymodel",
+  "Texture": "Items/Vehicles/HytaleBuddy/Mech_Item_Textur.png",
+  "Icon": "Icons/ItemsGenerated/Vehicle_Mech.png",
+  "Tags": {
+    "Type": [
+      "Weapon"
+    ]
+  },
+  "Weapon": {},
+  "Interactions": {
+    "Primary": "Root_Mech_Feuern",
+    "Secondary": "Root_Mech_Rechtsklick",
+    "Ability1": "Root_Mech_Duesensprung"
+  },
+  "Recipe": {
+    "TimeSeconds": 8,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 25
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

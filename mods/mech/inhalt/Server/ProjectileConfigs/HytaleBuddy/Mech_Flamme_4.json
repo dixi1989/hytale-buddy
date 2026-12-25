@@ -1,0 +1,42 @@
+{
+  "Model": "Mech_Flamme",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 150,
+    "TerminalVelocityWater": 150,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 20,
+  "HitSphere": {
+    "Radius": 0.7
+  },
+  "SpawnOffset": {
+    "X": 0.95,
+    "Y": -0.7,
+    "Z": -1.5
+  },
+  "SpawnRotationOffset": {
+    "Yaw": 4.97,
+    "Pitch": -1.18,
+    "Roll": 0
+  },
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "Mech_Flammen_Schaden",
+        "Mech_Anzuenden",
+        "Mech_Geschoss_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "Mech_Geschoss_Weg"
+      ]
+    }
+  }
+}

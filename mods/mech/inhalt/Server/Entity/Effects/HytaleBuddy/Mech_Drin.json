@@ -1,0 +1,43 @@
+{
+  "Name": "server.npcRoles.Mech.name",
+  "Infinite": true,
+  "ModelChange": "Mech",
+  "DamageResistance": {
+    "Physical": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.75
+      }
+    ],
+    "Projectile": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.75
+      }
+    ],
+    "Fire": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 1.0
+      }
+    ],
+    "Environment": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.75
+      }
+    ],
+    "Fall": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 1.0
+      }
+    ]
+  },
+  "ApplicationEffects": {
+    "HorizontalSpeedMultiplier": 1.25,
+    "KnockbackMultiplier": 0.2,
+    "LocalSoundEventId": "SFX_HytaleBuddy_Mech_Einsteigen",
+    "WorldSoundEventId": "SFX_HytaleBuddy_Mech_Einsteigen"
+  }
+}

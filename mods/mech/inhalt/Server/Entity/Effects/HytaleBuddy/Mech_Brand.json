@@ -1,0 +1,16 @@
+{
+  "Name": "server.mech.brand",
+  "Duration": 3,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "DamageCalculatorCooldown": 1,
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Fire": 6
+    }
+  },
+  "ApplicationEffects": {
+    "EntityBottomTint": "#ff5a00",
+    "EntityTopTint": "#ffb040"
+  }
+}

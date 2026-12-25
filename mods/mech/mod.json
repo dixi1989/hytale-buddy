@@ -1,0 +1,28 @@
+{
+  "name": "Mech",
+  "kategorie": "fahrzeuge",
+  "reihenfolge": 4,
+  "kurz": "Ein über drei Blöcke hoher Kampfmech zum Einsteigen, mit vier Waffen und Düsensprung.",
+  "status": "Neu, im Spiel noch nicht getestet",
+  "farbe": "#f58420",
+  "bildtext": "Der Mech: blau und weiß mit orangefarbenen Kanten, Laserkanonen an beiden Armen, Raketenwerfern auf den Schultern und leuchtender Kanzel",
+  "befehl": "/give Vehicle_Mech",
+  "kreativ": "Im Inventar bei den Waffen nach „Mech“ suchen.",
+  "bauen": "An der Werkbank im Bereich Überleben, für 25 Eisenbarren.",
+  "bedienung": [
+    ["Rechtsklick", "Stellt den Mech auf den Boden. Am besten auf eine freie, ebene Fläche."],
+    ["F", "Einsteigen. Du siehst dann selbst wie der Mech aus."],
+    ["Linksklick im Mech", "Schießen. Für Dauerfeuer gedrückt halten."],
+    ["Rechtsklick im Mech", "Waffe wechseln: Doppellaser, Raketen, Flammenwerfer, Schockwelle. Das Symbol in der Anzeige zeigt, welche gerade dran ist."],
+    ["Q im Mech", "Düsensprung."],
+    ["Ducken und Rechtsklick auf den Boden", "Aussteigen. Der Mech bleibt dort stehen."]
+  ],
+  "hinweise": [
+    "Zum Schießen, Wechseln und Aussteigen muss der kleine Mech in der Hand sein. Wer keinen dabei hat, bekommt beim Einsteigen einen.",
+    "Im Mech bist du schneller, hältst viel mehr aus und nimmst keinen Fallschaden. Durch normale Türen passt er nicht.",
+    "Die Waffen machen keine Blöcke kaputt. Andere Mitspieler können sie aber treffen.",
+    "Siehst du nach dem Neuladen der Welt wieder normal aus, bist aber noch im Mech: einmal die Waffe wechseln."
+  ],
+  "vor_entfernen": "Vorher im Spiel aus dem Mech aussteigen und alle geparkten Mechs kaputt schlagen.",
+  "entfernen": "Zuerst aussteigen und alle geparkten Mechs kaputt schlagen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen."
+}

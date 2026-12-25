@@ -1,0 +1,127 @@
+{
+  "Type": "Generic",
+  "Appearance": "Mech_Geparkt",
+  "MaxHealth": 200,
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Neutral",
+  "DefaultNPCAttitude": "Ignore",
+  "StartState": "Idle",
+  "MotionControllerList": [
+    {
+      "Type": "Walk"
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "State",
+        "State": "Idle"
+      },
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ],
+  "InteractionInstruction": {
+    "Instructions": [
+      {
+        "Continue": true,
+        "Sensor": {
+          "Type": "Any"
+        },
+        "Actions": [
+          {
+            "Type": "SetInteractable",
+            "Interactable": true,
+            "Hint": "server.interactionHints.mech"
+          }
+        ]
+      },
+      {
+        "Sensor": {
+          "Type": "HasInteracted"
+        },
+        "Instructions": [
+          {
+            "Continue": true,
+            "Actions": [
+              {
+                "Type": "LockOnInteractionTarget",
+                "TargetSlot": "Pilot"
+              }
+            ]
+          },
+          {
+            "Continue": true,
+            "Sensor": {
+              "Type": "Target",
+              "TargetSlot": "Pilot",
+              "Range": 12,
+              "Filters": [
+                {
+                  "Type": "Not",
+                  "Filter": {
+                    "Type": "EntityEffect",
+                    "EffectId": "Mech_Drin"
+                  }
+                },
+                {
+                  "Type": "Inventory",
+                  "Items": [
+                    "Vehicle_Mech"
+                  ],
+                  "CountRange": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Type": "Inventory",
+                "Operation": "Add",
+                "Item": "Vehicle_Mech",
+                "Count": 1,
+                "UseTarget": true
+              }
+            ]
+          },
+          {
+            "Sensor": {
+              "Type": "Target",
+              "TargetSlot": "Pilot",
+              "Range": 12,
+              "Filters": [
+                {
+                  "Type": "Not",
+                  "Filter": {
+                    "Type": "EntityEffect",
+                    "EffectId": "Mech_Drin"
+                  }
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Type": "ApplyEntityEffect",
+                "EntityEffect": "Mech_Drin",
+                "UseTarget": true
+              },
+              {
+                "Type": "ApplyEntityEffect",
+                "EntityEffect": "Mech_Waffe_Laser",
+                "UseTarget": true
+              },
+              {
+                "Type": "Despawn"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "NameTranslationKey": "server.npcRoles.Mech.name"
+}
