@@ -1,7 +1,7 @@
 {
   "nodes": [
     {
-      "id": "311",
+      "id": "497",
       "name": "Bot",
       "position": {
         "x": 0,
@@ -37,7 +37,7 @@
       },
       "children": [
         {
-          "id": "278",
+          "id": "459",
           "name": "Bein-L",
           "position": {
             "x": 10.8,
@@ -73,7 +73,7 @@
           },
           "children": [
             {
-              "id": "276",
+              "id": "457",
               "name": "Hose-L",
               "position": {
                 "x": 0.0,
@@ -109,8 +109,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 489,
-                      "y": 74
+                      "x": 547,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -120,8 +120,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 505,
-                      "y": 74
+                      "x": 563,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -131,8 +131,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 338,
-                      "y": 360
+                      "x": 883,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -142,8 +142,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 354,
-                      "y": 360
+                      "x": 899,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -153,8 +153,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 370,
-                      "y": 360
+                      "x": 915,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -164,8 +164,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 370,
-                      "y": 360
+                      "x": 915,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -182,7 +182,7 @@
               "children": []
             },
             {
-              "id": "277",
+              "id": "458",
               "name": "Schuh-L",
               "position": {
                 "x": 0.0,
@@ -218,8 +218,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 387,
-                      "y": 360
+                      "x": 932,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -229,8 +229,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 405,
-                      "y": 360
+                      "x": 950,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -240,8 +240,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 995,
-                      "y": 10
+                      "x": 423,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -251,8 +251,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 89,
-                      "y": 29
+                      "x": 441,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -262,8 +262,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 107,
-                      "y": 29
+                      "x": 459,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -273,8 +273,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 107,
-                      "y": 29
+                      "x": 459,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -293,7 +293,7 @@
           ]
         },
         {
-          "id": "281",
+          "id": "462",
           "name": "Bein-R",
           "position": {
             "x": -10.8,
@@ -329,7 +329,7 @@
           },
           "children": [
             {
-              "id": "279",
+              "id": "460",
               "name": "Hose-R",
               "position": {
                 "x": 0.0,
@@ -365,8 +365,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 489,
-                      "y": 74
+                      "x": 547,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -376,8 +376,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 505,
-                      "y": 74
+                      "x": 563,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -387,8 +387,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 338,
-                      "y": 360
+                      "x": 883,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -398,8 +398,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 354,
-                      "y": 360
+                      "x": 899,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -409,8 +409,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 370,
-                      "y": 360
+                      "x": 915,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -420,8 +420,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 370,
-                      "y": 360
+                      "x": 915,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -438,7 +438,7 @@
               "children": []
             },
             {
-              "id": "280",
+              "id": "461",
               "name": "Schuh-R",
               "position": {
                 "x": 0.0,
@@ -474,8 +474,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 387,
-                      "y": 360
+                      "x": 932,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -485,8 +485,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 405,
-                      "y": 360
+                      "x": 950,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -496,8 +496,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 995,
-                      "y": 10
+                      "x": 423,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -507,8 +507,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 89,
-                      "y": 29
+                      "x": 441,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -518,8 +518,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 107,
-                      "y": 29
+                      "x": 459,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -529,8 +529,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 107,
-                      "y": 29
+                      "x": 459,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -549,7 +549,7 @@
           ]
         },
         {
-          "id": "310",
+          "id": "496",
           "name": "Rumpf",
           "position": {
             "x": 0.0,
@@ -585,7 +585,7 @@
           },
           "children": [
             {
-              "id": "282",
+              "id": "463",
               "name": "Koerper",
               "position": {
                 "x": 0.0,
@@ -621,8 +621,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 854,
-                      "y": 360
+                      "x": 570,
+                      "y": 106
                     },
                     "mirror": {
                       "x": false,
@@ -632,8 +632,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 897,
-                      "y": 360
+                      "x": 613,
+                      "y": 106
                     },
                     "mirror": {
                       "x": false,
@@ -643,8 +643,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 845,
-                      "y": 236
+                      "x": 62,
+                      "y": 195
                     },
                     "mirror": {
                       "x": false,
@@ -654,8 +654,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 888,
-                      "y": 236
+                      "x": 105,
+                      "y": 195
                     },
                     "mirror": {
                       "x": false,
@@ -665,8 +665,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 931,
-                      "y": 236
+                      "x": 148,
+                      "y": 195
                     },
                     "mirror": {
                       "x": false,
@@ -676,8 +676,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 931,
-                      "y": 236
+                      "x": 148,
+                      "y": 195
                     },
                     "mirror": {
                       "x": false,
@@ -694,7 +694,7 @@
               "children": []
             },
             {
-              "id": "283",
+              "id": "464",
               "name": "Guertel",
               "position": {
                 "x": 0.0,
@@ -730,8 +730,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 464,
-                      "y": 116
+                      "x": 171,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -741,8 +741,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 508,
-                      "y": 116
+                      "x": 215,
+                      "y": 17
                     },
                     "mirror": {
                       "x": false,
@@ -752,8 +752,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 355,
-                      "y": 392
+                      "x": 61,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -763,8 +763,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 399,
-                      "y": 392
+                      "x": 105,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -774,8 +774,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 443,
-                      "y": 392
+                      "x": 149,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -785,8 +785,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 443,
-                      "y": 392
+                      "x": 149,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -803,7 +803,7 @@
               "children": []
             },
             {
-              "id": "284",
+              "id": "465",
               "name": "Koecher",
               "position": {
                 "x": 9.6,
@@ -839,8 +839,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 132,
-                      "y": 29
+                      "x": 484,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -850,8 +850,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 146,
-                      "y": 29
+                      "x": 498,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -861,8 +861,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 0,
-                      "y": 575
+                      "x": 832,
+                      "y": 56
                     },
                     "mirror": {
                       "x": false,
@@ -872,8 +872,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 14,
-                      "y": 575
+                      "x": 846,
+                      "y": 56
                     },
                     "mirror": {
                       "x": false,
@@ -883,8 +883,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 28,
-                      "y": 575
+                      "x": 860,
+                      "y": 56
                     },
                     "mirror": {
                       "x": false,
@@ -894,8 +894,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 28,
-                      "y": 575
+                      "x": 860,
+                      "y": 56
                     },
                     "mirror": {
                       "x": false,
@@ -912,7 +912,7 @@
               "children": []
             },
             {
-              "id": "285",
+              "id": "466",
               "name": "Pfeil0",
               "position": {
                 "x": -2.4,
@@ -948,8 +948,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 882,
-                      "y": 25
+                      "x": 180,
+                      "y": 104
                     },
                     "mirror": {
                       "x": false,
@@ -959,8 +959,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 884,
-                      "y": 25
+                      "x": 182,
+                      "y": 104
                     },
                     "mirror": {
                       "x": false,
@@ -970,8 +970,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 1019,
-                      "y": 10
+                      "x": 887,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -981,8 +981,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 1021,
-                      "y": 10
+                      "x": 889,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -992,8 +992,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 376,
-                      "y": 29
+                      "x": 891,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -1003,8 +1003,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 376,
-                      "y": 29
+                      "x": 891,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -1021,7 +1021,7 @@
               "children": []
             },
             {
-              "id": "286",
+              "id": "467",
               "name": "Pfeil1",
               "position": {
                 "x": 2.4,
@@ -1057,8 +1057,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 882,
-                      "y": 25
+                      "x": 180,
+                      "y": 104
                     },
                     "mirror": {
                       "x": false,
@@ -1068,8 +1068,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 884,
-                      "y": 25
+                      "x": 182,
+                      "y": 104
                     },
                     "mirror": {
                       "x": false,
@@ -1079,8 +1079,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 1019,
-                      "y": 10
+                      "x": 887,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -1090,8 +1090,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 1021,
-                      "y": 10
+                      "x": 889,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -1101,8 +1101,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 376,
-                      "y": 29
+                      "x": 891,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -1112,8 +1112,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 376,
-                      "y": 29
+                      "x": 891,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -1130,7 +1130,7 @@
               "children": []
             },
             {
-              "id": "287",
+              "id": "468",
               "name": "Pfeil2",
               "position": {
                 "x": 7.2,
@@ -1166,8 +1166,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 882,
-                      "y": 25
+                      "x": 180,
+                      "y": 104
                     },
                     "mirror": {
                       "x": false,
@@ -1177,8 +1177,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 884,
-                      "y": 25
+                      "x": 182,
+                      "y": 104
                     },
                     "mirror": {
                       "x": false,
@@ -1188,8 +1188,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 1019,
-                      "y": 10
+                      "x": 887,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -1199,8 +1199,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 1021,
-                      "y": 10
+                      "x": 889,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -1210,8 +1210,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 376,
-                      "y": 29
+                      "x": 891,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -1221,8 +1221,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 376,
-                      "y": 29
+                      "x": 891,
+                      "y": 0
                     },
                     "mirror": {
                       "x": false,
@@ -1239,7 +1239,7 @@
               "children": []
             },
             {
-              "id": "288",
+              "id": "469",
               "name": "Kragen",
               "position": {
                 "x": 0.0,
@@ -1275,8 +1275,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 940,
-                      "y": 360
+                      "x": 656,
+                      "y": 106
                     },
                     "mirror": {
                       "x": false,
@@ -1286,8 +1286,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 414,
-                      "y": 517
+                      "x": 702,
+                      "y": 106
                     },
                     "mirror": {
                       "x": false,
@@ -1297,8 +1297,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 886,
-                      "y": 392
+                      "x": 893,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -1308,8 +1308,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 932,
-                      "y": 392
+                      "x": 939,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -1319,8 +1319,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 978,
-                      "y": 392
+                      "x": 985,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -1330,8 +1330,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 978,
-                      "y": 392
+                      "x": 985,
+                      "y": 45
                     },
                     "mirror": {
                       "x": false,
@@ -1348,7 +1348,7 @@
               "children": []
             },
             {
-              "id": "289",
+              "id": "470",
               "name": "Umhang",
               "position": {
                 "x": 0.0,
@@ -1384,8 +1384,8 @@
                 "textureLayout": {
                   "top": {
                     "offset": {
-                      "x": 886,
-                      "y": 25
+                      "x": 184,
+                      "y": 104
                     },
                     "mirror": {
                       "x": false,
@@ -1395,8 +1395,8 @@
                   },
                   "bottom": {
                     "offset": {
-                      "x": 924,
-                      "y": 25
+                      "x": 222,
+                      "y": 104
                     },
                     "mirror": {
                       "x": false,
@@ -1406,8 +1406,8 @@
                   },
                   "front": {
                     "offset": {
-                      "x": 957,
-                      "y": 236
+                      "x": 250,
+                      "y": 245
                     },
                     "mirror": {
                       "x": false,
@@ -1417,8 +1417,8 @@
                   },
                   "back": {
                     "offset": {
-                      "x": 0,
-                      "y": 623
+                      "x": 288,
+                      "y": 245
                     },
                     "mirror": {
                       "x": false,
@@ -1428,8 +1428,8 @@
                   },
                   "left": {
                     "offset": {
-                      "x": 38,
-                      "y": 623
+                      "x": 326,
+                      "y": 245
                     },
                     "mirror": {
                       "x": false,
@@ -1439,8 +1439,8 @@
                   },
                   "right": {
                     "offset": {
-                      "x": 38,
-                      "y": 623
+                      "x": 326,
+                      "y": 245
                     },
                     "mirror": {
                       "x": false,
@@ -1457,7 +1457,7 @@
               "children": []
             },
             {
-              "id": "299",
+              "id": "485",
               "name": "Kopfteil",
               "position": {
                 "x": 0.0,
@@ -1493,7 +1493,7 @@
               },
               "children": [
                 {
-                  "id": "290",
+                  "id": "471",
                   "name": "Kopf",
                   "position": {
                     "x": 0.0,
@@ -1529,8 +1529,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 46,
-                          "y": 360
+                          "x": 0,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -1540,8 +1540,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 77,
-                          "y": 360
+                          "x": 31,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -1551,8 +1551,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 108,
-                          "y": 360
+                          "x": 62,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -1562,8 +1562,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 139,
-                          "y": 360
+                          "x": 93,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -1573,8 +1573,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 170,
-                          "y": 360
+                          "x": 124,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -1584,8 +1584,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 170,
-                          "y": 360
+                          "x": 124,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -1602,7 +1602,7 @@
                   "children": []
                 },
                 {
-                  "id": "291",
+                  "id": "472",
                   "name": "AugeL",
                   "position": {
                     "x": 6.864,
@@ -1638,8 +1638,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 347,
-                          "y": 25
+                          "x": 44,
+                          "y": 104
                         },
                         "mirror": {
                           "x": false,
@@ -1649,8 +1649,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 352,
-                          "y": 25
+                          "x": 49,
+                          "y": 104
                         },
                         "mirror": {
                           "x": false,
@@ -1660,8 +1660,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 471,
-                          "y": 392
+                          "x": 0,
+                          "y": 137
                         },
                         "mirror": {
                           "x": false,
@@ -1671,8 +1671,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 476,
-                          "y": 392
+                          "x": 5,
+                          "y": 137
                         },
                         "mirror": {
                           "x": false,
@@ -1682,8 +1682,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 481,
-                          "y": 392
+                          "x": 10,
+                          "y": 137
                         },
                         "mirror": {
                           "x": false,
@@ -1693,8 +1693,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 481,
-                          "y": 392
+                          "x": 10,
+                          "y": 137
                         },
                         "mirror": {
                           "x": false,
@@ -1711,7 +1711,7 @@
                   "children": []
                 },
                 {
-                  "id": "292",
+                  "id": "473",
                   "name": "AugeR",
                   "position": {
                     "x": -6.864,
@@ -1747,8 +1747,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 347,
-                          "y": 25
+                          "x": 44,
+                          "y": 104
                         },
                         "mirror": {
                           "x": false,
@@ -1758,8 +1758,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 352,
-                          "y": 25
+                          "x": 49,
+                          "y": 104
                         },
                         "mirror": {
                           "x": false,
@@ -1769,8 +1769,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 471,
-                          "y": 392
+                          "x": 0,
+                          "y": 137
                         },
                         "mirror": {
                           "x": false,
@@ -1780,8 +1780,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 476,
-                          "y": 392
+                          "x": 5,
+                          "y": 137
                         },
                         "mirror": {
                           "x": false,
@@ -1791,8 +1791,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 481,
-                          "y": 392
+                          "x": 10,
+                          "y": 137
                         },
                         "mirror": {
                           "x": false,
@@ -1802,8 +1802,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 481,
-                          "y": 392
+                          "x": 10,
+                          "y": 137
                         },
                         "mirror": {
                           "x": false,
@@ -1820,7 +1820,7 @@
                   "children": []
                 },
                 {
-                  "id": "293",
+                  "id": "474",
                   "name": "Kapuze",
                   "position": {
                     "x": 0.0,
@@ -1856,8 +1856,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 460,
-                          "y": 517
+                          "x": 72,
+                          "y": 445
                         },
                         "mirror": {
                           "x": false,
@@ -1867,8 +1867,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 496,
-                          "y": 517
+                          "x": 108,
+                          "y": 445
                         },
                         "mirror": {
                           "x": false,
@@ -1878,8 +1878,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 378,
-                          "y": 29
+                          "x": 893,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -1889,8 +1889,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 414,
-                          "y": 29
+                          "x": 929,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -1900,8 +1900,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 450,
-                          "y": 29
+                          "x": 965,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -1911,8 +1911,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 450,
-                          "y": 29
+                          "x": 965,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -1929,7 +1929,7 @@
                   "children": []
                 },
                 {
-                  "id": "294",
+                  "id": "475",
                   "name": "KapuzeH",
                   "position": {
                     "x": 0.0,
@@ -1965,8 +1965,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 62,
-                          "y": 613
+                          "x": 0,
+                          "y": 486
                         },
                         "mirror": {
                           "x": false,
@@ -1976,8 +1976,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 98,
-                          "y": 613
+                          "x": 36,
+                          "y": 486
                         },
                         "mirror": {
                           "x": false,
@@ -1987,8 +1987,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 190,
-                          "y": 553
+                          "x": 228,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -1998,8 +1998,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 226,
-                          "y": 553
+                          "x": 264,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -2009,8 +2009,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 262,
-                          "y": 553
+                          "x": 300,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -2020,8 +2020,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 262,
-                          "y": 553
+                          "x": 300,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -2038,7 +2038,7 @@
                   "children": []
                 },
                 {
-                  "id": "295",
+                  "id": "476",
                   "name": "KapuzeL",
                   "position": {
                     "x": 16.2,
@@ -2074,8 +2074,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 986,
-                          "y": 360
+                          "x": 748,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2085,8 +2085,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 991,
-                          "y": 360
+                          "x": 753,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2096,8 +2096,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 838,
-                          "y": 91
+                          "x": 306,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -2107,8 +2107,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 843,
-                          "y": 91
+                          "x": 311,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -2118,8 +2118,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 848,
-                          "y": 91
+                          "x": 316,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -2129,8 +2129,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 848,
-                          "y": 91
+                          "x": 316,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -2147,7 +2147,7 @@
                   "children": []
                 },
                 {
-                  "id": "296",
+                  "id": "477",
                   "name": "KapuzeR",
                   "position": {
                     "x": -16.2,
@@ -2183,8 +2183,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 986,
-                          "y": 360
+                          "x": 748,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2194,8 +2194,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 991,
-                          "y": 360
+                          "x": 753,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2205,8 +2205,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 838,
-                          "y": 91
+                          "x": 306,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -2216,8 +2216,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 843,
-                          "y": 91
+                          "x": 311,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -2227,8 +2227,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 848,
-                          "y": 91
+                          "x": 316,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -2238,8 +2238,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 848,
-                          "y": 91
+                          "x": 316,
+                          "y": 423
                         },
                         "mirror": {
                           "x": false,
@@ -2256,7 +2256,7 @@
                   "children": []
                 },
                 {
-                  "id": "297",
+                  "id": "478",
                   "name": "Zipfel",
                   "position": {
                     "x": 0.0,
@@ -2292,8 +2292,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 607,
-                          "y": 74
+                          "x": 1001,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -2303,8 +2303,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 621,
-                          "y": 74
+                          "x": 518,
+                          "y": 143
                         },
                         "mirror": {
                           "x": false,
@@ -2314,8 +2314,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 134,
-                          "y": 613
+                          "x": 0,
+                          "y": 492
                         },
                         "mirror": {
                           "x": false,
@@ -2325,8 +2325,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 148,
-                          "y": 613
+                          "x": 14,
+                          "y": 492
                         },
                         "mirror": {
                           "x": false,
@@ -2336,8 +2336,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 162,
-                          "y": 613
+                          "x": 28,
+                          "y": 492
                         },
                         "mirror": {
                           "x": false,
@@ -2347,8 +2347,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 162,
-                          "y": 613
+                          "x": 28,
+                          "y": 492
                         },
                         "mirror": {
                           "x": false,
@@ -2365,7 +2365,7 @@
                   "children": []
                 },
                 {
-                  "id": "298",
+                  "id": "479",
                   "name": "Feder",
                   "position": {
                     "x": 16.8,
@@ -2401,8 +2401,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 1008,
-                          "y": 392
+                          "x": 45,
+                          "y": 492
                         },
                         "mirror": {
                           "x": false,
@@ -2412,8 +2412,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 1012,
-                          "y": 392
+                          "x": 49,
+                          "y": 492
                         },
                         "mirror": {
                           "x": false,
@@ -2423,8 +2423,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 996,
-                          "y": 360
+                          "x": 758,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2434,8 +2434,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 1000,
-                          "y": 360
+                          "x": 762,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2445,8 +2445,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 1004,
-                          "y": 360
+                          "x": 766,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2456,8 +2456,553 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 1004,
-                          "y": 360
+                          "x": 766,
+                          "y": 106
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      }
+                    },
+                    "unwrapMode": "custom",
+                    "visible": true,
+                    "doubleSided": false,
+                    "shadingMode": "flat"
+                  },
+                  "children": []
+                },
+                {
+                  "id": "480",
+                  "name": "OhrL",
+                  "position": {
+                    "x": 21.6,
+                    "y": 14.4,
+                    "z": -2.4
+                  },
+                  "orientation": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.20791,
+                    "w": 0.97815
+                  },
+                  "shape": {
+                    "type": "box",
+                    "offset": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "stretch": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "settings": {
+                      "isPiece": false,
+                      "size": {
+                        "x": 17,
+                        "y": 7,
+                        "z": 4
+                      }
+                    },
+                    "textureLayout": {
+                      "top": {
+                        "offset": {
+                          "x": 876,
+                          "y": 137
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "bottom": {
+                        "offset": {
+                          "x": 893,
+                          "y": 137
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "front": {
+                        "offset": {
+                          "x": 679,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "back": {
+                        "offset": {
+                          "x": 696,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "left": {
+                        "offset": {
+                          "x": 713,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "right": {
+                        "offset": {
+                          "x": 713,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      }
+                    },
+                    "unwrapMode": "custom",
+                    "visible": true,
+                    "doubleSided": false,
+                    "shadingMode": "flat"
+                  },
+                  "children": []
+                },
+                {
+                  "id": "481",
+                  "name": "OhrR",
+                  "position": {
+                    "x": -21.6,
+                    "y": 14.4,
+                    "z": -2.4
+                  },
+                  "orientation": {
+                    "x": 0.0,
+                    "y": -0.0,
+                    "z": -0.20791,
+                    "w": 0.97815
+                  },
+                  "shape": {
+                    "type": "box",
+                    "offset": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "stretch": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "settings": {
+                      "isPiece": false,
+                      "size": {
+                        "x": 17,
+                        "y": 7,
+                        "z": 4
+                      }
+                    },
+                    "textureLayout": {
+                      "top": {
+                        "offset": {
+                          "x": 876,
+                          "y": 137
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "bottom": {
+                        "offset": {
+                          "x": 893,
+                          "y": 137
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "front": {
+                        "offset": {
+                          "x": 679,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "back": {
+                        "offset": {
+                          "x": 696,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "left": {
+                        "offset": {
+                          "x": 713,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "right": {
+                        "offset": {
+                          "x": 713,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      }
+                    },
+                    "unwrapMode": "custom",
+                    "visible": true,
+                    "doubleSided": false,
+                    "shadingMode": "flat"
+                  },
+                  "children": []
+                },
+                {
+                  "id": "482",
+                  "name": "Haar",
+                  "position": {
+                    "x": 0.0,
+                    "y": 25.2,
+                    "z": 13.2
+                  },
+                  "orientation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "w": 1
+                  },
+                  "shape": {
+                    "type": "box",
+                    "offset": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "stretch": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "settings": {
+                      "isPiece": false,
+                      "size": {
+                        "x": 29,
+                        "y": 8,
+                        "z": 7
+                      }
+                    },
+                    "textureLayout": {
+                      "top": {
+                        "offset": {
+                          "x": 717,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "bottom": {
+                        "offset": {
+                          "x": 746,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "front": {
+                        "offset": {
+                          "x": 775,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "back": {
+                        "offset": {
+                          "x": 804,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "left": {
+                        "offset": {
+                          "x": 833,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "right": {
+                        "offset": {
+                          "x": 833,
+                          "y": 45
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      }
+                    },
+                    "unwrapMode": "custom",
+                    "visible": true,
+                    "doubleSided": false,
+                    "shadingMode": "flat"
+                  },
+                  "children": []
+                },
+                {
+                  "id": "483",
+                  "name": "HaarL",
+                  "position": {
+                    "x": 13.2,
+                    "y": 6.0,
+                    "z": 14.4
+                  },
+                  "orientation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "w": 1
+                  },
+                  "shape": {
+                    "type": "box",
+                    "offset": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "stretch": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "settings": {
+                      "isPiece": false,
+                      "size": {
+                        "x": 6,
+                        "y": 24,
+                        "z": 5
+                      }
+                    },
+                    "textureLayout": {
+                      "top": {
+                        "offset": {
+                          "x": 910,
+                          "y": 137
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "bottom": {
+                        "offset": {
+                          "x": 916,
+                          "y": 137
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "front": {
+                        "offset": {
+                          "x": 310,
+                          "y": 106
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "back": {
+                        "offset": {
+                          "x": 316,
+                          "y": 106
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "left": {
+                        "offset": {
+                          "x": 322,
+                          "y": 106
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "right": {
+                        "offset": {
+                          "x": 322,
+                          "y": 106
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      }
+                    },
+                    "unwrapMode": "custom",
+                    "visible": true,
+                    "doubleSided": false,
+                    "shadingMode": "flat"
+                  },
+                  "children": []
+                },
+                {
+                  "id": "484",
+                  "name": "HaarR",
+                  "position": {
+                    "x": -13.2,
+                    "y": 6.0,
+                    "z": 14.4
+                  },
+                  "orientation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "w": 1
+                  },
+                  "shape": {
+                    "type": "box",
+                    "offset": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "stretch": {
+                      "x": 1,
+                      "y": 1,
+                      "z": 1
+                    },
+                    "settings": {
+                      "isPiece": false,
+                      "size": {
+                        "x": 6,
+                        "y": 24,
+                        "z": 5
+                      }
+                    },
+                    "textureLayout": {
+                      "top": {
+                        "offset": {
+                          "x": 910,
+                          "y": 137
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "bottom": {
+                        "offset": {
+                          "x": 916,
+                          "y": 137
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "front": {
+                        "offset": {
+                          "x": 310,
+                          "y": 106
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "back": {
+                        "offset": {
+                          "x": 316,
+                          "y": 106
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "left": {
+                        "offset": {
+                          "x": 322,
+                          "y": 106
+                        },
+                        "mirror": {
+                          "x": false,
+                          "y": false
+                        },
+                        "angle": 0
+                      },
+                      "right": {
+                        "offset": {
+                          "x": 322,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2476,7 +3021,7 @@
               ]
             },
             {
-              "id": "306",
+              "id": "492",
               "name": "Arm-L",
               "position": {
                 "x": 30.0,
@@ -2512,7 +3057,7 @@
               },
               "children": [
                 {
-                  "id": "300",
+                  "id": "486",
                   "name": "Aermel-L",
                   "position": {
                     "x": 0.0,
@@ -2548,8 +3093,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 874,
-                          "y": 91
+                          "x": 532,
+                          "y": 143
                         },
                         "mirror": {
                           "x": false,
@@ -2559,8 +3104,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 890,
-                          "y": 91
+                          "x": 548,
+                          "y": 143
                         },
                         "mirror": {
                           "x": false,
@@ -2570,8 +3115,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 0,
-                          "y": 676
+                          "x": 773,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2581,8 +3126,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 16,
-                          "y": 676
+                          "x": 789,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2592,8 +3137,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 32,
-                          "y": 676
+                          "x": 805,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2603,8 +3148,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 32,
-                          "y": 676
+                          "x": 805,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2621,7 +3166,7 @@
                   "children": []
                 },
                 {
-                  "id": "301",
+                  "id": "487",
                   "name": "Hand-L",
                   "position": {
                     "x": 0.0,
@@ -2657,8 +3202,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 685,
-                          "y": 10
+                          "x": 201,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -2668,8 +3213,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 698,
-                          "y": 10
+                          "x": 214,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -2679,8 +3224,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 207,
-                          "y": 74
+                          "x": 227,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -2690,8 +3235,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 220,
-                          "y": 74
+                          "x": 240,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -2701,8 +3246,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 233,
-                          "y": 74
+                          "x": 253,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -2712,8 +3257,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 233,
-                          "y": 74
+                          "x": 253,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -2730,7 +3275,7 @@
                   "children": []
                 },
                 {
-                  "id": "302",
+                  "id": "488",
                   "name": "Bogen1",
                   "position": {
                     "x": 0.0,
@@ -2766,8 +3311,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 1016,
-                          "y": 392
+                          "x": 72,
+                          "y": 486
                         },
                         "mirror": {
                           "x": false,
@@ -2777,8 +3322,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 179,
-                          "y": 613
+                          "x": 77,
+                          "y": 486
                         },
                         "mirror": {
                           "x": false,
@@ -2788,8 +3333,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 50,
-                          "y": 676
+                          "x": 823,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2799,8 +3344,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 55,
-                          "y": 676
+                          "x": 828,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2810,8 +3355,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 60,
-                          "y": 676
+                          "x": 833,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2821,8 +3366,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 60,
-                          "y": 676
+                          "x": 833,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -2839,7 +3384,7 @@
                   "children": []
                 },
                 {
-                  "id": "303",
+                  "id": "489",
                   "name": "Bogen2",
                   "position": {
                     "x": 0.0,
@@ -2875,8 +3420,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 481,
-                          "y": 111
+                          "x": 10,
+                          "y": 481
                         },
                         "mirror": {
                           "x": false,
@@ -2886,8 +3431,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 486,
-                          "y": 111
+                          "x": 15,
+                          "y": 481
                         },
                         "mirror": {
                           "x": false,
@@ -2897,8 +3442,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 635,
-                          "y": 74
+                          "x": 1015,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -2908,8 +3453,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 640,
-                          "y": 74
+                          "x": 564,
+                          "y": 143
                         },
                         "mirror": {
                           "x": false,
@@ -2919,8 +3464,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 645,
-                          "y": 74
+                          "x": 569,
+                          "y": 143
                         },
                         "mirror": {
                           "x": false,
@@ -2930,8 +3475,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 645,
-                          "y": 74
+                          "x": 569,
+                          "y": 143
                         },
                         "mirror": {
                           "x": false,
@@ -2948,7 +3493,7 @@
                   "children": []
                 },
                 {
-                  "id": "304",
+                  "id": "490",
                   "name": "Bogen3",
                   "position": {
                     "x": 0.0,
@@ -2984,8 +3529,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 481,
-                          "y": 111
+                          "x": 10,
+                          "y": 481
                         },
                         "mirror": {
                           "x": false,
@@ -2995,8 +3540,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 486,
-                          "y": 111
+                          "x": 15,
+                          "y": 481
                         },
                         "mirror": {
                           "x": false,
@@ -3006,8 +3551,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 635,
-                          "y": 74
+                          "x": 1015,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -3017,8 +3562,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 640,
-                          "y": 74
+                          "x": 564,
+                          "y": 143
                         },
                         "mirror": {
                           "x": false,
@@ -3028,8 +3573,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 645,
-                          "y": 74
+                          "x": 569,
+                          "y": 143
                         },
                         "mirror": {
                           "x": false,
@@ -3039,8 +3584,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 645,
-                          "y": 74
+                          "x": 569,
+                          "y": 143
                         },
                         "mirror": {
                           "x": false,
@@ -3057,7 +3602,7 @@
                   "children": []
                 },
                 {
-                  "id": "305",
+                  "id": "491",
                   "name": "Sehne",
                   "position": {
                     "x": 0.0,
@@ -3093,8 +3638,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 804,
-                          "y": 25
+                          "x": 102,
+                          "y": 104
                         },
                         "mirror": {
                           "x": false,
@@ -3104,8 +3649,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 805,
-                          "y": 25
+                          "x": 103,
+                          "y": 104
                         },
                         "mirror": {
                           "x": false,
@@ -3115,8 +3660,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 652,
-                          "y": 236
+                          "x": 16,
+                          "y": 195
                         },
                         "mirror": {
                           "x": false,
@@ -3126,8 +3671,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 653,
-                          "y": 236
+                          "x": 17,
+                          "y": 195
                         },
                         "mirror": {
                           "x": false,
@@ -3137,8 +3682,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 654,
-                          "y": 236
+                          "x": 18,
+                          "y": 195
                         },
                         "mirror": {
                           "x": false,
@@ -3148,8 +3693,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 654,
-                          "y": 236
+                          "x": 18,
+                          "y": 195
                         },
                         "mirror": {
                           "x": false,
@@ -3168,7 +3713,7 @@
               ]
             },
             {
-              "id": "309",
+              "id": "495",
               "name": "Arm-R",
               "position": {
                 "x": -30.0,
@@ -3204,7 +3749,7 @@
               },
               "children": [
                 {
-                  "id": "307",
+                  "id": "493",
                   "name": "Aermel-R",
                   "position": {
                     "x": 0.0,
@@ -3240,8 +3785,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 874,
-                          "y": 91
+                          "x": 532,
+                          "y": 143
                         },
                         "mirror": {
                           "x": false,
@@ -3251,8 +3796,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 890,
-                          "y": 91
+                          "x": 548,
+                          "y": 143
                         },
                         "mirror": {
                           "x": false,
@@ -3262,8 +3807,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 0,
-                          "y": 676
+                          "x": 773,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -3273,8 +3818,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 16,
-                          "y": 676
+                          "x": 789,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -3284,8 +3829,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 32,
-                          "y": 676
+                          "x": 805,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -3295,8 +3840,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 32,
-                          "y": 676
+                          "x": 805,
+                          "y": 106
                         },
                         "mirror": {
                           "x": false,
@@ -3313,7 +3858,7 @@
                   "children": []
                 },
                 {
-                  "id": "308",
+                  "id": "494",
                   "name": "Hand-R",
                   "position": {
                     "x": 0.0,
@@ -3349,8 +3894,8 @@
                     "textureLayout": {
                       "top": {
                         "offset": {
-                          "x": 685,
-                          "y": 10
+                          "x": 201,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -3360,8 +3905,8 @@
                       },
                       "bottom": {
                         "offset": {
-                          "x": 698,
-                          "y": 10
+                          "x": 214,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -3371,8 +3916,8 @@
                       },
                       "front": {
                         "offset": {
-                          "x": 207,
-                          "y": 74
+                          "x": 227,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -3382,8 +3927,8 @@
                       },
                       "back": {
                         "offset": {
-                          "x": 220,
-                          "y": 74
+                          "x": 240,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -3393,8 +3938,8 @@
                       },
                       "left": {
                         "offset": {
-                          "x": 233,
-                          "y": 74
+                          "x": 253,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,
@@ -3404,8 +3949,8 @@
                       },
                       "right": {
                         "offset": {
-                          "x": 233,
-                          "y": 74
+                          "x": 253,
+                          "y": 0
                         },
                         "mirror": {
                           "x": false,

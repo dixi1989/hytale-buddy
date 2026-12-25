@@ -1,0 +1,33 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_TD_Deko_Dorf_1",
+  "MaxHealth": 100,
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
+  "SpawnLockTime": 0.2,
+  "NameTranslationKey": "server.npcRoles.HB_TD_Deko.name",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 1.4,
+      "Acceleration": 8,
+      "Gravity": 20,
+      "MaxFallSpeed": 20,
+      "MaxRotationSpeed": 180,
+      "MaxClimbHeight": 0.6
+    }
+  ],
+  "Instructions": [
+    {
+      "BodyMotion": {
+        "Type": "WanderInCircle",
+        "Radius": 4,
+        "MinWalkTime": 2,
+        "MaxWalkTime": 6,
+        "RelativeSpeed": 1
+      }
+    }
+  ]
+}

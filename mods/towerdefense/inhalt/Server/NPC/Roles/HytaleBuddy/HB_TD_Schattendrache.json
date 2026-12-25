@@ -1,0 +1,29 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_TD_Schattendrache",
+  "MaxHealth": 1800,
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
+  "SpawnLockTime": 0.2,
+  "NameTranslationKey": "server.npcRoles.HB_TD_Schattendrache.name",
+  "DeathAnimationTime": 0.9,
+  "MotionControllerList": [
+    {
+      "Type": "Fly",
+      "MinAirSpeed": 0,
+      "MaxHorizontalSpeed": 1.8,
+      "Gravity": 0.01,
+      "MinHeightOverGround": 0,
+      "MaxHeightOverGround": 60
+    }
+  ],
+  "Instructions": [
+    {
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ]
+}

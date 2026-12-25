@@ -1,0 +1,23 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_TD_Zwerg_1",
+  "MaxHealth": 100,
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
+  "SpawnLockTime": 0.2,
+  "NameTranslationKey": "server.npcRoles.HB_TD_Zwerg.name",
+  "MotionControllerList": [
+    {
+      "Type": "Walk"
+    }
+  ],
+  "Instructions": [
+    {
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ]
+}

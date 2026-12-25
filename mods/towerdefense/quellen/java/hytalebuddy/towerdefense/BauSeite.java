@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.Locale;
 
-/** Das Menü für ein Feld: Figur kaufen oder, wenn dort schon eine steht, ausbauen und verkaufen. */
+/** Das Menü für ein Feld: Figur kaufen oder, wenn dort schon eine steht, ausbauen, verzaubern und verkaufen. */
 class BauSeite extends InteractiveCustomUIPage<BauSeite.Eingabe> {
     private final Spiel spiel;
     private final int zelle;
@@ -36,9 +36,18 @@ class BauSeite extends InteractiveCustomUIPage<BauSeite.Eingabe> {
             ui.set("#Name" + i + ".TextSpans", name(f));
             ui.set("#Text" + i + ".TextSpans", Spiel.text(f.rolle.toLowerCase(Locale.ROOT)));
             ui.set("#Werte" + i + ".TextSpans", werte(f, 1));
+            ui.set("#Luft" + i + ".Visible", f.trifftLuft);
+            ui.set("#Luft" + i + ".TextSpans", Spiel.text("luft"));
             ui.set("#Kaufen" + i + ".TextSpans", Spiel.text("kaufen").param("preis", f.preis(1)));
             klick(ereignisse, "#Kaufen" + i, "kaufen", i);
         }
+        for (Element e : Element.values()) {
+            int i = e.ordinal();
+            ui.set("#Wirkung" + i + ".TextSpans", Spiel.text("element." + e.kennung.toLowerCase(Locale.ROOT) + ".text"));
+            klick(ereignisse, "#Element" + i, "element", i);
+        }
+        ui.set("#Kraft.TextSpans", Spiel.text("element.titel"));
+        klick(ereignisse, "#VonSelbst", "vonselbst", 0);
         ui.set("#Starten.TextSpans", Spiel.text("starten"));
         klick(ereignisse, "#Starten", "starten", 0);
         klick(ereignisse, "#Ausbauen", "ausbauen", 0);
@@ -52,9 +61,20 @@ class BauSeite extends InteractiveCustomUIPage<BauSeite.Eingabe> {
         boolean schliessen = true;
         switch (eingabe.aktion) {
             case "kaufen" -> {
-                int nr = "012".indexOf(eingabe.nummer);
-                if (eingabe.nummer.length() != 1 || nr < 0) return;
+                int nr = nummer(eingabe, Figur.values().length);
+                if (nr < 0) return;
                 fehler = spiel.kaufen(zelle, Figur.values()[nr]);
+            }
+            case "element" -> {
+                int nr = nummer(eingabe, Element.values().length);
+                if (nr < 0) return;
+                fehler = spiel.verzaubern(zelle, Element.values()[nr]);
+                schliessen = false;
+            }
+            case "vonselbst" -> {
+                spiel.vonSelbstUmschalten();
+                fehler = null;
+                schliessen = false;
             }
             case "ausbauen" -> {
                 fehler = spiel.ausbauen(zelle);
@@ -78,6 +98,12 @@ class BauSeite extends InteractiveCustomUIPage<BauSeite.Eingabe> {
         sendUpdate(ui, new UIEventBuilder(), false);
     }
 
+    /** Die Nummer des Knopfs oder -1, falls Unsinn ankommt. */
+    private static int nummer(Eingabe eingabe, int anzahl) {
+        int nr = eingabe.nummer.length() == 1 ? eingabe.nummer.charAt(0) - '0' : -1;
+        return nr < anzahl ? nr : -1;
+    }
+
     /** Alles, was sich ändern kann, während das Menü offen ist. */
     private void fuellen(UICommandBuilder ui, Message meldung) {
         var turm = spiel.turm(zelle);
@@ -85,6 +111,7 @@ class BauSeite extends InteractiveCustomUIPage<BauSeite.Eingabe> {
         ui.set("#Vorhanden.Visible", turm != null);
         ui.set("#Geld.TextSpans", Spiel.text("menue.geld").param("anzahl", spiel.geld()));
         ui.set("#Meldung.TextSpans", meldung);
+        ui.set("#VonSelbst.TextSpans", Spiel.text(spiel.vonSelbst() ? "vonselbst.an" : "vonselbst.aus"));
         if (turm == null) {
             ui.set("#Titel.TextSpans", Spiel.text("menue.neu"));
             return;
@@ -99,7 +126,12 @@ class BauSeite extends InteractiveCustomUIPage<BauSeite.Eingabe> {
                 .param("schaden", f.schaden(turm.stufe + 1)).param("weite", zahl(f.weite(turm.stufe + 1))));
         ui.set("#Ausbauen.Visible", !hoechste);
         if (!hoechste) ui.set("#Ausbauen.TextSpans", Spiel.text("ausbauen").param("preis", f.preis(turm.stufe + 1)));
-        ui.set("#Verkaufen.TextSpans", Spiel.text("verkaufen").param("preis", f.verkaufspreis(turm.stufe)));
+        ui.set("#Verkaufen.TextSpans", Spiel.text("verkaufen").param("preis", spiel.verkaufspreis(turm)));
+        for (Element e : Element.values()) {
+            Message name = Spiel.text("element." + e.kennung.toLowerCase(Locale.ROOT));
+            ui.set("#Element" + e.ordinal() + ".TextSpans", turm.element == e
+                    ? Spiel.text("element.aktiv").param("name", name) : Spiel.text("element.kaufen").param("name", name).param("preis", Element.PREIS));
+        }
     }
 
     private static Message name(Figur f) {

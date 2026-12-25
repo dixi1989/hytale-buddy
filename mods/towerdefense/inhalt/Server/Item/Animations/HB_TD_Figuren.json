@@ -24,6 +24,30 @@
       "BlendingDuration": 0.05,
       "Looping": false,
       "KeepPreviousFirstPersonAnimation": true
+    },
+    "Zwerg_Angriff": {
+      "ThirdPerson": "NPC/HytaleBuddy/TD/Zwerg_1/Angriff.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/TD/Zwerg_1/Angriff.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.05,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Drache_Angriff": {
+      "ThirdPerson": "NPC/HytaleBuddy/TD/Drache_1/Angriff.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/TD/Drache_1/Angriff.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.05,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Zentaur_Angriff": {
+      "ThirdPerson": "NPC/HytaleBuddy/TD/Zentaur_1/Angriff.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/TD/Zentaur_1/Angriff.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.05,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
     }
   }
 }

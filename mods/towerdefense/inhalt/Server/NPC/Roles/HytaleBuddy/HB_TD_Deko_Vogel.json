@@ -1,0 +1,32 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_TD_Deko_Vogel",
+  "MaxHealth": 100,
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
+  "SpawnLockTime": 0.2,
+  "NameTranslationKey": "server.npcRoles.HB_TD_Deko.name",
+  "MotionControllerList": [
+    {
+      "Type": "Fly",
+      "MinAirSpeed": 0,
+      "MaxHorizontalSpeed": 5,
+      "MaxClimbSpeed": 2,
+      "MaxSinkSpeed": 2,
+      "Acceleration": 6,
+      "Gravity": 0.01,
+      "MaxTurnSpeed": 90,
+      "MinHeightOverGround": 10,
+      "MaxHeightOverGround": 40
+    }
+  ],
+  "Instructions": [
+    {
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ]
+}

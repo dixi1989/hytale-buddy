@@ -1,7 +1,7 @@
 {
   "nodes": [
     {
-      "id": "423",
+      "id": "1192",
       "name": "Handle",
       "position": {
         "x": 0,
@@ -37,7 +37,7 @@
       },
       "children": [
         {
-          "id": "419",
+          "id": "1188",
           "name": "Kern",
           "position": {
             "x": 0,
@@ -73,8 +73,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 0,
-                  "y": 707
+                  "x": 264,
+                  "y": 628
                 },
                 "mirror": {
                   "x": false,
@@ -84,8 +84,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 12,
-                  "y": 707
+                  "x": 276,
+                  "y": 628
                 },
                 "mirror": {
                   "x": false,
@@ -95,8 +95,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 24,
-                  "y": 707
+                  "x": 288,
+                  "y": 628
                 },
                 "mirror": {
                   "x": false,
@@ -106,8 +106,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 36,
-                  "y": 707
+                  "x": 300,
+                  "y": 628
                 },
                 "mirror": {
                   "x": false,
@@ -117,8 +117,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 48,
-                  "y": 707
+                  "x": 312,
+                  "y": 628
                 },
                 "mirror": {
                   "x": false,
@@ -128,8 +128,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 48,
-                  "y": 707
+                  "x": 312,
+                  "y": 628
                 },
                 "mirror": {
                   "x": false,
@@ -146,7 +146,7 @@
           "children": []
         },
         {
-          "id": "420",
+          "id": "1189",
           "name": "Huelle1",
           "position": {
             "x": 0,
@@ -182,8 +182,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 611,
-                  "y": 613
+                  "x": 185,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -193,8 +193,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 631,
-                  "y": 613
+                  "x": 205,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -204,8 +204,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 651,
-                  "y": 613
+                  "x": 225,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -215,8 +215,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 671,
-                  "y": 613
+                  "x": 245,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -226,8 +226,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 691,
-                  "y": 613
+                  "x": 265,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -237,8 +237,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 691,
-                  "y": 613
+                  "x": 265,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -255,7 +255,7 @@
           "children": []
         },
         {
-          "id": "421",
+          "id": "1190",
           "name": "Huelle2",
           "position": {
             "x": 0,
@@ -291,8 +291,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 701,
-                  "y": 613
+                  "x": 275,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -302,8 +302,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 711,
-                  "y": 613
+                  "x": 285,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -313,8 +313,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 567,
-                  "y": 553
+                  "x": 894,
+                  "y": 423
                 },
                 "mirror": {
                   "x": false,
@@ -324,8 +324,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 577,
-                  "y": 553
+                  "x": 904,
+                  "y": 423
                 },
                 "mirror": {
                   "x": false,
@@ -335,8 +335,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 587,
-                  "y": 553
+                  "x": 914,
+                  "y": 423
                 },
                 "mirror": {
                   "x": false,
@@ -346,8 +346,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 587,
-                  "y": 553
+                  "x": 914,
+                  "y": 423
                 },
                 "mirror": {
                   "x": false,
@@ -364,7 +364,7 @@
           "children": []
         },
         {
-          "id": "422",
+          "id": "1191",
           "name": "Schweif",
           "position": {
             "x": 0,
@@ -400,8 +400,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 597,
-                  "y": 553
+                  "x": 924,
+                  "y": 423
                 },
                 "mirror": {
                   "x": false,
@@ -411,8 +411,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 605,
-                  "y": 553
+                  "x": 932,
+                  "y": 423
                 },
                 "mirror": {
                   "x": false,
@@ -422,8 +422,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 721,
-                  "y": 613
+                  "x": 295,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -433,8 +433,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 729,
-                  "y": 613
+                  "x": 303,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -444,8 +444,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 737,
-                  "y": 613
+                  "x": 311,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -455,8 +455,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 737,
-                  "y": 613
+                  "x": 311,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,

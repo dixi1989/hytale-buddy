@@ -61,7 +61,7 @@ public class TdProbe extends JavaPlugin {
   Vector3d pos(Ref<EntityStore> r) { return s().getComponent(r, TransformComponent.getComponentType()).getPosition(); }
   float leben(Ref<EntityStore> r) { return s().getComponent(r, EntityStatMap.getComponentType()).get(DefaultEntityStatTypes.getHealth()).get(); }
   List<Ref<EntityStore>> npcs(String teil) { var l = new ArrayList<Ref<EntityStore>>(); s().forEachChunk(NPCComponent.getComponentType(), (c, b) -> { for (int i = 0; i < c.size(); i++) if (c.getComponent(i, NPCComponent.getComponentType()).getRoleName().matches("HB_TD_(" + teil + ").*") && !c.getArchetype().contains(DeathComponent.getComponentType())) l.add(c.getReferenceTo(i)); }); return l; }
-  static final String FEIND = "Kobold|Ork|Troll", FREUND = "Ritter|Schuetze|Magier";
+  static final String FEIND = "Kobold|Ork|Troll|Wolf|Golem|Fledermaus|Gargoyle|Schattendrache", FREUND = "Ritter|Schuetze|Magier|Zwerg|Drache|Zentaur";
   String liste(String teil) { var l = new ArrayList<String>(); for (var r : npcs(teil)) { var v = pos(r); l.add(s().getComponent(r, NPCComponent.getComponentType()).getRoleName().substring(6) + String.format(Locale.ROOT, "(%.1f %.1f %.1f)", v.x, v.y, v.z) + Math.round(leben(r)) + (teil.equals(FREUND) ? String.format(Locale.ROOT, "/Blick %.1f", s().getComponent(r, TransformComponent.getComponentType()).getRotation().yaw()) : "")); } return l.toString(); }
   int geschosse() { int[] n = {0}; s().forEachChunk(Projectile.getComponentType(), (c, b) -> { n[0] += c.size(); }); return n[0]; }
   Object spiel() throws Exception { Class<?> k = Class.forName("hytalebuddy.towerdefense.Spiel", true, PluginManager.get().getPlugin(new com.hypixel.hytale.common.plugin.PluginIdentifier("HytaleBuddy", "TowerDefense")).getClass().getClassLoader()); var m = k.getDeclaredMethod("von", World.class); m.setAccessible(true); return m.invoke(null, w); }
@@ -90,7 +90,7 @@ public class TdProbe extends JavaPlugin {
       s().putComponent(spieler, InteractionModule.get().getInteractionManagerComponent(), new InteractionManager(null, new NPCInteractionSimulationHandler())); s().getComponent(spieler, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType()).setGameMode(spieler, GameMode.Adventure, s()); return 0; });
     SelectInteraction.SNAPSHOT_SOURCE = SelectInteraction.SnapshotSource.SERVER;
     on(() -> { s().getComponent(spieler, TransformComponent.getComponentType()).setPosition(new Vector3d(18.5, 90, 19.5)); return 0; }); Thread.sleep(1500); p("angekommen: " + on(this::stand) + " HUD-Befehle " + befehle.size()); post();
-    switch (fall) { case "menue" -> menue(); case "gewinnen" -> spielen(true); case "verlieren" -> spielen(false); case "umbau" -> umbau(); }
+    switch (fall) { case "menue" -> menue(); case "anfang" -> spielen(true, 0, 4); case "mitte" -> spielen(true, 4, 7); case "ende" -> spielen(true, 7, 10); case "mittel" -> spielen(true, 6, 10, true); case "verlieren" -> spielen(false, 0, 10); case "kraft" -> kraft(); case "luft" -> luft(); case "gepaeck" -> gepaeck(); case "umbau" -> umbau(); }
     Files.write(Path.of("befehle.txt"), befehle);
   } catch (Throwable t) { t.printStackTrace(); } finally { p("ENDE"); try { Thread.sleep(800); } catch (InterruptedException e) { } Runtime.getRuntime().halt(0); } }
 
@@ -111,19 +111,57 @@ public class TdProbe extends JavaPlugin {
   }
   void geld(int n) throws Exception { on(() -> { var f = spiel().getClass().getDeclaredField("geld"); f.setAccessible(true); f.setInt(spiel(), n); return 0; }); }
 
-  /** Spielt drei Wellen. Gut: kauft wie ein vernünftiger Spieler von seinem Geld. Schlecht: nur ein Ritter am Rand. */
-  void spielen(boolean gut) throws Exception {
-    // Platz (Spalte, Zeile) und Art, der Reihe nach, sobald das Geld reicht. Art 3 heißt ausbauen.
-    int[][] plan = gut ? new int[][]{{8, 5, 1}, {6, 5, 1}, {7, 4, 2}, {5, 9, 1}, {4, 8, 2}, {8, 5, 3}, {7, 4, 3}, {6, 5, 3}, {8, 10, 0}, {4, 8, 3}, {5, 9, 3}, {7, 4, 3}, {8, 5, 3}, {4, 8, 3}} : new int[][]{{0, 1, 0}};
-    int n = 0; for (int runde = 0; runde < 4; runde++) {
-      while (n < plan.length) { int g = on(() -> (Integer) wert("geld")); int[] k = plan[n]; String x = k[2] == 3 ? ausbau(k[0], k[1]) : kauf(k[0], k[1], k[2]); if (g == on(() -> (Integer) wert("geld"))) { if (!x.contains("zuteuer")) p("? " + x); break; } n++; }
-      p("vor Welle " + (runde + 1) + ": " + on(this::stand) + " " + on(() -> liste(FREUND))); los(); p(post()); long t0 = System.currentTimeMillis(); int max = 0, schuss = 0; var ber = new StringBuilder(); float tief = 1e9f; long tick = w.getTick(); float blick = 0;
-      while (on(() -> wert("phase").toString()).equals("WELLE")) { Thread.sleep(200); max = Math.max(max, on(() -> npcs(FEIND).size())); schuss = Math.max(schuss, on(this::geschosse)); if ((System.currentTimeMillis() - t0) / 200 % 25 == 0) ber.append(on(() -> liste(FEIND))).append('\n'); if (System.currentTimeMillis() - t0 > 150000) { p("DAUERT ZU LANGE"); break; }
-        // mitten in der Welle nachkaufen
-        if (gut && n < plan.length && on(() -> (Integer) wert("geld")) > 120) { int[] k = plan[n]; int g = on(() -> (Integer) wert("geld")); String x = k[2] == 3 ? ausbau(k[0], k[1]) : kauf(k[0], k[1], k[2]); if (on(() -> (Integer) wert("geld")) < g) n++; } }
-      double sek = (System.currentTimeMillis() - t0) / 1000.; p(String.format(Locale.ROOT, "Welle dauerte %.0f s, höchstens %d Gegner und %d Geschosse gleichzeitig, %.1f Takte je Sekunde, Ende: ", sek, max, schuss, (w.getTick() - tick) / sek) + post() + " // " + on(this::stand)); if (runde == 0) p("unterwegs:\n" + ber);
+  boolean kaufe(int[] k) throws Exception { String vor = turmText(k), x = ""; if (k[2] < 10) x = kauf(k[0], k[1], k[2]); else if (k[2] == 10) ausbau(k[0], k[1]); else kraft(k[0], k[1], k[2] - 20); if (x.contains("versperrt")) { p("versperrt " + Arrays.toString(k)); return true; } String nach = turmText(k); return k[2] < 10 ? !nach.equals("kein Turm") : k[2] == 10 ? !vor.equals(nach) : !nach.endsWith("null"); }
+  String turmText(int[] k) throws Exception { return on(() -> { var t = ((Map<Integer, ?>) wert("tuerme")).get(k[1] * 13 + k[0]); if (t == null) return "kein Turm"; var a = t.getClass().getDeclaredField("stufe"); a.setAccessible(true); var b = t.getClass().getDeclaredField("element"); b.setAccessible(true); return "Stufe " + a.get(t) + " " + b.get(t); }); }
+  String kraft(int spalte, int zeile, int e) throws Exception { menue(spalte, zeile); String x = klick("element", e); on(() -> { seiten().setPage(spieler, s(), com.hypixel.hytale.protocol.packets.interface_.Page.None); return 0; }); return x; }
+  void setze(String n, Object v) throws Exception { on(() -> { var f = spiel().getClass().getDeclaredField(n); f.setAccessible(true); f.set(spiel(), v); return 0; }); }
+  /** Spielt die Wellen von bis. Gut: kauft wie ein vernünftiger Spieler von seinem Geld, bei einem Start mittendrin mit dem Stand aus /tmp/sim. Schlecht: nur ein Ritter am Rand. */
+  void spielen(boolean gut, int von, int bis) throws Exception { spielen(gut, von, bis, false); }
+  /** Mittel: dieselben Plätze, aber keine Zauberkräfte und nichts über Stufe 2. */
+  void spielen(boolean gut, int von, int bis, boolean mittel) throws Exception {
+    // Platz (Spalte, Zeile) und Art, der Reihe nach, sobald das Geld reicht. 10 heißt ausbauen, ab 20 kommen die Zauberkräfte.
+    int[][] plan = gut ? new int[][]{{8, 5, 1}, {6, 5, 1}, {8, 4, 0}, {7, 8, 2}, {4, 8, 1}, {8, 5, 10}, {8, 5, 20}, {4, 9, 2}, {6, 9, 1}, {7, 8, 10}, {9, 10, 3}, {6, 5, 10}, {4, 8, 10}, {8, 5, 10}, {7, 8, 22}, {7, 12, 5}, {9, 8, 4}, {9, 10, 10}, {6, 5, 23}, {7, 12, 10}, {7, 12, 21}, {9, 8, 10}, {9, 8, 23}, {9, 8, 10}, {7, 12, 10}, {7, 8, 10}, {9, 10, 10}, {9, 10, 22}, {6, 5, 10}, {4, 8, 10}, {4, 12, 5}, {4, 12, 10}, {4, 12, 10}, {4, 12, 21}, {10, 12, 1}, {10, 12, 10}, {10, 12, 10}, {4, 9, 10}, {4, 9, 10}, {6, 9, 10}, {6, 9, 10}, {6, 6, 1}, {6, 6, 10}, {6, 6, 10}, {8, 6, 1}, {8, 6, 10}, {8, 6, 10}, {2, 6, 1}, {2, 6, 10}, {2, 6, 10}, {10, 6, 1}, {10, 6, 10}, {10, 6, 10}} : new int[][]{{0, 1, 0}};
+    if (mittel) { var l = new ArrayList<int[]>(); var schonAusgebaut = new HashSet<Integer>(); for (int[] k : plan) if (k[2] < 10 || k[2] == 10 && schonAusgebaut.add(k[1] * 13 + k[0])) l.add(k); plan = l.toArray(int[][]::new); }
+    int n = 0; if (von > 0) { geld(99999); int schon = von == 4 ? 15 : 33; while (n < Math.min(schon, plan.length)) kaufe(plan[n++]); geld(130); setze("welle", von); }
+    for (int runde = von; runde < bis; runde++) {
+      while (n < plan.length && kaufe(plan[n])) n++;
+      p("vor Welle " + (runde + 1) + ": " + on(this::stand) + (runde == von ? " " + on(() -> liste(FREUND)) : "")); los(); String titel = post(); long t0 = System.currentTimeMillis(); int max = 0, schuss = 0, blicke = 0; long tick = w.getTick(); var hoch = new TreeMap<String, Double>(); var tief = new TreeMap<String, Double>();
+      while (on(() -> wert("phase").toString()).equals("WELLE")) { Thread.sleep(200); if (blicke++ % 5 == 0) bahn(); max = Math.max(max, on(() -> npcs(FEIND).size())); schuss = Math.max(schuss, on(this::geschosse));
+        on(() -> { for (var r : npcs("Fledermaus|Gargoyle|Schattendrache")) { var v = pos(r); if (v.z > -12) { String a = s().getComponent(r, NPCComponent.getComponentType()).getRoleName().substring(6); hoch.merge(a, v.y, Math::max); tief.merge(a, v.y, Math::min); } } return 0; });
+        if (System.currentTimeMillis() - t0 > 200000) { p("DAUERT ZU LANGE " + on(() -> liste(FEIND))); break; } if (n < plan.length && kaufe(plan[n])) n++; }
+      double sek = (System.currentTimeMillis() - t0) / 1000.; p(titel + String.format(Locale.ROOT, " %.0f s, höchstens %d Gegner und %d Geschosse, %.1f Takte je Sekunde, Flughöhe %s bis %s: ", sek, max, schuss, (w.getTick() - tick) / sek, tief, hoch) + post() + " // " + on(this::stand) + " Plan " + n);
       if (on(() -> wert("phase").toString()).equals("ENDE")) break; }
-    menue(1, 1); p("Menü nach dem Ende: " + post()); los(); p("neues Spiel: " + post() + " // " + on(this::stand) + " " + on(() -> liste(FREUND + "|" + FEIND)));
+    if (bis == 10) { menue(1, 1); p("Menü nach dem Ende: " + post()); los(); p("neues Spiel: " + post() + " // " + on(this::stand) + " " + on(() -> liste(FREUND + "|" + FEIND))); }
+  }
+
+  /** Wer trifft fliegende Gegner, was machen Eis, Blitz, Feuer und Gift, und kommt die nächste Welle von selbst? */
+  void luft() throws Exception {
+    p("Bewohner: " + on(() -> liste("Deko"))); bahn(); geld(5000); kauf(8, 5, 0); setze("welle", 0);
+    var art = Class.forName("hytalebuddy.towerdefense.Wellen$Gegner", true, on(() -> spiel()).getClass().getClassLoader()); var arten = art.getEnumConstants();
+    int[][] orte = {{6, 5}, {6, 8}}; 
+    for (int f = 0; f < 6; f++) { for (var t : List.copyOf(on(() -> ((Map<Integer, ?>) wert("tuerme")).keySet()))) { menue(t % 13, t / 13); klick("verkaufen", 0); } kauf(5, 1, f); kauf(7, 1, f); on(() -> { ((ArrayDeque<Object>) wert("warten")).clear(); return 0; }); setze("bisZurWelle", 0f); los();
+      on(() -> { var q = (ArrayDeque<Object>) wert("warten"); q.clear(); q.add(arten[7]); setze2("welle", 0); return 0; }); float voll = 1800; for (int i = 0; i < 9; i++) { Thread.sleep(1000); bahn(); } var d = on(() -> { float x = 9999; for (var r : npcs("Schattendrache")) x = Math.min(x, leben(r)); return x; }); p("Figur " + f + ": Leben des Drachen " + d + " von " + voll + " " + on(() -> liste("Schattendrache"))); weg(); }
+  }
+  void kraft() throws Exception {
+    geld(5000); kauf(8, 5, 0); var arten = Class.forName("hytalebuddy.towerdefense.Wellen$Gegner", true, on(() -> spiel()).getClass().getClassLoader()).getEnumConstants();
+    for (int e = 0; e < 4; e++) { for (var t : List.copyOf(on(() -> ((Map<Integer, ?>) wert("tuerme")).keySet()))) { menue(t % 13, t / 13); klick("verkaufen", 0); } kauf(4, 0, 1); String x = kraft(4, 0, e); String nochmal = kraft(4, 0, e); String sockel = on(() -> block(-5, 81, -17)); int stand = on(() -> (Integer) wert("geld")); los();
+      on(() -> { var q = (ArrayDeque<Object>) wert("warten"); q.clear(); for (int i = 0; i < 4; i++) q.add(arten[3]); return 0; }); var l = new StringBuilder(); for (int i = 0; i < 5; i++) { Thread.sleep(2000); l.append(" | ").append(on(() -> liste("Golem"))); }
+      p("Kraft " + e + ": " + x + nochmal + " " + sockel + " " + l + " Effekte " + on(() -> { int n = 0; for (var r : npcs("Golem")) n += s().getComponent(r, EffectControllerComponent.getComponentType()).getActiveEffects().size(); return n; })); weg(); }
+    setze("bisZurWelle", 3f); Thread.sleep(1000); p("Uhr läuft: " + on(() -> wert("bisZurWelle"))); menue(1, 1); float a = on(() -> (Float) wert("bisZurWelle")); Thread.sleep(1000); p("steht im Menü: " + (a == on(() -> (Float) wert("bisZurWelle")))); klick("vonselbst", 0); p("ausgeschaltet: " + on(() -> wert("bisZurWelle"))); klick("vonselbst", 0); on(() -> { seiten().setPage(spieler, s(), com.hypixel.hytale.protocol.packets.interface_.Page.None); return 0; }); setze("bisZurWelle", 1f); Thread.sleep(1500); p("von selbst gestartet: " + on(this::stand) + post());
+  }
+  /** Steckt ein fliegender Gegner im Fels? */
+  void bahn() throws Exception { String x = on(() -> { var l = new StringBuilder(); for (var r : npcs("Fledermaus|Gargoyle|Schattendrache|Vogel")) { var v = pos(r); for (int h = 0; h < 2; h++) { String b = block((int) Math.floor(v.x), (int) Math.floor(v.y) + h, (int) Math.floor(v.z)); if (!b.equals("Empty")) l.append(b).append(String.format(Locale.ROOT, " %.0f/%.0f/%.0f ", v.x, v.y, v.z)); } } return l.toString(); }); if (!x.isEmpty()) p("IM FELS " + x); }
+  void setze2(String n, Object v) throws Exception { var f = spiel().getClass().getDeclaredField(n); f.setAccessible(true); f.set(spiel(), v); }
+  void weg() throws Exception { on(() -> { var m = spiel().getClass().getDeclaredMethod("gegnerWeg", Store.class); m.setAccessible(true); m.invoke(spiel(), s()); return 0; }); Thread.sleep(400); post(); }
+
+  /** Die Gegenstände: unsichtbar in der Burg, unverändert zu Hause. Erst mit freiem Fach, dann mit voller Leiste, dann ganz voll. */
+  String inventar(World wo) throws Exception { var f = new CompletableFuture<String>(); wo.execute(() -> { try { var st = wo.getEntityStore().getStore(); var r = pr.getReference(); var sb = new StringBuilder(); for (int sek : new int[]{-1, -2}) { var c = InventoryUtils.getSectionById(r, sek, st); for (short i = 0; i < c.getCapacity(); i++) { var d = c.getItemStack(i); if (!ItemStack.isEmpty(d)) sb.append(sek == -1 ? "L" : "T").append(i).append('=').append(d.getItemId()).append('x').append(d.getQuantity()).append(' '); } }
+      var h = st.getComponent(r, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType()).getHudManager(); f.complete("Fach " + InventoryUtils.getActiveSlot(r, -1, st) + " Hand " + InventoryComponent.getItemInHand(st, r) + " Leiste sichtbar " + h.getVisibleHudComponents().contains(com.hypixel.hytale.protocol.packets.interface_.HudComponent.Hotbar) + " | " + sb); } catch (Throwable t) { f.complete("" + t); } }); return f.get(10, TimeUnit.SECONDS); }
+  void reise(World von, World nach) throws Exception { var f = new CompletableFuture<Integer>(); von.execute(() -> { von.drainPlayersTo(nach, List.of(pr), com.hypixel.hytale.server.core.Message.raw("weg"), false); f.complete(0); }); f.get(); Thread.sleep(1200); griff.handle(new com.hypixel.hytale.protocol.packets.player.ClientReady(true, false)); Thread.sleep(400); griff.handle(new com.hypixel.hytale.protocol.packets.player.ClientReady(true, true)); Thread.sleep(1800); }
+  void gepaeck() throws Exception {
+    for (int fall = 0; fall < 3; fall++) { int voll = fall; reise(w, heim); var f = new CompletableFuture<Integer>(); heim.execute(() -> { var st = heim.getEntityStore().getStore(); var r = pr.getReference(); for (int sek : new int[]{-1, -2}) { var c = InventoryUtils.getSectionById(r, sek, st); c.clear(); for (short i = 0; i < c.getCapacity(); i++) if (sek == -1 ? voll > 0 || i < 4 : voll > 1 || i < 3) c.setItemStackForSlot(i, new ItemStack(i % 2 == 0 ? "Rock_Stone" : "Fahrkarte_TowerDefense", i % 2 == 0 ? 10 + i : 1)); } st.getComponent(r, InventoryComponent.Hotbar.getComponentType()).setActiveSlot((byte) 2, r, st); f.complete(0); }); f.get(); Thread.sleep(300);
+      String vor = inventar(heim); reise(heim, w); spieler = pr.getReference(); String dort = inventar(w); on(() -> { s().getComponent(pr.getReference(), InventoryComponent.Hotbar.getComponentType()).setActiveSlot((byte) 1, pr.getReference(), s()); return 0; }); Thread.sleep(500); String nachRad = inventar(w); reise(w, heim); String nach = inventar(heim);
+      p("Fall " + fall + "\nPROBE  vorher  " + vor.substring(0, Math.min(170, vor.length())) + "\nPROBE  Burg    " + dort.substring(0, Math.min(170, dort.length())) + "\nPROBE  Mausrad ändert nichts: " + nachRad.equals(dort) + (nachRad.equals(dort) ? "" : " " + dort + " >> " + nachRad) + "\nPROBE  nachher gleich: " + nach.equals(vor) + (nach.equals(vor) ? "" : " " + nach)); if (fall < 2) reise(heim, w); }
   }
 
   /** Während der Welle den Weg zubauen, einen Gegner festhalten, Figuren verschwinden lassen, nach Hause gehen. */

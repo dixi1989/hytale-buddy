@@ -2,24 +2,42 @@
   "name": "Castle Defense",
   "kategorie": "welten",
   "reihenfolge": 3,
-  "kurz": "A tower defense world: three waves of enemies march on your castle. Place knights, archers and wizards anywhere on the field, block the way and send the enemies on a detour.",
-  "status": "New, not yet tested in the game",
+  "kurz": "A tower defense world: ten waves of enemies march and fly towards your castle. Place six kinds of units anywhere on the field, block the way and give your units ice, lightning, fire or poison.",
+  "status": "Version 1.0 works in the game. The new parts of 1.1 are not yet tested there",
   "farbe": "#c98a1b",
-  "bildtext": "A stone castle in front of a green field with hedges, with the enemies' cave at the far end. In the foreground stand a knight, an archer and a wizard, facing goblins, an orc and the big Troll King",
+  "bildtext": "A stone castle with a village in front of a green field with hedges. In the foreground stand a knight, a baby dragon, a centaur, a dwarf and an elf archer, facing a wolf, a stone golem, a goblin and the big Troll King. A shadow dragon and a bat fly above them",
   "befehl": "/give Fahrkarte_TowerDefense",
   "kreativ": "Search the inventory for “Ticket”.",
   "bauen": "At the workbench, in the Survival section, for 1 iron bar.",
   "bedienung": [
-    ["Right click", "With the ticket in your hand, you travel to the castle. You arrive in the courtyard."],
-    ["F on the field", "Opens the menu where you buy a unit for this spot. Knights hit hard up close, archers shoot far, wizards hit several enemies at once."],
-    ["F on a unit", "Upgrade it (up to level 3) or sell it again."],
-    ["F on the green button", "Starts the next wave. At the blue gate in the courtyard, you travel back home."]
+    [
+      "Right click",
+      "With the ticket in your hand, you travel to the castle. You arrive in the courtyard."
+    ],
+    [
+      "F on the field",
+      "Opens the menu where you buy a unit for this spot: knight, elf archer, wizard, dwarf with bombs, baby dragon or centaur."
+    ],
+    [
+      "F on a unit",
+      "Upgrade it (up to level 3), sell it again or give it a power. Ice slows enemies down, lightning jumps to others, fire burns and poison keeps hurting them."
+    ],
+    [
+      "F on a green button",
+      "Starts the next wave right away and gives you extra coins. There are several of these buttons around the field. Otherwise the next wave comes by itself after 45 seconds. You can switch that off in the menu."
+    ],
+    [
+      "Blue gate",
+      "The gate in the courtyard takes you back home."
+    ]
   ],
   "hinweise": [
     "Your coins, the castle's lives and the wave are shown on the screen. The castle has 20 lives, and every enemy that gets through costs some of them.",
     "Units block the way, so enemies look for another path. One path to the castle must always stay open.",
     "Every enemy you defeat gives you coins, and so does every wave you clear.",
-    "You can also buy, upgrade and sell while a wave is running.",
+    "Bats, gargoyles and the shadow dragon fly over everything. Only the elf archer and the centaur can hit them.",
+    "Your items are hidden while you are at the castle so that they do not distract you. They stay in your inventory and are back in your hand when you travel home.",
+    "You can also buy, upgrade and sell while a wave is running. While a menu is open, the countdown to the next wave stops.",
     "Enemies do not attack you or your units. They only want to reach the castle.",
     "You can play together. Coins and lives are shared.",
     "If everyone leaves the world during a wave, that wave starts again from the beginning.",
