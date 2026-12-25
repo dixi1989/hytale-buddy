@@ -1,0 +1,24 @@
+{
+  "MaxStack": 100,
+  "Icon": "Icons/ItemsGenerated/HB_TD_Sockel.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Cube",
+    "Opacity": "Solid",
+    "Textures": [
+      {
+        "UpDown": "BlockTextures/HytaleBuddy/HB_TD_Sockel.png",
+        "Sides": "BlockTextures/HytaleBuddy/HB_TD_Sockel_Seite.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#c8c4bc",
+    "BlockSoundSetId": "Stone",
+    "BlockParticleSetId": "Stone",
+    "InteractionHint": "server.interactionHints.hb_td_figur",
+    "Interactions": {
+      "Use": "Root_HB_TD_Bauen"
+    }
+  }
+}

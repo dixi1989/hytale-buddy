@@ -1,0 +1,30 @@
+{
+  "name": "Castle Defense",
+  "kategorie": "welten",
+  "reihenfolge": 3,
+  "kurz": "A tower defense world: three waves of enemies march on your castle. Place knights, archers and wizards anywhere on the field, block the way and send the enemies on a detour.",
+  "status": "New, not yet tested in the game",
+  "farbe": "#c98a1b",
+  "bildtext": "A stone castle in front of a green field with hedges, with the enemies' cave at the far end. In the foreground stand a knight, an archer and a wizard, facing goblins, an orc and the big Troll King",
+  "befehl": "/give Fahrkarte_TowerDefense",
+  "kreativ": "Search the inventory for “Ticket”.",
+  "bauen": "At the workbench, in the Survival section, for 1 iron bar.",
+  "bedienung": [
+    ["Right click", "With the ticket in your hand, you travel to the castle. You arrive in the courtyard."],
+    ["F on the field", "Opens the menu where you buy a unit for this spot. Knights hit hard up close, archers shoot far, wizards hit several enemies at once."],
+    ["F on a unit", "Upgrade it (up to level 3) or sell it again."],
+    ["F on the green button", "Starts the next wave. At the blue gate in the courtyard, you travel back home."]
+  ],
+  "hinweise": [
+    "Your coins, the castle's lives and the wave are shown on the screen. The castle has 20 lives, and every enemy that gets through costs some of them.",
+    "Units block the way, so enemies look for another path. One path to the castle must always stay open.",
+    "Every enemy you defeat gives you coins, and so does every wave you clear.",
+    "You can also buy, upgrade and sell while a wave is running.",
+    "Enemies do not attack you or your units. They only want to reach the castle.",
+    "You can play together. Coins and lives are shared.",
+    "If everyone leaves the world during a wave, that wave starts again from the beginning.",
+    "If you cannot find the gate, the command /instances exit also takes you home."
+  ],
+  "vor_entfernen": "First travel home through the blue gate in the game.",
+  "entfernen": "First travel home through the blue gate. Then untick the mod in your world and delete the JAR file from the Mods folder."
+}
