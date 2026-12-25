@@ -1,0 +1,38 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Vehicle_Traktor.name",
+    "Description": "server.items.Vehicle_Traktor.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 50,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Vehicles/HytaleBuddy/Traktor_Item.blockymodel",
+  "Texture": "Items/Vehicles/HytaleBuddy/Traktor_Item_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Vehicle_Traktor.png",
+  "Interactions": {
+    "Secondary": "Root_Traktor_Hinstellen"
+  },
+  "Recipe": {
+    "TimeSeconds": 5,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 15
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

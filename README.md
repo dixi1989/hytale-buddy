@@ -6,6 +6,7 @@ Selbst gemachte Mods für Hytale 0.8, jeweils mit fertiger ZIP-Datei und dem Cod
 | Kategorie | Mod | Was sie macht | Stand | Download |
 | --- | --- | --- | --- | --- |
 | Fahrzeuge | [Sportwagen](mods/sportwagen) | Ein roter Sportwagen, mit dem du durch die Welt fahren kannst. | Neu, im Spiel noch nicht getestet | [Sportwagen-1.0.0.zip](docs/downloads/Sportwagen-1.0.0.zip) |
+| Fahrzeuge | [Traktor](mods/traktor) | Ein grüner Traktor mit riesigen Hinterrädern, der gemütlich durch die Welt tuckert. | Neu, im Spiel noch nicht getestet | [Traktor-1.0.0.zip](docs/downloads/Traktor-1.0.0.zip) |
 | Waffen | [Laserblaster](mods/laserblaster) | Eine starke Laserwaffe, die keine Munition braucht. | Im Spiel getestet | [Laserblaster-1.0.0.zip](docs/downloads/Laserblaster-1.0.0.zip) |
 <!-- /MODS -->
 
@@ -30,7 +31,7 @@ curl -fsSL https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/ins
 | `docs/installieren.sh` | Der Installer für Steam Deck und Linux-PC |
 | `werkzeuge/` | Baut ZIP-Dateien, Vorschaubilder und die Übersichtsseite |
 
-Die Skripte in `quellen/` sind Arbeitsskripte mit festen Pfaden (`/home/user/build`). Zum Bauen der ZIP-Dateien und der Seite werden sie nicht gebraucht.
+Die Skripte in `quellen/` sind Arbeitsskripte, meist mit festen Pfaden (`/home/user/build`). Zum Bauen der ZIP-Dateien und der Seite werden sie nicht gebraucht.
 
 ## Neue Mod hinzufügen
 
