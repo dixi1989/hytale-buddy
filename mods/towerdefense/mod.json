@@ -1,6 +1,5 @@
 {
   "name": "Castle Defense",
-  "name_de": "Burgverteidigung",
   "kategorie": "welten",
   "reihenfolge": 3,
   "kurz": "A tower defense world: three waves of enemies march on your castle. Place knights, archers and wizards anywhere on the field, block the way and send the enemies on a detour.",
@@ -8,7 +7,7 @@
   "farbe": "#c98a1b",
   "bildtext": "A stone castle in front of a green field with hedges, with the enemies' cave at the far end. In the foreground stand a knight, an archer and a wizard, facing goblins, an orc and the big Troll King",
   "befehl": "/give Fahrkarte_TowerDefense",
-  "kreativ": "Search the inventory for “Ticket” (“Fahrkarte” if your game is set to German).",
+  "kreativ": "Search the inventory for “Ticket”.",
   "bauen": "At the workbench, in the Survival section, for 1 iron bar.",
   "bedienung": [
     ["Right click", "With the ticket in your hand, you travel to the castle. You arrive in the courtyard."],
@@ -26,6 +25,6 @@
     "If everyone leaves the world during a wave, that wave starts again from the beginning.",
     "If you cannot find the gate, the command /instances exit also takes you home."
   ],
-  "vor_entfernen": "Vorher im Spiel durch das blaue Tor nach Hause reisen.",
+  "vor_entfernen": "First travel home through the blue gate in the game.",
   "entfernen": "First travel home through the blue gate. Then untick the mod in your world and delete the JAR file from the Mods folder."
 }

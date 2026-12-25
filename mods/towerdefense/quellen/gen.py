@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / "inhalt"; VER = "1.0.0"
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / "inhalt"; VER = "1.0.1"
 sys.path.insert(0, str(MOD.parent.parent / "werkzeuge"))
 from vorschau import zeichne
 WELT = "HytaleBuddy_TowerDefense"; G = 80
@@ -251,7 +251,7 @@ BLOECKE = {   # Klang, Zusatz. Alle Blöcke gibt es nur in dieser Welt, darum oh
     "Start": ("Metal", {"Light": {"Color": "#6f8", "Radius": 8}, "InteractionHint": "server.interactionHints.hb_td_start", "Interactions": {"Use": "Root_HB_TD_Welle"}}),
     "Heimreise": ("Stone", {"Light": {"Color": "#8cf", "Radius": 10}, "InteractionHint": "server.interactionHints.hb_td_heim", "Interactions": {"Use": "Root_HB_TD_Heim"}})}
 texte = {"de-DE": {}, "en-US": {}}
-def text(k, de, en): texte["de-DE"][k] = de; texte["en-US"][k] = en
+def text(k, de, en): texte["de-DE"][k] = texte["en-US"][k] = en  # Wunsch: im Spiel immer Englisch. Der deutsche Text bleibt nur hier stehen, als Übersetzungshilfe.
 for k, im in T.items(): png(f"BlockTextures/HytaleBuddy/HB_TD_{k}.png", im)
 bt = lambda k: f"BlockTextures/HytaleBuddy/HB_TD_{k}.png"
 for k, (klang, mehr) in BLOECKE.items():
@@ -319,9 +319,9 @@ for k, de, en in (("titel", "Burgverteidigung", "Castle Defense"), ("untertitel"
         ("kaufen", "Kaufen: {preis}", "Buy: {preis}"), ("ausbauen", "Ausbauen: {preis}", "Upgrade: {preis}"), ("verkaufen", "Verkaufen: +{preis}", "Sell: +{preis}"), ("starten", "Welle starten", "Start wave")): text(f"hb.td.{k}", de, en)
 for sprache, x in texte.items(): out(f"Server/Languages/{sprache}/server.lang", "".join(f"{a} = {b}\n" for a, b in x.items()))
 shutil.copytree(HIER / "ui", R / "Common/UI/Custom/HytaleBuddy")
-out("manifest.json", {"Group": "HytaleBuddy", "Name": "TowerDefense", "Version": VER, "Description": "Eine Welt mit einer Burg: Figuren aufstellen, ausbauen und Gegnerwellen aufhalten.", "Authors": [{"Name": "Hytale-Buddy"}], "Main": "hytalebuddy.towerdefense.TowerDefense", "ServerVersion": "^0.8.0", "IncludesAssetPack": True})
+out("manifest.json", {"Group": "HytaleBuddy", "Name": "TowerDefense", "Version": VER, "Description": "A tower defense world: place units, upgrade them and stop the waves of enemies.", "Authors": [{"Name": "Hytale-Buddy"}], "Main": "hytalebuddy.towerdefense.TowerDefense", "ServerVersion": "^0.8.0", "IncludesAssetPack": True})
 U = "Env_Zone1_Plains"; lage = lambda a, b, n=None: {"From": a, "To": b, **({"BlockType": n} if n else {}), "Environment": U}
-out(f"Server/Instances/{WELT}/instance.bson", {"Version": 5, "DisplayName": "Tower Defense", "Seed": 1, "SpawnProvider": {"Id": "Global", "SpawnPoint": {"X": .5, "Y": G + 1.1, "Z": 31.5, "Pitch": 0, "Yaw": 0, "Roll": 0}},
+out(f"Server/Instances/{WELT}/instance.bson", {"Version": 5, "DisplayName": "Castle Defense", "Seed": 1, "SpawnProvider": {"Id": "Global", "SpawnPoint": {"X": .5, "Y": G + 1.1, "Z": 31.5, "Pitch": 0, "Yaw": 0, "Roll": 0}},
     "WorldGen": {"Type": "Flat", "Tint": "#5b9e28", "Layers": [lage(0, 1, "Rock_Bedrock"), lage(1, G - 3, "Rock_Stone"), lage(G - 3, G, "Soil_Dirt"), lage(G, G + 1, "Soil_Grass"), lage(G + 1, 320)]}, "ChunkStorage": {"Type": "Hytale"}, "IsSpawningNPC": False, "ForcedWeather": "Zone1_Sunny",
     "GameTime": "0001-01-01T10:00:00Z", "IsGameTimePaused": True, "DeleteOnUniverseStart": False, "DeleteOnRemove": False, "Plugin": {"Instance": {"RemovalConditions": [], "InheritWorldSettings": True, "InstanceKey": WELT,
     "Discovery": {"TitleKey": "server.hb.td.titel", "SubtitleKey": "server.hb.td.untertitel", "Display": True, "AlwaysDisplay": True, "Duration": 4}}}})
