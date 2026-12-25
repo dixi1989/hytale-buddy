@@ -7,7 +7,10 @@ HIER=$(cd "$(dirname "$0")" && pwd); MODS=$HIER/../..; SRV=~/srv; unset JAVA_TOO
 export PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH
 rm -rf $SRV/ms1 $SRV/ms2; mkdir -p $SRV/ms1/mods $SRV/ms2/mods $SRV/ms2/k
 python3 "$MODS/mech/quellen/stub.py"; python3 "$HIER/stub_zusatz.py" $SRV/stub $SRV/ms1/mods/Grosse_Mod
-for m in "$MODS"/*/; do [ "$(basename "$m")" = modspawner ] || cp -r "$m/inhalt" "$SRV/ms1/mods/$(basename "$m")"; done
+for m in "$MODS"/*/; do n=$(basename "$m"); if [ $n = modspawner ]; then continue; fi
+  # Mods mit eigenem Programm laden nur als JAR
+  if grep -q '"Main"' "$m/inhalt/manifest.json"; then (cd "$m/inhalt"; zip -qr "$SRV/ms1/mods/$n.jar" .); else cp -r "$m/inhalt" "$SRV/ms1/mods/$n"; fi; done
+for z in mecharena towerdefense; do python3 "$MODS/$z/quellen/stub_zusatz.py" $SRV/stub; done
 (cd "$HIER/../inhalt"; zip -qr $SRV/ms1/mods/ModSpawner-Test.jar .)
 cp -r $SRV/ms1/mods/. $SRV/ms2/mods/; echo '{"users":{},"groups":{}}' > $SRV/ms2/permissions.json
 javac -nowarn -cp "$SRV/Server-0.8.3.jar" -d $SRV/ms2/k "$HIER/SpawnerProbe.java" 2>&1 | grep -A3 error || true

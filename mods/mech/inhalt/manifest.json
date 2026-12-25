@@ -1,13 +1,14 @@
 {
   "Group": "HytaleBuddy",
   "Name": "Mech",
-  "Version": "1.2.0",
-  "Description": "Ein Kampfmech zum Einsteigen mit vier Waffen.",
+  "Version": "2.0.0",
+  "Description": "Mechs to climb into: one that walks and one that flies, both with several weapons.",
   "Authors": [
     {
       "Name": "Hytale-Buddy"
     }
   ],
+  "Main": "hytalebuddy.mech.Mechs",
   "ServerVersion": "^0.8.0",
   "IncludesAssetPack": true
 }

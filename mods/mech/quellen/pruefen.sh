@@ -1,19 +1,19 @@
 #!/bin/bash
-# Prüft die Mod ohne Spiel mit dem echten Hytale-Server: 1. alle Dateien laden, 2. Testwelt mit MechProbe.java.
+# Prüft die Mod ohne Spiel mit dem echten Hytale-Server, alles gleichzeitig (etwa 50 Sekunden):
+# 1. alle Dateien laden, 2. Testwelt für den Lauf-Mech (MechProbe.java), 3. Testwelt für den Flug-Mech (FlugProbe.java).
 # Braucht Java 25 und ~/srv/Server-0.8.3.jar (von maven.hytale.com).
 set -e
-HIER=$(cd "$(dirname "$0")" && pwd); SRV=~/srv; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
-export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64; export PATH=$JAVA_HOME/bin:$PATH
-python3 "$HIER/stub.py"
-OPT="--assets ../stub --bare --disable-sentry --disable-file-watcher --auth-mode offline"
-sauber() { sed 's/\x1b\[[0-9;]*m//g' "$1" | grep -vE "SERR\] *(at |java.nio.file.NoSuch.*Cosmetics)|SERR\]\s+at|Enabled plugin|^\s+at |INFO" | cut -c1-420; }
-laden() { rm -rf $SRV/run1; mkdir -p $SRV/run1/mods; cd $SRV/run1; cp -r "$HIER/../inhalt" mods/Mech; r=0
-  timeout 90 java -jar ../Server-0.8.3.jar $OPT --validate-assets --shutdown-after-validate > out.log 2>&1 || r=$?; echo "== Laden: Ergebnis $r (0 = gut)"; sauber out.log; }
-probe() { rm -rf $SRV/run2; mkdir -p $SRV/run2/mods $SRV/run2/k; cd $SRV/run2; cp -r "$HIER/../inhalt" mods/Mech; echo '{"users":{},"groups":{}}' > permissions.json
-  javac -nowarn -cp ../Server-0.8.3.jar -d k "$HIER/MechProbe.java" 2>&1 | grep -A3 "error" || true
-  echo '{"Group":"HytaleBuddy","Name":"MechProbe","Version":"1.0.0","Main":"MechProbe","ServerVersion":"^0.8.0"}' > k/manifest.json; (cd k; zip -qr ../mods/MechProbe.jar .)
-  timeout 90 java -jar ../Server-0.8.3.jar $OPT > out.log 2>&1 || true; echo "== Testwelt"; sed 's/\x1b\[[0-9;]*m//g' out.log | grep -E "PROBE|SEVERE|WARN|Exception" | grep -vE "NoSuchFile|SERR\]\s+at " | cut -c1-330; }
-# beide Prüfungen gleichzeitig
-laden > /tmp/mech-laden.txt 2>&1 & a=$!
-[ -f "$HIER/MechProbe.java" ] && probe > /tmp/mech-probe.txt 2>&1 & b=$!
-wait $a || true; wait $b || true; cat /tmp/mech-laden.txt; cat /tmp/mech-probe.txt 2>/dev/null || true
+HIER=$(cd "$(dirname "$0")" && pwd); SRV=~/srv; P=$SRV/mech; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+export PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH
+python3 "$HIER/stub.py"; rm -rf "$P"; mkdir -p "$P/laden/mods"; (cd "$HIER/../inhalt"; zip -qr "$P/laden/mods/Mech.jar" .)
+OPT="--assets $SRV/stub --bare --disable-sentry --disable-file-watcher --auth-mode offline"
+(cd "$P/laden"; r=0; timeout 90 java -jar $SRV/Server-0.8.3.jar $OPT --validate-assets --shutdown-after-validate > out.log 2>&1 || r=$?; echo "== Laden: Ergebnis $r (0 = gut)" > erg.txt) &
+port=5522
+for n in MechProbe FlugProbe; do
+  mkdir -p "$P/$n/mods" "$P/$n/k"; cp "$P/laden/mods/Mech.jar" "$P/$n/mods/"; echo '{"users":{},"groups":{}}' > "$P/$n/permissions.json"
+  javac -nowarn -cp "$SRV/Server-0.8.3.jar" -d "$P/$n/k" "$HIER/$n.java" 2>&1 | grep -A3 error || true
+  echo "{\"Group\":\"HytaleBuddy\",\"Name\":\"$n\",\"Version\":\"1.0.0\",\"Main\":\"$n\",\"ServerVersion\":\"^0.8.0\"}" > "$P/$n/k/manifest.json"; (cd "$P/$n/k"; zip -qr "../mods/$n.jar" .)
+  port=$((port + 1)); (cd "$P/$n"; timeout 100 java -jar $SRV/Server-0.8.3.jar $OPT --bind 127.0.0.1:$port > out.log 2>&1 || true) &
+done; wait
+cat "$P/laden/erg.txt"; sed 's/\x1b\[[0-9;]*m//g' "$P/laden/out.log" | grep -vE "SERR\] *(at |java.nio.file.NoSuch.*Cosmetics)|SERR\]\s+at|Enabled plugin|^\s+at |INFO" | cut -c1-420 || true
+for n in MechProbe FlugProbe; do echo "== Testwelt $n"; sed 's/\x1b\[[0-9;]*m//g' "$P/$n/out.log" | grep -E "PROBE|SEVERE|WARN|Exception|hytalebuddy" | grep -vE "NoSuchFile|SERR\]\s+at [^h]|Knockback is deprecated|Failed to validate asset!|Listeners is empty|wrapInCompletion|Duplicated Asset" | cut -c1-420 || true; done

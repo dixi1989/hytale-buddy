@@ -7,6 +7,8 @@ Hytale loads mods with their own program ("Main" in manifest.json) only as .jar,
 A file is only built if there is none yet for the version in inhalt/manifest.json.
 So after changing a mod, raise its version there first.
 
+"ersetzt" in mod.json lists the manifest names of older mods that are now part of this one. The mod manager then removes their files.
+
 All texts in mod.json are English. The mod manager (docs/installieren.sh) shows "name" and "vor_entfernen" (hint before uninstalling).
 """
 import hashlib
@@ -25,6 +27,7 @@ e = html.escape
 # Categories in page order. mod.json holds the key, for example "kategorie": "fahrzeuge".
 # The page only shows categories that already have mods.
 KATEGORIEN = {
+    "mechs": "Mechs",
     "fahrzeuge": "Vehicles",
     "waffen": "Weapons",
     "welten": "Worlds and landscapes",
@@ -114,8 +117,8 @@ def main():
         (DOCS / ordner).mkdir(parents=True, exist_ok=True)
     mods = lade_mods()
     summen = {m["id"]: hashlib.sha256((DOCS / "downloads" / m["zip"]).read_bytes()).hexdigest() for m in mods}
-    # Catalog for docs/installieren.sh: checksum|name|version|file|title|hint before uninstalling
-    katalog = [[summen[m["id"]], m["mod_name"], m["version"], m["zip"], m["name"], m.get("vor_entfernen", "")] for m in mods]
+    # Catalog for docs/installieren.sh: checksum|name|version|file|title|hint before uninstalling|names of replaced mods
+    katalog = [[summen[m["id"]], m["mod_name"], m["version"], m["zip"], m["name"], m.get("vor_entfernen", ""), " ".join(m.get("ersetzt", []))] for m in mods]
     if any(re.search(r"[|\n]", feld) for zeile in katalog for feld in zeile):
         raise SystemExit("name and vor_entfernen in mod.json must not contain | or a line break.")
     (DOCS / "downloads/katalog.txt").write_text("".join("|".join(z) + "\n" for z in katalog), encoding="utf-8")

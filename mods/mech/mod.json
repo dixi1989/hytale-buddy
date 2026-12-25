@@ -1,29 +1,61 @@
 {
-  "name": "Mech",
-  "kategorie": "fahrzeuge",
-  "reihenfolge": 4,
-  "kurz": "A combat mech more than three blocks tall that you can climb into, with four weapons and a jet jump.",
-  "status": "Tested in the game, except the new way to get out in 1.2.0",
+  "name": "Mechs",
+  "kategorie": "mechs",
+  "reihenfolge": 1,
+  "kurz": "Two mechs you can climb into: one that walks, with four weapons and a jet jump, and one that flies, with lasers, rockets and bombs.",
+  "status": "Tested in the game, except going down with a controller and landing to get out, which are new in 2.0.0",
   "farbe": "#f58420",
-  "bildtext": "The Mech: blue and white with orange edges, laser cannons on both arms, rocket launchers on its shoulders and a glowing cockpit",
+  "bildtext": "Two mechs side by side. On the left the big blue and white Mech with orange edges and rocket launchers on its shoulders, on the right the green Flying Mech with wide wings",
   "befehl": "/give Vehicle_Mech",
-  "kreativ": "Search the weapons in the inventory for “Mech”.",
-  "bauen": "At the workbench, in the Survival section, for 25 iron bars.",
+  "kreativ": "Search the weapons in the inventory for “Mech”. You will find “Mech” and “Flying Mech”.",
+  "bauen": "At the workbench, in the Survival section, for 25 iron bars (Mech) or 30 iron bars (Flying Mech).",
   "bedienung": [
-    ["Right click", "Puts the Mech on the ground. Best on a clear, flat spot."],
-    ["F", "Get in. You then look like the Mech yourself."],
-    ["Left click in the Mech", "Fire. Hold for continuous fire."],
-    ["Short right click in the Mech", "Switch weapons: twin laser, rockets, flamethrower, shockwave. The icon on screen shows which one is active."],
-    ["Q in the Mech", "Jet jump."],
-    ["Hold right click in the Mech", "Get out, after a little over half a second. If you are looking at the ground, the Mech stays parked there. Otherwise it goes back into your hand."]
+    [
+      "Right click",
+      "Puts the mech on the ground. Best on a clear, flat spot."
+    ],
+    [
+      "F",
+      "Get in. You then look like the mech yourself. The Flying Mech starts hovering right away."
+    ],
+    [
+      "Left click in the mech",
+      "Fire. Hold for continuous fire."
+    ],
+    [
+      "Short right click in the mech",
+      "Switch weapons. Mech: twin laser, rockets, flamethrower, shockwave. Flying Mech: twin laser, rockets, bombs. The icon on screen shows which one is active."
+    ],
+    [
+      "Q in the mech",
+      "Mech: jet jump. Flying Mech: turbo, twice as fast for two and a half seconds."
+    ],
+    [
+      "Fly up and down",
+      "Jump to go up. To go down, hold crouch, or B on a controller."
+    ],
+    [
+      "Get out of the Flying Mech",
+      "Land and keep holding down for one second. The mech is then parked next to you. In the air, hold right click instead."
+    ],
+    [
+      "Get out of the Mech",
+      "Hold right click for a little over half a second. If you are looking at the ground, the Mech stays parked there. Otherwise it goes back into your hand."
+    ]
   ],
   "hinweise": [
-    "To fire, switch weapons and get out, you need to hold the small Mech in your hand. If you do not have one, you are given one when you get in.",
-    "Inside the Mech you are faster, can take much more damage and take no fall damage. It does not fit through normal doors.",
+    "The command for the Flying Mech is /give Vehicle_Flugmech.",
+    "You can change the button for going down in the game settings under Controls. It is called “Flying Mech: go down”.",
+    "To fire, switch weapons and hold right click, you need to hold the small mech in your hand. If you do not have one, you are given one when you get in.",
+    "In a mech you can take much more damage and take no fall damage. If you get out of the Flying Mech high up in the air, you take no fall damage for 15 seconds.",
     "The weapons do not break blocks, but they can hit other players.",
-    "If you look normal again after reloading the world but are still in the Mech, switch weapons once.",
-    "Emergency exit if you ever get stuck: type /player effect clear in the chat. It removes all effects and needs permission to use commands."
+    "Did you have the separate Flying Mech mod? It is part of this mod now. The mod manager removes the old file by itself. Without the mod manager, delete Flugmech-1.0.0.jar from the Mods folder.",
+    "Emergency exit if you ever get stuck: type /player effect clear in the chat. It removes all effects and needs permission to use commands.",
+    "This mod is a .jar file. Your browser may ask whether you want to keep it."
   ],
-  "vor_entfernen": "Vorher im Spiel aus dem Mech aussteigen und alle geparkten Mechs kaputt schlagen.",
-  "entfernen": "First get out and break all parked Mechs. Then untick the mod in your world and delete the ZIP file from the Mods folder."
+  "vor_entfernen": "First get out of the mech in the game and break all parked mechs.",
+  "entfernen": "First get out and break all parked mechs. Then untick the mod in your world and delete the JAR file from the Mods folder.",
+  "ersetzt": [
+    "Flugmech"
+  ]
 }

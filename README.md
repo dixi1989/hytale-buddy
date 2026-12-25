@@ -5,15 +5,14 @@ Homemade mods for Hytale 0.8, each with a ready-to-use file to download and its 
 <!-- MODS -->
 | Category | Mod | What it does | Status | Download |
 | --- | --- | --- | --- | --- |
+| Mechs | [Mechs](mods/mech) | Two mechs you can climb into: one that walks, with four weapons and a jet jump, and one that flies, with lasers, rockets and bombs. | Tested in the game, except going down with a controller and landing to get out, which are new in 2.0.0 | [Mech-2.0.0.jar](docs/downloads/Mech-2.0.0.jar) |
+| Mechs | [Mech Arena](mods/mecharena) | A world of its own with a big arena: get into the Mech and fight 10 waves of robots. Every wave you clear earns you a badge. | New, not yet tested in the game | [MechArena-1.0.1.jar](docs/downloads/MechArena-1.0.1.jar) |
 | Vehicles | [Sports Car](mods/sportwagen) | A red sports car you can drive around the world. | New, not yet tested in the game | [Sportwagen-1.0.1.zip](docs/downloads/Sportwagen-1.0.1.zip) |
 | Vehicles | [Tractor](mods/traktor) | A green tractor with huge rear wheels that chugs along at a relaxed pace. | New, not yet tested in the game | [Traktor-1.0.1.zip](docs/downloads/Traktor-1.0.1.zip) |
-| Vehicles | [Mech](mods/mech) | A combat mech more than three blocks tall that you can climb into, with four weapons and a jet jump. | Tested in the game, except the new way to get out in 1.2.0 | [Mech-1.2.0.zip](docs/downloads/Mech-1.2.0.zip) |
-| Vehicles | [Flying Mech](mods/flugmech) | A mech with wings and thrusters: climb in, fly freely and fire lasers, rockets and bombs. | New, not yet tested in the game | [Flugmech-1.0.0.jar](docs/downloads/Flugmech-1.0.0.jar) |
 | Weapons | [Laser Blaster](mods/laserblaster) | A powerful laser weapon that needs no ammo. | Tested in the game | [Laserblaster-1.0.1.zip](docs/downloads/Laserblaster-1.0.1.zip) |
 | Worlds and landscapes | [Race Track](mods/rennstrecke) | A world of its own with a race track, high mountains, waterfalls, fields and a big villa with a pool and palm trees. | New, not yet tested in the game | [Rennstrecke-1.0.1.zip](docs/downloads/Rennstrecke-1.0.1.zip) |
-| Worlds and landscapes | [Mech Arena](mods/mecharena) | A world of its own with a big arena: get into the Mech and fight 10 waves of robots. Every wave you clear earns you a badge. | New, not yet tested in the game | [MechArena-1.0.1.jar](docs/downloads/MechArena-1.0.1.jar) |
 | Worlds and landscapes | [Castle Defense](mods/towerdefense) | A tower defense world: three waves of enemies march on your castle. Place knights, archers and wizards anywhere on the field, block the way and send the enemies on a detour. | New, not yet tested in the game | [TowerDefense-1.0.1.jar](docs/downloads/TowerDefense-1.0.1.jar) |
-| Devices for your base | [Mod Spawner](mods/modspawner) | A device for your base that gives you items from all your mods, no Creative Mode needed. | New, not yet tested in the game | [ModSpawner-1.0.0.jar](docs/downloads/ModSpawner-1.0.0.jar) |
+| Devices for your base | [Mod Spawner](mods/modspawner) | A device for your base that gives you items from all your mods, no Creative Mode needed. | Tested in the game | [ModSpawner-1.1.0.jar](docs/downloads/ModSpawner-1.1.0.jar) |
 <!-- /MODS -->
 
 **The easiest way:** use the [download page](https://dixi1989.github.io/hytale-buddy/). On Steam Deck and Linux PCs, this command shows all mods so you can install, update and remove them:
