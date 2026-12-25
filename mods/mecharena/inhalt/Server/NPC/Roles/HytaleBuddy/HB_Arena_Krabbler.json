@@ -1,0 +1,86 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_Arena_Krabbler",
+  "MaxHealth": 75,
+  "KnockbackScale": 0.8,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Hostile",
+  "DefaultNPCAttitude": "Ignore",
+  "ApplySeparation": true,
+  "SeparationDistance": 1.9,
+  "SpawnLockTime": 0.3,
+  "DeathAnimationTime": 1.0,
+  "DeathParticles": "Explosion_Medium",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 7.0,
+      "Acceleration": 14,
+      "Gravity": 20,
+      "MaxFallSpeed": 20,
+      "MaxRotationSpeed": 300
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 2.4
+      },
+      "HeadMotion": {
+        "Type": "Aim"
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 1.3,
+        "SlowDownDistance": 2.8,
+        "AbortDistance": 120,
+        "MaxPathLength": 300,
+        "MaxTotalNodes": 3000,
+        "MaxOpenNodes": 800
+      },
+      "Actions": [
+        {
+          "Type": "Attack",
+          "Attack": "Root_HB_Arena_Krabbler_Angriff",
+          "AttackPauseRange": [
+            0.8,
+            1.4
+          ],
+          "AimingTimeRange": [
+            0.3,
+            0.6
+          ],
+          "MeleeConeAngle": 90
+        }
+      ]
+    },
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 120
+      },
+      "HeadMotion": {
+        "Type": "Watch"
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 1.3,
+        "SlowDownDistance": 2.8,
+        "AbortDistance": 120,
+        "MaxPathLength": 300,
+        "MaxTotalNodes": 3000,
+        "MaxOpenNodes": 800
+      }
+    },
+    {
+      "Sensor": {
+        "Type": "Any"
+      },
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ],
+  "NameTranslationKey": "server.npcRoles.HB_Arena_Krabbler.name"
+}

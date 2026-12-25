@@ -1,0 +1,21 @@
+{
+  "Type": "DamageEntity",
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Projectile": 40
+    }
+  },
+  "DamageEffects": {
+    "Knockback": {
+      "Type": "Point",
+      "Force": 6,
+      "VelocityY": 4
+    },
+    "WorldParticles": [
+      {
+        "SystemId": "Impact_Critical",
+        "Scale": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "Parent": "Item",
+  "Animations": {
+    "Krabbler_Angriff": {
+      "ThirdPerson": "NPC/HytaleBuddy/Arena/Krabbler/Angriff.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/Arena/Krabbler/Angriff.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Schuetze_Angriff": {
+      "ThirdPerson": "NPC/HytaleBuddy/Arena/Schuetze/Angriff.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/Arena/Schuetze/Angriff.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Brocken_Angriff": {
+      "ThirdPerson": "NPC/HytaleBuddy/Arena/Brocken/Angriff.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/Arena/Brocken/Angriff.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Titan_Angriff": {
+      "ThirdPerson": "NPC/HytaleBuddy/Arena/Titan/Angriff.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/Arena/Titan/Angriff.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Titan_Raketen": {
+      "ThirdPerson": "NPC/HytaleBuddy/Arena/Titan/Raketen.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/Arena/Titan/Raketen.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    }
+  }
+}

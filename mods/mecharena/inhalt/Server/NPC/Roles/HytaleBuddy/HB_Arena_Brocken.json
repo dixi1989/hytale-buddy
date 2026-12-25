@@ -1,0 +1,86 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_Arena_Brocken",
+  "MaxHealth": 900,
+  "KnockbackScale": 0.15,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Hostile",
+  "DefaultNPCAttitude": "Ignore",
+  "ApplySeparation": true,
+  "SeparationDistance": 2.7,
+  "SpawnLockTime": 0.3,
+  "DeathAnimationTime": 1.0,
+  "DeathParticles": "Explosion_Medium",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 3.6,
+      "Acceleration": 14,
+      "Gravity": 20,
+      "MaxFallSpeed": 20,
+      "MaxRotationSpeed": 300
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 3.6
+      },
+      "HeadMotion": {
+        "Type": "Aim"
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 2.2,
+        "SlowDownDistance": 3.7,
+        "AbortDistance": 120,
+        "MaxPathLength": 300,
+        "MaxTotalNodes": 3000,
+        "MaxOpenNodes": 800
+      },
+      "Actions": [
+        {
+          "Type": "Attack",
+          "Attack": "Root_HB_Arena_Brocken_Angriff",
+          "AttackPauseRange": [
+            1.2,
+            2.0
+          ],
+          "AimingTimeRange": [
+            0.3,
+            0.6
+          ],
+          "MeleeConeAngle": 90
+        }
+      ]
+    },
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 120
+      },
+      "HeadMotion": {
+        "Type": "Watch"
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 2.2,
+        "SlowDownDistance": 3.7,
+        "AbortDistance": 120,
+        "MaxPathLength": 300,
+        "MaxTotalNodes": 3000,
+        "MaxOpenNodes": 800
+      }
+    },
+    {
+      "Sensor": {
+        "Type": "Any"
+      },
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ],
+  "NameTranslationKey": "server.npcRoles.HB_Arena_Brocken.name"
+}

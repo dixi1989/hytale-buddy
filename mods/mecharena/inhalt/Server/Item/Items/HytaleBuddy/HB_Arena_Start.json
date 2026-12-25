@@ -1,0 +1,30 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_Arena_Start.name"
+  },
+  "MaxStack": 100,
+  "Icon": "Icons/ItemsGenerated/HB_Arena_Start.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Cube",
+    "Opacity": "Solid",
+    "Textures": [
+      {
+        "All": "BlockTextures/HytaleBuddy/HB_Arena_Start.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#885143",
+    "BlockSoundSetId": "Metal",
+    "BlockParticleSetId": "Stone",
+    "Light": {
+      "Color": "#f66",
+      "Radius": 8
+    },
+    "InteractionHint": "server.interactionHints.hb_arena_start",
+    "Interactions": {
+      "Use": "Root_HB_Arena_Start"
+    }
+  }
+}

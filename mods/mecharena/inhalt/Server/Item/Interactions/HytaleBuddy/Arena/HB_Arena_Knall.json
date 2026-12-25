@@ -1,0 +1,15 @@
+{
+  "Type": "Explode",
+  "Config": {
+    "DamageEntities": false,
+    "DamageBlocks": false,
+    "DetonateExplosiveBlocks": false,
+    "Particles": [
+      {
+        "SystemId": "Explosion_Medium",
+        "Scale": 0.8
+      }
+    ],
+    "SoundEventId": "SFX_HB_Arena_Hieb"
+  }
+}

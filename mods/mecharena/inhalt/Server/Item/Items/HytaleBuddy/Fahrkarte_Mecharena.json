@@ -1,0 +1,38 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Fahrkarte_Mecharena.name",
+    "Description": "server.items.Fahrkarte_Mecharena.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 10,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/HytaleBuddy/Fahrkarte_Mecharena.blockymodel",
+  "Texture": "Items/HytaleBuddy/Fahrkarte_Mecharena.png",
+  "Icon": "Icons/ItemsGenerated/Fahrkarte_Mecharena.png",
+  "Interactions": {
+    "Secondary": "Root_HB_Arena_Reise"
+  },
+  "Recipe": {
+    "TimeSeconds": 2,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

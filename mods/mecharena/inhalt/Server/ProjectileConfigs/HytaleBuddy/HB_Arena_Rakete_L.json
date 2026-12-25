@@ -1,0 +1,44 @@
+{
+  "Model": "HB_Arena_Rakete",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 100,
+    "TerminalVelocityWater": 100,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 18,
+  "HitSphere": {
+    "Radius": 0.5
+  },
+  "SpawnOffset": {
+    "X": -0.9,
+    "Y": 0.7,
+    "Z": -1.6
+  },
+  "SpawnRotationOffset": {
+    "Yaw": -2.9,
+    "Pitch": -6,
+    "Roll": 0
+  },
+  "LaunchWorldSoundEventId": "SFX_HB_Arena_Rakete",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "HB_Arena_Raketentreffer",
+        "HB_Arena_Knall",
+        "HB_Arena_Geschoss_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "HB_Arena_Knall",
+        "HB_Arena_Geschoss_Weg"
+      ]
+    }
+  }
+}
