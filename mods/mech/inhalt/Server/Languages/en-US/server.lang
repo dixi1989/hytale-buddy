@@ -1,11 +1,11 @@
 items.Vehicle_Mech.name = Mech
-items.Vehicle_Mech.description = Right click the ground to park a mech, then get in. Inside: left click fires, right click switches weapons, crouch and right click the ground to get out.
+items.Vehicle_Mech.description = Right click the ground to park a mech, then get in. Inside: left click fires, right click switches weapons, hold right click to get out.
 npcRoles.Mech.name = Mech
-interactionHints.mech = Press [{key}] to get in
+interactionHints.mech = Press [{key}] to get in. To get out, hold right click.
 mech.waffe.Laser = Twin laser
 mech.waffe.Raketen = Rockets
 mech.waffe.Flammen = Flamethrower
 mech.waffe.Schockwelle = Shockwave
 mech.brand = Burning
 mech.hinweis = Right click the ground to park the mech, then get in.
-mech.boden = To get out, look at the ground in front of you, crouch and right click.
+mech.eingepackt = The mech is back in your hand. Right click the ground to park it again.

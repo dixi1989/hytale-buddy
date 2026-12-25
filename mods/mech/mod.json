@@ -3,7 +3,7 @@
   "kategorie": "fahrzeuge",
   "reihenfolge": 4,
   "kurz": "Ein über drei Blöcke hoher Kampfmech zum Einsteigen, mit vier Waffen und Düsensprung.",
-  "status": "Im Spiel getestet, neues Feuer aus 1.1.0 noch nicht",
+  "status": "Im Spiel getestet, neuer Ausstieg aus 1.2.0 noch nicht",
   "farbe": "#f58420",
   "bildtext": "Der Mech: blau und weiß mit orangefarbenen Kanten, Laserkanonen an beiden Armen, Raketenwerfern auf den Schultern und leuchtender Kanzel",
   "befehl": "/give Vehicle_Mech",
@@ -13,15 +13,16 @@
     ["Rechtsklick", "Stellt den Mech auf den Boden. Am besten auf eine freie, ebene Fläche."],
     ["F", "Einsteigen. Du siehst dann selbst wie der Mech aus."],
     ["Linksklick im Mech", "Schießen. Für Dauerfeuer gedrückt halten."],
-    ["Rechtsklick im Mech", "Waffe wechseln: Doppellaser, Raketen, Flammenwerfer, Schockwelle. Das Symbol in der Anzeige zeigt, welche gerade dran ist."],
+    ["Rechtsklick im Mech, kurz", "Waffe wechseln: Doppellaser, Raketen, Flammenwerfer, Schockwelle. Das Symbol in der Anzeige zeigt, welche gerade dran ist."],
     ["Q im Mech", "Düsensprung."],
-    ["Ducken und Rechtsklick auf den Boden", "Aussteigen. Der Mech bleibt dort stehen."]
+    ["Rechtsklick im Mech, gedrückt halten", "Aussteigen, nach gut einer halben Sekunde. Schaust du dabei auf den Boden, bleibt der Mech dort stehen, sonst hast du ihn wieder in der Hand."]
   ],
   "hinweise": [
     "Zum Schießen, Wechseln und Aussteigen muss der kleine Mech in der Hand sein. Wer keinen dabei hat, bekommt beim Einsteigen einen.",
     "Im Mech bist du schneller, hältst viel mehr aus und nimmst keinen Fallschaden. Durch normale Türen passt er nicht.",
     "Die Waffen machen keine Blöcke kaputt. Andere Mitspieler können sie aber treffen.",
-    "Siehst du nach dem Neuladen der Welt wieder normal aus, bist aber noch im Mech: einmal die Waffe wechseln."
+    "Siehst du nach dem Neuladen der Welt wieder normal aus, bist aber noch im Mech: einmal die Waffe wechseln.",
+    "Notausstieg, falls du einmal feststeckst: im Chat /player effect clear eingeben. Das entfernt alle Effekte und braucht die Rechte für Befehle."
   ],
   "vor_entfernen": "Vorher im Spiel aus dem Mech aussteigen und alle geparkten Mechs kaputt schlagen.",
   "entfernen": "Zuerst aussteigen und alle geparkten Mechs kaputt schlagen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen."

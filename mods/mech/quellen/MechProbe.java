@@ -41,6 +41,12 @@ public class MechProbe extends JavaPlugin {
   void knopf(InteractionType t,String wurzel,BlockPosition ziel)throws Exception{ on(()->{ var m=s().getComponent(spieler,InteractionModule.get().getInteractionManagerComponent());
       var c=InteractionContext.forInteraction(m,spieler,t,s()); if(ziel!=null){ c.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK,ziel); c.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK_RAW,ziel); }
       m.queueExecuteChain(m.initChain(t,c,RootInteraction.getRootInteractionOrUnknown(wurzel),false)); return 0;}); }
+  /** So lange haelt die Attrappe den Knopf gedrueckt (Sekunden). */
+  volatile float halten=.1f;
+  Object laden(Object ziel,Method m,Object[] a)throws Throwable{ if(m.getName().equals("isCharging")) return (Float)a[1]<halten; if(m.getName().equals("getChargeValue")) return a[1]; return m.invoke(ziel,a); }
+  com.hypixel.hytale.server.core.modules.interaction.IInteractionSimulationHandler knopfdruck(){ var art=com.hypixel.hytale.server.core.modules.interaction.IInteractionSimulationHandler.class; var npc=new NPCInteractionSimulationHandler();
+    return art.cast(Proxy.newProxyInstance(getClass().getClassLoader(),new Class[]{art},(x,m,a)->laden(npc,m,a))); }
+  void einsteigen()throws Exception{ on(()->{ s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) StateSupport.get(k.getReferenceTo(i),s()).addInteraction(spieler);}); return 0;}); Thread.sleep(800); }
   void schiessen(String was,double weit)throws Exception{
     Ref<EntityStore> ziel=on(()->npc("Empty_Role",8.5,8.5+weit)); Thread.sleep(700); float vor=on(()->leben(ziel)); knopf(InteractionType.Primary,"Root_Mech_Feuern",null);
     Set<String> g=new LinkedHashSet<>(); Set<Ref<EntityStore>> alt=new HashSet<>(); long ende=System.currentTimeMillis()+2600; double[] nah={99};
@@ -57,11 +63,11 @@ public class MechProbe extends JavaPlugin {
     PlayerRef pr=fertig.get(20,TimeUnit.SECONDS); griff.handle(new com.hypixel.hytale.protocol.packets.player.ClientReady(true,true)); Thread.sleep(500); spieler=pr.getReference(); p("Spieler da: "+(spieler!=null&&spieler.isValid()));
     on(()->{ var mensch=com.hypixel.hytale.server.core.asset.type.model.config.Model.createUnitScaleModel(com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset.getAssetMap().getAsset("Warp")); // Ersatz fuer die Spielerfigur
       s().putComponent(spieler,ModelComponent.getComponentType(),new ModelComponent(mensch)); s().putComponent(spieler,BoundingBox.getComponentType(),new BoundingBox(mensch.getBoundingBox()));
-      s().putComponent(spieler,InteractionModule.get().getInteractionManagerComponent(),new InteractionManager(null,new NPCInteractionSimulationHandler()));
+      s().putComponent(spieler,InteractionModule.get().getInteractionManagerComponent(),new InteractionManager(null,knopfdruck()));
       s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(8.5,10,8.5)); s().putComponent(spieler,HeadRotation.getComponentType(),new HeadRotation(new Rotation3f(0,(float)Math.PI,0))); return 0;});
     p("vorher: "+on(this::zustand)); knopf(InteractionType.Primary,"Root_Mech_Feuern",null); Thread.sleep(300); p("Schuss ohne Mech, Nachricht: "+nachrichten);
     knopf(InteractionType.Secondary,"Root_Mech_Rechtsklick",new BlockPosition(11,9,8)); Thread.sleep(1500); p("hingestellt: Mechs="+on(()->npcs("Mech"))+" "+on(this::zustand));
-    on(()->{ s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) StateSupport.get(k.getReferenceTo(i),s()).addInteraction(spieler);}); return 0;}); Thread.sleep(800);
+    einsteigen();
     p("eingestiegen: Mechs="+on(()->npcs("Mech"))+" "+on(this::zustand));
     // Echte Spieler melden Treffer der Schockwelle selbst; die Attrappe laesst den Server suchen.
     com.hypixel.hytale.server.core.modules.interaction.interaction.config.none.SelectInteraction.SNAPSHOT_SOURCE=com.hypixel.hytale.server.core.modules.interaction.interaction.config.none.SelectInteraction.SnapshotSource.SERVER;
@@ -69,8 +75,11 @@ public class MechProbe extends JavaPlugin {
     for(int i=0;i<4;i++){ schiessen(waffen[i],i<2?20:i==2?8:4); knopf(InteractionType.Secondary,"Root_Mech_Rechtsklick",null); Thread.sleep(700); p("gewechselt: "+on(this::zustand)); }
     float l=on(()->leben(spieler)); p("Leben des Spielers "+l);
     knopf(InteractionType.Ability1,"Root_Mech_Duesensprung",null); Thread.sleep(400); p("Duesensprung gestartet");
-    on(()->{ s().getComponent(spieler,MovementStatesComponent.getComponentType()).getMovementStates().crouching=true; return 0;}); nachrichten.clear();
-    knopf(InteractionType.Secondary,"Root_Mech_Rechtsklick",null); Thread.sleep(700); p("Aussteigen ohne Boden: "+nachrichten+" "+on(this::zustand));
-    knopf(InteractionType.Secondary,"Root_Mech_Rechtsklick",new BlockPosition(12,9,8)); Thread.sleep(1200); p("ausgestiegen: Mechs="+on(()->npcs("Mech"))+" "+on(this::zustand));
+    nachrichten.clear(); halten=5; knopf(InteractionType.Secondary,"Root_Mech_Rechtsklick",null); Thread.sleep(1600); p("Halten ohne Boden: Mechs="+on(()->npcs("Mech"))+" "+nachrichten+" "+on(this::zustand));
+    halten=.1f; knopf(InteractionType.Secondary,"Root_Mech_Rechtsklick",new BlockPosition(12,9,8)); Thread.sleep(1200); einsteigen(); p("wieder eingestiegen: Mechs="+on(()->npcs("Mech"))+" "+on(this::zustand));
+    halten=5; knopf(InteractionType.Secondary,"Root_Mech_Rechtsklick",new BlockPosition(12,9,8)); Thread.sleep(1600); p("Halten mit Boden: Mechs="+on(()->npcs("Mech"))+" "+on(this::zustand));
+    halten=.1f; einsteigen(); on(()->{ s().getComponent(spieler,MovementStatesComponent.getComponentType()).getMovementStates().crouching=true; return 0;});
+    knopf(InteractionType.Secondary,"Root_Mech_Rechtsklick",new BlockPosition(12,9,8)); Thread.sleep(1200); p("Ducken und Rechtsklick: Mechs="+on(()->npcs("Mech"))+" "+on(this::zustand));
+    einsteigen(); on(()->{ s().getComponent(spieler,EffectControllerComponent.getComponentType()).clearEffects(spieler,s()); return 0;}); Thread.sleep(300); p("Befehl effect clear: "+on(this::zustand));
   }catch(Throwable t){t.printStackTrace();} finally{ p("ENDE"); Runtime.getRuntime().halt(0);} }
 }

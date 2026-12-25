@@ -10,7 +10,7 @@ Modellraum: Y oben, vorne = +Z, links = +X, 64 Einheiten = 1 Block, Ursprung am 
 import json,os,math,subprocess,shutil,wave,random,tempfile
 import numpy as np
 from PIL import Image,ImageDraw
-MOD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R=f'{MOD}/inhalt'; VER='1.1.0'
+MOD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R=f'{MOD}/inhalt'; VER='1.2.0'
 B=tempfile.mkdtemp(prefix='mech-'); shutil.rmtree(R,ignore_errors=True)
 def out(p,o):
     p=f'{R}/{p}'; os.makedirs(os.path.dirname(p),exist_ok=True)
@@ -316,9 +316,13 @@ out(I+'Mech_Feuern.json',hat('Mech_Drin',kette(lambda w:f'Mech_Feuer_{w}',gib('M
 # Mech_Drin wird beim Wechseln neu gesetzt: Nach dem Neuladen der Welt gibt das dem Spieler das Aussehen des Mechs zurueck.
 out(I+'Mech_Wechseln.json',reihe(klang('Wechseln'),gib('Mech_Drin'),kette(lambda w:reihe(nimm(f'Mech_Waffe_{w}'),gib(f'Mech_Waffe_{WAFFEN[(WAFFEN.index(w)+1)%4]}')),gib('Mech_Waffe_Laser'))))
 stell=lambda **k:{'Type':'SpawnNPC','EntityId':'Mech','SpawnOffset':P(0,.5,0),'AlternateSpawnMaxSearchDistance':4,'RequireFullCubeClearance':False,**k}
-out(I+'Mech_Aussteigen.json',stell(RunTime=.1,Effects={'WorldSoundEventId':S_+'Aussteigen','LocalSoundEventId':S_+'Aussteigen'},Next=reihe(*[nimm(f'Mech_Waffe_{w}') for w in WAFFEN],nimm('Mech_Drin')),Failed=sag('boden')))
+# Aussteigen klappt immer: zuerst zurueckverwandeln, danach den Mech auf den angeschauten Block stellen. Geht das nicht, bleibt er als Gegenstand in der Hand.
+out(I+'Mech_Aussteigen.json',reihe(klang('Aussteigen'),*[nimm(f'Mech_Waffe_{w}') for w in WAFFEN],nimm('Mech_Drin'),stell(Failed=sag('eingepackt'))))
 out(I+'Mech_Hinstellen.json',stell(RunTime=.3,Effects={'WorldSoundEventId':S_+'Aussteigen','LocalSoundEventId':S_+'Aussteigen'}))
-out(I+'Mech_Rechtsklick.json',hat('Mech_Drin',{'Type':'Condition','Crouching':True,'Next':'Mech_Aussteigen','Failed':'Mech_Wechseln'},'Mech_Hinstellen'))
+# Im Mech: kurz druecken wechselt die Waffe, HALTEN Sekunden gedrueckt halten steigt aus. Ducken und Rechtsklick steigt sofort aus.
+HALTEN=.6
+out(I+'Mech_Rechtsklick.json',hat('Mech_Drin',{'Type':'Condition','Crouching':True,'Next':'Mech_Aussteigen','Failed':
+    {'Type':'Charging','AllowIndefiniteHold':False,'DisplayProgress':True,'FailOnDamage':False,'Next':{'0':'Mech_Wechseln',str(HALTEN):'Mech_Aussteigen'}}},'Mech_Hinstellen'))
 out(I+'Mech_Duesensprung.json',hat('Mech_Drin',{'Type':'ApplyForce','Direction':P(0,1,0),'Force':17,'ChangeVelocityType':'Set','Effects':{'WorldSoundEventId':S_+'Duesen','LocalSoundEventId':S_+'Duesen'},'Next':warte(.2)}))
 out(RI+'Root_Mech_Feuern.json',{'RequireNewClick':False,'Cooldown':{'Id':'Mech_Feuern','Cooldown':.05},'Interactions':['Mech_Feuern']})
 out(RI+'Root_Mech_Rechtsklick.json',{'RequireNewClick':True,'Cooldown':{'Id':'Mech_Rechtsklick','Cooldown':.6},'Interactions':['Mech_Rechtsklick']})
@@ -342,12 +346,12 @@ out('Server/Item/Items/HytaleBuddy/Vehicle_Mech.json',{'TranslationProperties':{
   'Categories':['Items.Weapons'],'Quality':'Epic','ItemLevel':60,'MaxStack':1,'PlayerAnimationsId':'HytaleBuddy_Mech','Model':f'{I_}/Mech_Item.blockymodel','Texture':f'{I_}/Mech_Item_Textur.png',
   'Icon':'Icons/ItemsGenerated/Vehicle_Mech.png','Tags':{'Type':['Weapon']},'Weapon':{},'Interactions':{'Primary':'Root_Mech_Feuern','Secondary':'Root_Mech_Rechtsklick','Ability1':'Root_Mech_Duesensprung'},
   'Recipe':{'TimeSeconds':8,'KnowledgeRequired':False,'Input':[{'ItemId':'Ingredient_Bar_Iron','Quantity':25}],'BenchRequirement':[{'Type':'Crafting','Id':'Workbench','Categories':['Workbench_Survival']}]}})
-TEXTE={'en-US':{'items.Vehicle_Mech.name':'Mech','items.Vehicle_Mech.description':'Right click the ground to park a mech, then get in. Inside: left click fires, right click switches weapons, crouch and right click the ground to get out.',
-  'npcRoles.Mech.name':'Mech','interactionHints.mech':'Press [{key}] to get in','mech.waffe.Laser':'Twin laser','mech.waffe.Raketen':'Rockets','mech.waffe.Flammen':'Flamethrower','mech.waffe.Schockwelle':'Shockwave','mech.brand':'Burning',
-  'mech.hinweis':'Right click the ground to park the mech, then get in.','mech.boden':'To get out, look at the ground in front of you, crouch and right click.'},
+TEXTE={'en-US':{'items.Vehicle_Mech.name':'Mech','items.Vehicle_Mech.description':'Right click the ground to park a mech, then get in. Inside: left click fires, right click switches weapons, hold right click to get out.',
+  'npcRoles.Mech.name':'Mech','interactionHints.mech':'Press [{key}] to get in. To get out, hold right click.','mech.waffe.Laser':'Twin laser','mech.waffe.Raketen':'Rockets','mech.waffe.Flammen':'Flamethrower','mech.waffe.Schockwelle':'Shockwave','mech.brand':'Burning',
+  'mech.hinweis':'Right click the ground to park the mech, then get in.','mech.eingepackt':'The mech is back in your hand. Right click the ground to park it again.'},
  'de-DE':{'items.Vehicle_Mech.name':'Mech','items.Vehicle_Mech.description':'Rechtsklick auf den Boden stellt einen Mech hin, dann einsteigen. Im Mech: Linksklick schießt, Rechtsklick wechselt die Waffe, Ducken und Rechtsklick auf den Boden zum Aussteigen.',
-  'npcRoles.Mech.name':'Mech','interactionHints.mech':'[{key}] drücken zum Einsteigen','mech.waffe.Laser':'Doppellaser','mech.waffe.Raketen':'Raketen','mech.waffe.Flammen':'Flammenwerfer','mech.waffe.Schockwelle':'Schockwelle','mech.brand':'Brennt',
-  'mech.hinweis':'Stell den Mech mit Rechtsklick auf den Boden und steig dann ein.','mech.boden':'Zum Aussteigen auf den Boden vor dir schauen, ducken und rechtsklicken.'}}
+  'npcRoles.Mech.name':'Mech','interactionHints.mech':'[{key}] drücken zum Einsteigen. Aussteigen: Rechtsklick halten.','mech.waffe.Laser':'Doppellaser','mech.waffe.Raketen':'Raketen','mech.waffe.Flammen':'Flammenwerfer','mech.waffe.Schockwelle':'Schockwelle','mech.brand':'Brennt',
+  'mech.hinweis':'Stell den Mech mit Rechtsklick auf den Boden und steig dann ein.','mech.eingepackt':'Der Mech ist wieder in deiner Hand. Mit Rechtsklick auf den Boden stellst du ihn neu hin.'}}
 for l,x in TEXTE.items(): out(f'Server/Languages/{l}/server.lang',''.join(f'{k} = {v}\n' for k,v in x.items()))
 # ---------------------------------------------------------------- Vorschau und Symbol (einfacher Tiefenpuffer)
 TX=np.asarray(T)
