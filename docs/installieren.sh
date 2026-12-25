@@ -8,7 +8,8 @@
 #
 # Ohne Fragen installieren:   bash installieren.sh Laserblaster Traktor   oder   bash installieren.sh --alle
 # Anderer Mods-Ordner:        HYTALE_MODS=/pfad/zu/Mods bash installieren.sh
-# Fenster oder Terminal:      HYTALE_OBERFLAECHE=kdialog, zenity oder text
+# Fenster oder Terminal:      HYTALE_OBERFLAECHE=kdialog, zenity, text oder gross (Big Picture, mit Controller)
+# In die Steam-Bibliothek:    bash installieren.sh --steam   (danach auch im Big-Picture- und Spielmodus zu starten)
 set -euo pipefail
 
 PROJEKT="${HYTALE_MODS_PROJEKT:-https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs}"
@@ -20,6 +21,7 @@ fehler() {
     case "${ui:-text}" in
         kdialog) kdialog --title "$TITEL" --error "$1" </dev/null >/dev/null 2>&1 || true ;;
         zenity) zenity --error --no-markup --title "$TITEL" --width 480 --text "$1" </dev/null >/dev/null 2>&1 || true ;;
+        gross) grossbild meldung "$1" || true ;;
     esac
     printf '\nFehler: %s\n' "$1" >&2
     exit 1
@@ -38,6 +40,18 @@ waehle_oberflaeche() {
     done
     # Auf dem Steam Deck auch die Zeilen von kdialog so groß, dass man sie mit dem Finger trifft.
     if grep -qs '^ID=steamos' /etc/os-release; then export QT_SCALE_FACTOR=1.25; fi
+}
+
+# Die große Ansicht zeichnet ein Python-Programm, das mit Controller und Finger bedient wird.
+grossbild() { python3 -I "$tmp/grossbild.py" "$@"; }
+
+lade_grossbild() {
+    if ! command -v python3 >/dev/null || ! lade "$PROJEKT/grossbild.py" "$tmp/grossbild.py"; then
+        ui=text
+        printf '\nDie große Ansicht ließ sich nicht laden. Ist das Internet verbunden?\nDas Fenster schließt sich gleich.\n'
+        sleep 15
+        exit 1
+    fi
 }
 
 # --- Fragen an den Spieler. Jede gibt es als Fenster und im Terminal. ---
@@ -61,6 +75,9 @@ auswahl() {
                 --ok-label "$knopf" --cancel-label 'Abbrechen' --separator $'\n' \
                 --column 'Haken' --column 'Nr' --column 'Mod' --hide-column 2 --print-column 2 \
                 "${args[@]}" </dev/null 2>/dev/null)" || abbruch ;;
+        gross)
+            for i in "${!zeilen[@]}"; do args+=("${an[i]}" "${zeilen[i]}"); done
+            antwort="$(grossbild auswahl "$text" "$knopf" "${args[@]}")" || abbruch ;;
         *)
             while true; do
                 printf '\n%s\n\n' "$text"
@@ -81,16 +98,16 @@ auswahl() {
     for i in $antwort; do an[i]=1; done
 }
 
-# bestaetigen TEXT KNOPF: bricht ab, wenn der Spieler nicht zustimmt.
-bestaetigen() {
+# frage TEXT JA NEIN: Erfolg heißt Ja.
+frage() {
     local eingabe
     case "$ui" in
-        kdialog) kdialog --title "$TITEL" --yes-label "$2" --no-label 'Abbrechen' --warningyesno "$1" </dev/null >/dev/null 2>&1 || abbruch ;;
-        zenity) zenity --question --no-markup --title "$TITEL" --width 520 --ok-label "$2" --cancel-label 'Abbrechen' --text "$1" </dev/null >/dev/null 2>&1 || abbruch ;;
+        kdialog) kdialog --title "$TITEL" --yes-label "$2" --no-label "$3" --warningyesno "$1" </dev/null >/dev/null 2>&1 ;;
+        zenity) zenity --question --no-markup --title "$TITEL" --width 520 --ok-label "$2" --cancel-label "$3" --text "$1" </dev/null >/dev/null 2>&1 ;;
+        gross) grossbild frage "$1" "$2" "$3" ;;
         *)
             printf '\n%s\n\n%s? [j/N] ' "$1" "$2"
-            read -r eingabe <&3 || abbruch
-            [[ "$eingabe" == [jJyY]* ]] || abbruch ;;
+            read -r eingabe <&3 && [[ "$eingabe" == [jJyY]* ]] ;;
     esac
 }
 
@@ -99,6 +116,7 @@ melden() {
     case "$ui" in
         kdialog) kdialog --title "$TITEL" --msgbox "$1" </dev/null >/dev/null 2>&1 || true ;;
         zenity) zenity --info --no-markup --title "$TITEL" --width 520 --text "$1" </dev/null >/dev/null 2>&1 || true ;;
+        gross) grossbild meldung "$1" || true ;;
     esac
 }
 
@@ -191,7 +209,7 @@ frage_nach_mods() {
         text='Diese Mods werden entfernt:'
         for i in "${weg[@]}"; do text+=$'\n\n'"• ${titel_von[i]}"; if [[ -n "${hinweise[i]}" ]]; then text+=$'\n'"${hinweise[i]}"; fi; done
         text+=$'\n\n''Am besten vorher in Hytale bei deinen Welten den Haken bei diesen Mods wegnehmen.'
-        bestaetigen "$text" 'Entfernen'
+        frage "$text" 'Entfernen' 'Abbrechen' || abbruch
     fi
 }
 
@@ -250,7 +268,8 @@ richte_starter_ein() {
     local daten="${XDG_DATA_HOME:-$HOME/.local/share}" skript eintrag desktop terminal=true
     skript="$daten/hytale-mods/starten.sh"
     eintrag="$daten/applications/hytale-mods.desktop"
-    if [[ "$ui" != text ]]; then terminal=false; fi
+    # Der Starter öffnet am Desktop Fenster. Nur wenn dafür kein Programm da ist, braucht er ein Terminal.
+    if command -v zenity >/dev/null || command -v kdialog >/dev/null; then terminal=false; fi
     mkdir -p "$daten/hytale-mods" "$daten/applications" || return 0
     if [[ ! -e "$eintrag" ]]; then neuer_starter=1; fi
 
@@ -259,13 +278,16 @@ richte_starter_ein() {
 # Lädt die neueste Fassung der Mod-Verwaltung und startet sie. Von installieren.sh angelegt.
 skript="$(mktemp)"
 trap 'rm -f "$skript"' EXIT
+gross=0
+if [[ "${HYTALE_OBERFLAECHE:-}" == gross ]]; then gross=1; fi
 if curl -fsSL --retry 2 --connect-timeout 20 "${HYTALE_MODS_PROJEKT:-https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs}/installieren.sh" -o "$skript"; then
     bash "$skript" "$@"
 else
     text='Die Mod-Verwaltung ließ sich nicht laden. Ist das Internet verbunden?'
+    if ((gross)); then printf '\n  %s\n\n  Das Fenster schließt sich gleich.\n' "$text"; sleep 15; exit 1; fi
     kdialog --title 'Hytale-Mods' --error "$text" 2>/dev/null || zenity --error --title 'Hytale-Mods' --text "$text" 2>/dev/null || echo "$text"
 fi
-if [[ -t 0 && -t 1 ]]; then read -rp 'Zum Schließen die Eingabetaste drücken.'; fi
+if ((!gross)) && [[ -t 0 && -t 1 ]]; then read -rp 'Zum Schließen die Eingabetaste drücken.'; fi
 STARTER
     # Umbenennen statt überschreiben: Die alte Datei läuft vielleicht gerade.
     cp "$tmp/starten.sh" "$skript.neu" && chmod +x "$skript.neu" && mv -f "$skript.neu" "$skript" || return 0
@@ -280,6 +302,11 @@ Icon=applications-games
 Terminal=$terminal
 StartupNotify=false
 Categories=Game;
+Actions=Steam;
+
+[Desktop Action Steam]
+Name=In die Steam-Bibliothek aufnehmen
+Exec=bash "$skript" --steam
 EINTRAG
     install -m 755 "$tmp/hytale-mods.desktop" "$eintrag" || return 0
     # Das Desktop-Symbol nur beim ersten Mal anlegen. Wer es löscht, will es nicht wiederhaben.
@@ -290,15 +317,95 @@ EINTRAG
     fi
 }
 
+# --- Eintrag in der Steam-Bibliothek, für den Big-Picture-Modus und den Spielmodus des Steam Decks ---
+
+steam_eintrag_da() {
+    local datei
+    for datei in "${XDG_DATA_HOME:-$HOME/.local/share}"/Steam/userdata/*/config/shortcuts.vdf "$HOME"/.steam/steam/userdata/*/config/shortcuts.vdf; do
+        if [[ -f "$datei" ]] && grep -qaF 'hytale-mods/steam.sh' "$datei"; then return 0; fi
+    done
+    return 1
+}
+
+# Startet die große Ansicht. Wird bei jedem Lauf erneuert, der Eintrag in Steam zeigt immer auf diese Datei.
+schreibe_steam_starter() {
+    local ziel="${XDG_DATA_HOME:-$HOME/.local/share}/hytale-mods"
+    mkdir -p "$ziel" || return 1
+    cat > "$tmp/steam.sh" <<'STEAM'
+#!/usr/bin/env bash
+# Startet die Mod-Verwaltung aus Steam heraus. Von installieren.sh angelegt.
+# Steam gibt seinen Spielen Bibliotheken mit, die in anderen Programmen nur Fehlermeldungen erzeugen.
+unset LD_PRELOAD
+starten="$(dirname "$(readlink -f "$0")")/starten.sh"
+if command -v konsole >/dev/null && command -v python3 >/dev/null; then
+    exec konsole --separate --builtin-profile --fullscreen --notransparency --hide-menubar --hide-tabbar \
+        -p 'Font=Monospace,20' -p ScrollBarPosition=2 -e env HYTALE_OBERFLAECHE=gross bash "$starten"
+fi
+exec bash "$starten"
+STEAM
+    cp "$tmp/steam.sh" "$ziel/steam.sh.neu" && chmod +x "$ziel/steam.sh.neu" && mv -f "$ziel/steam.sh.neu" "$ziel/steam.sh" || return 1
+    cat > "$tmp/steam.desktop" <<EINTRAG
+[Desktop Entry]
+Type=Application
+Name=Hytale-Mods
+Comment=Mods installieren, aktualisieren und entfernen
+Exec="$ziel/steam.sh"
+Icon=applications-games
+Terminal=false
+Categories=Game;
+EINTRAG
+    install -m 755 "$tmp/steam.desktop" "$ziel/Hytale-Mods.desktop"
+}
+
+# Derselbe Weg wie „Zu Steam hinzufügen“ auf dem Steam Deck (steamos-add-to-steam): Steam muss dabei laufen.
+nimm_in_steam_auf() {
+    local datei="${XDG_DATA_HOME:-$HOME/.local/share}/hytale-mods/Hytale-Mods.desktop" adresse i
+    if steam_eintrag_da; then melden '„Hytale-Mods“ ist schon in deiner Steam-Bibliothek.'; return 0; fi
+    if ! command -v steam >/dev/null || ! command -v python3 >/dev/null; then
+        melden 'Steam wurde auf diesem Gerät nicht gefunden. „Hytale-Mods“ funktioniert trotzdem weiter über den Desktop.'; return 1
+    fi
+    if ! pgrep -x steam >/dev/null; then
+        melden 'Bitte zuerst Steam starten und anmelden. Danach „Hytale-Mods“ noch einmal öffnen.'; return 1
+    fi
+    adresse="steam://addnonsteamgame/$(python3 -Ic 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$datei")"
+    touch /tmp/addnonsteamgamefile
+    (setsid steam "$adresse" </dev/null >/dev/null 2>&1 &)
+    for ((i = 0; i < 10; i++)); do
+        if steam_eintrag_da; then break; fi
+        sleep 1
+    done
+    if (( i < 10 )); then i='„Hytale-Mods“ ist jetzt in deiner Steam-Bibliothek.'
+    else i='Steam hat den Auftrag bekommen. Bitte schau in der Steam-Bibliothek nach, ob „Hytale-Mods“ dort steht.'; fi
+    melden "$i"$'\n\n''Im Big-Picture-Modus und im Spielmodus: Bibliothek öffnen, dann „Nicht-Steam“, dann „Hytale-Mods“ starten.'
+}
+
+# Einmal anbieten. Wer Nein sagt, wird nicht wieder gefragt und kann es später mit --steam nachholen.
+biete_steam_an() {
+    local merker="${XDG_DATA_HOME:-$HOME/.local/share}/hytale-mods/steam-gefragt"
+    if [[ "$ui" == gross || -e "$merker" ]] || ! command -v steam >/dev/null || steam_eintrag_da; then return 0; fi
+    if frage 'Soll „Hytale-Mods“ auch in deine Steam-Bibliothek? Dann kannst du Mods im Big-Picture-Modus und im Spielmodus des Steam Decks mit dem Controller installieren.' 'Aufnehmen' 'Nein'; then
+        nimm_in_steam_auf || return 0
+    fi
+    touch "$merker" || true
+}
+
 # Alles steht in Funktionen, damit bei abgebrochenem Download nichts halb ausgeführt wird.
 main() {
     local i gesucht gefunden
     summen=(); namen=(); versionen=(); dateien=(); titel_von=(); hinweise=(); installiert=(); holen=(); weg=()
     neuer_starter=0
-    if (( $# > 0 )); then ui=text; else waehle_oberflaeche; fi
+    if (( $# > 0 )) && [[ "$1" != --steam ]]; then ui=text; else waehle_oberflaeche; fi
     # Nicht "local": Der trap läuft erst beim Beenden des Skripts.
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
+    if [[ "$ui" == gross ]]; then printf '\n  Hytale-Mods wird geladen ...\n'; lade_grossbild; fi
+
+    if [[ "${1:-}" == --steam ]]; then
+        richte_starter_ein
+        schreibe_steam_starter || fehler 'Der Starter für Steam ließ sich nicht anlegen. Ist noch genug Platz frei?'
+        nimm_in_steam_auf || true
+        return
+    fi
     finde_ordner
     lies_katalog
 
@@ -319,6 +426,7 @@ main() {
             { exec 3</dev/tty; } 2>/dev/null || fehler 'Hier lässt sich nichts auswählen. Mit --alle werden alle Mods ohne Fragen installiert.'
         fi
         richte_starter_ein
+        if schreibe_steam_starter; then biete_steam_an; fi
         frage_nach_mods
     fi
     fuehre_aus
