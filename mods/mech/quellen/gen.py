@@ -10,7 +10,7 @@ Modellraum: Y oben, vorne = +Z, links = +X, 64 Einheiten = 1 Block, Ursprung am 
 import json,os,math,subprocess,shutil,wave,random,tempfile
 import numpy as np
 from PIL import Image,ImageDraw
-MOD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R=f'{MOD}/inhalt'; VER='1.0.0'
+MOD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R=f'{MOD}/inhalt'; VER='1.1.0'
 B=tempfile.mkdtemp(prefix='mech-'); shutil.rmtree(R,ignore_errors=True)
 def out(p,o):
     p=f'{R}/{p}'; os.makedirs(os.path.dirname(p),exist_ok=True)
@@ -122,7 +122,8 @@ mech=node('Mech',(0,0,0),kids=[becken])
 strahl=node('Handle',(0,0,0),kids=[node('Strahl',(0,0,0),(5,5,60),CYAN,'glow'),node('StrahlKern',(0,0,2),(3,3,64),WHITE,'glow')])
 rakete=node('Handle',(0,0,0),kids=[node('RKoerper',(0,0,0),(8,8,28),WHITE),node('RSpitze',(0,0,16),(6,6,6),RED),node('RRing',(0,0,6),(9,9,3),ORANGE),
     node('RFluegel1',(0,0,-11),(18,2,8),NAVY),node('RFluegel2',(0,0,-11),(2,18,8),NAVY),node('RFeuer',(0,0,-19),(6,6,12),FIRE,'glow'),node('RKern',(0,0,-24),(4,4,14),YELLOW,'glow')])
-flamme=node('Handle',(0,0,0),kids=[node('F1',(0,0,0),(18,18,18),FIRE,'glow',rot(45,20,45)),node('F2',(3,4,8),(12,12,12),YELLOW,'glow',rot(20,45,10)),node('F3',(-5,-3,-9),(13,13,13),RED,'glow',rot(30,60,20))])
+# Das sichtbare Feuer kommt aus dem Partikelsystem "Flamethrower" des Spiels, das Geschoss selbst ist nur ein Funke.
+flamme=node('Handle',(0,0,0),kids=[node('Funke',(0,0,0),(2,2,2),FIRE,'glow')])
 D='NPC/HytaleBuddy/Mech'; I_='Items/Vehicles/HytaleBuddy'; G_='Items/Projectiles/HytaleBuddy_Mech'
 used=shelf[1]+shelf[2]; AH2=next(h for h in(256,512,1024) if h>=used); T=Image.fromarray(atlas[:AH2])
 out(f'Common/{D}/Model.blockymodel',{'nodes':[mech],'format':'character','lod':'auto'}); png(f'Common/{D}/Texture.png',T)
@@ -235,8 +236,13 @@ BOX={'Min':P(-.8,0,-.8),'Max':P(.8,3.4,.8)}
 modell=lambda sets,**k:{'Model':f'{D}/Model.blockymodel','Texture':f'{D}/Texture.png','EyeHeight':3.0,'CrouchOffset':-.7,'MinScale':1,'MaxScale':1,'HitBox':BOX,'AnimationSets':sets,'Light':{'Radius':5,'Color':'#8fe8ff'},**k}
 out('Server/Models/HytaleBuddy/Mech.json',modell(S))
 out('Server/Models/HytaleBuddy/Mech_Geparkt.json',modell({k:A('Geparkt') for k in(*S,)}))
-for n,h,f in(('Laser',.1,'#50e8ff'),('Rakete',.15,'#ff9628'),('Flamme',.15,'#ff9628')):
-    out(f'Server/Models/Projectiles/HytaleBuddy/Mech_{n}.json',{'Model':f'{G_}/{n}.blockymodel','Texture':f'{G_}/Textur.png','HitBox':{'Min':P(-h,-h,-h),'Max':P(h,h,h)},'MinScale':.7 if n=='Flamme' else 1,'MaxScale':1.5 if n=='Flamme' else 1,'Light':{'Radius':4,'Color':f}})
+def geschossmodell(i,n,h,**k): out(f'Server/Models/Projectiles/HytaleBuddy/{i}.json',{'Model':f'{G_}/{n}.blockymodel','Texture':f'{G_}/Textur.png','HitBox':{'Min':P(-h,-h,-h),'Max':P(h,h,h)},'MinScale':1,'MaxScale':1,**k})
+geschossmodell('Mech_Laser','Laser',.1,Light={'Radius':4,'Color':'#50e8ff'})
+geschossmodell('Mech_Rakete','Rakete',.15,Light={'Radius':4,'Color':'#ff9628'})
+geschossmodell('Mech_Flamme','Flamme',.15)
+# Feuerstrahl des offiziellen Flammenwerfers. Er zeigt von sich aus nach hinten, deshalb die halbe Drehung.
+geschossmodell('Mech_Flammenstrahl','Flamme',.05,Light={'Radius':6,'Color':'#ff9628'},
+    Particles=[{'SystemId':'Flamethrower','TargetEntityPart':'Entity','TargetNodeName':'Handle','RotationOffset':{'Yaw':180,'Pitch':0,'Roll':0},'Scale':1.25}])
 # ---------------------------------------------------------------- Spieldaten: Effekte
 def symbol(n): # Waffensymbole fuer die Anzeige
     im=Image.new('RGBA',(256,256)); d=ImageDraw.Draw(im); d.rounded_rectangle((8,8,247,247),44,fill=(24,34,58,255),outline=ORANGE+(255,),width=12)
@@ -278,6 +284,8 @@ for i,(s,dy,dp) in enumerate(((1,1.4,1.2),(-1,-1.4,1.2),(1,-1.0,-1.0),(-1,1.0,-1
     y,p=ziel(s*.5,.35); geschoss(f'Mech_Rakete_{i+1}','Mech_Rakete',S_+'Rakete',48,(s*.5,.35,-.9),(round(y+dy,2),round(p+dp,2)),['Mech_Raketen_Explosion'],['Mech_Raketen_Explosion'],.4)
 for i,(dy,dp) in enumerate(((0,0),(5,2.5),(-5,1),(2.5,-3))):
     y,p=ziel(.95,-.7); geschoss(f'Mech_Flamme_{i+1}','Mech_Flamme',S_+'Flamme' if i%2==0 else '',20,(.95,-.7,-1.5),(round(y+dy,2),round(p+dp,2)),['Mech_Flammen_Schaden','Mech_Anzuenden'],[],.7)
+# Fast stehendes, kurzlebiges Geschoss an der Duese: Es richtet den Feuerstrahl nach dem Blick aus, auch nach oben und unten. Schaden machen die Mech_Flamme_*.
+geschoss('Mech_Flammenstrahl','Mech_Flammenstrahl','',2,(.95,-.7,-1.5),ziel(.95,-.7),[],[],.05)
 out(I+'Mech_Laser_Schaden.json',{'Type':'DamageEntity','DamageCalculator':{'BaseDamage':{'Projectile':25}},'DamageEffects':{'Knockback':{'Type':'Directional','Force':2,'RelativeZ':-2,'VelocityY':1},'WorldParticles':[{'SystemId':'Impact_Critical','Scale':1}]}})
 out(I+'Mech_Flammen_Schaden.json',{'Type':'DamageEntity','DamageCalculator':{'BaseDamage':{'Fire':9}}})
 out(I+'Mech_Anzuenden.json',{'Type':'ApplyEffect','EffectId':'Mech_Brand','Entity':'Target'})
@@ -287,9 +295,10 @@ out(I+'Mech_Schock_Schaden.json',{'Type':'DamageEntity','DamageCalculator':{'Bas
 warte=lambda t,a=None:{'Type':'Simple','RunTime':t,**({'Effects':{'ItemAnimationId':a}} if a else {})}
 def schuss(c,leben,pause,a=None): return {'Type':'Projectile','Config':c,'Lifetime':leben,**({'Effects':{'ItemAnimationId':a}} if a else {}),'Next':warte(pause)}
 reihe=lambda *x:{'Type':'Serial','Interactions':list(x)}
+STRAHL={'Type':'Projectile','Config':'Mech_Flammenstrahl','Lifetime':.22}
 FEUER={'Laser':reihe(schuss('Mech_Laser_L',3,.12,'Laser_L'),schuss('Mech_Laser_R',3,.12,'Laser_R')),
  'Raketen':reihe(schuss('Mech_Rakete_1',4,.13,'Raketen'),schuss('Mech_Rakete_2',4,.13),schuss('Mech_Rakete_3',4,.13),schuss('Mech_Rakete_4',4,1.4)),
- 'Flammen':reihe(schuss('Mech_Flamme_1',.55,.07,'Flammen'),*[schuss(f'Mech_Flamme_{i}',.55,.07) for i in(2,3,4)]),
+ 'Flammen':reihe(STRAHL,schuss('Mech_Flamme_1',.45,.07,'Flammen'),schuss('Mech_Flamme_2',.45,.07),STRAHL,schuss('Mech_Flamme_3',.45,.07),schuss('Mech_Flamme_4',.45,.07)),
  'Schockwelle':reihe(warte(.36,'Stampfen'),
    {'Type':'Explode','Config':{'DamageEntities':False,'DamageBlocks':False,'DetonateExplosiveBlocks':False,'Particles':[{'SystemId':'Explosion_Medium','Scale':2}],'SoundEventId':S_+'Schockwelle'}},
    {'Type':'Selector','RunTime':.1,'Selector':{'Id':'AOECircle','Range':7},'HitEntity':{'Interactions':['Mech_Schock_Schaden']}},warte(1.2))}
