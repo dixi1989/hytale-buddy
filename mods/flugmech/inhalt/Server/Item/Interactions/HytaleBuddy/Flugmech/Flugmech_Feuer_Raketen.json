@@ -1,0 +1,26 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Projectile",
+      "Config": "Flugmech_Rakete_L",
+      "Lifetime": 4,
+      "Effects": {
+        "ItemAnimationId": "Raketen"
+      },
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.13
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "Flugmech_Rakete_R",
+      "Lifetime": 4,
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 1.1
+      }
+    }
+  ]
+}

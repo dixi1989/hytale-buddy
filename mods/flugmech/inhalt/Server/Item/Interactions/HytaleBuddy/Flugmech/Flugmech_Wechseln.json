@@ -1,0 +1,86 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "Effects": {
+        "WorldSoundEventId": "SFX_HytaleBuddy_Flugmech_Wechseln",
+        "LocalSoundEventId": "SFX_HytaleBuddy_Flugmech_Wechseln"
+      }
+    },
+    {
+      "Type": "EffectCondition",
+      "EntityEffectIds": [
+        "Flugmech_Waffe_Laser"
+      ],
+      "Match": "All",
+      "Entity": "User",
+      "Next": {
+        "Type": "Serial",
+        "Interactions": [
+          {
+            "Type": "ClearEntityEffect",
+            "EntityEffectId": "Flugmech_Waffe_Laser",
+            "Entity": "User"
+          },
+          {
+            "Type": "ApplyEffect",
+            "EffectId": "Flugmech_Waffe_Raketen",
+            "Entity": "User"
+          }
+        ]
+      },
+      "Failed": {
+        "Type": "EffectCondition",
+        "EntityEffectIds": [
+          "Flugmech_Waffe_Raketen"
+        ],
+        "Match": "All",
+        "Entity": "User",
+        "Next": {
+          "Type": "Serial",
+          "Interactions": [
+            {
+              "Type": "ClearEntityEffect",
+              "EntityEffectId": "Flugmech_Waffe_Raketen",
+              "Entity": "User"
+            },
+            {
+              "Type": "ApplyEffect",
+              "EffectId": "Flugmech_Waffe_Bomben",
+              "Entity": "User"
+            }
+          ]
+        },
+        "Failed": {
+          "Type": "EffectCondition",
+          "EntityEffectIds": [
+            "Flugmech_Waffe_Bomben"
+          ],
+          "Match": "All",
+          "Entity": "User",
+          "Next": {
+            "Type": "Serial",
+            "Interactions": [
+              {
+                "Type": "ClearEntityEffect",
+                "EntityEffectId": "Flugmech_Waffe_Bomben",
+                "Entity": "User"
+              },
+              {
+                "Type": "ApplyEffect",
+                "EffectId": "Flugmech_Waffe_Laser",
+                "Entity": "User"
+              }
+            ]
+          },
+          "Failed": {
+            "Type": "ApplyEffect",
+            "EffectId": "Flugmech_Waffe_Laser",
+            "Entity": "User"
+          }
+        }
+      }
+    }
+  ]
+}

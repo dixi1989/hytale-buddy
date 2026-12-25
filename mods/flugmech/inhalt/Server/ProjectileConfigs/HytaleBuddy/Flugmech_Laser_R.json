@@ -1,0 +1,43 @@
+{
+  "Model": "Flugmech_Laser",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 150,
+    "TerminalVelocityWater": 150,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 130,
+  "HitSphere": {
+    "Radius": 0.35
+  },
+  "SpawnOffset": {
+    "X": 0.7,
+    "Y": -0.6,
+    "Z": -1.3
+  },
+  "SpawnRotationOffset": {
+    "Yaw": 1.54,
+    "Pitch": 1.32,
+    "Roll": 0
+  },
+  "LaunchLocalSoundEventId": "SFX_HytaleBuddy_Flugmech_Laser",
+  "LaunchWorldSoundEventId": "SFX_HytaleBuddy_Flugmech_Laser",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "Flugmech_Laser_Schaden",
+        "Flugmech_Geschoss_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "Flugmech_Geschoss_Weg"
+      ]
+    }
+  }
+}

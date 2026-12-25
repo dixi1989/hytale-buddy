@@ -1,0 +1,12 @@
+{
+  "Type": "Projectile",
+  "Config": "Flugmech_Bombe",
+  "Lifetime": 12,
+  "Effects": {
+    "ItemAnimationId": "Bomben"
+  },
+  "Next": {
+    "Type": "Simple",
+    "RunTime": 0.55
+  }
+}

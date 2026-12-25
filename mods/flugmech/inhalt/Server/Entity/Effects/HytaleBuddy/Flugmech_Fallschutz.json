@@ -1,0 +1,13 @@
+{
+  "Name": "server.flugmech.fallschutz",
+  "Duration": 15,
+  "OverlapBehavior": "Overwrite",
+  "DamageResistance": {
+    "Fall": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 1.0
+      }
+    ]
+  }
+}

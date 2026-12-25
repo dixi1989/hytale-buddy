@@ -1,0 +1,42 @@
+{
+  "Name": "server.npcRoles.Flugmech.name",
+  "Infinite": true,
+  "ModelChange": "Flugmech",
+  "DamageResistance": {
+    "Physical": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.6
+      }
+    ],
+    "Projectile": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.6
+      }
+    ],
+    "Fire": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 1.0
+      }
+    ],
+    "Environment": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.75
+      }
+    ],
+    "Fall": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 1.0
+      }
+    ]
+  },
+  "ApplicationEffects": {
+    "KnockbackMultiplier": 0.3,
+    "LocalSoundEventId": "SFX_HytaleBuddy_Flugmech_Einsteigen",
+    "WorldSoundEventId": "SFX_HytaleBuddy_Flugmech_Einsteigen"
+  }
+}

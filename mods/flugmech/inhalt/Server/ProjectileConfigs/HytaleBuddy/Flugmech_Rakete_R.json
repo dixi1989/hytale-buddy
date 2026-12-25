@@ -1,0 +1,44 @@
+{
+  "Model": "Flugmech_Rakete",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 150,
+    "TerminalVelocityWater": 150,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 55,
+  "HitSphere": {
+    "Radius": 0.4
+  },
+  "SpawnOffset": {
+    "X": 1.2,
+    "Y": -0.3,
+    "Z": -0.9
+  },
+  "SpawnRotationOffset": {
+    "Yaw": 2.64,
+    "Pitch": 0.66,
+    "Roll": 0
+  },
+  "LaunchLocalSoundEventId": "SFX_HytaleBuddy_Flugmech_Rakete",
+  "LaunchWorldSoundEventId": "SFX_HytaleBuddy_Flugmech_Rakete",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "Flugmech_Raketen_Explosion",
+        "Flugmech_Geschoss_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "Flugmech_Raketen_Explosion",
+        "Flugmech_Geschoss_Weg"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "Flugmech_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "Charging",
+    "AllowIndefiniteHold": false,
+    "DisplayProgress": true,
+    "FailOnDamage": false,
+    "Next": {
+      "0": "Flugmech_Wechseln",
+      "0.6": "Flugmech_Aussteigen"
+    }
+  },
+  "Failed": "Flugmech_Hinstellen"
+}
