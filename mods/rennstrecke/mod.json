@@ -1,0 +1,23 @@
+{
+  "name": "Rennstrecke",
+  "kategorie": "welten",
+  "reihenfolge": 1,
+  "kurz": "Eine eigene Welt mit Rennstrecke, hohen Bergen, Wasserfällen, Feldern und einer großen Villa mit Pool und Palmen.",
+  "status": "Neu, im Spiel noch nicht getestet",
+  "farbe": "#4db8e8",
+  "bildtext": "Übersicht der Welt: eine kurvige Rennstrecke mit Tribüne, dahinter Schneeberge mit drei Wasserfällen, rechts die weiße Villa mit Pool und Palmen",
+  "befehl": "/give Fahrkarte_Rennstrecke",
+  "kreativ": "Im Inventar nach „Fahrkarte“ suchen.",
+  "bauen": "An der Werkbank im Bereich Überleben, für 1 Eisenbarren.",
+  "bedienung": [
+    ["Rechtsklick", "Mit der Fahrkarte in der Hand reist du zur Rennstrecke. Du kommst neben den Boxen an."],
+    ["F", "Am blauen Tor neben den Boxen reist du wieder nach Hause."]
+  ],
+  "hinweise": [
+    "Deine normale Welt bleibt, wie sie ist. Die Rennstrecke ist ein eigener Ort, und was du dort baust, bleibt erhalten.",
+    "Zum Fahren brauchst du zusätzlich den Sportwagen. Der Traktor passt gut zu den Feldern und der roten Scheune.",
+    "Hinter dem mittleren Wasserfall ist etwas versteckt.",
+    "Falls du das Tor nicht findest: Der Befehl /instances exit bringt dich auch nach Hause."
+  ],
+  "entfernen": "Zuerst durch das blaue Tor nach Hause reisen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen. Was du an der Rennstrecke gebaut hast, ist danach nicht mehr erreichbar."
+}
