@@ -1,24 +1,25 @@
 {
-  "name": "Rennstrecke",
+  "name": "Race Track",
+  "name_de": "Rennstrecke",
   "kategorie": "welten",
   "reihenfolge": 1,
-  "kurz": "Eine eigene Welt mit Rennstrecke, hohen Bergen, Wasserfällen, Feldern und einer großen Villa mit Pool und Palmen.",
-  "status": "Neu, im Spiel noch nicht getestet",
+  "kurz": "A world of its own with a race track, high mountains, waterfalls, fields and a big villa with a pool and palm trees.",
+  "status": "New, not yet tested in the game",
   "farbe": "#4db8e8",
-  "bildtext": "Übersicht der Welt: eine kurvige Rennstrecke mit Tribüne, dahinter Schneeberge mit drei Wasserfällen, rechts die weiße Villa mit Pool und Palmen",
+  "bildtext": "Overview of the world: a winding race track with a grandstand, snowy mountains with three waterfalls behind it, and the white villa with pool and palm trees on the right",
   "befehl": "/give Fahrkarte_Rennstrecke",
-  "kreativ": "Im Inventar nach „Fahrkarte“ suchen.",
-  "bauen": "An der Werkbank im Bereich Überleben, für 1 Eisenbarren.",
+  "kreativ": "Search the inventory for “Ticket” (“Fahrkarte” if your game is set to German).",
+  "bauen": "At the workbench, in the Survival section, for 1 iron bar.",
   "bedienung": [
-    ["Rechtsklick", "Mit der Fahrkarte in der Hand reist du zur Rennstrecke. Du kommst neben den Boxen an."],
-    ["F", "Am blauen Tor neben den Boxen reist du wieder nach Hause."]
+    ["Right click", "With the ticket in your hand, you travel to the race track. You arrive next to the pits."],
+    ["F", "At the blue gate next to the pits, you travel back home."]
   ],
   "hinweise": [
-    "Deine normale Welt bleibt, wie sie ist. Die Rennstrecke ist ein eigener Ort, und was du dort baust, bleibt erhalten.",
-    "Zum Fahren brauchst du zusätzlich den Sportwagen. Der Traktor passt gut zu den Feldern und der roten Scheune.",
-    "Hinter dem mittleren Wasserfall ist etwas versteckt.",
-    "Falls du das Tor nicht findest: Der Befehl /instances exit bringt dich auch nach Hause."
+    "Your normal world stays as it is. The race track is a separate place, and whatever you build there is kept.",
+    "To drive, you also need the Sports Car mod. The Tractor goes well with the fields and the red barn.",
+    "Something is hidden behind the middle waterfall.",
+    "If you cannot find the gate, the command /instances exit also takes you home."
   ],
   "vor_entfernen": "Vorher im Spiel durch das blaue Tor nach Hause reisen. Was an der Rennstrecke gebaut wurde, ist danach nicht mehr erreichbar.",
-  "entfernen": "Zuerst durch das blaue Tor nach Hause reisen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen. Was du an der Rennstrecke gebaut hast, ist danach nicht mehr erreichbar."
+  "entfernen": "First travel home through the blue gate. Then untick the mod in your world and delete the ZIP file from the Mods folder. After that, you can no longer reach anything you built at the race track."
 }

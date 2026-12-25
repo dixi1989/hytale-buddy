@@ -1,11 +1,11 @@
-"""Große Ansicht der Mod-Verwaltung für den Big-Picture- und Spielmodus von Steam.
+"""Large view of the mod manager for Steam's Big Picture Mode and Gaming Mode.
 
-installieren.sh ruft dieses Programm für jede Frage einmal auf. Es zeichnet in das Terminal und
-lässt sich mit Controller, Finger, Maus und Tastatur bedienen. Braucht nur Python 3 unter Linux.
+installieren.sh calls this program once for each question. It draws into the terminal and works with
+controller, touch, mouse and keyboard. Needs only Python 3 on Linux. Texts shown to the player are German.
 
-  grossbild.py auswahl TEXT KNOPF [0|1 ZEILE]...   gibt die Nummern der angehakten Zeilen aus
-  grossbild.py frage TEXT JA NEIN                  Ende mit 0 heißt Ja, mit 1 Nein
-  grossbild.py meldung TEXT
+  grossbild.py auswahl TEXT BUTTON [0|1 ROW]...    prints the numbers of the ticked rows
+  grossbild.py frage TEXT YES NO                   exit code 0 means yes, 1 means no
+  grossbild.py meldung TEXT                        shows a message
 """
 import fcntl
 import os
@@ -21,7 +21,7 @@ import tty
 
 EINGABE = "/dev/input"
 SYSTEM = "/sys/class/input"
-# Ohne Eingabe schließt sich das Fenster, damit es nicht unbemerkt neben dem Spiel weiterläuft.
+# Without input the window closes, so it does not keep running unnoticed next to the game.
 RUHE = 300
 
 EREIGNIS = struct.Struct("llHHi")
@@ -43,15 +43,15 @@ def lies(pfad):
 
 
 def finde_controller():
-    """Alle Geräte mit A-Knopf. Gibt es Steams eigene virtuelle Controller, dann nur diese,
-    sonst käme jeder Druck doppelt an: einmal vom echten und einmal vom virtuellen."""
+    """All devices with an A button. If Steam's own virtual controllers exist, only those,
+    otherwise every press would arrive twice: once from the real one and once from the virtual one."""
     virtuell, echt = [], []
     try:
         namen = sorted(n for n in os.listdir(EINGABE) if n.startswith("event"))
     except OSError:
         return []
     for name in namen:
-        # Die Bits stehen in 64-Bit-Gruppen, die niedrigsten zuletzt.
+        # The bits come in groups of 64, lowest last.
         gruppen = [int(g, 16) for g in lies(f"{SYSTEM}/{name}/device/capabilities/key").split()][::-1]
         if len(gruppen) <= 304 // 64 or not gruppen[304 // 64] >> 304 % 64 & 1:
             continue
@@ -74,7 +74,7 @@ class Controller:
             self.bereich[achse] = (klein, gross) if gross > klein else (-32768, 32767)
 
     def lies(self):
-        """Liefert (Taste, gedrückt) für jede Änderung."""
+        """Yields (button, pressed) for every change."""
         daten = os.read(self.fd, EREIGNIS.size * 64)
         if not daten:
             raise OSError("Controller getrennt")
@@ -86,7 +86,7 @@ class Controller:
                 if nummer in self.bereich:
                     klein, gross = self.bereich[nummer]
                     lage = (wert - klein) / (gross - klein) * 2 - 1
-                    # Erst ab gut der Hälfte auslösen und erst nahe der Mitte wieder loslassen.
+                    # Trigger only past about halfway and release only near the center.
                     grenze = 0.35 if self.stand.get(nummer) else 0.6
                     neu = 0 if abs(lage) < grenze else (1 if lage > 0 else -1)
                 else:
@@ -115,7 +115,7 @@ class Bildschirm:
         signal.signal(signal.SIGWINCH, lambda *_: setattr(self, "groesse_neu", True))
         for ende in (signal.SIGTERM, signal.SIGHUP):
             signal.signal(ende, lambda *_: sys.exit(1))
-        # Eigener Bildschirm, kein Cursor, Maus- und Fokusmeldungen an.
+        # Separate screen, no cursor, mouse and focus reports on.
         self.schreibe("\x1b[?1049h\x1b[?25l\x1b[?1000h\x1b[?1006h\x1b[?1004h")
         return self
 
@@ -133,7 +133,7 @@ class Bildschirm:
         return max(spalten, 30), max(zeilen, 10)
 
     def suche_controller(self):
-        """Alle zwei Sekunden, damit auch ein später eingeschalteter Controller funktioniert."""
+        """Every two seconds, so a controller switched on later works too."""
         if time.monotonic() < self.gesucht:
             return
         self.gesucht = time.monotonic() + 2
@@ -155,7 +155,7 @@ class Bildschirm:
         self.gehalten = None
 
     def warte(self):
-        """Wartet auf die nächste Eingabe: ("taste", Name), ("tippen", Spalte, Zeile), ("neu",) oder ("ruhe",)."""
+        """Waits for the next input: ("taste", name), ("tippen", column, row), ("neu",) or ("ruhe",)."""
         ende = time.monotonic() + RUHE
         while True:
             if self.groesse_neu:
@@ -192,7 +192,7 @@ class Bildschirm:
                 for treffer in FOLGE.finditer(roh.decode(errors="ignore")):
                     folge = treffer[0]
                     if folge in ("\x1b[I", "\x1b[O"):
-                        # Ist ein anderes Fenster vorn, gehört der Controller dem Spiel.
+                        # If another window is in front, the controller belongs to the game.
                         self.aktiv = folge == "\x1b[I"
                         self.gehalten = None
                     elif treffer[4]:
@@ -217,15 +217,15 @@ def umbrich(text, breite):
 
 
 def zeige(bild, text, zeilen, an, knoepfe, tippe):
-    """Zeigt Text, Zeilen zum Anhaken und Knöpfe. Liefert die Nummer des Knopfes, bei Abbruch None."""
-    # Marke: 0 bis n-1 sind die Zeilen, danach kommen die Knöpfe.
-    # Bei einer Frage ist zuerst der letzte, ungefährliche Knopf gewählt.
+    """Shows text, rows to tick and buttons. Returns the number of the button, None if cancelled."""
+    # Marker: 0 to n-1 are the rows, then come the buttons.
+    # For a question, the last, harmless button is selected first.
     marke, oben = 0 if zeilen else len(knoepfe) - 1, 0
     while True:
         breite, hoehe = bild.groesse()
         innen = breite - 4
         kopf = umbrich(text, innen)
-        # Mittlerer Bereich: zwischen Titel (2 Zeilen) und Knöpfen mit Hilfe (5 Zeilen).
+        # Middle area: between the title (2 rows) and the buttons with help (5 rows).
         if zeilen:
             platz = max(1, hoehe - 7 - len(kopf) - 1)
             abstand = 2 if len(zeilen) * 2 <= platz + 1 else 1
@@ -290,7 +290,7 @@ def zeige(bild, text, zeilen, an, knoepfe, tippe):
                 elif not zeilen and taste in ("hoch", "runter"):
                     oben += 1 if taste == "runter" else -1
                 elif taste == "hoch":
-                    # Von den Knöpfen geht es immer zurück in die Liste.
+                    # From the buttons it always goes back to the list.
                     marke = len(zeilen) - 1 if marke >= len(zeilen) else max(0, marke - 1)
                 elif taste == "runter":
                     marke = marke if marke >= len(zeilen) else marke + 1

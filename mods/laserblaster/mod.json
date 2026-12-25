@@ -1,18 +1,19 @@
 {
-  "name": "Laserblaster",
+  "name": "Laser Blaster",
+  "name_de": "Laserblaster",
   "kategorie": "waffen",
   "reihenfolge": 1,
-  "kurz": "Eine starke Laserwaffe, die keine Munition braucht.",
-  "status": "Im Spiel getestet",
+  "kurz": "A powerful laser weapon that needs no ammo.",
+  "status": "Tested in the game",
   "farbe": "#9adbe8",
-  "bildtext": "Der Laserblaster: graue Laserwaffe mit roten Ringen und blau leuchtender Energiezelle",
+  "bildtext": "The Laser Blaster: a gray laser weapon with red rings and a glowing blue energy cell",
   "befehl": "/give Weapon_Laserblaster",
-  "kreativ": "Im Inventar bei den Waffen nach „Laserblaster“ suchen.",
-  "bauen": "An der Waffenwerkbank bei den Schwertern, für 10 Eisenbarren.",
+  "kreativ": "Search the weapons in the inventory for “Laser Blaster” (“Laserblaster” if your game is set to German).",
+  "bauen": "At the weapon bench, with the swords, for 10 iron bars.",
   "bedienung": [
-    ["Linksklick", "Roter Laser mit 40 Schaden. Gedrückt halten für Dauerfeuer."],
-    ["Rechtsklick", "Blauer Superstrahl mit Explosion, bis zu 150 Schaden, alle 3 Sekunden."]
+    ["Left click", "Red laser with 40 damage. Hold for continuous fire."],
+    ["Right click", "Blue super beam with an explosion, up to 150 damage, every 3 seconds."]
   ],
-  "hinweise": ["Halte beim Superstrahl Abstand, die Explosion kann dich selbst treffen."],
-  "entfernen": "Haken in der Welt entfernen, dann die ZIP-Datei aus dem Mods-Ordner löschen."
+  "hinweise": ["Keep your distance when you use the super beam. The explosion can hit you too."],
+  "entfernen": "Untick the mod in your world, then delete the ZIP file from the Mods folder."
 }

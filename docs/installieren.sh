@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Hytale-Mods verwalten: installieren, aktualisieren und entfernen.
-# Läuft auf dem Steam Deck und auf Linux-PCs und braucht kein Passwort.
+# Manage Hytale mods: install, update and remove. Texts shown to the player are German.
+# Runs on Steam Deck and Linux PCs and needs no password.
 #
-# Ohne Angaben erscheint ein Fenster mit allen Mods (im Terminal eine Liste mit Nummern).
-# Beim ersten Mal kommt „Hytale-Mods“ auf den Desktop und ins Startmenü. Dieser Starter
-# lädt jedes Mal die neueste Fassung dieses Skripts, es muss also nie neu geladen werden.
+# Without arguments, a window lists all mods (in a terminal, a numbered list).
+# The first run puts "Hytale-Mods" on the desktop and in the start menu. That launcher
+# fetches the latest version of this script every time, so nobody has to download it again.
 #
-# Ohne Fragen installieren:   bash installieren.sh Laserblaster Traktor   oder   bash installieren.sh --alle
-# Anderer Mods-Ordner:        HYTALE_MODS=/pfad/zu/Mods bash installieren.sh
-# Fenster oder Terminal:      HYTALE_OBERFLAECHE=kdialog, zenity, text oder gross (Big Picture, mit Controller)
-# In die Steam-Bibliothek:    bash installieren.sh --steam   (danach auch im Big-Picture- und Spielmodus zu starten)
+# Install without questions:  bash installieren.sh Laserblaster Traktor   or   bash installieren.sh --alle
+# Other Mods folder:          HYTALE_MODS=/path/to/Mods bash installieren.sh
+# Window or terminal:         HYTALE_OBERFLAECHE=kdialog, zenity, text or gross (Big Picture, with controller)
+# Add to the Steam library:   bash installieren.sh --steam   (then it also starts in Big Picture and Gaming Mode)
 set -euo pipefail
 
 PROJEKT="${HYTALE_MODS_PROJEKT:-https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs}"
@@ -34,15 +34,15 @@ waehle_oberflaeche() {
     if [[ -n "${HYTALE_OBERFLAECHE:-}" ]]; then ui="$HYTALE_OBERFLAECHE"; return; fi
     ui=text
     if [[ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then return; fi
-    # Zenity zuerst, auch unter KDE: Es zeigt echte Kästchen zum Anhaken, kdialog nur blau markierte Zeilen.
+    # Zenity first, even on KDE: it shows real checkboxes, kdialog only rows highlighted in blue.
     for programm in zenity kdialog; do
         if command -v "$programm" >/dev/null; then ui="$programm"; break; fi
     done
-    # Auf dem Steam Deck auch die Zeilen von kdialog so groß, dass man sie mit dem Finger trifft.
+    # On the Steam Deck, also make kdialog's rows big enough to hit with a finger.
     if grep -qs '^ID=steamos' /etc/os-release; then export QT_SCALE_FACTOR=1.25; fi
 }
 
-# Die große Ansicht zeichnet ein Python-Programm, das mit Controller und Finger bedient wird.
+# The large view is drawn by a Python program that works with controller and touch.
 grossbild() { python3 -I "$tmp/grossbild.py" "$@"; }
 
 lade_grossbild() {
@@ -54,9 +54,9 @@ lade_grossbild() {
     fi
 }
 
-# --- Fragen an den Spieler. Jede gibt es als Fenster und im Terminal. ---
+# --- Questions for the player. Each one exists as a window and in the terminal. ---
 
-# auswahl TEXT KNOPF: zeigt die Zeilen aus "zeilen", vorausgewählt nach "an" (0/1), und schreibt die Antwort nach "an".
+# auswahl TEXT BUTTON: shows the rows from "zeilen", preselected by "an" (0/1), and writes the answer to "an".
 auswahl() {
     local text="$1" knopf="$2" antwort='' args=() i eingabe
     case "$ui" in
@@ -98,7 +98,7 @@ auswahl() {
     for i in $antwort; do an[i]=1; done
 }
 
-# frage TEXT JA NEIN: Erfolg heißt Ja.
+# frage TEXT YES NO: success means yes.
 frage() {
     local eingabe
     case "$ui" in
@@ -120,7 +120,7 @@ melden() {
     esac
 }
 
-# --- Mods-Ordner ---
+# --- Mods folder ---
 
 finde_ordner() {
     local basis
@@ -138,8 +138,8 @@ finde_ordner() {
     fi
 }
 
-# dateien_von ORDNER NAME: alle Dateien dieser Mod, eine je Zeile. Andere Mods passen nie auf das Muster.
-# Mods mit eigenem Programm sind .jar-Dateien, alle anderen .zip.
+# dateien_von FOLDER NAME: all files of this mod, one per line. Other mods never match the pattern.
+# Mods with their own program are .jar files, all others .zip.
 dateien_von() {
     local datei rest
     for datei in "$1/$2"-*.zip "$1/$2"-*.jar; do
@@ -148,7 +148,7 @@ dateien_von() {
     done
 }
 
-# version_in ORDNER NAME: höchste installierte Version, leer wenn die Mod dort fehlt.
+# version_in FOLDER NAME: highest installed version, empty if the mod is missing there.
 version_in() {
     dateien_von "$1" "$2" | sed 's/.*-\([0-9.]*\)\.[a-z]*$/\1/' | sort -V | tail -n 1
 }
@@ -162,7 +162,7 @@ lies_katalog() {
         [[ "$summe" =~ ^[0-9a-f]{64}$ && "$name" =~ ^[A-Za-z0-9_]+$ && "$version" =~ ^[0-9]+(\.[0-9]+)*$ \
             && ( "$datei" == "$name-$version.zip" || "$datei" == "$name-$version.jar" ) && -n "$titel" ]] || fehler 'Die Mod-Liste ist beschädigt. Bitte später noch einmal versuchen.'
         summen+=("$summe"); namen+=("$name"); versionen+=("$version"); dateien+=("$datei"); titel_von+=("$titel"); hinweise+=("$hinweis")
-        # Bei mehreren Mods-Ordnern zählt die älteste gefundene Version.
+        # With several Mods folders, the oldest version found counts.
         v=''
         for z in "${ordner[@]}"; do
             z="$(version_in "$z" "$name")"
@@ -173,7 +173,7 @@ lies_katalog() {
     (( ${#namen[@]} > 0 )) || fehler 'Die Mod-Liste ist leer. Bitte später noch einmal versuchen.'
 }
 
-# Fragt, was passieren soll, und füllt "holen" und "weg" mit den Nummern der Mods.
+# Asks what to do and fills "holen" (get) and "weg" (remove) with the numbers of the mods.
 frage_nach_mods() {
     local i text erstes_mal=1 updates=() neu=() alt=()
     for i in "${!namen[@]}"; do if [[ -n "${installiert[i]}" ]]; then erstes_mal=0; fi; done
@@ -213,7 +213,7 @@ frage_nach_mods() {
     fi
 }
 
-# Erst alles laden und prüfen, danach Dateien ändern.
+# Download and check everything first, change files afterwards.
 fuehre_aus() {
     local i z datei
     if (( ${#holen[@]} > 0 )); then
@@ -228,11 +228,11 @@ fuehre_aus() {
     for z in "${ordner[@]}"; do
         mkdir -p "$z" || fehler "Der Ordner $z ließ sich nicht anlegen."
         for i in "${holen[@]}"; do
-            # Eine Aktualisierung nur dort, wo die Mod schon liegt.
+            # Update only where the mod already is.
             if [[ -n "${installiert[i]}" && -z "$(version_in "$z" "${namen[i]}")" ]]; then continue; fi
             { cp "$tmp/${dateien[i]}" "$z/${dateien[i]}.teil" && mv -f "$z/${dateien[i]}.teil" "$z/${dateien[i]}"; } \
                 || fehler "${titel_von[i]} ließ sich nicht speichern. Ist noch genug Platz frei?"
-            # Ältere Versionen derselben Mod entfernen, sonst lädt Hytale sie doppelt.
+            # Remove older versions of the same mod, otherwise Hytale loads it twice.
             while IFS= read -r datei; do
                 if [[ "$datei" != "$z/${dateien[i]}" ]]; then rm -- "$datei"; fi
             done < <(dateien_von "$z" "${namen[i]}")
@@ -263,9 +263,9 @@ ergebnis() {
     melden "$text"
 }
 
-# --- Starter für den Desktop und das Startmenü ---
+# --- Launcher for the desktop and the start menu ---
 
-# Das eigene Symbol nur einmal laden. Ohne Internet bleibt es beim allgemeinen Spiele-Symbol.
+# Fetch our own icon only once. Without internet, the generic games icon stays.
 hole_symbol() {
     local ziel="${XDG_DATA_HOME:-$HOME/.local/share}/hytale-mods/symbol.png"
     symbol=applications-games
@@ -279,14 +279,14 @@ richte_starter_ein() {
     local daten="${XDG_DATA_HOME:-$HOME/.local/share}" skript eintrag desktop terminal=true
     skript="$daten/hytale-mods/starten.sh"
     eintrag="$daten/applications/hytale-mods.desktop"
-    # Der Starter öffnet am Desktop Fenster. Nur wenn dafür kein Programm da ist, braucht er ein Terminal.
+    # On the desktop the launcher opens windows. It only needs a terminal if no program for that is available.
     if command -v zenity >/dev/null || command -v kdialog >/dev/null; then terminal=false; fi
     mkdir -p "$daten/hytale-mods" "$daten/applications" || return 0
     if [[ ! -e "$eintrag" ]]; then neuer_starter=1; fi
 
     cat > "$tmp/starten.sh" <<'STARTER'
 #!/usr/bin/env bash
-# Lädt die neueste Fassung der Mod-Verwaltung und startet sie. Von installieren.sh angelegt.
+# Fetches the latest version of the mod manager and starts it. Created by installieren.sh.
 skript="$(mktemp)"
 trap 'rm -f "$skript"' EXIT
 gross=0
@@ -300,7 +300,7 @@ else
 fi
 if ((!gross)) && [[ -t 0 && -t 1 ]]; then read -rp 'Zum Schließen die Eingabetaste drücken.'; fi
 STARTER
-    # Umbenennen statt überschreiben: Die alte Datei läuft vielleicht gerade.
+    # Rename instead of overwriting: the old file may be running right now.
     cp "$tmp/starten.sh" "$skript.neu" && chmod +x "$skript.neu" && mv -f "$skript.neu" "$skript" || return 0
 
     cat > "$tmp/hytale-mods.desktop" <<EINTRAG
@@ -320,7 +320,7 @@ Name=In die Steam-Bibliothek aufnehmen
 Exec=bash "$skript" --steam
 EINTRAG
     install -m 755 "$tmp/hytale-mods.desktop" "$eintrag" || return 0
-    # Das Desktop-Symbol nur beim ersten Mal anlegen. Wer es löscht, will es nicht wiederhaben.
+    # Create the desktop icon only the first time. Whoever deletes it does not want it back.
     desktop="$(xdg-user-dir DESKTOP 2>/dev/null || true)"
     if [[ -z "$desktop" || "$desktop" == "$HOME" || "$desktop" == "$HOME/" ]]; then desktop="$HOME/Desktop"; fi
     if [[ -d "$desktop" ]] && { (( neuer_starter )) || [[ -e "$desktop/Hytale-Mods.desktop" ]]; }; then
@@ -328,7 +328,7 @@ EINTRAG
     fi
 }
 
-# --- Eintrag in der Steam-Bibliothek, für den Big-Picture-Modus und den Spielmodus des Steam Decks ---
+# --- Steam library entry, for Big Picture Mode and the Steam Deck's Gaming Mode ---
 
 steam_eintrag_da() {
     local datei
@@ -338,14 +338,14 @@ steam_eintrag_da() {
     return 1
 }
 
-# Startet die große Ansicht. Wird bei jedem Lauf erneuert, der Eintrag in Steam zeigt immer auf diese Datei.
+# Starts the large view. Renewed on every run, the entry in Steam always points to this file.
 schreibe_steam_starter() {
     local ziel="${XDG_DATA_HOME:-$HOME/.local/share}/hytale-mods"
     mkdir -p "$ziel" || return 1
     cat > "$tmp/steam.sh" <<'STEAM'
 #!/usr/bin/env bash
-# Startet die Mod-Verwaltung aus Steam heraus. Von installieren.sh angelegt.
-# Steam gibt seinen Spielen Bibliotheken mit, die in anderen Programmen nur Fehlermeldungen erzeugen.
+# Starts the mod manager from Steam. Created by installieren.sh.
+# Steam passes libraries to its games that only cause error messages in other programs.
 unset LD_PRELOAD
 starten="$(dirname "$(readlink -f "$0")")/starten.sh"
 if command -v konsole >/dev/null && command -v python3 >/dev/null; then
@@ -368,7 +368,7 @@ EINTRAG
     install -m 755 "$tmp/steam.desktop" "$ziel/Hytale-Mods.desktop"
 }
 
-# Schreibt für jeden Steam-Benutzer mit unserem Eintrag eine Zeile: Bilderordner, Tabulator, Nummer des Eintrags.
+# Writes one line for each Steam user with our entry: artwork folder, tab, number of the entry.
 steam_nummern() {
     python3 -I - "${XDG_DATA_HOME:-$HOME/.local/share}/Steam" "$HOME/.steam/steam" <<'PYTHON'
 import glob, os, struct, sys
@@ -406,7 +406,7 @@ for datei in sorted(dateien):
 PYTHON
 }
 
-# Bilder für den Eintrag in der Steam-Bibliothek. Selbst ausgesuchte Bilder bleiben, wie sie sind.
+# Artwork for the entry in the Steam library. Images the user picked stay as they are.
 setze_steam_bilder() {
     local ordner_bilder nummer paar bild ziel da
     if ! command -v python3 >/dev/null || ! steam_eintrag_da; then return 0; fi
@@ -423,7 +423,7 @@ setze_steam_bilder() {
     done < <(steam_nummern)
 }
 
-# Derselbe Weg wie „Zu Steam hinzufügen“ auf dem Steam Deck (steamos-add-to-steam): Steam muss dabei laufen.
+# The same way as "Add to Steam" on the Steam Deck (steamos-add-to-steam): Steam has to be running.
 nimm_in_steam_auf() {
     local datei="${XDG_DATA_HOME:-$HOME/.local/share}/hytale-mods/Hytale-Mods.desktop" adresse i
     if steam_eintrag_da; then melden '„Hytale-Mods“ ist schon in deiner Steam-Bibliothek.'; return 0; fi
@@ -447,7 +447,7 @@ nimm_in_steam_auf() {
     melden "$i"$'\n\n''Im Big-Picture-Modus und im Spielmodus: Bibliothek öffnen, dann „Nicht-Steam“, dann „Hytale-Mods“ starten.'
 }
 
-# Einmal anbieten. Wer Nein sagt, wird nicht wieder gefragt und kann es später mit --steam nachholen.
+# Offer it once. Whoever says no is not asked again and can do it later with --steam.
 biete_steam_an() {
     local merker="${XDG_DATA_HOME:-$HOME/.local/share}/hytale-mods/steam-gefragt"
     if [[ "$ui" == gross || -e "$merker" ]] || ! command -v steam >/dev/null || steam_eintrag_da; then return 0; fi
@@ -457,13 +457,13 @@ biete_steam_an() {
     touch "$merker" || true
 }
 
-# Alles steht in Funktionen, damit bei abgebrochenem Download nichts halb ausgeführt wird.
+# Everything is in functions, so an interrupted download never runs half of the script.
 main() {
     local i gesucht gefunden
     summen=(); namen=(); versionen=(); dateien=(); titel_von=(); hinweise=(); installiert=(); holen=(); weg=()
     neuer_starter=0; neue_bilder=0
     if (( $# > 0 )) && [[ "$1" != --steam ]]; then ui=text; else waehle_oberflaeche; fi
-    # Nicht "local": Der trap läuft erst beim Beenden des Skripts.
+    # Not "local": the trap only runs when the script ends.
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
     if [[ "$ui" == gross ]]; then printf '\n  Hytale-Mods wird geladen ...\n'; lade_grossbild; fi
@@ -492,7 +492,7 @@ main() {
         done
     else
         if [[ "$ui" == text ]]; then
-            # Bei „curl | bash“ ist die Standardeingabe das Skript selbst, darum direkt vom Terminal lesen.
+            # With "curl | bash", standard input is the script itself, so read directly from the terminal.
             { exec 3</dev/tty; } 2>/dev/null || fehler 'Hier lässt sich nichts auswählen. Mit --alle werden alle Mods ohne Fragen installiert.'
         fi
         hole_symbol

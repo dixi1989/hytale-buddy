@@ -1,54 +1,56 @@
-# Hytale-Mods
+# Hytale Mods
 
-Selbst gemachte Mods für Hytale 0.8, jeweils mit fertiger Datei zum Herunterladen und dem Code dazu.
+Homemade mods for Hytale 0.8, each with a ready-to-use file to download and its source code.
 
 <!-- MODS -->
-| Kategorie | Mod | Was sie macht | Stand | Download |
+| Category | Mod | What it does | Status | Download |
 | --- | --- | --- | --- | --- |
-| Fahrzeuge | [Sportwagen](mods/sportwagen) | Ein roter Sportwagen, mit dem du durch die Welt fahren kannst. | Neu, im Spiel noch nicht getestet | [Sportwagen-1.0.0.zip](docs/downloads/Sportwagen-1.0.0.zip) |
-| Fahrzeuge | [Traktor](mods/traktor) | Ein grüner Traktor mit riesigen Hinterrädern, der gemütlich durch die Welt tuckert. | Neu, im Spiel noch nicht getestet | [Traktor-1.0.0.zip](docs/downloads/Traktor-1.0.0.zip) |
-| Fahrzeuge | [Mech](mods/mech) | Ein über drei Blöcke hoher Kampfmech zum Einsteigen, mit vier Waffen und Düsensprung. | Im Spiel getestet, neuer Ausstieg aus 1.2.0 noch nicht | [Mech-1.2.0.zip](docs/downloads/Mech-1.2.0.zip) |
-| Fahrzeuge | [Flug-Mech](mods/flugmech) | Ein Mech mit Flügeln und Düsen: einsteigen, frei fliegen und mit Laser, Raketen und Bomben schießen. | Neu, im Spiel noch nicht getestet | [Flugmech-1.0.0.jar](docs/downloads/Flugmech-1.0.0.jar) |
-| Waffen | [Laserblaster](mods/laserblaster) | Eine starke Laserwaffe, die keine Munition braucht. | Im Spiel getestet | [Laserblaster-1.0.0.zip](docs/downloads/Laserblaster-1.0.0.zip) |
-| Welten und Landschaften | [Rennstrecke](mods/rennstrecke) | Eine eigene Welt mit Rennstrecke, hohen Bergen, Wasserfällen, Feldern und einer großen Villa mit Pool und Palmen. | Neu, im Spiel noch nicht getestet | [Rennstrecke-1.0.0.zip](docs/downloads/Rennstrecke-1.0.0.zip) |
-| Geräte für die Basis | [Mod-Spawner](mods/modspawner) | Ein Gerät für deine Basis, das dir Gegenstände aus allen deinen Mods gibt, ganz ohne Kreativmodus. | Neu, im Spiel noch nicht getestet | [ModSpawner-1.0.0.jar](docs/downloads/ModSpawner-1.0.0.jar) |
+| Vehicles | [Sports Car](mods/sportwagen) | A red sports car you can drive around the world. | New, not yet tested in the game | [Sportwagen-1.0.0.zip](docs/downloads/Sportwagen-1.0.0.zip) |
+| Vehicles | [Tractor](mods/traktor) | A green tractor with huge rear wheels that chugs along at a relaxed pace. | New, not yet tested in the game | [Traktor-1.0.0.zip](docs/downloads/Traktor-1.0.0.zip) |
+| Vehicles | [Mech](mods/mech) | A combat mech more than three blocks tall that you can climb into, with four weapons and a jet jump. | Tested in the game, except the new way to get out in 1.2.0 | [Mech-1.2.0.zip](docs/downloads/Mech-1.2.0.zip) |
+| Vehicles | [Flying Mech](mods/flugmech) | A mech with wings and thrusters: climb in, fly freely and fire lasers, rockets and bombs. | New, not yet tested in the game | [Flugmech-1.0.0.jar](docs/downloads/Flugmech-1.0.0.jar) |
+| Weapons | [Laser Blaster](mods/laserblaster) | A powerful laser weapon that needs no ammo. | Tested in the game | [Laserblaster-1.0.0.zip](docs/downloads/Laserblaster-1.0.0.zip) |
+| Worlds and landscapes | [Race Track](mods/rennstrecke) | A world of its own with a race track, high mountains, waterfalls, fields and a big villa with a pool and palm trees. | New, not yet tested in the game | [Rennstrecke-1.0.0.zip](docs/downloads/Rennstrecke-1.0.0.zip) |
+| Devices for your base | [Mod Spawner](mods/modspawner) | A device for your base that gives you items from all your mods, no Creative Mode needed. | New, not yet tested in the game | [ModSpawner-1.0.0.jar](docs/downloads/ModSpawner-1.0.0.jar) |
 <!-- /MODS -->
 
-**Am einfachsten:** über die [Übersichtsseite](https://dixi1989.github.io/hytale-buddy/). Auf dem Steam Deck und auf Linux-PCs zeigt dieser Befehl alle Mods zum Installieren, Aktualisieren und Entfernen:
+**The easiest way:** use the [download page](https://dixi1989.github.io/hytale-buddy/). On Steam Deck and Linux PCs, this command shows all mods so you can install, update and remove them:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/installieren.sh | bash
 ```
 
-Er ist nur einmal nötig. Danach liegt der Starter „Hytale-Mods“ auf dem Desktop und im Startmenü. Er lädt jedes Mal die neueste Fassung. Ohne Fragen geht es mit `| bash -s -- --alle`. Auf Wunsch kommt der Starter auch in die Steam-Bibliothek und läuft dann im Big-Picture- und Spielmodus mit dem Controller.
+You only need it once. After that, the "Hytale-Mods" launcher is on your desktop and in the start menu. It fetches its latest version every time. To install everything without questions, use `| bash -s -- --alle`. If you like, the launcher is also added to your Steam library, where it works with a controller in Big Picture Mode and Gaming Mode. The mod manager itself is in German.
 
-**Einzeln herunterladen:** In der Tabelle auf die Datei klicken, dann rechts auf das Symbol „Download raw file“. Die Datei nicht entpacken.
+**Download a single mod:** click the file in the table, then the "Download raw file" icon on the right. Do not unpack the file.
 
-**Von Hand installieren:** Die Datei in den Ordner `UserData/Mods` von Hytale legen und die Mod in den Einstellungen der Welt anhaken.
+**Install by hand:** put the file into Hytale's `UserData/Mods` folder and tick the mod in the settings of your world.
 
-## Was liegt wo?
+## What is where?
 
-| Ordner | Inhalt |
+Folder and file names are German. The installed mod manager relies on some of them, so please do not rename them.
+
+| Folder | Contents |
 | --- | --- |
-| `mods/<mod>/inhalt/` | Der Code der Mod, so wie Hytale ihn liest |
-| `mods/<mod>/mod.json` | Texte und Farben für die Übersichtsseite |
-| `mods/<mod>/quellen/` | Skripte, die Modelle, Texturen, Klänge und Spieldaten erzeugen und prüfen |
-| `docs/` | Die Übersichtsseite mit den fertigen Downloads |
-| `docs/installieren.sh` | Die Mod-Verwaltung für Steam Deck und Linux-PC, liest `docs/downloads/katalog.txt` |
-| `docs/grossbild.py` | Ihre große Ansicht für den Big-Picture-Modus, mit Controller-Steuerung |
-| `docs/steam/` | Bilder für den Eintrag in der Steam-Bibliothek, gezeichnet von `werkzeuge/steambilder.py` |
-| `werkzeuge/` | Baut die fertigen Mod-Dateien, Vorschaubilder und die Übersichtsseite |
+| `mods/<mod>/inhalt/` | The mod itself, exactly as Hytale reads it |
+| `mods/<mod>/mod.json` | Texts and colors for the download page |
+| `mods/<mod>/quellen/` | Scripts that generate and check models, textures, sounds and game data |
+| `docs/` | The download page with the finished files |
+| `docs/installieren.sh` | The mod manager for Steam Deck and Linux PC, reads `docs/downloads/katalog.txt` |
+| `docs/grossbild.py` | Its large view for Big Picture Mode, with controller support |
+| `docs/steam/` | Artwork for the Steam library entry, drawn by `werkzeuge/steambilder.py` |
+| `werkzeuge/` | Tools that build the mod files, preview images and the download page |
 
-Die Skripte in `quellen/` sind Arbeitsskripte, meist mit festen Pfaden (`/home/user/build`). Zum Bauen der fertigen Dateien und der Seite werden sie nicht gebraucht.
+The scripts in `quellen/` are working scripts with German comments, mostly with fixed paths (`/home/user/build`). You do not need them to build the finished files or the page.
 
-## Neue Mod hinzufügen
+## Add a new mod
 
-1. Ordner `mods/<name>/` anlegen, den Mod-Inhalt nach `inhalt/` legen und eine `mod.json` nach dem Muster der anderen Mods schreiben. `"vor_entfernen"` ist ein Hinweis, den die Mod-Verwaltung vor dem Entfernen zeigt (optional). `"kategorie"` ist `fahrzeuge`, `waffen` oder `welten`. Weitere Kategorien kommen in `KATEGORIEN` oben in `werkzeuge/bauen.py` dazu.
-2. Vorschaubild erzeugen: `python3 werkzeuge/vorschau.py MODELL TEXTUR mods/<name>/vorschau.png`
-3. Alles bauen: `python3 werkzeuge/bauen.py`
+1. Create the folder `mods/<name>/`, put the mod into `inhalt/` and write a `mod.json` modeled on the other mods. All texts in it are English, except two optional ones that the German mod manager shows: `"name_de"` is the German name, if it differs from `"name"`, and `"vor_entfernen"` is a hint shown before the mod is removed. `"kategorie"` is `fahrzeuge` (vehicles), `waffen` (weapons), `welten` (worlds) or `geraete` (devices). Add more categories to `KATEGORIEN` at the top of `werkzeuge/bauen.py`.
+2. Create the preview image: `python3 werkzeuge/vorschau.py MODEL TEXTURE mods/<name>/vorschau.png`
+3. Build everything: `python3 werkzeuge/bauen.py`
 
-Ändert sich eine Mod, zuerst die Version in `inhalt/manifest.json` erhöhen. `bauen.py` meldet sich, wenn das vergessen wurde.
+When you change a mod, raise the version in `inhalt/manifest.json` first. `bauen.py` tells you if you forgot.
 
 ---
 
-Inoffizielles Fan-Projekt. Es gehört nicht zu Hypixel Studios. Die Schrift „Figtree“ steht unter der SIL Open Font License (`docs/schrift/LICENSE.txt`).
+Unofficial fan project. Not affiliated with Hypixel Studios. The "Figtree" font is licensed under the SIL Open Font License (`docs/schrift/LICENSE.txt`).

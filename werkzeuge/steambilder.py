@@ -1,7 +1,7 @@
-"""Zeichnet die Bilder für den Eintrag „Hytale-Mods“ in der Steam-Bibliothek nach docs/steam/.
+"""Draws the artwork for the "Hytale-Mods" entry in the Steam library into docs/steam/.
 
-Aufruf im Hauptordner: python3 werkzeuge/steambilder.py
-Braucht numpy, Pillow und Chromium (anderer Pfad: CHROMIUM=/pfad/zu/chromium).
+Run from the repository root: python3 werkzeuge/steambilder.py
+Needs numpy, Pillow and Chromium (other path: CHROMIUM=/path/to/chromium).
 """
 import os
 import subprocess
@@ -24,20 +24,20 @@ STIL = f"""<!doctype html><meta charset="utf-8"><style>
 h1{{position:absolute;font:900 100px/.88 Figtree;letter-spacing:-.035em;color:#fff}}h1 b{{display:block;color:#ffc629}}
 </style><body>"""
 
-# Name: Breite, Höhe, Inhalt
+# Name: width, height, content
 BILDER = {
-    # Hochformat für die Bibliothek
+    # Portrait format for the library
     "cover.jpg": (600, 900, """<div class="b" style="background-size:auto 640px;background-position:-250px 260px"></div>
         <div class="v" style="background:linear-gradient(#2b1d5c 29%,#2b1d5c00 58%,#2b1d5c00 80%,#120c2acc)"></div>
         <h1 style="left:40px;top:40px;font-size:142px">Hytale<b>Mods</b></h1>
         <img src="traktor.png" style="width:300px;left:-14px;top:478px"><img src="mech.png" style="width:340px;left:250px;top:300px">
         <img src="auto.png" style="width:500px;left:54px;top:572px">"""),
-    # Querformat für „Zuletzt gespielt“
+    # Landscape format for "Recent Games"
     "breit.jpg": (920, 430, """<div class="b" style="background-size:1000px auto;background-position:-20px -60px"></div>
         <div class="v" style="background:linear-gradient(90deg,#2b1d5c 26%,#2b1d5ccc 40%,#2b1d5c00 66%)"></div>
         <h1 style="left:40px;top:112px;font-size:118px">Hytale<b>Mods</b></h1>
         <img src="mech.png" style="width:280px;left:626px;top:18px"><img src="auto.png" style="width:400px;left:424px;top:170px">"""),
-    # Hintergrund der Detailseite, das Logo legt Steam selbst unten links darüber
+    # Background of the details page, Steam puts the logo on top at the bottom left
     "hintergrund.jpg": (1920, 620, """<div class="b" style="background-size:1920px auto;background-position:0 -190px"></div>
         <div class="v" style="background:linear-gradient(90deg,#2b1d5cee 12%,#2b1d5c00 52%)"></div>
         <img src="traktor.png" style="width:400px;left:850px;top:150px"><img src="mech.png" style="width:430px;left:1420px;top:26px">
@@ -66,7 +66,7 @@ def main():
                 bild.convert("RGB").save(ZIEL / name, quality=88)
             else:
                 bild.save(ZIEL / name)
-    print("Fertig:", ", ".join(BILDER))
+    print("Done:", ", ".join(BILDER))
 
 
 if __name__ == "__main__":

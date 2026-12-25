@@ -2,28 +2,28 @@
   "name": "Mech",
   "kategorie": "fahrzeuge",
   "reihenfolge": 4,
-  "kurz": "Ein über drei Blöcke hoher Kampfmech zum Einsteigen, mit vier Waffen und Düsensprung.",
-  "status": "Im Spiel getestet, neuer Ausstieg aus 1.2.0 noch nicht",
+  "kurz": "A combat mech more than three blocks tall that you can climb into, with four weapons and a jet jump.",
+  "status": "Tested in the game, except the new way to get out in 1.2.0",
   "farbe": "#f58420",
-  "bildtext": "Der Mech: blau und weiß mit orangefarbenen Kanten, Laserkanonen an beiden Armen, Raketenwerfern auf den Schultern und leuchtender Kanzel",
+  "bildtext": "The Mech: blue and white with orange edges, laser cannons on both arms, rocket launchers on its shoulders and a glowing cockpit",
   "befehl": "/give Vehicle_Mech",
-  "kreativ": "Im Inventar bei den Waffen nach „Mech“ suchen.",
-  "bauen": "An der Werkbank im Bereich Überleben, für 25 Eisenbarren.",
+  "kreativ": "Search the weapons in the inventory for “Mech”.",
+  "bauen": "At the workbench, in the Survival section, for 25 iron bars.",
   "bedienung": [
-    ["Rechtsklick", "Stellt den Mech auf den Boden. Am besten auf eine freie, ebene Fläche."],
-    ["F", "Einsteigen. Du siehst dann selbst wie der Mech aus."],
-    ["Linksklick im Mech", "Schießen. Für Dauerfeuer gedrückt halten."],
-    ["Rechtsklick im Mech, kurz", "Waffe wechseln: Doppellaser, Raketen, Flammenwerfer, Schockwelle. Das Symbol in der Anzeige zeigt, welche gerade dran ist."],
-    ["Q im Mech", "Düsensprung."],
-    ["Rechtsklick im Mech, gedrückt halten", "Aussteigen, nach gut einer halben Sekunde. Schaust du dabei auf den Boden, bleibt der Mech dort stehen, sonst hast du ihn wieder in der Hand."]
+    ["Right click", "Puts the Mech on the ground. Best on a clear, flat spot."],
+    ["F", "Get in. You then look like the Mech yourself."],
+    ["Left click in the Mech", "Fire. Hold for continuous fire."],
+    ["Short right click in the Mech", "Switch weapons: twin laser, rockets, flamethrower, shockwave. The icon on screen shows which one is active."],
+    ["Q in the Mech", "Jet jump."],
+    ["Hold right click in the Mech", "Get out, after a little over half a second. If you are looking at the ground, the Mech stays parked there. Otherwise it goes back into your hand."]
   ],
   "hinweise": [
-    "Zum Schießen, Wechseln und Aussteigen muss der kleine Mech in der Hand sein. Wer keinen dabei hat, bekommt beim Einsteigen einen.",
-    "Im Mech bist du schneller, hältst viel mehr aus und nimmst keinen Fallschaden. Durch normale Türen passt er nicht.",
-    "Die Waffen machen keine Blöcke kaputt. Andere Mitspieler können sie aber treffen.",
-    "Siehst du nach dem Neuladen der Welt wieder normal aus, bist aber noch im Mech: einmal die Waffe wechseln.",
-    "Notausstieg, falls du einmal feststeckst: im Chat /player effect clear eingeben. Das entfernt alle Effekte und braucht die Rechte für Befehle."
+    "To fire, switch weapons and get out, you need to hold the small Mech in your hand. If you do not have one, you are given one when you get in.",
+    "Inside the Mech you are faster, can take much more damage and take no fall damage. It does not fit through normal doors.",
+    "The weapons do not break blocks, but they can hit other players.",
+    "If you look normal again after reloading the world but are still in the Mech, switch weapons once.",
+    "Emergency exit if you ever get stuck: type /player effect clear in the chat. It removes all effects and needs permission to use commands."
   ],
   "vor_entfernen": "Vorher im Spiel aus dem Mech aussteigen und alle geparkten Mechs kaputt schlagen.",
-  "entfernen": "Zuerst aussteigen und alle geparkten Mechs kaputt schlagen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen."
+  "entfernen": "First get out and break all parked Mechs. Then untick the mod in your world and delete the ZIP file from the Mods folder."
 }

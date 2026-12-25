@@ -1,24 +1,25 @@
 {
-  "name": "Traktor",
+  "name": "Tractor",
+  "name_de": "Traktor",
   "kategorie": "fahrzeuge",
   "reihenfolge": 3,
-  "kurz": "Ein grüner Traktor mit riesigen Hinterrädern, der gemütlich durch die Welt tuckert.",
-  "status": "Neu, im Spiel noch nicht getestet",
+  "kurz": "A green tractor with huge rear wheels that chugs along at a relaxed pace.",
+  "status": "New, not yet tested in the game",
   "farbe": "#5cc463",
-  "bildtext": "Der Traktor: grün mit cremefarbenem Dach, roten Felgen, großen Hinterrädern und orangefarbener Warnleuchte",
+  "bildtext": "The Tractor: green with a cream-colored roof, red rims, large rear wheels and an orange warning light",
   "befehl": "/give Vehicle_Traktor",
-  "kreativ": "Im Inventar nach „Traktor“ suchen.",
-  "bauen": "An der Werkbank im Bereich Überleben, für 15 Eisenbarren.",
+  "kreativ": "Search the inventory for “Tractor” (“Traktor” if your game is set to German).",
+  "bauen": "At the workbench, in the Survival section, for 15 iron bars.",
   "bedienung": [
-    ["Rechtsklick", "Stellt den Traktor auf den Boden. Am besten auf eine freie, ebene Fläche."],
-    ["F", "Einsteigen und aussteigen."],
-    ["Lauftasten und Maus", "Fahren und lenken. Mit der Sprinttaste tuckert er schneller."]
+    ["Right click", "Puts the tractor on the ground. Best on a clear, flat spot."],
+    ["F", "Get in and out."],
+    ["Movement keys and mouse", "Drive and steer. Hold the sprint key to go faster."]
   ],
   "hinweise": [
-    "Der Traktor ist nur halb so schnell wie der Sportwagen. Pflügen und ernten kann er nicht.",
-    "Auf jedem Traktor sitzt nur eine Person. Der kleine Traktor in der Hand wird nicht verbraucht, du kannst also mehrere hinstellen.",
-    "Steht ein Traktor im Weg, schlag ihn ein paarmal, dann verschwindet er."
+    "The tractor is only half as fast as the Sports Car. It cannot plow or harvest.",
+    "Each tractor seats one person. The small tractor in your hand is not used up, so you can park several.",
+    "If a tractor is in the way, hit it a few times and it disappears."
   ],
   "vor_entfernen": "Vorher im Spiel alle geparkten Traktoren kaputt schlagen.",
-  "entfernen": "Zuerst alle geparkten Traktoren kaputt schlagen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen."
+  "entfernen": "First break all parked tractors. Then untick the mod in your world and delete the ZIP file from the Mods folder."
 }

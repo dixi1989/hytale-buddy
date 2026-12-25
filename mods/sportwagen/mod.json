@@ -1,23 +1,24 @@
 {
-  "name": "Sportwagen",
+  "name": "Sports Car",
+  "name_de": "Sportwagen",
   "kategorie": "fahrzeuge",
   "reihenfolge": 2,
-  "kurz": "Ein roter Sportwagen, mit dem du durch die Welt fahren kannst.",
-  "status": "Neu, im Spiel noch nicht getestet",
+  "kurz": "A red sports car you can drive around the world.",
+  "status": "New, not yet tested in the game",
   "farbe": "#ffc629",
-  "bildtext": "Der Sportwagen: roter offener Wagen mit weißen Streifen und großem Heckflügel",
+  "bildtext": "The Sports Car: a red open car with white stripes and a large rear wing",
   "befehl": "/give Vehicle_Sportwagen",
-  "kreativ": "Im Inventar nach „Sportwagen“ suchen.",
-  "bauen": "An der Werkbank im Bereich Überleben, für 20 Eisenbarren.",
+  "kreativ": "Search the inventory for “Sports Car” (“Sportwagen” if your game is set to German).",
+  "bauen": "At the workbench, in the Survival section, for 20 iron bars.",
   "bedienung": [
-    ["Rechtsklick", "Stellt den Wagen auf den Boden. Am besten auf eine freie, ebene Fläche."],
-    ["F", "Einsteigen und aussteigen."],
-    ["Lauftasten und Maus", "Fahren und lenken. Mit der Sprinttaste gibst du Vollgas."]
+    ["Right click", "Puts the car on the ground. Best on a clear, flat spot."],
+    ["F", "Get in and out."],
+    ["Movement keys and mouse", "Drive and steer. Hold the sprint key for full speed."]
   ],
   "hinweise": [
-    "In jedem Auto sitzt nur eine Person. Das kleine Auto in der Hand wird nicht verbraucht, du kannst also mehrere hinstellen.",
-    "Steht ein Auto im Weg, schlag es ein paarmal, dann verschwindet es."
+    "Each car seats one person. The small car in your hand is not used up, so you can park several.",
+    "If a car is in the way, hit it a few times and it disappears."
   ],
   "vor_entfernen": "Vorher im Spiel alle geparkten Autos kaputt schlagen.",
-  "entfernen": "Zuerst alle geparkten Autos kaputt schlagen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen."
+  "entfernen": "First break all parked cars. Then untick the mod in your world and delete the ZIP file from the Mods folder."
 }
