@@ -12,11 +12,13 @@ Selbst gemachte Mods für Hytale 0.8, jeweils mit fertiger ZIP-Datei und dem Cod
 | Welten und Landschaften | [Rennstrecke](mods/rennstrecke) | Eine eigene Welt mit Rennstrecke, hohen Bergen, Wasserfällen, Feldern und einer großen Villa mit Pool und Palmen. | Neu, im Spiel noch nicht getestet | [Rennstrecke-1.0.0.zip](docs/downloads/Rennstrecke-1.0.0.zip) |
 <!-- /MODS -->
 
-**Am einfachsten:** über die [Übersichtsseite](https://dixi1989.github.io/hytale-buddy/). Auf dem Steam Deck und auf Linux-PCs installiert und aktualisiert dieser Befehl alle Mods:
+**Am einfachsten:** über die [Übersichtsseite](https://dixi1989.github.io/hytale-buddy/). Auf dem Steam Deck und auf Linux-PCs zeigt dieser Befehl alle Mods zum Installieren, Aktualisieren und Entfernen:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/installieren.sh | bash
 ```
+
+Er ist nur einmal nötig. Danach liegt der Starter „Hytale-Mods“ auf dem Desktop und im Startmenü. Er lädt jedes Mal die neueste Fassung. Ohne Fragen geht es mit `| bash -s -- --alle`.
 
 **Einzeln herunterladen:** In der Tabelle auf die ZIP-Datei klicken, dann rechts auf das Symbol „Download raw file“. Die Datei nicht entpacken.
 
@@ -30,14 +32,14 @@ curl -fsSL https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/ins
 | `mods/<mod>/mod.json` | Texte und Farben für die Übersichtsseite |
 | `mods/<mod>/quellen/` | Skripte, die Modelle, Texturen, Klänge und Spieldaten erzeugen und prüfen |
 | `docs/` | Die Übersichtsseite mit den fertigen Downloads |
-| `docs/installieren.sh` | Der Installer für Steam Deck und Linux-PC |
+| `docs/installieren.sh` | Die Mod-Verwaltung für Steam Deck und Linux-PC, liest `docs/downloads/katalog.txt` |
 | `werkzeuge/` | Baut ZIP-Dateien, Vorschaubilder und die Übersichtsseite |
 
 Die Skripte in `quellen/` sind Arbeitsskripte, meist mit festen Pfaden (`/home/user/build`). Zum Bauen der ZIP-Dateien und der Seite werden sie nicht gebraucht.
 
 ## Neue Mod hinzufügen
 
-1. Ordner `mods/<name>/` anlegen, den Mod-Inhalt nach `inhalt/` legen und eine `mod.json` nach dem Muster der anderen Mods schreiben. `"kategorie"` ist `fahrzeuge`, `waffen` oder `welten`. Weitere Kategorien kommen in `KATEGORIEN` oben in `werkzeuge/bauen.py` dazu.
+1. Ordner `mods/<name>/` anlegen, den Mod-Inhalt nach `inhalt/` legen und eine `mod.json` nach dem Muster der anderen Mods schreiben. `"vor_entfernen"` ist ein Hinweis, den die Mod-Verwaltung vor dem Entfernen zeigt (optional). `"kategorie"` ist `fahrzeuge`, `waffen` oder `welten`. Weitere Kategorien kommen in `KATEGORIEN` oben in `werkzeuge/bauen.py` dazu.
 2. Vorschaubild erzeugen: `python3 werkzeuge/vorschau.py MODELL TEXTUR mods/<name>/vorschau.png`
 3. Alles bauen: `python3 werkzeuge/bauen.py`
 
