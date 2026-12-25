@@ -18,7 +18,7 @@ Selbst gemachte Mods für Hytale 0.8, jeweils mit fertiger ZIP-Datei und dem Cod
 curl -fsSL https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/installieren.sh | bash
 ```
 
-Er ist nur einmal nötig. Danach liegt der Starter „Hytale-Mods“ auf dem Desktop und im Startmenü. Er lädt jedes Mal die neueste Fassung. Ohne Fragen geht es mit `| bash -s -- --alle`.
+Er ist nur einmal nötig. Danach liegt der Starter „Hytale-Mods“ auf dem Desktop und im Startmenü. Er lädt jedes Mal die neueste Fassung. Ohne Fragen geht es mit `| bash -s -- --alle`. Auf Wunsch kommt der Starter auch in die Steam-Bibliothek und läuft dann im Big-Picture- und Spielmodus mit dem Controller.
 
 **Einzeln herunterladen:** In der Tabelle auf die ZIP-Datei klicken, dann rechts auf das Symbol „Download raw file“. Die Datei nicht entpacken.
 
@@ -33,6 +33,7 @@ Er ist nur einmal nötig. Danach liegt der Starter „Hytale-Mods“ auf dem Des
 | `mods/<mod>/quellen/` | Skripte, die Modelle, Texturen, Klänge und Spieldaten erzeugen und prüfen |
 | `docs/` | Die Übersichtsseite mit den fertigen Downloads |
 | `docs/installieren.sh` | Die Mod-Verwaltung für Steam Deck und Linux-PC, liest `docs/downloads/katalog.txt` |
+| `docs/grossbild.py` | Ihre große Ansicht für den Big-Picture-Modus, mit Controller-Steuerung |
 | `werkzeuge/` | Baut ZIP-Dateien, Vorschaubilder und die Übersichtsseite |
 
 Die Skripte in `quellen/` sind Arbeitsskripte, meist mit festen Pfaden (`/home/user/build`). Zum Bauen der ZIP-Dateien und der Seite werden sie nicht gebraucht.
