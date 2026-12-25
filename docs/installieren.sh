@@ -1,21 +1,112 @@
 #!/usr/bin/env bash
-# Lädt die neuesten Hytale-Mods und legt sie in den Mods-Ordner.
-# Läuft auf dem Steam Deck und auf Linux-PCs, braucht kein Passwort und ändert sonst nichts.
+# Hytale-Mods verwalten: installieren, aktualisieren und entfernen.
+# Läuft auf dem Steam Deck und auf Linux-PCs und braucht kein Passwort.
 #
-# Nur bestimmte Mods:   bash installieren.sh Laserblaster
-# Anderer Mods-Ordner:  HYTALE_MODS=/pfad/zu/Mods bash installieren.sh
+# Ohne Angaben erscheint ein Fenster mit allen Mods (im Terminal eine Liste mit Nummern).
+# Beim ersten Mal kommt „Hytale-Mods“ auf den Desktop und ins Startmenü. Dieser Starter
+# lädt jedes Mal die neueste Fassung dieses Skripts, es muss also nie neu geladen werden.
+#
+# Ohne Fragen installieren:   bash installieren.sh Laserblaster Traktor   oder   bash installieren.sh --alle
+# Anderer Mods-Ordner:        HYTALE_MODS=/pfad/zu/Mods bash installieren.sh
+# Fenster oder Terminal:      HYTALE_OBERFLAECHE=kdialog, zenity oder text
 set -euo pipefail
 
-QUELLE="${HYTALE_MODS_QUELLE:-https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/downloads}"
+PROJEKT="${HYTALE_MODS_PROJEKT:-https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs}"
+TITEL='Hytale-Mods'
 
-fehler() { printf '\nFehler: %s\n' "$1" >&2; exit 1; }
 lade() { curl -fsSL --retry 2 --connect-timeout 20 "$1" -o "$2"; }
 
-# Alles steht in einer Funktion, damit bei abgebrochenem Download nichts halb ausgeführt wird.
-main() {
-    printf 'Hytale-Mods installieren\n\n'
+fehler() {
+    case "${ui:-text}" in
+        kdialog) kdialog --title "$TITEL" --error "$1" </dev/null >/dev/null 2>&1 || true ;;
+        zenity) zenity --error --no-markup --title "$TITEL" --width 480 --text "$1" </dev/null >/dev/null 2>&1 || true ;;
+    esac
+    printf '\nFehler: %s\n' "$1" >&2
+    exit 1
+}
 
-    local ordner=() basis
+abbruch() { printf '\nAbgebrochen. An deinen Mods wurde nichts geändert.\n'; exit 0; }
+
+waehle_oberflaeche() {
+    local programm
+    if [[ -n "${HYTALE_OBERFLAECHE:-}" ]]; then ui="$HYTALE_OBERFLAECHE"; return; fi
+    ui=text
+    if [[ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then return; fi
+    # Zenity zuerst, auch unter KDE: Es zeigt echte Kästchen zum Anhaken, kdialog nur blau markierte Zeilen.
+    for programm in zenity kdialog; do
+        if command -v "$programm" >/dev/null; then ui="$programm"; break; fi
+    done
+    # Auf dem Steam Deck auch die Zeilen von kdialog so groß, dass man sie mit dem Finger trifft.
+    if grep -qs '^ID=steamos' /etc/os-release; then export QT_SCALE_FACTOR=1.25; fi
+}
+
+# --- Fragen an den Spieler. Jede gibt es als Fenster und im Terminal. ---
+
+# auswahl TEXT KNOPF: zeigt die Zeilen aus "zeilen", vorausgewählt nach "an" (0/1), und schreibt die Antwort nach "an".
+auswahl() {
+    local text="$1" knopf="$2" antwort='' args=() i eingabe
+    case "$ui" in
+        kdialog)
+            text+=$'\n''Antippen wechselt: Blau markiert heißt, der Haken ist gesetzt.'
+            for i in "${!zeilen[@]}"; do
+                args+=("$i" "${zeilen[i]}" "$( ((an[i])) && echo on || echo off)")
+            done
+            antwort="$(kdialog --title "$TITEL" --ok-label "$knopf" --cancel-label 'Abbrechen' --geometry 760x480 \
+                --separate-output --checklist "$text" "${args[@]}" </dev/null 2>/dev/null)" || abbruch ;;
+        zenity)
+            for i in "${!zeilen[@]}"; do
+                args+=("$( ((an[i])) && echo TRUE || echo FALSE)" "$i" "${zeilen[i]}")
+            done
+            antwort="$(zenity --list --checklist --title "$TITEL" --text "$text" --width 760 --height 480 \
+                --ok-label "$knopf" --cancel-label 'Abbrechen' --separator $'\n' \
+                --column 'Haken' --column 'Nr' --column 'Mod' --hide-column 2 --print-column 2 \
+                "${args[@]}" </dev/null 2>/dev/null)" || abbruch ;;
+        *)
+            while true; do
+                printf '\n%s\n\n' "$text"
+                for i in "${!zeilen[@]}"; do
+                    printf '  %2d  [%s]  %s\n' "$((i + 1))" "$( ((an[i])) && echo x || echo ' ')" "${zeilen[i]}"
+                done
+                printf '\nNummer: Haken setzen oder wegnehmen.  Eingabetaste: %s.  q: Abbrechen.\n> ' "$knopf"
+                read -r eingabe <&3 || abbruch
+                if [[ -z "$eingabe" ]]; then return; fi
+                if [[ "$eingabe" == [qQ] ]]; then abbruch; fi
+                for i in ${eingabe//[!0-9]/ }; do
+                    i=$((10#$i - 1))
+                    if (( i >= 0 && i < ${#zeilen[@]} )); then an[i]=$((1 - an[i])); fi
+                done
+            done ;;
+    esac
+    for i in "${!zeilen[@]}"; do an[i]=0; done
+    for i in $antwort; do an[i]=1; done
+}
+
+# bestaetigen TEXT KNOPF: bricht ab, wenn der Spieler nicht zustimmt.
+bestaetigen() {
+    local eingabe
+    case "$ui" in
+        kdialog) kdialog --title "$TITEL" --yes-label "$2" --no-label 'Abbrechen' --warningyesno "$1" </dev/null >/dev/null 2>&1 || abbruch ;;
+        zenity) zenity --question --no-markup --title "$TITEL" --width 520 --ok-label "$2" --cancel-label 'Abbrechen' --text "$1" </dev/null >/dev/null 2>&1 || abbruch ;;
+        *)
+            printf '\n%s\n\n%s? [j/N] ' "$1" "$2"
+            read -r eingabe <&3 || abbruch
+            [[ "$eingabe" == [jJyY]* ]] || abbruch ;;
+    esac
+}
+
+melden() {
+    printf '\n%s\n' "$1"
+    case "$ui" in
+        kdialog) kdialog --title "$TITEL" --msgbox "$1" </dev/null >/dev/null 2>&1 || true ;;
+        zenity) zenity --info --no-markup --title "$TITEL" --width 520 --text "$1" </dev/null >/dev/null 2>&1 || true ;;
+    esac
+}
+
+# --- Mods-Ordner ---
+
+finde_ordner() {
+    local basis
+    ordner=()
     if [[ -n "${HYTALE_MODS:-}" ]]; then
         ordner=("$HYTALE_MODS")
     else
@@ -27,44 +118,210 @@ main() {
     if (( ${#ordner[@]} == 0 )); then
         fehler 'Hytale wurde nicht gefunden. Bitte Hytale einmal starten, wieder schließen und es noch einmal versuchen.'
     fi
+}
 
+# dateien_von ORDNER NAME: alle ZIP-Dateien dieser Mod, eine je Zeile. Andere Mods passen nie auf das Muster.
+dateien_von() {
+    local datei rest
+    for datei in "$1/$2"-*.zip; do
+        rest="${datei##*/"$2"-}"
+        if [[ -f "$datei" && "$rest" =~ ^[0-9]+(\.[0-9]+)*\.zip$ ]]; then printf '%s\n' "$datei"; fi
+    done
+}
+
+# version_in ORDNER NAME: höchste installierte Version, leer wenn die Mod dort fehlt.
+version_in() {
+    dateien_von "$1" "$2" | sed 's/.*-\([0-9.]*\)\.zip$/\1/' | sort -V | tail -n 1
+}
+
+aelter() { [[ "$1" != "$2" && "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -n 1)" == "$1" ]]; }
+
+lies_katalog() {
+    local summe name version datei titel hinweis z v
+    lade "$PROJEKT/downloads/katalog.txt" "$tmp/katalog.txt" || fehler 'Die Mod-Liste ließ sich nicht laden. Ist das Internet verbunden?'
+    while IFS='|' read -r summe name version datei titel hinweis; do
+        [[ "$summe" =~ ^[0-9a-f]{64}$ && "$name" =~ ^[A-Za-z0-9_]+$ && "$version" =~ ^[0-9]+(\.[0-9]+)*$ \
+            && "$datei" == "$name-$version.zip" && -n "$titel" ]] || fehler 'Die Mod-Liste ist beschädigt. Bitte später noch einmal versuchen.'
+        summen+=("$summe"); namen+=("$name"); versionen+=("$version"); dateien+=("$datei"); titel_von+=("$titel"); hinweise+=("$hinweis")
+        # Bei mehreren Mods-Ordnern zählt die älteste gefundene Version.
+        v=''
+        for z in "${ordner[@]}"; do
+            z="$(version_in "$z" "$name")"
+            if [[ -n "$z" ]] && { [[ -z "$v" ]] || aelter "$z" "$v"; }; then v="$z"; fi
+        done
+        installiert+=("$v")
+    done < "$tmp/katalog.txt"
+    (( ${#namen[@]} > 0 )) || fehler 'Die Mod-Liste ist leer. Bitte später noch einmal versuchen.'
+}
+
+# Fragt, was passieren soll, und füllt "holen" und "weg" mit den Nummern der Mods.
+frage_nach_mods() {
+    local i text erstes_mal=1 updates=() neu=() alt=()
+    for i in "${!namen[@]}"; do if [[ -n "${installiert[i]}" ]]; then erstes_mal=0; fi; done
+
+    zeilen=(); an=()
+    for i in "${!namen[@]}"; do
+        if [[ -z "${installiert[i]}" ]]; then
+            zeilen+=("${titel_von[i]} ${versionen[i]}  (noch nicht installiert)"); an+=("$erstes_mal")
+        elif aelter "${installiert[i]}" "${versionen[i]}"; then
+            zeilen+=("${titel_von[i]} ${installiert[i]}  (neue Version ${versionen[i]} verfügbar)"); an+=(1)
+        else
+            zeilen+=("${titel_von[i]} ${installiert[i]}  (installiert, aktuell)"); an+=(1)
+        fi
+    done
+    auswahl 'Welche Mods sollen im Spiel sein? Haken setzen: installieren. Haken wegnehmen: entfernen.' 'Weiter'
+    for i in "${!namen[@]}"; do
+        if (( an[i] )) && [[ -z "${installiert[i]}" ]]; then neu+=("$i")
+        elif (( an[i] )) && aelter "${installiert[i]}" "${versionen[i]}"; then updates+=("$i")
+        elif (( ! an[i] )) && [[ -n "${installiert[i]}" ]]; then weg+=("$i"); fi
+    done
+
+    if (( ${#updates[@]} > 0 )); then
+        zeilen=(); an=()
+        for i in "${updates[@]}"; do
+            zeilen+=("${titel_von[i]}: ${installiert[i]} auf ${versionen[i]}"); an+=(1)
+        done
+        auswahl 'Für diese Mods gibt es eine neue Version. Welche sollen aktualisiert werden?' 'Weiter'
+        for i in "${!updates[@]}"; do if (( an[i] )); then alt+=("${updates[i]}"); fi; done
+    fi
+    holen=("${neu[@]}" "${alt[@]}")
+
+    if (( ${#weg[@]} > 0 )); then
+        text='Diese Mods werden entfernt:'
+        for i in "${weg[@]}"; do text+=$'\n\n'"• ${titel_von[i]}"; if [[ -n "${hinweise[i]}" ]]; then text+=$'\n'"${hinweise[i]}"; fi; done
+        text+=$'\n\n''Am besten vorher in Hytale bei deinen Welten den Haken bei diesen Mods wegnehmen.'
+        bestaetigen "$text" 'Entfernen'
+    fi
+}
+
+# Erst alles laden und prüfen, danach Dateien ändern.
+fuehre_aus() {
+    local i z datei
+    if (( ${#holen[@]} > 0 )); then
+        printf '\nMods werden geladen ...\n'
+        if [[ "$ui" == kdialog ]]; then (kdialog --title "$TITEL" --passivepopup 'Mods werden geladen ...' 4 </dev/null >/dev/null 2>&1 &); fi
+    fi
+    for i in "${holen[@]}"; do
+        lade "$PROJEKT/downloads/${dateien[i]}" "$tmp/${dateien[i]}" || fehler "${titel_von[i]} ließ sich nicht laden. Es wurde nichts geändert."
+        printf '%s  %s\n' "${summen[i]}" "$tmp/${dateien[i]}" | sha256sum --check --status \
+            || fehler "${titel_von[i]} kam beschädigt an. Es wurde nichts geändert. Bitte in ein paar Minuten noch einmal versuchen."
+    done
+    for z in "${ordner[@]}"; do
+        mkdir -p "$z" || fehler "Der Ordner $z ließ sich nicht anlegen."
+        for i in "${holen[@]}"; do
+            # Eine Aktualisierung nur dort, wo die Mod schon liegt.
+            if [[ -n "${installiert[i]}" && -z "$(version_in "$z" "${namen[i]}")" ]]; then continue; fi
+            { cp "$tmp/${dateien[i]}" "$z/${dateien[i]}.teil" && mv -f "$z/${dateien[i]}.teil" "$z/${dateien[i]}"; } \
+                || fehler "${titel_von[i]} ließ sich nicht speichern. Ist noch genug Platz frei?"
+            # Ältere Versionen derselben Mod entfernen, sonst lädt Hytale sie doppelt.
+            while IFS= read -r datei; do
+                if [[ "$datei" != "$z/${dateien[i]}" ]]; then rm -- "$datei"; fi
+            done < <(dateien_von "$z" "${namen[i]}")
+        done
+        for i in "${weg[@]}"; do
+            while IFS= read -r datei; do rm -- "$datei"; done < <(dateien_von "$z" "${namen[i]}")
+        done
+        printf 'Ordner: %s\n' "$z"
+    done
+}
+
+ergebnis() {
+    local i text=''
+    for i in "${holen[@]}"; do
+        if [[ -z "${installiert[i]}" ]]; then text+="Installiert: ${titel_von[i]} ${versionen[i]}"$'\n'
+        else text+="Aktualisiert: ${titel_von[i]} ${versionen[i]}"$'\n'; fi
+    done
+    for i in "${weg[@]}"; do text+="Entfernt: ${titel_von[i]}"$'\n'; done
+    if [[ -z "$text" ]]; then text='Es gab nichts zu ändern.'; else text="Fertig!"$'\n\n'"$text"; fi
+    for i in "${holen[@]}"; do
+        if [[ -z "${installiert[i]}" ]]; then
+            text+=$'\n''Jetzt noch in Hytale einschalten: Rechtsklick auf die Welt, Mod anhaken, „Save World Settings“.'
+            break
+        fi
+    done
+    if (( neuer_starter )); then text+=$'\n\n''Ab jetzt findest du „Hytale-Mods“ auf dem Desktop und im Startmenü. Damit kannst du Mods jederzeit ändern.'; fi
+    melden "$text"
+}
+
+# --- Starter für den Desktop und das Startmenü ---
+
+richte_starter_ein() {
+    local daten="${XDG_DATA_HOME:-$HOME/.local/share}" skript eintrag desktop terminal=true
+    skript="$daten/hytale-mods/starten.sh"
+    eintrag="$daten/applications/hytale-mods.desktop"
+    if [[ "$ui" != text ]]; then terminal=false; fi
+    mkdir -p "$daten/hytale-mods" "$daten/applications" || return 0
+    if [[ ! -e "$eintrag" ]]; then neuer_starter=1; fi
+
+    cat > "$tmp/starten.sh" <<'STARTER'
+#!/usr/bin/env bash
+# Lädt die neueste Fassung der Mod-Verwaltung und startet sie. Von installieren.sh angelegt.
+skript="$(mktemp)"
+trap 'rm -f "$skript"' EXIT
+if curl -fsSL --retry 2 --connect-timeout 20 "${HYTALE_MODS_PROJEKT:-https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs}/installieren.sh" -o "$skript"; then
+    bash "$skript" "$@"
+else
+    text='Die Mod-Verwaltung ließ sich nicht laden. Ist das Internet verbunden?'
+    kdialog --title 'Hytale-Mods' --error "$text" 2>/dev/null || zenity --error --title 'Hytale-Mods' --text "$text" 2>/dev/null || echo "$text"
+fi
+if [[ -t 0 && -t 1 ]]; then read -rp 'Zum Schließen die Eingabetaste drücken.'; fi
+STARTER
+    # Umbenennen statt überschreiben: Die alte Datei läuft vielleicht gerade.
+    cp "$tmp/starten.sh" "$skript.neu" && chmod +x "$skript.neu" && mv -f "$skript.neu" "$skript" || return 0
+
+    cat > "$tmp/hytale-mods.desktop" <<EINTRAG
+[Desktop Entry]
+Type=Application
+Name=Hytale-Mods
+Comment=Mods installieren, aktualisieren und entfernen
+Exec=bash "$skript"
+Icon=applications-games
+Terminal=$terminal
+StartupNotify=false
+Categories=Game;
+EINTRAG
+    install -m 755 "$tmp/hytale-mods.desktop" "$eintrag" || return 0
+    # Das Desktop-Symbol nur beim ersten Mal anlegen. Wer es löscht, will es nicht wiederhaben.
+    desktop="$(xdg-user-dir DESKTOP 2>/dev/null || true)"
+    if [[ -z "$desktop" || "$desktop" == "$HOME" || "$desktop" == "$HOME/" ]]; then desktop="$HOME/Desktop"; fi
+    if [[ -d "$desktop" ]] && { (( neuer_starter )) || [[ -e "$desktop/Hytale-Mods.desktop" ]]; }; then
+        install -m 755 "$tmp/hytale-mods.desktop" "$desktop/Hytale-Mods.desktop" || true
+    fi
+}
+
+# Alles steht in Funktionen, damit bei abgebrochenem Download nichts halb ausgeführt wird.
+main() {
+    local i gesucht gefunden
+    summen=(); namen=(); versionen=(); dateien=(); titel_von=(); hinweise=(); installiert=(); holen=(); weg=()
+    neuer_starter=0
+    if (( $# > 0 )); then ui=text; else waehle_oberflaeche; fi
     # Nicht "local": Der trap läuft erst beim Beenden des Skripts.
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
-    lade "$QUELLE/liste.txt" "$tmp/liste.txt" || fehler 'Die Mod-Liste ließ sich nicht laden. Ist das Internet verbunden?'
+    finde_ordner
+    lies_katalog
 
-    # Erst alles laden und prüfen, danach kopieren.
-    local summe name version datei gesucht passt
-    local namen=() dateien=() versionen=()
-    while read -r summe name version datei; do
-        [[ "$name" =~ ^[A-Za-z0-9_]+$ && "$datei" =~ ^[A-Za-z0-9_.-]+\.zip$ ]] || fehler 'Die Mod-Liste ist beschädigt.'
-        if (( $# > 0 )); then
-            passt=0
-            for gesucht in "$@"; do if [[ "${gesucht,,}" == "${name,,}" ]]; then passt=1; fi; done
-            if (( ! passt )); then continue; fi
-        fi
-        lade "$QUELLE/$datei" "$tmp/$datei" || fehler "$name ließ sich nicht laden."
-        printf '%s  %s\n' "$summe" "$tmp/$datei" | sha256sum --check --status || fehler "$name kam beschädigt an. Bitte noch einmal versuchen."
-        namen+=("$name"); versionen+=("$version"); dateien+=("$datei")
-    done < "$tmp/liste.txt"
-    (( ${#namen[@]} > 0 )) || fehler 'Keine passende Mod gefunden.'
-
-    local ziel i alt rest
-    for ziel in "${ordner[@]}"; do
-        mkdir -p "$ziel"
-        for i in "${!namen[@]}"; do
-            cp "$tmp/${dateien[i]}" "$ziel/${dateien[i]}"
-            # Ältere Versionen derselben Mod entfernen, sonst lädt Hytale sie doppelt.
-            for alt in "$ziel/${namen[i]}"-*.zip; do
-                rest="${alt##*/"${namen[i]}"-}"
-                if [[ -f "$alt" && "${alt##*/}" != "${dateien[i]}" && "$rest" =~ ^[0-9]+(\.[0-9]+)*\.zip$ ]]; then rm -- "$alt"; fi
+    if (( $# > 0 )); then
+        for gesucht in "$@"; do
+            gefunden=0
+            for i in "${!namen[@]}"; do
+                if [[ "$gesucht" == --alle || "${gesucht,,}" == "${namen[i],,}" ]]; then
+                    gefunden=1
+                    if [[ -z "${installiert[i]}" ]] || aelter "${installiert[i]}" "${versionen[i]}"; then holen+=("$i"); fi
+                fi
             done
-            printf '  ✓ %s %s\n' "${namen[i]}" "${versionen[i]}"
+            (( gefunden )) || fehler "Die Mod „$gesucht“ gibt es nicht. Vorhanden: ${namen[*]}"
         done
-        printf '\nOrdner: %s\n' "$ziel"
-    done
-    printf '\nFertig! Jetzt noch in Hytale die Mods bei deiner Welt anhaken:\n'
-    printf 'Rechtsklick auf die Welt, Mod anhaken, "Save World Settings".\n'
+    else
+        if [[ "$ui" == text ]]; then
+            # Bei „curl | bash“ ist die Standardeingabe das Skript selbst, darum direkt vom Terminal lesen.
+            { exec 3</dev/tty; } 2>/dev/null || fehler 'Hier lässt sich nichts auswählen. Mit --alle werden alle Mods ohne Fragen installiert.'
+        fi
+        richte_starter_ein
+        frage_nach_mods
+    fi
+    fuehre_aus
+    ergebnis
 }
 
 main "$@"

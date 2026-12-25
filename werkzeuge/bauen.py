@@ -109,10 +109,14 @@ def main():
     for ordner in ("downloads", "bilder"):
         (DOCS / ordner).mkdir(parents=True, exist_ok=True)
     mods = lade_mods()
-    # Liste für docs/installieren.sh: Prüfsumme, Name, Version, Datei
-    (DOCS / "downloads/liste.txt").write_text("".join(
-        f"{hashlib.sha256((DOCS / 'downloads' / m['zip']).read_bytes()).hexdigest()} {m['mod_name']} {m['version']} {m['zip']}\n"
-        for m in mods), encoding="utf-8")
+    summen = {m["id"]: hashlib.sha256((DOCS / "downloads" / m["zip"]).read_bytes()).hexdigest() for m in mods}
+    # Katalog für docs/installieren.sh: Prüfsumme|Name|Version|Datei|Titel|Hinweis vor dem Entfernen
+    katalog = [[summen[m["id"]], m["mod_name"], m["version"], m["zip"], m["name"], m.get("vor_entfernen", "")] for m in mods]
+    if any(re.search(r"[|\n]", feld) for zeile in katalog for feld in zeile):
+        raise SystemExit("Name und vor_entfernen in mod.json dürfen kein | und keinen Zeilenumbruch enthalten.")
+    (DOCS / "downloads/katalog.txt").write_text("".join("|".join(z) + "\n" for z in katalog), encoding="utf-8")
+    # Dieselbe Liste für früher gespeicherte Fassungen des Installers
+    (DOCS / "downloads/liste.txt").write_text("".join(" ".join(z[:4]) + "\n" for z in katalog), encoding="utf-8")
     seite = (HAUPT / "werkzeuge/seite.html").read_text(encoding="utf-8")
     seite = seite.replace("<!--MODS-->", "".join(
         f'\n<section class="gruppe" id="{k}" aria-labelledby="t-{k}"><h3 id="t-{k}">{e(titel)}</h3>{"".join(map(abschnitt, liste))}</section>'

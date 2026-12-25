@@ -79,7 +79,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
     <div>
       <h1>Unsere Mods für Hytale</h1>
       <p>Selbst gemacht für Hytale 0.8. Hier gibt es immer die neueste Version für Steam Deck und Linux-PC.</p>
-      <div class="knoepfe"><a class="knopf" href="#mods">Mods ansehen</a><a class="knopf zwei" href="#installation">Alle Mods installieren</a></div>
+      <div class="knoepfe"><a class="knopf" href="#mods">Mods ansehen</a><a class="knopf zwei" href="#installation">Mods installieren</a></div>
     </div>
     <div class="bilder"><img src="bilder/sportwagen.webp" width="1000" height="726" alt=""><img src="bilder/laserblaster.webp" width="1000" height="422" alt=""></div>
   </div>
@@ -178,7 +178,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
 <section class="band grau" id="installation">
   <div class="innen">
     <h2>Installation</h2>
-    <p class="einleitung">Der Installer lädt die neuesten Mods und legt sie in den richtigen Ordner. Zum Aktualisieren startest du ihn einfach noch einmal.</p>
+    <p class="einleitung">Den Installer brauchst du nur einmal. Danach liegt „Hytale-Mods“ auf dem Desktop und zeigt dir jedes Mal alle Mods: neue installieren, vorhandene aktualisieren oder wieder entfernen.</p>
     <fieldset>
       <legend>Worauf spielst du?</legend>
       <div class="wahl">
@@ -193,6 +193,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
           <li>Einschalttaste gedrückt halten, „Zum Desktop wechseln“ wählen und diese Seite dort öffnen.</li>
           <li>Installer herunterladen und die Datei aus „Downloads“ auf den Desktop ziehen.</li>
           <li>Doppelt antippen und das Ausführen erlauben, falls das Steam Deck fragt.</li>
+          <li>Die Mods anhaken, die du haben willst, und auf „Weiter“ tippen.</li>
         </ol>
         <p><a class="knopf" href="Hytale-Mods-installieren.desktop" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Installer herunterladen</a></p>
         <p class="klein">Mit Firefox hängt an der Datei eventuell noch „.download“. Benenne sie dann um und lösche dieses Ende.</p>
@@ -202,6 +203,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
         <p>Diese Zeile kopieren, im Terminal einfügen und die Eingabetaste drücken:</p>
         <code class="befehl" id="befehl">curl -fsSL https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/installieren.sh | bash</code>
         <p><button class="knopf" type="button" id="kopieren">Zeile kopieren</button><span class="unsichtbar" role="status" id="meldung"></span></p>
+        <p>Dann die Mods anhaken, die du haben willst, und auf „Weiter“ klicken.</p>
         <p class="klein">Lieber ohne Terminal? <a href="Hytale-Mods-installieren.desktop" download>Installer zum Doppelklicken herunterladen</a>.</p>
       </div>
       <div>
@@ -220,8 +222,10 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
         <p>Im Hytale-Launcher die Einstellungen öffnen, auf „Open directory“ klicken, dann „UserData“ und „Mods“ öffnen und die Datei hineinlegen. Fehlt „Mods“, den Ordner anlegen. Eine ältere Version derselben Mod löschen.</p>
         <p>Ist der Launcher als Flatpak installiert, liegt der Ordner hier:</p>
         <code class="befehl">~/.var/app/com.hypixel.HytaleLauncher/data/Hytale/UserData/Mods</code></div>
+      <div><h3>Mods aktualisieren oder entfernen</h3>
+        <p>Auf dem Desktop oder im Startmenü „Hytale-Mods“ öffnen. Neue Versionen werden dir angeboten. Zum Entfernen nimmst du den Haken bei der Mod weg.</p></div>
       <div><h3>Was macht der Installer genau?</h3>
-        <p>Er sucht den Mods-Ordner von Hytale, lädt die ZIP-Dateien aus unserem GitHub-Projekt, prüft sie und kopiert sie hinein. Ältere Versionen dieser Mods entfernt er, andere Mods bleiben unberührt. Er braucht kein Passwort. Hier ist <a href="https://github.com/dixi1989/hytale-buddy/blob/main/docs/installieren.sh">das ganze Skript</a>.</p></div>
+        <p>Er sucht den Mods-Ordner von Hytale, lädt die gewählten ZIP-Dateien aus unserem GitHub-Projekt, prüft sie und kopiert sie hinein. Andere Mods bleiben unberührt. Außerdem legt er den Starter „Hytale-Mods“ an, der jedes Mal die neueste Fassung aus dem Internet lädt. Er braucht kein Passwort. Hier ist <a href="https://github.com/dixi1989/hytale-buddy/blob/main/docs/installieren.sh">das ganze Skript</a>.</p></div>
       <div><h3>Der Installer findet Hytale nicht</h3><p>Hytale einmal starten, wieder schließen und den Installer noch einmal starten. Klappt es dann noch nicht, die ZIP-Dateien von Hand kopieren.</p></div>
       <div><h3>Die Mod steht nicht in der Liste</h3><p>Die ZIP-Datei muss direkt in „Mods“ liegen, nicht in einem Unterordner. Danach Hytale neu starten.</p></div>
       <div><h3>Die Welt startet nicht</h3><p>Den Haken bei der Mod wieder entfernen und die Welt noch einmal starten.</p></div>
