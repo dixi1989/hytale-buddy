@@ -259,10 +259,21 @@ ergebnis() {
         fi
     done
     if (( neuer_starter )); then text+=$'\n\n''Ab jetzt findest du „Hytale-Mods“ auf dem Desktop und im Startmenü. Damit kannst du Mods jederzeit ändern.'; fi
+    if (( neue_bilder )); then text+=$'\n\n''„Hytale-Mods“ hat jetzt Bilder in der Steam-Bibliothek. Sie erscheinen, sobald Steam neu gestartet wurde.'; fi
     melden "$text"
 }
 
 # --- Starter für den Desktop und das Startmenü ---
+
+# Das eigene Symbol nur einmal laden. Ohne Internet bleibt es beim allgemeinen Spiele-Symbol.
+hole_symbol() {
+    local ziel="${XDG_DATA_HOME:-$HOME/.local/share}/hytale-mods/symbol.png"
+    symbol=applications-games
+    if [[ ! -s "$ziel" ]]; then
+        { mkdir -p "${ziel%/*}" && lade "$PROJEKT/steam/symbol.png" "$tmp/symbol.png" && cp "$tmp/symbol.png" "$ziel"; } 2>/dev/null || return 0
+    fi
+    symbol="$ziel"
+}
 
 richte_starter_ein() {
     local daten="${XDG_DATA_HOME:-$HOME/.local/share}" skript eintrag desktop terminal=true
@@ -298,7 +309,7 @@ Type=Application
 Name=Hytale-Mods
 Comment=Mods installieren, aktualisieren und entfernen
 Exec=bash "$skript"
-Icon=applications-games
+Icon=$symbol
 Terminal=$terminal
 StartupNotify=false
 Categories=Game;
@@ -350,11 +361,66 @@ Type=Application
 Name=Hytale-Mods
 Comment=Mods installieren, aktualisieren und entfernen
 Exec="$ziel/steam.sh"
-Icon=applications-games
+Icon=$symbol
 Terminal=false
 Categories=Game;
 EINTRAG
     install -m 755 "$tmp/steam.desktop" "$ziel/Hytale-Mods.desktop"
+}
+
+# Schreibt für jeden Steam-Benutzer mit unserem Eintrag eine Zeile: Bilderordner, Tabulator, Nummer des Eintrags.
+steam_nummern() {
+    python3 -I - "${XDG_DATA_HOME:-$HOME/.local/share}/Steam" "$HOME/.steam/steam" <<'PYTHON'
+import glob, os, struct, sys
+
+def text(daten, i):
+    ende = daten.index(0, i)
+    return daten[i:ende].decode(errors="replace"), ende + 1
+
+def lies(daten, i):
+    inhalt = {}
+    while daten[i] != 8:
+        art = daten[i]
+        name, i = text(daten, i + 1)
+        if art == 0:
+            wert, i = lies(daten, i)
+        elif art == 1:
+            wert, i = text(daten, i)
+        elif art == 2:
+            wert, i = struct.unpack_from("<I", daten, i)[0], i + 4
+        else:
+            raise ValueError("unbekannte Art")
+        inhalt[name.lower()] = wert
+    return inhalt, i + 1
+
+dateien = {os.path.realpath(d) for basis in sys.argv[1:] for d in glob.glob(glob.escape(basis) + "/userdata/*/config/shortcuts.vdf")}
+for datei in sorted(dateien):
+    try:
+        with open(datei, "rb") as f:
+            eintraege = lies(f.read(), 0)[0]["shortcuts"].values()
+        for e in eintraege:
+            if "hytale-mods/steam.sh" in e.get("exe", "") and e.get("appid"):
+                print(os.path.join(os.path.dirname(datei), "grid"), e["appid"], sep="\t")
+    except (OSError, ValueError, IndexError, KeyError, AttributeError, struct.error):
+        pass
+PYTHON
+}
+
+# Bilder für den Eintrag in der Steam-Bibliothek. Selbst ausgesuchte Bilder bleiben, wie sie sind.
+setze_steam_bilder() {
+    local ordner_bilder nummer paar bild ziel da
+    if ! command -v python3 >/dev/null || ! steam_eintrag_da; then return 0; fi
+    while IFS=$'\t' read -r ordner_bilder nummer; do
+        for paar in 'p cover.jpg' ' breit.jpg' '_hero hintergrund.jpg' '_logo logo.png'; do
+            bild="${paar#* }"
+            ziel="$ordner_bilder/$nummer${paar%% *}"
+            da="$(compgen -G "$ziel.*" | grep -v '\.json$' || true)"
+            if [[ -n "$da" ]]; then continue; fi
+            if [[ ! -s "$tmp/$bild" ]]; then lade "$PROJEKT/steam/$bild" "$tmp/$bild" 2>/dev/null || return 0; fi
+            { mkdir -p "$ordner_bilder" && cp "$tmp/$bild" "$ziel.${bild##*.}"; } 2>/dev/null || return 0
+            neue_bilder=1
+        done
+    done < <(steam_nummern)
 }
 
 # Derselbe Weg wie „Zu Steam hinzufügen“ auf dem Steam Deck (steamos-add-to-steam): Steam muss dabei laufen.
@@ -376,6 +442,8 @@ nimm_in_steam_auf() {
     done
     if (( i < 10 )); then i='„Hytale-Mods“ ist jetzt in deiner Steam-Bibliothek.'
     else i='Steam hat den Auftrag bekommen. Bitte schau in der Steam-Bibliothek nach, ob „Hytale-Mods“ dort steht.'; fi
+    setze_steam_bilder
+    if (( neue_bilder )); then i+=' Die Bilder dazu erscheinen, sobald Steam neu gestartet wurde.'; neue_bilder=0; fi
     melden "$i"$'\n\n''Im Big-Picture-Modus und im Spielmodus: Bibliothek öffnen, dann „Nicht-Steam“, dann „Hytale-Mods“ starten.'
 }
 
@@ -393,7 +461,7 @@ biete_steam_an() {
 main() {
     local i gesucht gefunden
     summen=(); namen=(); versionen=(); dateien=(); titel_von=(); hinweise=(); installiert=(); holen=(); weg=()
-    neuer_starter=0
+    neuer_starter=0; neue_bilder=0
     if (( $# > 0 )) && [[ "$1" != --steam ]]; then ui=text; else waehle_oberflaeche; fi
     # Nicht "local": Der trap läuft erst beim Beenden des Skripts.
     tmp="$(mktemp -d)"
@@ -401,9 +469,11 @@ main() {
     if [[ "$ui" == gross ]]; then printf '\n  Hytale-Mods wird geladen ...\n'; lade_grossbild; fi
 
     if [[ "${1:-}" == --steam ]]; then
+        hole_symbol
         richte_starter_ein
         schreibe_steam_starter || fehler 'Der Starter für Steam ließ sich nicht anlegen. Ist noch genug Platz frei?'
         nimm_in_steam_auf || true
+        setze_steam_bilder
         return
     fi
     finde_ordner
@@ -425,8 +495,10 @@ main() {
             # Bei „curl | bash“ ist die Standardeingabe das Skript selbst, darum direkt vom Terminal lesen.
             { exec 3</dev/tty; } 2>/dev/null || fehler 'Hier lässt sich nichts auswählen. Mit --alle werden alle Mods ohne Fragen installiert.'
         fi
+        hole_symbol
         richte_starter_ein
         if schreibe_steam_starter; then biete_steam_an; fi
+        setze_steam_bilder
         frage_nach_mods
     fi
     fuehre_aus

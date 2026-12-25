@@ -35,6 +35,7 @@ Er ist nur einmal nötig. Danach liegt der Starter „Hytale-Mods“ auf dem Des
 | `docs/` | Die Übersichtsseite mit den fertigen Downloads |
 | `docs/installieren.sh` | Die Mod-Verwaltung für Steam Deck und Linux-PC, liest `docs/downloads/katalog.txt` |
 | `docs/grossbild.py` | Ihre große Ansicht für den Big-Picture-Modus, mit Controller-Steuerung |
+| `docs/steam/` | Bilder für den Eintrag in der Steam-Bibliothek, gezeichnet von `werkzeuge/steambilder.py` |
 | `werkzeuge/` | Baut die fertigen Mod-Dateien, Vorschaubilder und die Übersichtsseite |
 
 Die Skripte in `quellen/` sind Arbeitsskripte, meist mit festen Pfaden (`/home/user/build`). Zum Bauen der fertigen Dateien und der Seite werden sie nicht gebraucht.
