@@ -1,0 +1,23 @@
+{
+  "name": "Traktor",
+  "kategorie": "fahrzeuge",
+  "reihenfolge": 3,
+  "kurz": "Ein grüner Traktor mit riesigen Hinterrädern, der gemütlich durch die Welt tuckert.",
+  "status": "Neu, im Spiel noch nicht getestet",
+  "farbe": "#5cc463",
+  "bildtext": "Der Traktor: grün mit cremefarbenem Dach, roten Felgen, großen Hinterrädern und orangefarbener Warnleuchte",
+  "befehl": "/give Vehicle_Traktor",
+  "kreativ": "Im Inventar nach „Traktor“ suchen.",
+  "bauen": "An der Werkbank im Bereich Überleben, für 15 Eisenbarren.",
+  "bedienung": [
+    ["Rechtsklick", "Stellt den Traktor auf den Boden. Am besten auf eine freie, ebene Fläche."],
+    ["F", "Einsteigen und aussteigen."],
+    ["Lauftasten und Maus", "Fahren und lenken. Mit der Sprinttaste tuckert er schneller."]
+  ],
+  "hinweise": [
+    "Der Traktor ist nur halb so schnell wie der Sportwagen. Pflügen und ernten kann er nicht.",
+    "Auf jedem Traktor sitzt nur eine Person. Der kleine Traktor in der Hand wird nicht verbraucht, du kannst also mehrere hinstellen.",
+    "Steht ein Traktor im Weg, schlag ihn ein paarmal, dann verschwindet er."
+  ],
+  "entfernen": "Zuerst alle geparkten Traktoren kaputt schlagen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen."
+}
