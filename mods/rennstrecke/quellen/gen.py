@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ZIEL = Path(sys.argv[1])
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 WELT = "HytaleBuddy_Rennstrecke"
 G = 80
 rng = np.random.default_rng(3)
@@ -163,14 +163,15 @@ texte["de-DE"] += ["items.Fahrkarte_Rennstrecke.name = Fahrkarte zur Rennstrecke
 texte["en-US"] += ["items.Fahrkarte_Rennstrecke.name = Race Track Ticket",
                    "items.Fahrkarte_Rennstrecke.description = Right click to travel to the race track. The blue gate next to the pits takes you back.",
                    "interactionHints.hb_heimreise = Press [{key}] to travel home", "hb.rennstrecke.titel = Race Track", "hb.rennstrecke.untertitel = Mountains, waterfalls and your villa"]
+texte["de-DE"] = texte["en-US"]  # English even if the game is set to German
 for sprache, zeilen in texte.items():
     schreibe(f"Server/Languages/{sprache}/server.lang", "\n".join(zeilen) + "\n")
 
-schreibe("manifest.json", {"Group": "HytaleBuddy", "Name": "Rennstrecke", "Version": VERSION, "Description": "Eine eigene Welt mit Rennstrecke, Bergen, Wasserfällen, Feldern und Villa.",
+schreibe("manifest.json", {"Group": "HytaleBuddy", "Name": "Rennstrecke", "Version": VERSION, "Description": "A world of its own with a race track, mountains, waterfalls, fields and a villa.",
                            "Authors": [{"Name": "Hytale-Buddy"}], "ServerVersion": "^0.8.0", "IncludesAssetPack": True})
 U = "Env_Zone1_Plains"
 schreibe(f"Server/Instances/{WELT}/instance.bson", {
-    "Version": 5, "DisplayName": "Rennstrecke", "Seed": 1,
+    "Version": 5, "DisplayName": "Race Track", "Seed": 1,
     "SpawnProvider": {"Id": "Global", "SpawnPoint": {"X": -29.5, "Y": G + 1.1, "Z": -13.5, "Pitch": 0, "Yaw": 0, "Roll": 0}},
     # Ausserhalb der gebauten Welt geht es als flache Wiese weiter
     "WorldGen": {"Type": "Flat", "Tint": "#5b9e28", "Layers": [

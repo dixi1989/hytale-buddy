@@ -3,7 +3,7 @@ Modellraum: Y oben, vorne = +Z, 64 Einheiten = 1 Block, Ursprung am Boden unter 
 import json,os,math,subprocess,shutil,wave,zipfile,random
 import numpy as np
 from PIL import Image,ImageDraw
-B='/home/user/build'; R=f'{B}/Sportwagen'; VER='1.0.0'; shutil.rmtree(R,ignore_errors=True); os.makedirs(B,exist_ok=True)
+B='/home/user/build'; R=f'{B}/Sportwagen'; VER='1.0.1'; shutil.rmtree(R,ignore_errors=True); os.makedirs(B,exist_ok=True)
 def out(p,o):
     p=f'{R}/{p}'; os.makedirs(os.path.dirname(p),exist_ok=True)
     with open(p,'w',encoding='utf-8') as f:
@@ -152,7 +152,7 @@ snd('Motor_Fahren',rev(1.12,[(0,92),(.56,97),(1.12,92)],.12)); snd('Motor_Vollga
 for sid,f,par,vol in(('SFX_Sportwagen_Start','Motor_Start','SFX_Attn_Moderate',-4),('SFX_Sportwagen_Fahren','Motor_Fahren','SFX_Attn_Moderate',-14),('SFX_Sportwagen_Vollgas','Motor_Vollgas','SFX_Attn_Moderate',-12)):
     out(f'Server/Audio/SoundEvents/SFX/HytaleBuddy/{sid}.json',{'Parent':par,'Layers':[{'Files':[f'Sounds/HytaleBuddy/Sportwagen/{f}.ogg']}],'Volume':vol})
 # ---------------------------------------------------------------- Spieldaten
-out('manifest.json',{'Group':'HytaleBuddy','Name':'Sportwagen','Version':VER,'Description':'Ein roter Sportwagen zum Fahren.','Authors':[{'Name':'Hytale-Buddy'}],'ServerVersion':'^0.8.0','IncludesAssetPack':True})
+out('manifest.json',{'Group':'HytaleBuddy','Name':'Sportwagen','Version':VER,'Description':'A red sports car you can drive.','Authors':[{'Name':'Hytale-Buddy'}],'ServerVersion':'^0.8.0','IncludesAssetPack':True})
 A=lambda n,snd=None,**k:{'Animations':[{'Animation':f'{D}/Animations/{n}.blockyanim','BlendingDuration':.15,**({'SoundEventId':snd} if snd else {}),**k}]}
 S={}
 for k in 'Idle Crouch Alerted Hurt Spawn SwimIdle SwimFloat SwimSink FluidIdle FlyIdle'.split(): S[k]=A('Stand')
@@ -179,7 +179,7 @@ out('Server/Item/Items/HytaleBuddy/Vehicle_Sportwagen.json',{'TranslationPropert
   'Icon':'Icons/ItemsGenerated/Vehicle_Sportwagen.png','Interactions':{'Secondary':'Root_Sportwagen_Hinstellen'},
   'Recipe':{'TimeSeconds':5,'KnowledgeRequired':False,'Input':[{'ItemId':'Ingredient_Bar_Iron','Quantity':20}],'BenchRequirement':[{'Type':'Crafting','Id':'Workbench','Categories':['Workbench_Survival']}]}})
 for l,nm,ds,h in(('en-US','Sports Car','Right click the ground to park a sports car there. You can use this again and again.','Press [{key}] to drive'),
-                 ('de-DE','Sportwagen','Rechtsklick auf den Boden stellt einen Sportwagen hin. Kann immer wieder benutzt werden.','[{key}] drücken zum Einsteigen')):
+                 ('de-DE','Sports Car','Right click the ground to park a sports car there. You can use this again and again.','Press [{key}] to drive')):
     out(f'Server/Languages/{l}/server.lang',f'items.Vehicle_Sportwagen.name = {nm}\nitems.Vehicle_Sportwagen.description = {ds}\nnpcRoles.Sportwagen.name = {nm}\ninteractionHints.sportwagen = {h}\n')
 # ---------------------------------------------------------------- Vorschau und Symbol (einfacher Tiefenpuffer)
 TX=np.asarray(T)

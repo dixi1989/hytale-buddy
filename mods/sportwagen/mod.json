@@ -1,6 +1,5 @@
 {
   "name": "Sports Car",
-  "name_de": "Sportwagen",
   "kategorie": "fahrzeuge",
   "reihenfolge": 2,
   "kurz": "A red sports car you can drive around the world.",
@@ -8,7 +7,7 @@
   "farbe": "#ffc629",
   "bildtext": "The Sports Car: a red open car with white stripes and a large rear wing",
   "befehl": "/give Vehicle_Sportwagen",
-  "kreativ": "Search the inventory for “Sports Car” (“Sportwagen” if your game is set to German).",
+  "kreativ": "Search the inventory for “Sports Car”.",
   "bauen": "At the workbench, in the Survival section, for 20 iron bars.",
   "bedienung": [
     ["Right click", "Puts the car on the ground. Best on a clear, flat spot."],
@@ -19,6 +18,6 @@
     "Each car seats one person. The small car in your hand is not used up, so you can park several.",
     "If a car is in the way, hit it a few times and it disappears."
   ],
-  "vor_entfernen": "Vorher im Spiel alle geparkten Autos kaputt schlagen.",
+  "vor_entfernen": "First break all parked cars in the game.",
   "entfernen": "First break all parked cars. Then untick the mod in your world and delete the ZIP file from the Mods folder."
 }

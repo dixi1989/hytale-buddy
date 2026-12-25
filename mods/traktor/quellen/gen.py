@@ -5,7 +5,7 @@ Modellraum: Y oben, vorne = +Z, 64 Einheiten = 1 Block, Ursprung am Boden unter 
 import json,os,math,subprocess,shutil,wave,random,tempfile
 import numpy as np
 from PIL import Image
-MOD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R=f'{MOD}/inhalt'; VER='1.0.0'
+MOD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R=f'{MOD}/inhalt'; VER='1.0.1'
 B=tempfile.mkdtemp(prefix='traktor-'); shutil.rmtree(R,ignore_errors=True)
 def out(p,o):
     p=f'{R}/{p}'; os.makedirs(os.path.dirname(p),exist_ok=True)
@@ -158,7 +158,7 @@ snd('Motor_Fahren',tuckern(2.06,takt(2,12))); snd('Motor_Vollgas',tuckern(2.06,t
 for sid,f,vol in(('SFX_Traktor_Start','Motor_Start',-4),('SFX_Traktor_Fahren','Motor_Fahren',-11),('SFX_Traktor_Vollgas','Motor_Vollgas',-10)):
     out(f'Server/Audio/SoundEvents/SFX/HytaleBuddy/{sid}.json',{'Parent':'SFX_Attn_Moderate','Layers':[{'Files':[f'Sounds/HytaleBuddy/Traktor/{f}.ogg']}],'Volume':vol})
 # ---------------------------------------------------------------- Spieldaten
-out('manifest.json',{'Group':'HytaleBuddy','Name':'Traktor','Version':VER,'Description':'Ein grüner Traktor zum Fahren.','Authors':[{'Name':'Hytale-Buddy'}],'ServerVersion':'^0.8.0','IncludesAssetPack':True})
+out('manifest.json',{'Group':'HytaleBuddy','Name':'Traktor','Version':VER,'Description':'A green tractor you can drive.','Authors':[{'Name':'Hytale-Buddy'}],'ServerVersion':'^0.8.0','IncludesAssetPack':True})
 A=lambda n,snd=None,**k:{'Animations':[{'Animation':f'{D}/Animations/{n}.blockyanim','BlendingDuration':.15,**({'SoundEventId':snd} if snd else {}),**k}]}
 S={}
 for k in 'Idle Crouch Alerted Hurt Spawn SwimIdle SwimFloat SwimSink FluidIdle FlyIdle'.split(): S[k]=A('Stand')
@@ -185,7 +185,7 @@ out('Server/Item/Items/HytaleBuddy/Vehicle_Traktor.json',{'TranslationProperties
   'Icon':'Icons/ItemsGenerated/Vehicle_Traktor.png','Interactions':{'Secondary':'Root_Traktor_Hinstellen'},
   'Recipe':{'TimeSeconds':5,'KnowledgeRequired':False,'Input':[{'ItemId':'Ingredient_Bar_Iron','Quantity':15}],'BenchRequirement':[{'Type':'Crafting','Id':'Workbench','Categories':['Workbench_Survival']}]}})
 for l,nm,ds,h in(('en-US','Tractor','Right click the ground to park a tractor there. You can use this again and again.','Press [{key}] to drive'),
-                 ('de-DE','Traktor','Rechtsklick auf den Boden stellt einen Traktor hin. Kann immer wieder benutzt werden.','[{key}] drücken zum Einsteigen')):
+                 ('de-DE','Tractor','Right click the ground to park a tractor there. You can use this again and again.','Press [{key}] to drive')):
     out(f'Server/Languages/{l}/server.lang',f'items.Vehicle_Traktor.name = {nm}\nitems.Vehicle_Traktor.description = {ds}\nnpcRoles.Traktor.name = {nm}\ninteractionHints.traktor = {h}\n')
 # ---------------------------------------------------------------- Vorschau und Symbol (einfacher Tiefenpuffer)
 TX=np.asarray(T)
