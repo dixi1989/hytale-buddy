@@ -1,0 +1,9 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Type=Application
+Name=Hytale-Mods installieren
+Comment=Lädt die neuesten Mods und legt sie in den Mods-Ordner
+Exec=bash -c "set -o pipefail; curl -fsSL --connect-timeout 20 https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/installieren.sh | bash || echo 'Das hat leider nicht geklappt.'; echo; read -rp 'Zum Schließen die Eingabetaste drücken.'"
+Icon=applications-games
+Terminal=true
+StartupNotify=false

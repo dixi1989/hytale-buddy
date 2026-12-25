@@ -6,12 +6,18 @@ Selbst gemachte Mods für Hytale 0.8, jeweils mit fertiger ZIP-Datei und dem Cod
 | Mod | Was sie macht | Stand | Download |
 | --- | --- | --- | --- |
 | [Laserblaster](mods/laserblaster) | Eine starke Laserwaffe, die keine Munition braucht. | Im Spiel getestet | [Laserblaster-1.0.0.zip](docs/downloads/Laserblaster-1.0.0.zip) |
-| [Sportwagen](mods/sportwagen) | Ein roter Sportwagen, mit dem ihr durch die Welt fahren könnt. | Neu, im Spiel noch nicht getestet | [Sportwagen-1.0.0.zip](docs/downloads/Sportwagen-1.0.0.zip) |
+| [Sportwagen](mods/sportwagen) | Ein roter Sportwagen, mit dem du durch die Welt fahren kannst. | Neu, im Spiel noch nicht getestet | [Sportwagen-1.0.0.zip](docs/downloads/Sportwagen-1.0.0.zip) |
 <!-- /MODS -->
 
-**Herunterladen:** In der Tabelle auf die ZIP-Datei klicken, dann rechts auf das Symbol „Download raw file“. Die Datei nicht entpacken.
+**Am einfachsten:** über die [Übersichtsseite](https://dixi1989.github.io/hytale-buddy/). Auf dem Steam Deck und auf Linux-PCs installiert und aktualisiert dieser Befehl alle Mods:
 
-**Installieren:** ZIP-Datei in den Ordner `UserData/Mods` von Hytale legen und die Mod in den Einstellungen der Welt anhaken.
+```bash
+curl -fsSL https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/installieren.sh | bash
+```
+
+**Einzeln herunterladen:** In der Tabelle auf die ZIP-Datei klicken, dann rechts auf das Symbol „Download raw file“. Die Datei nicht entpacken.
+
+**Von Hand installieren:** ZIP-Datei in den Ordner `UserData/Mods` von Hytale legen und die Mod in den Einstellungen der Welt anhaken.
 
 ## Was liegt wo?
 
@@ -21,6 +27,7 @@ Selbst gemachte Mods für Hytale 0.8, jeweils mit fertiger ZIP-Datei und dem Cod
 | `mods/<mod>/mod.json` | Texte und Farben für die Übersichtsseite |
 | `mods/<mod>/quellen/` | Skripte, die Modelle, Texturen, Klänge und Spieldaten erzeugen und prüfen |
 | `docs/` | Die Übersichtsseite mit den fertigen Downloads |
+| `docs/installieren.sh` | Der Installer für Steam Deck und Linux-PC |
 | `werkzeuge/` | Baut ZIP-Dateien, Vorschaubilder und die Übersichtsseite |
 
 Die Skripte in `quellen/` sind Arbeitsskripte mit festen Pfaden (`/home/user/build`). Zum Bauen der ZIP-Dateien und der Seite werden sie nicht gebraucht.
@@ -35,4 +42,4 @@ Die Skripte in `quellen/` sind Arbeitsskripte mit festen Pfaden (`/home/user/bui
 
 ---
 
-Inoffizielles Fan-Projekt. Es gehört nicht zu Hypixel Studios. Die Schrift „Lilita One“ steht unter der SIL Open Font License (`docs/schrift/LICENSE.txt`).
+Inoffizielles Fan-Projekt. Es gehört nicht zu Hypixel Studios. Die Schrift „Figtree“ steht unter der SIL Open Font License (`docs/schrift/LICENSE.txt`).

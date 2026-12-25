@@ -6,6 +6,7 @@ Braucht nur Python 3, für die Bilder zusätzlich Pillow.
 Eine ZIP-Datei wird nur gebaut, wenn es für die Version in inhalt/manifest.json noch keine gibt.
 Nach einer Änderung an einer Mod also zuerst dort die Version erhöhen.
 """
+import hashlib
 import html
 import json
 import re
@@ -43,7 +44,7 @@ def lade_mods():
         ordner = beschreibung.parent
         mod = json.loads(beschreibung.read_text(encoding="utf-8"))
         manifest = json.loads((ordner / "inhalt/manifest.json").read_text(encoding="utf-8"))
-        mod.update(id=ordner.name, version=manifest["Version"], spiel=manifest["ServerVersion"])
+        mod.update(id=ordner.name, mod_name=manifest["Name"], version=manifest["Version"])
         mod["zip"] = f"{manifest['Name']}-{manifest['Version']}.zip"
         ziel = DOCS / "downloads" / mod["zip"]
         if ziel.exists():
@@ -58,38 +59,43 @@ def lade_mods():
     return sorted(mods, key=lambda m: (m["reihenfolge"], m["name"]))
 
 
+PFEIL = ('<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" '
+         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>')
+
+
 def abschnitt(m):
     bedienung = "".join(f"<dt>{e(t)}</dt><dd>{e(x)}</dd>" for t, x in m["bedienung"])
     hinweise = "".join(f"<p>{e(x)}</p>" for x in m["hinweise"])
     return f"""
-<section class="band mod" id="{m['id']}" style="--f:{e(m['farbe'])};--s:{e(m['schrift'])}">
-  <div class="innen">
-    <div class="bild"><img src="bilder/{m['id']}.webp" width="{m['breite']}" height="{m['hoehe']}" alt="{e(m['bildtext'])}"></div>
-    <div class="text">
-      <h2>{e(m['name'])}</h2>
-      <p class="kurz">{e(m['kurz'])}</p>
-      <a class="knopf" href="downloads/{e(m['zip'])}" download>{e(m['name'])} herunterladen</a>
-      <p class="klein">Version {e(m['version'])}, {m['kb']} KB. {e(m['status'])}.</p>
-      <dl>{bedienung}</dl>
-      {hinweise}
-      <details><summary>So bekommt ihr das im Spiel</summary>
-        <p><b>Kreativmodus:</b> {e(m['kreativ'])}</p>
-        <p><b>Mit Befehl:</b> Chat öffnen und <code>{e(m['befehl'])}</code> eingeben. Fehlen die Rechte, vorher <code>/op self</code> eingeben.</p>
-        <p><b>Selbst bauen:</b> {e(m['bauen'])}</p>
-      </details>
-      <details><summary>Wieder entfernen</summary><p>{e(m['entfernen'])}</p></details>
-    </div>
+<article class="mod" id="{m['id']}" style="--f:{e(m['farbe'])}">
+  <div class="bild"><img src="bilder/{m['id']}.webp" width="{m['breite']}" height="{m['hoehe']}" alt="{e(m['bildtext'])}"></div>
+  <div class="text">
+    <h3 style="font-size:1.75rem">{e(m['name'])}</h3>
+    <p class="kurz">{e(m['kurz'])}</p>
+    <p class="klein stand">Neueste Version {e(m['version'])}, {m['kb']} KB. {e(m['status'])}.</p>
+    <a class="knopf" href="downloads/{e(m['zip'])}" download>{PFEIL}{e(m['name'])} herunterladen</a>
+    <details><summary>Steuerung</summary><dl>{bedienung}</dl>{hinweise}</details>
+    <details><summary>So bekommst du das im Spiel</summary>
+      <p><b>Kreativmodus:</b> {e(m['kreativ'])}</p>
+      <p><b>Mit Befehl:</b> Chat öffnen und <code>{e(m['befehl'])}</code> eingeben. Fehlen die Rechte, vorher <code>/op self</code> eingeben.</p>
+      <p><b>Selbst bauen:</b> {e(m['bauen'])}</p>
+    </details>
+    <details><summary>Wieder entfernen</summary><p>{e(m['entfernen'])}</p></details>
   </div>
-</section>"""
+</article>"""
 
 
 def main():
     for ordner in ("downloads", "bilder"):
         (DOCS / ordner).mkdir(parents=True, exist_ok=True)
     mods = lade_mods()
+    # Liste für docs/installieren.sh: Prüfsumme, Name, Version, Datei
+    (DOCS / "downloads/liste.txt").write_text("".join(
+        f"{hashlib.sha256((DOCS / 'downloads' / m['zip']).read_bytes()).hexdigest()} {m['mod_name']} {m['version']} {m['zip']}\n"
+        for m in mods), encoding="utf-8")
     seite = (HAUPT / "werkzeuge/seite.html").read_text(encoding="utf-8")
     seite = seite.replace("<!--MODS-->", "".join(map(abschnitt, mods)))
-    seite = seite.replace("<!--LINKS-->", "".join(f'<a href="#{m["id"]}">{e(m["name"])}</a>' for m in mods))
+    seite = seite.replace("<!--PFEIL-->", PFEIL)
     (DOCS / "index.html").write_text(seite, encoding="utf-8")
 
     zeilen = ["| Mod | Was sie macht | Stand | Download |", "| --- | --- | --- | --- |"]

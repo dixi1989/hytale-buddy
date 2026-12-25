@@ -4,7 +4,6 @@
   "kurz": "Eine starke Laserwaffe, die keine Munition braucht.",
   "status": "Im Spiel getestet",
   "farbe": "#2b1d5c",
-  "schrift": "#ffffff",
   "bildtext": "Der Laserblaster: graue Laserwaffe mit roten Ringen und blau leuchtender Energiezelle",
   "befehl": "/give Weapon_Laserblaster",
   "kreativ": "Im Inventar bei den Waffen nach „Laserblaster“ suchen.",
@@ -13,6 +12,6 @@
     ["Linksklick", "Roter Laser mit 40 Schaden. Gedrückt halten für Dauerfeuer."],
     ["Rechtsklick", "Blauer Superstrahl mit Explosion, bis zu 150 Schaden, alle 3 Sekunden."]
   ],
-  "hinweise": ["Haltet beim Superstrahl Abstand, die Explosion kann euch selbst treffen."],
+  "hinweise": ["Halte beim Superstrahl Abstand, die Explosion kann dich selbst treffen."],
   "entfernen": "Haken in der Welt entfernen, dann die ZIP-Datei aus dem Mods-Ordner löschen."
 }

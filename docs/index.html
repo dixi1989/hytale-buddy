@@ -4,143 +4,192 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Hytale-Mods zum Herunterladen</title>
-<meta name="description" content="Selbst gemachte Mods für Hytale 0.8 mit Download und Installationsanleitung.">
+<meta name="description" content="Selbst gemachte Mods für Hytale 0.8: neueste Version herunterladen oder auf Steam Deck und Linux-PC automatisch installieren.">
 <link rel="icon" href="bilder/sportwagen.webp">
+<link rel="preload" href="schrift/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Lilita;src:url(schrift/lilita-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(schrift/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121317);--ink:light-dark(#17181c,#f3f3f5);--leise:light-dark(#54565f,#b6b8c2);--flaeche:light-dark(#f2f2f4,#1f2127);--linie:light-dark(#8a8c96,#7d808c);--gelb:#ffc629;--dunkel:#17181c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#5a3a22;color:#14233a;font:17px/1.55 system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip}
-h1,h2,h3,.knopf{font-family:Lilita,"Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:24px}
-p{margin:0 0 12px}img{max-width:100%;height:auto;display:block}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.innen{max-width:1180px;margin:auto}
-.kopf{position:relative;background:linear-gradient(#58b7f5,#c9ecff);padding:clamp(28px,4vw,56px) 0 0;overflow:hidden}
-.kopf .titel{position:relative;z-index:2;width:min(1180px,100% - 2*max(5vw,16px));margin:auto}
-.kopf .titel p{font-size:19px;max-width:34em;margin:12px 0 18px}
-nav{display:flex;flex-wrap:wrap;gap:10px}
-nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;background:#14233a;color:#fff;text-decoration:none;font-weight:600}
-nav a:hover{background:#28436b}
-.szene{position:relative;height:clamp(250px,40vw,480px);margin-top:-20px}
-.szene svg{position:absolute;inset:0;width:100%;height:100%}
-.szene .auto{position:absolute;width:clamp(230px,42vw,560px);right:7%;bottom:5%}
-.mod{background:var(--f);color:var(--s)}
-.mod .innen{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.mod:nth-of-type(even) .bild{order:2}
-.kurz{font-size:20px;margin:10px 0 20px}
-.klein{font-size:15px;margin:10px 0 22px}
-.knopf{display:inline-flex;align-items:center;min-height:56px;padding:12px 24px;font-size:22px;background:#d9141e;color:#fff;text-decoration:none;box-shadow:0 6px 0 #8a0a11}
-.knopf:hover{background:#ec2630}.knopf:active{transform:translateY(4px);box-shadow:0 2px 0 #8a0a11}
-dl{margin:0 0 14px}dt{font-weight:700}dd{margin:0 0 10px}
-details{border-top:2px solid color-mix(in srgb,currentColor 35%,transparent)}
-summary{cursor:pointer;font-weight:700;padding:11px 0}
-code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere;user-select:all}
-.hilfe{background:#2f6b2a;color:#fff}
-.hilfe h2{margin-bottom:28px}
-.schritte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,52px)}
-.schritte h3{margin-bottom:12px}
-.pfad{display:block;background:#17380f;padding:12px 14px;margin:0 0 12px}
-.probleme{margin-top:32px}
-footer.band{padding-block:28px}
-footer{background:#5a3a22;color:#fff;font-size:15px}footer p{margin:0;max-width:44em}
-a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #14233a}
-@media(max-width:760px){.mod .innen,.schritte{grid-template-columns:minmax(0,1fr)}.mod:nth-of-type(even) .bild{order:0}.szene .auto{right:4%}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Figtree,system-ui,"Noto Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(2.5rem,5.4vw,4rem);font-weight:800}h2{font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:750}h3{font-size:1.25rem;font-weight:700}
+p{margin:0 0 .8em}p:last-child{margin-bottom:0}a{color:inherit;text-underline-offset:.2em}img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.innen{max-width:1180px;margin:auto}
+.sprung{position:absolute;left:-999px}.sprung:focus{left:16px;top:16px;z-index:9;background:#17181c;color:#fff;padding:12px 18px;border-radius:10px}
+.unsichtbar{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.kopf{background:var(--gelb);color:var(--dunkel);--ink:#17181c}
+.kopf .innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kopf .satz{font-size:1.25rem;line-height:1.45;margin:16px 0 28px;max-width:26em}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:10px}
+.wahl{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:16px;background:#17181c}
+.wahl label{display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;color:#fff;font-weight:650;cursor:pointer}
+.wahl label:hover{background:#3a3c44}
+.wahl input{position:absolute;opacity:0;width:1px;height:1px}
+.wahl label:has(:checked){background:#fff;color:#17181c}
+.wahl label:has(:checked)::before{content:"";width:.7em;height:.38em;border:solid;border-width:0 0 3px 3px;transform:rotate(-45deg);margin:-.25em .55em 0 0}
+.wahl label:has(:focus-visible){outline:3px solid #17181c;outline-offset:7px}
+:root:has(#g-deck:checked) .nur-pc,:root:has(#g-pc:checked) .nur-deck{display:none}
+.karte{background:#fff;color:#17181c;border-radius:24px;padding:clamp(22px,3vw,36px)}
+.karte h2{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:10px}
+.karte ol{margin:20px 0 0;padding-left:1.4em}.karte li{margin-bottom:8px;padding-left:.3em}.karte li::marker{font-weight:800}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 24px;border:0;border-radius:14px;font:700 1.0625rem/1.25 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--ink);color:var(--bg)}
+.karte .knopf{background:#17181c;color:#fff}
+.knopf:hover{text-decoration:underline}.knopf svg{flex:none}
+.klein{font-size:.9375rem;color:var(--leise)}.karte .klein{color:#54565f;margin-top:16px}
+.befehl{display:block;background:#17181c;color:#fff;border-radius:14px;padding:16px 18px;margin:16px 0 14px;user-select:all}
+code{font-family:ui-monospace,"Noto Sans Mono",Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(20px,3vw,36px);margin-top:28px}
+.mod{display:flex;flex-direction:column;background:var(--flaeche);border-radius:24px;overflow:hidden}
+.mod .bild{background:var(--f);height:clamp(230px,27vw,330px);padding:28px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.mod .bild img{width:100%;height:100%;object-fit:contain}
+.mod .text{padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;flex:1}
+.mod .kurz{font-size:1.125rem;margin:8px 0 6px}
+.mod .stand{margin-bottom:20px}
+.mod .knopf{margin-bottom:20px}
+details{border-top:1px solid var(--linie)}summary{cursor:pointer;font-weight:650;padding:13px 0;min-height:48px}details>:last-child{margin-bottom:18px}
+dl{margin:0 0 12px}dt{font-weight:700}dd{margin:0 0 10px}
+.welt .innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.welt{background:#2b1d5c;color:#fff;--ink:#fff}.welt h3{margin-bottom:8px}
+.hilfe h2{margin-bottom:20px}.hilfe details p{max-width:44em}
+footer{border-top:1px solid var(--linie);font-size:.9375rem;color:var(--leise)}footer.band{padding-block:28px}
+@media(max-width:820px){.kopf .innen,.welt .innen{grid-template-columns:minmax(0,1fr)}.karte .knopf,.mod .knopf{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(forced-colors:active){.knopf,.karte,.mod,.wahl{border:1px solid}.wahl label:has(:checked){border:2px solid Highlight}}
 </style>
 </head>
 <body>
-<header class="kopf">
-  <div class="titel">
-    <h1>Unsere Hytale-Mods</h1>
-    <p>Selbst gemacht für Hytale 0.8. Datei herunterladen, in den Mods-Ordner legen, losspielen.</p>
-    <nav aria-label="Mods"><a href="#laserblaster">Laserblaster</a><a href="#sportwagen">Sportwagen</a><a href="#installieren">Installieren</a></nav>
-  </div>
-  <div class="szene">
-    <svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path fill="#fff" d="M90 90h50V65h90v25h60v35H90zM820 60h40V35h110v25h40v30H820z"/>
-      <path fill="#a5d8c9" d="M0 300h80v-60h70v-50h110v40h60v50h90v-70h80v-50h130v60h70v50h110v-80h90v-40h120v60h80v50h110v270H0z"/>
-      <path fill="#6dbb74" d="M0 350h140v-40h120v-35h140v45h160v35h170v-55h150v-35h170v50h150v235H0z"/>
-      <path fill="#57a75f" d="M260 275h140v14H260zM880 265h170v14H880zM140 310h120v14H140z"/>
-      <path fill="#7a4a2a" d="M190 250h24v110h-24z"/><path fill="#5d371e" d="M206 250h8v110h-8z"/>
-      <path fill="#2f8a3d" d="M130 170h144v90H130zM154 130h96v40h-96z"/><path fill="#43a64f" d="M130 170h144v18H130zM154 130h96v16h-96z"/><path fill="#23702f" d="M250 188h24v72h-24z"/>
-      <path fill="#55b544" d="M0 360h1200v120H0z"/><path fill="#6fce58" d="M0 360h1200v14H0z"/>
-      <path fill="#469a38" d="M60 400h50v12H60zM330 430h70v12h-70zM470 390h40v12h-40zM1100 400h60v12h-60zM230 455h40v12h-40z"/>
-      <path fill="#fff" d="M330 398h8v-8h8v8h8v8h-8v8h-8v-8h-8z"/><path fill="#ffc629" d="M80 440h8v-8h8v8h8v8h-8v8h-8v-8h-8z"/>
-    </svg>
-    <img class="auto" src="bilder/sportwagen.webp" width="1000" height="726" alt="">
+<a class="sprung" href="#mods">Direkt zu den Mods</a>
+<header class="kopf band">
+  <div class="innen">
+    <div>
+      <h1>Unsere Hytale-Mods</h1>
+      <p class="satz">Selbst gemacht für Hytale 0.8. Hier gibt es immer die neueste Version.</p>
+      <fieldset>
+        <legend>Worauf spielst du?</legend>
+        <div class="wahl">
+          <label><input type="radio" name="geraet" id="g-deck" checked>Steam Deck</label>
+          <label><input type="radio" name="geraet" id="g-pc">Linux-PC</label>
+        </div>
+      </fieldset>
+    </div>
+    <section class="karte nur-deck" aria-labelledby="t-deck">
+      <h2 id="t-deck">Alle Mods auf das Steam Deck</h2>
+      <p>Der Installer lädt die neuesten Mods und legt sie in den richtigen Ordner. Zum Aktualisieren startest du ihn einfach noch einmal.</p>
+      <a class="knopf" href="Hytale-Mods-installieren.desktop" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Installer herunterladen</a>
+      <ol>
+        <li>Einschalttaste gedrückt halten, „Zum Desktop wechseln“ wählen und diese Seite dort öffnen.</li>
+        <li>Installer herunterladen und die Datei aus „Downloads“ auf den Desktop ziehen.</li>
+        <li>Doppelt antippen und das Ausführen erlauben, falls das Steam Deck fragt.</li>
+      </ol>
+      <p class="klein">Mit Firefox hängt an der Datei eventuell noch „.download“. Benenne sie dann um und lösche dieses Ende.</p>
+    </section>
+    <section class="karte nur-pc" aria-labelledby="t-pc">
+      <h2 id="t-pc">Alle Mods auf den Linux-PC</h2>
+      <p>Diese Zeile kopieren, im Terminal einfügen und die Eingabetaste drücken. Sie lädt die neuesten Mods und legt sie in den richtigen Ordner. Zum Aktualisieren einfach noch einmal ausführen.</p>
+      <code class="befehl" id="befehl">curl -fsSL https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/installieren.sh | bash</code>
+      <button class="knopf" type="button" id="kopieren">Zeile kopieren</button>
+      <span class="unsichtbar" role="status" id="meldung"></span>
+      <p class="klein">Lieber ohne Terminal? <a href="Hytale-Mods-installieren.desktop" download>Installer zum Doppelklicken herunterladen</a>.</p>
+    </section>
   </div>
 </header>
 <main>
-<section class="band mod" id="laserblaster" style="--f:#2b1d5c;--s:#ffffff">
+<section class="band" id="mods" aria-labelledby="t-mods">
   <div class="innen">
-    <div class="bild"><img src="bilder/laserblaster.webp" width="1000" height="422" alt="Der Laserblaster: graue Laserwaffe mit roten Ringen und blau leuchtender Energiezelle"></div>
-    <div class="text">
-      <h2>Laserblaster</h2>
-      <p class="kurz">Eine starke Laserwaffe, die keine Munition braucht.</p>
-      <a class="knopf" href="downloads/Laserblaster-1.0.0.zip" download>Laserblaster herunterladen</a>
-      <p class="klein">Version 1.0.0, 37 KB. Im Spiel getestet.</p>
-      <dl><dt>Linksklick</dt><dd>Roter Laser mit 40 Schaden. Gedrückt halten für Dauerfeuer.</dd><dt>Rechtsklick</dt><dd>Blauer Superstrahl mit Explosion, bis zu 150 Schaden, alle 3 Sekunden.</dd></dl>
-      <p>Haltet beim Superstrahl Abstand, die Explosion kann euch selbst treffen.</p>
-      <details><summary>So bekommt ihr das im Spiel</summary>
-        <p><b>Kreativmodus:</b> Im Inventar bei den Waffen nach „Laserblaster“ suchen.</p>
-        <p><b>Mit Befehl:</b> Chat öffnen und <code>/give Weapon_Laserblaster</code> eingeben. Fehlen die Rechte, vorher <code>/op self</code> eingeben.</p>
-        <p><b>Selbst bauen:</b> An der Waffenwerkbank bei den Schwertern, für 10 Eisenbarren.</p>
-      </details>
-      <details><summary>Wieder entfernen</summary><p>Haken in der Welt entfernen, dann die ZIP-Datei aus dem Mods-Ordner löschen.</p></details>
-    </div>
+    <h2 id="t-mods">Einzelne Mods herunterladen</h2>
+    <p style="margin-top:10px;max-width:42em">Die ZIP-Datei ist für alle Geräte dieselbe. Nicht entpacken, sondern so in den <a href="#hand">Mods-Ordner</a> legen.</p>
+    <div class="mods">
+<article class="mod" id="laserblaster" style="--f:#2b1d5c">
+  <div class="bild"><img src="bilder/laserblaster.webp" width="1000" height="422" alt="Der Laserblaster: graue Laserwaffe mit roten Ringen und blau leuchtender Energiezelle"></div>
+  <div class="text">
+    <h3 style="font-size:1.75rem">Laserblaster</h3>
+    <p class="kurz">Eine starke Laserwaffe, die keine Munition braucht.</p>
+    <p class="klein stand">Neueste Version 1.0.0, 37 KB. Im Spiel getestet.</p>
+    <a class="knopf" href="downloads/Laserblaster-1.0.0.zip" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Laserblaster herunterladen</a>
+    <details><summary>Steuerung</summary><dl><dt>Linksklick</dt><dd>Roter Laser mit 40 Schaden. Gedrückt halten für Dauerfeuer.</dd><dt>Rechtsklick</dt><dd>Blauer Superstrahl mit Explosion, bis zu 150 Schaden, alle 3 Sekunden.</dd></dl><p>Halte beim Superstrahl Abstand, die Explosion kann dich selbst treffen.</p></details>
+    <details><summary>So bekommst du das im Spiel</summary>
+      <p><b>Kreativmodus:</b> Im Inventar bei den Waffen nach „Laserblaster“ suchen.</p>
+      <p><b>Mit Befehl:</b> Chat öffnen und <code>/give Weapon_Laserblaster</code> eingeben. Fehlen die Rechte, vorher <code>/op self</code> eingeben.</p>
+      <p><b>Selbst bauen:</b> An der Waffenwerkbank bei den Schwertern, für 10 Eisenbarren.</p>
+    </details>
+    <details><summary>Wieder entfernen</summary><p>Haken in der Welt entfernen, dann die ZIP-Datei aus dem Mods-Ordner löschen.</p></details>
+  </div>
+</article>
+<article class="mod" id="sportwagen" style="--f:#ffc629">
+  <div class="bild"><img src="bilder/sportwagen.webp" width="1000" height="726" alt="Der Sportwagen: roter offener Wagen mit weißen Streifen und großem Heckflügel"></div>
+  <div class="text">
+    <h3 style="font-size:1.75rem">Sportwagen</h3>
+    <p class="kurz">Ein roter Sportwagen, mit dem du durch die Welt fahren kannst.</p>
+    <p class="klein stand">Neueste Version 1.0.0, 291 KB. Neu, im Spiel noch nicht getestet.</p>
+    <a class="knopf" href="downloads/Sportwagen-1.0.0.zip" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Sportwagen herunterladen</a>
+    <details><summary>Steuerung</summary><dl><dt>Rechtsklick</dt><dd>Stellt den Wagen auf den Boden. Am besten auf eine freie, ebene Fläche.</dd><dt>F</dt><dd>Einsteigen und aussteigen.</dd><dt>Lauftasten und Maus</dt><dd>Fahren und lenken. Mit der Sprinttaste gibst du Vollgas.</dd></dl><p>In jedem Auto sitzt nur eine Person. Das kleine Auto in der Hand wird nicht verbraucht, du kannst also mehrere hinstellen.</p><p>Steht ein Auto im Weg, schlag es ein paarmal, dann verschwindet es.</p></details>
+    <details><summary>So bekommst du das im Spiel</summary>
+      <p><b>Kreativmodus:</b> Im Inventar nach „Sportwagen“ suchen.</p>
+      <p><b>Mit Befehl:</b> Chat öffnen und <code>/give Vehicle_Sportwagen</code> eingeben. Fehlen die Rechte, vorher <code>/op self</code> eingeben.</p>
+      <p><b>Selbst bauen:</b> An der Werkbank im Bereich Überleben, für 20 Eisenbarren.</p>
+    </details>
+    <details><summary>Wieder entfernen</summary><p>Zuerst alle geparkten Autos kaputt schlagen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen.</p></details>
+  </div>
+</article></div>
   </div>
 </section>
-<section class="band mod" id="sportwagen" style="--f:#ffc629;--s:#1d1a12">
+<section class="band welt" aria-labelledby="t-welt">
   <div class="innen">
-    <div class="bild"><img src="bilder/sportwagen.webp" width="1000" height="726" alt="Der Sportwagen: roter offener Wagen mit weißen Streifen und großem Heckflügel"></div>
-    <div class="text">
-      <h2>Sportwagen</h2>
-      <p class="kurz">Ein roter Sportwagen, mit dem ihr durch die Welt fahren könnt.</p>
-      <a class="knopf" href="downloads/Sportwagen-1.0.0.zip" download>Sportwagen herunterladen</a>
-      <p class="klein">Version 1.0.0, 291 KB. Neu, im Spiel noch nicht getestet.</p>
-      <dl><dt>Rechtsklick</dt><dd>Stellt den Wagen auf den Boden. Am besten auf eine freie, ebene Fläche.</dd><dt>F</dt><dd>Einsteigen und aussteigen.</dd><dt>Lauftasten und Maus</dt><dd>Fahren und lenken. Mit der Sprinttaste gebt ihr Vollgas.</dd></dl>
-      <p>In jedem Auto sitzt nur eine Person. Das kleine Auto in der Hand wird nicht verbraucht, ihr könnt also mehrere hinstellen.</p><p>Steht ein Auto im Weg, schlagt es ein paarmal, dann verschwindet es.</p>
-      <details><summary>So bekommt ihr das im Spiel</summary>
-        <p><b>Kreativmodus:</b> Im Inventar nach „Sportwagen“ suchen.</p>
-        <p><b>Mit Befehl:</b> Chat öffnen und <code>/give Vehicle_Sportwagen</code> eingeben. Fehlen die Rechte, vorher <code>/op self</code> eingeben.</p>
-        <p><b>Selbst bauen:</b> An der Werkbank im Bereich Überleben, für 20 Eisenbarren.</p>
-      </details>
-      <details><summary>Wieder entfernen</summary><p>Zuerst alle geparkten Autos kaputt schlagen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen.</p></details>
-    </div>
+    <h2 id="t-welt">Danach die Mod in der Welt einschalten</h2>
+    <div><h3>Vorhandene Welt</h3><p>Rechtsklick auf die Welt, die Mod anhaken, dann „Save World Settings“.</p></div>
+    <div><h3>Neue Welt</h3><p>„Worlds“, dann „Create World“. Auf das Zahnrad klicken, die Mod anhaken, „Apply Settings“, dann „Create World“.</p></div>
   </div>
 </section>
-<section class="band hilfe" id="installieren">
+<section class="band hilfe" aria-labelledby="t-hilfe">
   <div class="innen">
-    <h2>So installiert ihr eine Mod</h2>
-    <div class="schritte">
-      <div>
-        <h3>1. Herunterladen</h3>
-        <p>Auf den roten Knopf klicken. Die ZIP-Datei landet meistens im Ordner „Downloads“.</p>
-        <p>Nicht entpacken, die Datei bleibt so, wie sie ist.</p>
-        <p>Auf dem Steam Deck vorher die Einschalttaste gedrückt halten und „Zum Desktop wechseln“ wählen.</p>
-      </div>
-      <div>
-        <h3>2. In den Mods-Ordner legen</h3>
-        <p><b>PC:</b> Im Hytale-Launcher die Einstellungen öffnen, auf „Open directory“ klicken, dann „UserData“ und „Mods“ öffnen.</p>
-        <p><b>Steam Deck:</b> Den Dateimanager Dolphin öffnen, Strg+L drücken und diesen Pfad einfügen. Er gilt, wenn der Launcher als Flatpak installiert ist.</p>
-        <code class="pfad">~/.var/app/com.hypixel.HytaleLauncher/data/Hytale/UserData/Mods</code>
-        <p>Die Bildschirmtastatur kommt mit Steam-Taste + X.</p>
-      </div>
-      <div>
-        <h3>3. In der Welt einschalten</h3>
-        <p><b>Neue Welt:</b> „Worlds“, dann „Create World“. Auf das Zahnrad klicken, die Mod anhaken, „Apply Settings“, dann „Create World“.</p>
-        <p><b>Vorhandene Welt:</b> Rechtsklick auf die Welt, die Mod anhaken, „Save World Settings“.</p>
-        <p>Probiert neue Mods zuerst in einer Testwelt aus.</p>
-      </div>
-    </div>
-    <div class="probleme">
-      <details><summary>Die Mod steht nicht in der Liste</summary><p>Liegt die ZIP-Datei direkt in „Mods“ und nicht in einem Unterordner? Danach Hytale neu starten.</p></details>
-      <details><summary>Die Welt startet nicht</summary><p>Den Haken bei der Mod wieder entfernen und die Welt noch einmal starten.</p></details>
-    </div>
+    <h2 id="t-hilfe">Hilfe</h2>
+    <details id="hand"><summary>ZIP-Datei von Hand in den Mods-Ordner legen</summary>
+      <p>Im Hytale-Launcher die Einstellungen öffnen, auf „Open directory“ klicken, dann „UserData“ und „Mods“ öffnen. Fehlt „Mods“, den Ordner anlegen.</p>
+      <p>Ist der Launcher als Flatpak installiert, liegt der Ordner hier. Im Dateimanager Strg+L drücken und den Pfad einfügen:</p>
+      <code class="befehl">~/.var/app/com.hypixel.HytaleLauncher/data/Hytale/UserData/Mods</code>
+      <p>Liegt dort schon eine ältere Version derselben Mod, lösche die ältere.</p>
+    </details>
+    <details><summary>Was macht der Installer genau?</summary>
+      <p>Er sucht den Mods-Ordner von Hytale, lädt die ZIP-Dateien von dieser Seite, prüft sie und kopiert sie hinein. Ältere Versionen dieser Mods entfernt er, andere Mods bleiben unberührt. Er braucht kein Passwort. Hier ist <a href="https://github.com/dixi1989/hytale-buddy/blob/main/docs/installieren.sh">das ganze Skript</a>.</p>
+    </details>
+    <details><summary>Der Installer findet Hytale nicht</summary><p>Hytale einmal starten, wieder schließen und den Installer noch einmal starten. Klappt es dann noch nicht, die ZIP-Dateien von Hand kopieren.</p></details>
+    <details><summary>Die Mod steht nicht in der Liste</summary><p>Die ZIP-Datei muss direkt in „Mods“ liegen, nicht in einem Unterordner. Danach Hytale neu starten.</p></details>
+    <details><summary>Die Welt startet nicht</summary><p>Den Haken bei der Mod wieder entfernen und die Welt noch einmal starten.</p></details>
   </div>
 </section>
 </main>
-<footer class="band"><div class="innen"><p>Inoffizielles Fan-Projekt. Es gehört nicht zu Hypixel Studios und wird nicht von Hypixel Studios unterstützt.</p></div></footer>
+<footer class="band"><div class="innen"><p>Inoffizielles Fan-Projekt. Es gehört nicht zu Hypixel Studios und wird nicht von Hypixel Studios unterstützt. <a href="https://github.com/dixi1989/hytale-buddy">Code auf GitHub</a></p></div></footer>
+<script>
+{
+  const deck = document.getElementById("g-deck"), pc = document.getElementById("g-pc");
+  let gemerkt = null;
+  try { gemerkt = localStorage.getItem("geraet"); } catch {}
+  // Ohne gemerkte Wahl: Ein Linux-Rechner mit größerem Bildschirm als dem des Steam Decks ist ein PC.
+  const grosserPc = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) && Math.max(screen.width, screen.height) > 1280;
+  if (gemerkt === "g-pc" || (!gemerkt && grosserPc)) pc.checked = true;
+  for (const r of [deck, pc]) r.addEventListener("change", () => { try { localStorage.setItem("geraet", r.id); } catch {} });
+
+  const knopf = document.getElementById("kopieren"), meldung = document.getElementById("meldung"), befehl = document.getElementById("befehl");
+  knopf.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(befehl.textContent);
+      knopf.textContent = meldung.textContent = "Kopiert";
+    } catch {
+      getSelection().selectAllChildren(befehl);
+      knopf.textContent = meldung.textContent = "Markiert, jetzt Strg+C drücken";
+    }
+    setTimeout(() => { knopf.textContent = "Zeile kopieren"; meldung.textContent = ""; }, 4000);
+  });
+
+  // Der Link "Mods-Ordner" klappt die Anleitung gleich auf.
+  const auf = () => { if (location.hash === "#hand") document.getElementById("hand").open = true; };
+  addEventListener("hashchange", auf);
+  document.querySelector('a[href="#hand"]').addEventListener("click", () => { document.getElementById("hand").open = true; });
+  auf();
+}
+</script>
 </body>
 </html>
