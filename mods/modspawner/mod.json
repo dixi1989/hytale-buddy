@@ -1,0 +1,24 @@
+{
+  "name": "Mod-Spawner",
+  "kategorie": "geraete",
+  "reihenfolge": 1,
+  "kurz": "Ein Gerät für deine Basis, das dir Gegenstände aus allen deinen Mods gibt, ganz ohne Kreativmodus.",
+  "status": "Neu, im Spiel noch nicht getestet",
+  "farbe": "#c3b1f5",
+  "bildtext": "Der Mod-Spawner: ein blau-weißer Automat mit Bildschirmen auf allen Seiten, orangefarbenen Klappen und leuchtendem Dach",
+  "befehl": "/give HB_ModSpawner",
+  "kreativ": "Im Inventar nach „Mod-Spawner“ suchen.",
+  "bauen": "An der Werkbank im Bereich Überleben, für 5 Eisenbarren.",
+  "bedienung": [
+    ["Rechtsklick", "Stellt das Gerät in deine Basis."],
+    ["F", "Öffnet die Auswahl. Links stehen deine Mods, rechts ihre Gegenstände."],
+    ["Klick auf einen Gegenstand", "Er springt vorne aus dem Gerät und landet in deinem Inventar."],
+    ["Menge", "Unten wählst du 1, 10 oder einen ganzen Stapel."]
+  ],
+  "hinweise": [
+    "Neue Mods erscheinen von selbst in der Auswahl, auch Mods von anderen. Sie müssen in dieser Welt angehakt sein.",
+    "Halte vor dem Gerät einen Block frei, damit die Gegenstände herauskommen.",
+    "Diese Mod ist eine .jar-Datei. Dein Browser fragt beim Herunterladen eventuell nach, ob du sie behalten willst."
+  ],
+  "entfernen": "Haken in der Welt entfernen, dann die JAR-Datei aus dem Mods-Ordner löschen."
+}
