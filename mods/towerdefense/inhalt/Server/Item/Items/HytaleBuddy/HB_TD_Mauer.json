@@ -1,0 +1,19 @@
+{
+  "MaxStack": 100,
+  "Icon": "Icons/ItemsGenerated/HB_TD_Mauer.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Cube",
+    "Opacity": "Solid",
+    "Textures": [
+      {
+        "All": "BlockTextures/HytaleBuddy/HB_TD_Mauer.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#a8a49c",
+    "BlockSoundSetId": "Stone",
+    "BlockParticleSetId": "Stone"
+  }
+}
