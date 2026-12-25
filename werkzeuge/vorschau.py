@@ -1,7 +1,7 @@
-"""Zeichnet ein Hytale-Modell (.blockymodel + Textur) als PNG mit durchsichtigem Hintergrund.
+"""Draws a Hytale model (.blockymodel + texture) as a PNG with a transparent background.
 
-Aufruf: python3 werkzeuge/vorschau.py MODELL TEXTUR ZIEL.png [Drehung] [Neigung] [Breite]
-Braucht: numpy, Pillow
+Usage: python3 werkzeuge/vorschau.py MODEL TEXTURE TARGET.png [rotation] [tilt] [width]
+Needs: numpy, Pillow
 """
 import json
 import math
@@ -52,7 +52,7 @@ def zeichne(modell, textur, drehung=35, neigung=22, breite=1200):
     ecken = np.array([kamera @ (m @ ((n * g + a * u * g + b * v * g) / 2) + t)
                       for m, t, g, u, v, n, _, _ in liste for a in (-1, 1) for b in (-1, 1)])
     lo, hi = ecken.min(0), ecken.max(0)
-    gross = breite * 2  # doppelt so gross zeichnen, dann verkleinern: glatte Kanten
+    gross = breite * 2  # draw at twice the size, then scale down: smooth edges
     s = (gross - 8) / (hi[0] - lo[0])
     hoehe = int((hi[1] - lo[1]) * s) + 8
     bild = np.zeros((hoehe, gross, 4), np.uint8)

@@ -1,24 +1,25 @@
 {
-  "name": "Mod-Spawner",
+  "name": "Mod Spawner",
+  "name_de": "Mod-Spawner",
   "kategorie": "geraete",
   "reihenfolge": 1,
-  "kurz": "Ein Gerät für deine Basis, das dir Gegenstände aus allen deinen Mods gibt, ganz ohne Kreativmodus.",
-  "status": "Neu, im Spiel noch nicht getestet",
+  "kurz": "A device for your base that gives you items from all your mods, no Creative Mode needed.",
+  "status": "New, not yet tested in the game",
   "farbe": "#c3b1f5",
-  "bildtext": "Der Mod-Spawner: ein blau-weißer Automat mit Bildschirmen auf allen Seiten, orangefarbenen Klappen und leuchtendem Dach",
+  "bildtext": "The Mod Spawner: a blue and white machine with screens on all sides, orange flaps and a glowing roof",
   "befehl": "/give HB_ModSpawner",
-  "kreativ": "Im Inventar nach „Mod-Spawner“ suchen.",
-  "bauen": "An der Werkbank im Bereich Überleben, für 5 Eisenbarren.",
+  "kreativ": "Search the inventory for “Mod Spawner” (“Mod-Spawner” if your game is set to German).",
+  "bauen": "At the workbench, in the Survival section, for 5 iron bars.",
   "bedienung": [
-    ["Rechtsklick", "Stellt das Gerät in deine Basis."],
-    ["F", "Öffnet die Auswahl. Links stehen deine Mods, rechts ihre Gegenstände."],
-    ["Klick auf einen Gegenstand", "Er springt vorne aus dem Gerät und landet in deinem Inventar."],
-    ["Menge", "Unten wählst du 1, 10 oder einen ganzen Stapel."]
+    ["Right click", "Places the device in your base."],
+    ["F", "Opens the menu. Your mods are on the left, their items on the right."],
+    ["Click an item", "It pops out of the front of the device and lands in your inventory."],
+    ["Amount", "At the bottom you choose 1, 10 or a full stack."]
   ],
   "hinweise": [
-    "Neue Mods erscheinen von selbst in der Auswahl, auch Mods von anderen. Sie müssen in dieser Welt angehakt sein.",
-    "Halte vor dem Gerät einen Block frei, damit die Gegenstände herauskommen.",
-    "Diese Mod ist eine .jar-Datei. Dein Browser fragt beim Herunterladen eventuell nach, ob du sie behalten willst."
+    "New mods show up in the menu by themselves, including mods made by others. They have to be ticked in this world.",
+    "Keep one block free in front of the device so the items can come out.",
+    "This mod is a .jar file. Your browser may ask whether you want to keep it."
   ],
-  "entfernen": "Haken in der Welt entfernen, dann die JAR-Datei aus dem Mods-Ordner löschen."
+  "entfernen": "Untick the mod in your world, then delete the JAR file from the Mods folder."
 }
