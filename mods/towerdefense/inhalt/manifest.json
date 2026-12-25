@@ -1,0 +1,14 @@
+{
+  "Group": "HytaleBuddy",
+  "Name": "TowerDefense",
+  "Version": "1.0.0",
+  "Description": "Eine Welt mit einer Burg: Figuren aufstellen, ausbauen und Gegnerwellen aufhalten.",
+  "Authors": [
+    {
+      "Name": "Hytale-Buddy"
+    }
+  ],
+  "Main": "hytalebuddy.towerdefense.TowerDefense",
+  "ServerVersion": "^0.8.0",
+  "IncludesAssetPack": true
+}

@@ -1,0 +1,47 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_TD_Kobold",
+  "MaxHealth": 40,
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
+  "SpawnLockTime": 0.2,
+  "NameTranslationKey": "server.npcRoles.HB_TD_Kobold.name",
+  "DeathAnimationTime": 0.9,
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 3.2,
+      "Acceleration": 12,
+      "Gravity": 20,
+      "MaxFallSpeed": 20,
+      "MaxRotationSpeed": 360,
+      "MaxClimbHeight": 0.6
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "ReadPosition",
+        "Slot": "Ziel",
+        "Range": 200
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 0.3,
+        "SlowDownDistance": 0.4,
+        "UsePathfinder": true,
+        "RecomputeDistance": 0.5,
+        "MaxPathLength": 400,
+        "MaxOpenNodes": 900,
+        "MaxTotalNodes": 5000
+      }
+    },
+    {
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ]
+}

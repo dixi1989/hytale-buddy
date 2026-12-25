@@ -1,0 +1,16 @@
+// Münzen, Leben und Welle oben in der Mitte. Texte setzt Anzeige.java ein.
+$C = "../Common.ui";
+Group #TdAnzeige { LayoutMode: Top; Anchor: (Top: 20);
+ Group { LayoutMode: Left;
+  Group { FlexWeight: 1; }
+  Group { LayoutMode: Top; Anchor: (Width: 560); Padding: (Horizontal: 16, Vertical: 8); Background: #14202b(0.85);
+   Group { LayoutMode: Left; Anchor: (Height: 30);
+    Label #Muenzen { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 20, TextColor: #ffd257, RenderBold: true, HorizontalAlignment: Center); }
+    Label #Leben { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 20, TextColor: #ff8a80, RenderBold: true, HorizontalAlignment: Center); }
+    Label #Welle { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 20, TextColor: #9fd8ff, RenderBold: true, HorizontalAlignment: Center); }
+   }
+   Label #Hinweis { Text: ""; Anchor: (Top: 2); Style: (...$C.@DefaultLabelStyle, FontSize: 15, TextColor: #ffffff, HorizontalAlignment: Center); }
+  }
+  Group { FlexWeight: 1; }
+ }
+}

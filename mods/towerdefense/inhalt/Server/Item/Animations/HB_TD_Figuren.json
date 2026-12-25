@@ -1,0 +1,29 @@
+{
+  "Parent": "Item",
+  "Animations": {
+    "Ritter_Angriff": {
+      "ThirdPerson": "NPC/HytaleBuddy/TD/Ritter_1/Angriff.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/TD/Ritter_1/Angriff.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.05,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Schuetze_Angriff": {
+      "ThirdPerson": "NPC/HytaleBuddy/TD/Schuetze_1/Angriff.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/TD/Schuetze_1/Angriff.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.05,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Magier_Angriff": {
+      "ThirdPerson": "NPC/HytaleBuddy/TD/Magier_1/Angriff.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/TD/Magier_1/Angriff.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.05,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    }
+  }
+}
