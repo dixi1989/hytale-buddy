@@ -6,7 +6,7 @@ def o(p,d):
     os.makedirs(os.path.dirname(f'{S}/{p}'),exist_ok=True); json.dump(d,open(f'{S}/{p}','w'))
 o('manifest.json',{'Group':'Hytale','Name':'Hytale','Version':'0.8.3'}); os.makedirs(S+'/Common')
 for s in 'SFX_Sleep_Success SFX_Sleep_Fail SFX_Sleep_Notification SFX_Sleep_Notification_Loop SFX_Attn_Moderate SFX_Attn_Loud'.split(): o(f'Server/Audio/SoundEvents/{s}.json',{'Layers':[{'Files':['Sounds/HytaleBuddy/Mech/Laser.ogg']}]})
-for s in 'Item Effect_Death Impact_Critical Explosion_Medium'.split(): o(f'Server/Particles/{s}.particlesystem',{'Spawners':[{'SpawnerId':'Dummy'}]})
+for s in 'Item Effect_Death Impact_Critical Explosion_Medium Flamethrower'.split(): o(f'Server/Particles/{s}.particlesystem',{'Spawners':[{'SpawnerId':'Dummy'}]})
 for s in 'Opaque Fence'.split(): o(f'Server/Item/Block/Sets/{s}.json',{}); o(f'Server/BlockTypeList/{s}.json',{'Blocks':[]})
 o('Server/Entity/MovementConfig/Mount.json',{'BaseSpeed':9}); 
 o('Server/Item/Items/Ingredient_Bar_Iron.json',{'MaxStack':100}); o('Server/Item/Qualities/Epic.json',{'QualityValue':3,'ItemTooltipTexture':'UI/ItemQualities/t.png','ItemTooltipArrowTexture':'UI/ItemQualities/t.png','SlotTexture':'UI/ItemQualities/t.png','BlockSlotTexture':'UI/ItemQualities/t.png','SpecialSlotTexture':'UI/ItemQualities/t.png','TextColor':'#ffffff','LocalizationKey':'x'}); o('Server/Item/Animations/Item.json',{'WiggleWeights':{}})

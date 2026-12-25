@@ -3,8 +3,13 @@
   "Interactions": [
     {
       "Type": "Projectile",
+      "Config": "Mech_Flammenstrahl",
+      "Lifetime": 0.22
+    },
+    {
+      "Type": "Projectile",
       "Config": "Mech_Flamme_1",
-      "Lifetime": 0.55,
+      "Lifetime": 0.45,
       "Effects": {
         "ItemAnimationId": "Flammen"
       },
@@ -16,7 +21,7 @@
     {
       "Type": "Projectile",
       "Config": "Mech_Flamme_2",
-      "Lifetime": 0.55,
+      "Lifetime": 0.45,
       "Next": {
         "Type": "Simple",
         "RunTime": 0.07
@@ -24,8 +29,13 @@
     },
     {
       "Type": "Projectile",
+      "Config": "Mech_Flammenstrahl",
+      "Lifetime": 0.22
+    },
+    {
+      "Type": "Projectile",
       "Config": "Mech_Flamme_3",
-      "Lifetime": 0.55,
+      "Lifetime": 0.45,
       "Next": {
         "Type": "Simple",
         "RunTime": 0.07
@@ -34,7 +44,7 @@
     {
       "Type": "Projectile",
       "Config": "Mech_Flamme_4",
-      "Lifetime": 0.55,
+      "Lifetime": 0.45,
       "Next": {
         "Type": "Simple",
         "RunTime": 0.07
