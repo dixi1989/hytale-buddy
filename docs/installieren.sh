@@ -138,18 +138,19 @@ finde_ordner() {
     fi
 }
 
-# dateien_von ORDNER NAME: alle ZIP-Dateien dieser Mod, eine je Zeile. Andere Mods passen nie auf das Muster.
+# dateien_von ORDNER NAME: alle Dateien dieser Mod, eine je Zeile. Andere Mods passen nie auf das Muster.
+# Mods mit eigenem Programm sind .jar-Dateien, alle anderen .zip.
 dateien_von() {
     local datei rest
-    for datei in "$1/$2"-*.zip; do
+    for datei in "$1/$2"-*.zip "$1/$2"-*.jar; do
         rest="${datei##*/"$2"-}"
-        if [[ -f "$datei" && "$rest" =~ ^[0-9]+(\.[0-9]+)*\.zip$ ]]; then printf '%s\n' "$datei"; fi
+        if [[ -f "$datei" && "$rest" =~ ^[0-9]+(\.[0-9]+)*\.(zip|jar)$ ]]; then printf '%s\n' "$datei"; fi
     done
 }
 
 # version_in ORDNER NAME: höchste installierte Version, leer wenn die Mod dort fehlt.
 version_in() {
-    dateien_von "$1" "$2" | sed 's/.*-\([0-9.]*\)\.zip$/\1/' | sort -V | tail -n 1
+    dateien_von "$1" "$2" | sed 's/.*-\([0-9.]*\)\.[a-z]*$/\1/' | sort -V | tail -n 1
 }
 
 aelter() { [[ "$1" != "$2" && "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -n 1)" == "$1" ]]; }
@@ -159,7 +160,7 @@ lies_katalog() {
     lade "$PROJEKT/downloads/katalog.txt" "$tmp/katalog.txt" || fehler 'Die Mod-Liste ließ sich nicht laden. Ist das Internet verbunden?'
     while IFS='|' read -r summe name version datei titel hinweis; do
         [[ "$summe" =~ ^[0-9a-f]{64}$ && "$name" =~ ^[A-Za-z0-9_]+$ && "$version" =~ ^[0-9]+(\.[0-9]+)*$ \
-            && "$datei" == "$name-$version.zip" && -n "$titel" ]] || fehler 'Die Mod-Liste ist beschädigt. Bitte später noch einmal versuchen.'
+            && ( "$datei" == "$name-$version.zip" || "$datei" == "$name-$version.jar" ) && -n "$titel" ]] || fehler 'Die Mod-Liste ist beschädigt. Bitte später noch einmal versuchen.'
         summen+=("$summe"); namen+=("$name"); versionen+=("$version"); dateien+=("$datei"); titel_von+=("$titel"); hinweise+=("$hinweis")
         # Bei mehreren Mods-Ordnern zählt die älteste gefundene Version.
         v=''

@@ -87,8 +87,8 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
 <section class="band" id="mods">
   <div class="innen">
     <h2>Mods</h2>
-    <p class="einleitung">Jede Mod ist eine ZIP-Datei, die auf allen Geräten funktioniert. Die Datei nicht entpacken. Wie sie ins Spiel kommt, steht unter <a href="#installation">Installation</a>.</p>
-    <nav aria-label="Kategorien"><ul class="kategorien"><li><a href="#fahrzeuge">Fahrzeuge <span>(3)</span></a></li><li><a href="#waffen">Waffen <span>(1)</span></a></li><li><a href="#welten">Welten und Landschaften <span>(1)</span></a></li></ul></nav>
+    <p class="einleitung">Jede Mod ist eine einzelne Datei (.zip oder .jar), die auf allen Geräten funktioniert. Die Datei nicht entpacken. Wie sie ins Spiel kommt, steht unter <a href="#installation">Installation</a>.</p>
+    <nav aria-label="Kategorien"><ul class="kategorien"><li><a href="#fahrzeuge">Fahrzeuge <span>(3)</span></a></li><li><a href="#waffen">Waffen <span>(1)</span></a></li><li><a href="#welten">Welten und Landschaften <span>(1)</span></a></li><li><a href="#geraete">Geräte für die Basis <span>(1)</span></a></li></ul></nav>
     
 <section class="gruppe" id="fahrzeuge" aria-labelledby="t-fahrzeuge"><h3 id="t-fahrzeuge">Fahrzeuge</h3>
 <article class="mod" id="sportwagen" style="--f:#ffc629">
@@ -193,6 +193,27 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
     <p>Zuerst durch das blaue Tor nach Hause reisen. Dann den Haken in der Welt entfernen und die ZIP-Datei aus dem Mods-Ordner löschen. Was du an der Rennstrecke gebaut hast, ist danach nicht mehr erreichbar.</p>
   </div>
 </article></section>
+<section class="gruppe" id="geraete" aria-labelledby="t-geraete"><h3 id="t-geraete">Geräte für die Basis</h3>
+<article class="mod" id="modspawner" style="--f:#c3b1f5">
+  <div class="bild"><img src="bilder/modspawner.webp" width="1200" height="900" alt="Der Mod-Spawner: ein blau-weißer Automat mit Bildschirmen auf allen Seiten, orangefarbenen Klappen und leuchtendem Dach"></div>
+  <div>
+    <h4>Mod-Spawner</h4>
+    <p class="kurz">Ein Gerät für deine Basis, das dir Gegenstände aus allen deinen Mods gibt, ganz ohne Kreativmodus.</p>
+    <a class="knopf" href="downloads/ModSpawner-1.0.0.jar" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Mod-Spawner herunterladen</a>
+    <p class="klein" style="margin-top:10px">Neueste Version 1.0.0, 29 KB. Neu, im Spiel noch nicht getestet.</p>
+    <h5>Steuerung</h5>
+    <dl><dt>Rechtsklick</dt><dd>Stellt das Gerät in deine Basis.</dd><dt>F</dt><dd>Öffnet die Auswahl. Links stehen deine Mods, rechts ihre Gegenstände.</dd><dt>Klick auf einen Gegenstand</dt><dd>Er springt vorne aus dem Gerät und landet in deinem Inventar.</dd><dt>Menge</dt><dd>Unten wählst du 1, 10 oder einen ganzen Stapel.</dd></dl>
+    <p>Neue Mods erscheinen von selbst in der Auswahl, auch Mods von anderen. Sie müssen in dieser Welt angehakt sein.</p><p>Halte vor dem Gerät einen Block frei, damit die Gegenstände herauskommen.</p><p>Diese Mod ist eine .jar-Datei. Dein Browser fragt beim Herunterladen eventuell nach, ob du sie behalten willst.</p>
+    <h5>So bekommst du das im Spiel</h5>
+    <ul>
+      <li><b>Kreativmodus:</b> Im Inventar nach „Mod-Spawner“ suchen.</li>
+      <li><b>Mit Befehl:</b> Chat öffnen und <code>/give HB_ModSpawner</code> eingeben. Fehlen die Rechte, vorher <code>/op self</code> eingeben.</li>
+      <li><b>Selbst bauen:</b> An der Werkbank im Bereich Überleben, für 5 Eisenbarren.</li>
+    </ul>
+    <h5>Wieder entfernen</h5>
+    <p>Haken in der Welt entfernen, dann die JAR-Datei aus dem Mods-Ordner löschen.</p>
+  </div>
+</article></section>
   </div>
 </section>
 <section class="band grau" id="installation">
@@ -238,7 +259,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
   <div class="innen">
     <h2>Hilfe</h2>
     <div class="fragen">
-      <div><h3>ZIP-Datei von Hand installieren</h3>
+      <div><h3>Mod von Hand installieren</h3>
         <p>Im Hytale-Launcher die Einstellungen öffnen, auf „Open directory“ klicken, dann „UserData“ und „Mods“ öffnen und die Datei hineinlegen. Fehlt „Mods“, den Ordner anlegen. Eine ältere Version derselben Mod löschen.</p>
         <p>Ist der Launcher als Flatpak installiert, liegt der Ordner hier:</p>
         <code class="befehl">~/.var/app/com.hypixel.HytaleLauncher/data/Hytale/UserData/Mods</code></div>
@@ -249,9 +270,9 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
         <p>Während Hytale läuft: Steam-Taste drücken, „Bibliothek“ öffnen und „Hytale-Mods“ starten. Danach Hytale neu starten und die Mod in der Welt einschalten.</p>
         <p class="klein">Zur Steam-Frage Nein gesagt? Rechtsklick auf „Hytale-Mods“ im Startmenü, dann „In die Steam-Bibliothek aufnehmen“.</p></div>
       <div><h3>Was macht der Installer genau?</h3>
-        <p>Er sucht den Mods-Ordner von Hytale, lädt die gewählten ZIP-Dateien aus unserem GitHub-Projekt, prüft sie und kopiert sie hinein. Andere Mods bleiben unberührt. Außerdem legt er den Starter „Hytale-Mods“ an, der jedes Mal die neueste Fassung aus dem Internet lädt, und nimmt ihn auf Wunsch in deine Steam-Bibliothek auf. Er braucht kein Passwort. Hier ist <a href="https://github.com/dixi1989/hytale-buddy/blob/main/docs/installieren.sh">das ganze Skript</a>.</p></div>
-      <div><h3>Der Installer findet Hytale nicht</h3><p>Hytale einmal starten, wieder schließen und den Installer noch einmal starten. Klappt es dann noch nicht, die ZIP-Dateien von Hand kopieren.</p></div>
-      <div><h3>Die Mod steht nicht in der Liste</h3><p>Die ZIP-Datei muss direkt in „Mods“ liegen, nicht in einem Unterordner. Danach Hytale neu starten.</p></div>
+        <p>Er sucht den Mods-Ordner von Hytale, lädt die gewählten Mods aus unserem GitHub-Projekt, prüft sie und kopiert sie hinein. Andere Mods bleiben unberührt. Außerdem legt er den Starter „Hytale-Mods“ an, der jedes Mal die neueste Fassung aus dem Internet lädt, und nimmt ihn auf Wunsch in deine Steam-Bibliothek auf. Er braucht kein Passwort. Hier ist <a href="https://github.com/dixi1989/hytale-buddy/blob/main/docs/installieren.sh">das ganze Skript</a>.</p></div>
+      <div><h3>Der Installer findet Hytale nicht</h3><p>Hytale einmal starten, wieder schließen und den Installer noch einmal starten. Klappt es dann noch nicht, die Dateien von Hand kopieren.</p></div>
+      <div><h3>Die Mod steht nicht in der Liste</h3><p>Die Datei muss direkt in „Mods“ liegen, nicht in einem Unterordner. Danach Hytale neu starten.</p></div>
       <div><h3>Die Welt startet nicht</h3><p>Den Haken bei der Mod wieder entfernen und die Welt noch einmal starten.</p></div>
     </div>
   </div>

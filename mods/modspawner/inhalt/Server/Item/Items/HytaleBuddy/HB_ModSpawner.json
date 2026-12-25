@@ -1,0 +1,69 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_ModSpawner.name",
+    "Description": "server.items.HB_ModSpawner.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "MaxStack": 10,
+  "Icon": "Icons/ItemsGenerated/HB_ModSpawner.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/HytaleBuddy/ModSpawner.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/HytaleBuddy/ModSpawner.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#287ab0",
+    "BlockSoundSetId": "Stone",
+    "BlockParticleSetId": "Stone",
+    "Light": {
+      "Color": "#8cf",
+      "Radius": 6
+    },
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Rocks"
+      }
+    },
+    "InteractionHint": "server.interactionHints.hb_modspawner",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "OpenCustomUI",
+            "Page": {
+              "Id": "HB_ModSpawner"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Recipe": {
+    "TimeSeconds": 3,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 5
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

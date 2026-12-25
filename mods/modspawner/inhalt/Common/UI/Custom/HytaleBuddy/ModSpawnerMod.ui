@@ -1,0 +1,8 @@
+// Eine Zeile in der Liste der Mods
+Group { Anchor: (Height: 60, Bottom: 6);
+ Button #Knopf { Anchor: (Full: 0); Style: (Default: (Background: #24394a), Hovered: (Background: #34546c), Pressed: (Background: #1b2b38));
+  Group #Gewaehlt { Anchor: (Full: 0); Background: #1f86b5; Visible: false; HitTestVisible: false; }
+  ItemIcon #Symbol { Anchor: (Left: 8, Top: 8, Width: 44, Height: 44); HitTestVisible: false; }
+  Label #Name { Text: ""; Anchor: (Left: 64, Right: 8, Top: 0, Bottom: 0); Style: (FontSize: 16, RenderBold: true, TextColor: #ffffff, VerticalAlignment: Center, Wrap: true); HitTestVisible: false; }
+ }
+}

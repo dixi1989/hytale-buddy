@@ -87,7 +87,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
 <section class="band" id="mods">
   <div class="innen">
     <h2>Mods</h2>
-    <p class="einleitung">Jede Mod ist eine ZIP-Datei, die auf allen Geräten funktioniert. Die Datei nicht entpacken. Wie sie ins Spiel kommt, steht unter <a href="#installation">Installation</a>.</p>
+    <p class="einleitung">Jede Mod ist eine einzelne Datei (.zip oder .jar), die auf allen Geräten funktioniert. Die Datei nicht entpacken. Wie sie ins Spiel kommt, steht unter <a href="#installation">Installation</a>.</p>
     <nav aria-label="Kategorien"><ul class="kategorien"><!--KATEGORIEN--></ul></nav>
     <!--MODS-->
   </div>
@@ -135,7 +135,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
   <div class="innen">
     <h2>Hilfe</h2>
     <div class="fragen">
-      <div><h3>ZIP-Datei von Hand installieren</h3>
+      <div><h3>Mod von Hand installieren</h3>
         <p>Im Hytale-Launcher die Einstellungen öffnen, auf „Open directory“ klicken, dann „UserData“ und „Mods“ öffnen und die Datei hineinlegen. Fehlt „Mods“, den Ordner anlegen. Eine ältere Version derselben Mod löschen.</p>
         <p>Ist der Launcher als Flatpak installiert, liegt der Ordner hier:</p>
         <code class="befehl">~/.var/app/com.hypixel.HytaleLauncher/data/Hytale/UserData/Mods</code></div>
@@ -146,9 +146,9 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
         <p>Während Hytale läuft: Steam-Taste drücken, „Bibliothek“ öffnen und „Hytale-Mods“ starten. Danach Hytale neu starten und die Mod in der Welt einschalten.</p>
         <p class="klein">Zur Steam-Frage Nein gesagt? Rechtsklick auf „Hytale-Mods“ im Startmenü, dann „In die Steam-Bibliothek aufnehmen“.</p></div>
       <div><h3>Was macht der Installer genau?</h3>
-        <p>Er sucht den Mods-Ordner von Hytale, lädt die gewählten ZIP-Dateien aus unserem GitHub-Projekt, prüft sie und kopiert sie hinein. Andere Mods bleiben unberührt. Außerdem legt er den Starter „Hytale-Mods“ an, der jedes Mal die neueste Fassung aus dem Internet lädt, und nimmt ihn auf Wunsch in deine Steam-Bibliothek auf. Er braucht kein Passwort. Hier ist <a href="https://github.com/dixi1989/hytale-buddy/blob/main/docs/installieren.sh">das ganze Skript</a>.</p></div>
-      <div><h3>Der Installer findet Hytale nicht</h3><p>Hytale einmal starten, wieder schließen und den Installer noch einmal starten. Klappt es dann noch nicht, die ZIP-Dateien von Hand kopieren.</p></div>
-      <div><h3>Die Mod steht nicht in der Liste</h3><p>Die ZIP-Datei muss direkt in „Mods“ liegen, nicht in einem Unterordner. Danach Hytale neu starten.</p></div>
+        <p>Er sucht den Mods-Ordner von Hytale, lädt die gewählten Mods aus unserem GitHub-Projekt, prüft sie und kopiert sie hinein. Andere Mods bleiben unberührt. Außerdem legt er den Starter „Hytale-Mods“ an, der jedes Mal die neueste Fassung aus dem Internet lädt, und nimmt ihn auf Wunsch in deine Steam-Bibliothek auf. Er braucht kein Passwort. Hier ist <a href="https://github.com/dixi1989/hytale-buddy/blob/main/docs/installieren.sh">das ganze Skript</a>.</p></div>
+      <div><h3>Der Installer findet Hytale nicht</h3><p>Hytale einmal starten, wieder schließen und den Installer noch einmal starten. Klappt es dann noch nicht, die Dateien von Hand kopieren.</p></div>
+      <div><h3>Die Mod steht nicht in der Liste</h3><p>Die Datei muss direkt in „Mods“ liegen, nicht in einem Unterordner. Danach Hytale neu starten.</p></div>
       <div><h3>Die Welt startet nicht</h3><p>Den Haken bei der Mod wieder entfernen und die Welt noch einmal starten.</p></div>
     </div>
   </div>

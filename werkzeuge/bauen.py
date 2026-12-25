@@ -1,9 +1,10 @@
-"""Baut aus dem Ordner mods/ die ZIP-Dateien, die Übersichtsseite (docs/) und die Liste in der README.
+"""Baut aus dem Ordner mods/ die ZIP- und JAR-Dateien, die Übersichtsseite (docs/) und die Liste in der README.
 
 Aufruf im Hauptordner: python3 werkzeuge/bauen.py
 Braucht nur Python 3, für die Bilder zusätzlich Pillow.
 
-Eine ZIP-Datei wird nur gebaut, wenn es für die Version in inhalt/manifest.json noch keine gibt.
+Mods mit eigenem Programm ("Main" in manifest.json) lädt Hytale nur als .jar, alle anderen werden .zip.
+Eine Datei wird nur gebaut, wenn es für die Version in inhalt/manifest.json noch keine gibt.
 Nach einer Änderung an einer Mod also zuerst dort die Version erhöhen.
 """
 import hashlib
@@ -25,6 +26,7 @@ KATEGORIEN = {
     "fahrzeuge": "Fahrzeuge",
     "waffen": "Waffen",
     "welten": "Welten und Landschaften",
+    "geraete": "Geräte für die Basis",
 }
 
 
@@ -55,7 +57,7 @@ def lade_mods():
         mod.update(id=ordner.name, mod_name=manifest["Name"], version=manifest["Version"])
         if mod.get("kategorie") not in KATEGORIEN:
             raise SystemExit(f"{beschreibung}: \"kategorie\" muss eine davon sein: {', '.join(KATEGORIEN)}")
-        mod["zip"] = f"{manifest['Name']}-{manifest['Version']}.zip"
+        mod["zip"] = f"{manifest['Name']}-{manifest['Version']}.{'jar' if 'Main' in manifest else 'zip'}"
         ziel = DOCS / "downloads" / mod["zip"]
         if ziel.exists():
             pruefe_zip(ordner / "inhalt", ziel)
@@ -115,8 +117,8 @@ def main():
     if any(re.search(r"[|\n]", feld) for zeile in katalog for feld in zeile):
         raise SystemExit("Name und vor_entfernen in mod.json dürfen kein | und keinen Zeilenumbruch enthalten.")
     (DOCS / "downloads/katalog.txt").write_text("".join("|".join(z) + "\n" for z in katalog), encoding="utf-8")
-    # Dieselbe Liste für früher gespeicherte Fassungen des Installers
-    (DOCS / "downloads/liste.txt").write_text("".join(" ".join(z[:4]) + "\n" for z in katalog), encoding="utf-8")
+    # Dieselbe Liste für früher gespeicherte Fassungen des Installers, die nur ZIP-Dateien kennen
+    (DOCS / "downloads/liste.txt").write_text("".join(" ".join(z[:4]) + "\n" for z in katalog if z[3].endswith(".zip")), encoding="utf-8")
     seite = (HAUPT / "werkzeuge/seite.html").read_text(encoding="utf-8")
     seite = seite.replace("<!--MODS-->", "".join(
         f'\n<section class="gruppe" id="{k}" aria-labelledby="t-{k}"><h3 id="t-{k}">{e(titel)}</h3>{"".join(map(abschnitt, liste))}</section>'
