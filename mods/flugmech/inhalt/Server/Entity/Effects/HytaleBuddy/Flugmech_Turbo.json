@@ -1,0 +1,9 @@
+{
+  "Name": "server.flugmech.turbo",
+  "Duration": 2.5,
+  "OverlapBehavior": "Overwrite",
+  "ApplicationEffects": {
+    "LocalSoundEventId": "SFX_HytaleBuddy_Flugmech_Turbo",
+    "WorldSoundEventId": "SFX_HytaleBuddy_Flugmech_Turbo"
+  }
+}

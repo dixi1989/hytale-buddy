@@ -1,0 +1,44 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "Flugmech_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "EffectCondition",
+    "EntityEffectIds": [
+      "Flugmech_Waffe_Laser"
+    ],
+    "Match": "All",
+    "Entity": "User",
+    "Next": "Flugmech_Feuer_Laser",
+    "Failed": {
+      "Type": "EffectCondition",
+      "EntityEffectIds": [
+        "Flugmech_Waffe_Raketen"
+      ],
+      "Match": "All",
+      "Entity": "User",
+      "Next": "Flugmech_Feuer_Raketen",
+      "Failed": {
+        "Type": "EffectCondition",
+        "EntityEffectIds": [
+          "Flugmech_Waffe_Bomben"
+        ],
+        "Match": "All",
+        "Entity": "User",
+        "Next": "Flugmech_Feuer_Bomben",
+        "Failed": {
+          "Type": "ApplyEffect",
+          "EffectId": "Flugmech_Waffe_Laser",
+          "Entity": "User"
+        }
+      }
+    }
+  },
+  "Failed": {
+    "Type": "SendMessage",
+    "Key": "server.flugmech.hinweis"
+  }
+}

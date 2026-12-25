@@ -1,0 +1,22 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "Flugmech_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "Serial",
+    "Interactions": [
+      {
+        "Type": "ApplyEffect",
+        "EffectId": "Flugmech_Turbo",
+        "Entity": "User"
+      },
+      {
+        "Type": "Simple",
+        "RunTime": 0.2
+      }
+    ]
+  }
+}

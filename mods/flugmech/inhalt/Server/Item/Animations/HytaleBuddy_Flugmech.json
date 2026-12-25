@@ -1,0 +1,37 @@
+{
+  "Parent": "Item",
+  "Animations": {
+    "Laser_L": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Flugmech/Laser_L.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Flugmech/Laser_L.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.04,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Laser_R": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Flugmech/Laser_R.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Flugmech/Laser_R.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.04,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Raketen": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Flugmech/Raketen.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Flugmech/Raketen.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.04,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Bomben": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Flugmech/Bomben.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Flugmech/Bomben.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.04,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    }
+  }
+}

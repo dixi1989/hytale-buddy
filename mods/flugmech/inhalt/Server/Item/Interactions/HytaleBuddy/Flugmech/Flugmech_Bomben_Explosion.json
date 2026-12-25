@@ -1,0 +1,23 @@
+{
+  "Type": "Explode",
+  "Config": {
+    "DamageEntities": true,
+    "DamageBlocks": false,
+    "DetonateExplosiveBlocks": false,
+    "EntityDamageRadius": 6,
+    "EntityDamage": 100,
+    "EntityDamageFalloff": 0.5,
+    "Knockback": {
+      "Type": "Point",
+      "Force": 9,
+      "VelocityY": 5
+    },
+    "Particles": [
+      {
+        "SystemId": "Explosion_Medium",
+        "Scale": 1.5
+      }
+    ],
+    "SoundEventId": "SFX_HytaleBuddy_Flugmech_Explosion"
+  }
+}

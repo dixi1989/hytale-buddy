@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Vehicle_Flugmech.name",
+    "Description": "server.items.Vehicle_Flugmech.description"
+  },
+  "Categories": [
+    "Items.Weapons"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 60,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "HytaleBuddy_Flugmech",
+  "Model": "Items/Vehicles/HytaleBuddy/Flugmech_Item.blockymodel",
+  "Texture": "Items/Vehicles/HytaleBuddy/Flugmech_Item_Textur.png",
+  "Icon": "Icons/ItemsGenerated/Vehicle_Flugmech.png",
+  "Tags": {
+    "Type": [
+      "Weapon"
+    ]
+  },
+  "Weapon": {},
+  "Interactions": {
+    "Primary": "Root_Flugmech_Feuern",
+    "Secondary": "Root_Flugmech_Rechtsklick",
+    "Ability1": "Root_Flugmech_Turbo"
+  },
+  "Recipe": {
+    "TimeSeconds": 8,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 30
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

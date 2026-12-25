@@ -1,0 +1,57 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "Effects": {
+        "WorldSoundEventId": "SFX_HytaleBuddy_Flugmech_Aussteigen",
+        "LocalSoundEventId": "SFX_HytaleBuddy_Flugmech_Aussteigen"
+      }
+    },
+    {
+      "Type": "ApplyEffect",
+      "EffectId": "Flugmech_Fallschutz",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "Flugmech_Waffe_Laser",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "Flugmech_Waffe_Raketen",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "Flugmech_Waffe_Bomben",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "Flugmech_Turbo",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "Flugmech_Drin",
+      "Entity": "User"
+    },
+    {
+      "Type": "SpawnNPC",
+      "EntityId": "Flugmech",
+      "SpawnOffset": {
+        "X": 0,
+        "Y": 0.5,
+        "Z": 0
+      },
+      "AlternateSpawnMaxSearchDistance": 4,
+      "RequireFullCubeClearance": false,
+      "Failed": {
+        "Type": "SendMessage",
+        "Key": "server.flugmech.eingepackt"
+      }
+    }
+  ]
+}

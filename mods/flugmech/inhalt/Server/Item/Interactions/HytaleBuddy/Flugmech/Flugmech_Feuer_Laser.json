@@ -1,0 +1,29 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Projectile",
+      "Config": "Flugmech_Laser_L",
+      "Lifetime": 3,
+      "Effects": {
+        "ItemAnimationId": "Laser_L"
+      },
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.1
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "Flugmech_Laser_R",
+      "Lifetime": 3,
+      "Effects": {
+        "ItemAnimationId": "Laser_R"
+      },
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.1
+      }
+    }
+  ]
+}

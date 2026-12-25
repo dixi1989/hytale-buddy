@@ -1,0 +1,44 @@
+{
+  "Model": "Flugmech_Bombe",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 22,
+    "TerminalVelocityAir": 150,
+    "TerminalVelocityWater": 150,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 7,
+  "HitSphere": {
+    "Radius": 0.4
+  },
+  "SpawnOffset": {
+    "X": 0,
+    "Y": -2.4,
+    "Z": -0.6
+  },
+  "SpawnRotationOffset": {
+    "Yaw": 0,
+    "Pitch": 0,
+    "Roll": 0
+  },
+  "LaunchLocalSoundEventId": "SFX_HytaleBuddy_Flugmech_Bombe",
+  "LaunchWorldSoundEventId": "SFX_HytaleBuddy_Flugmech_Bombe",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "Flugmech_Bomben_Explosion",
+        "Flugmech_Geschoss_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "Flugmech_Bomben_Explosion",
+        "Flugmech_Geschoss_Weg"
+      ]
+    }
+  }
+}

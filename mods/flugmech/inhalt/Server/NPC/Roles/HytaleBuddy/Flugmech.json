@@ -1,0 +1,127 @@
+{
+  "Type": "Generic",
+  "Appearance": "Flugmech_Geparkt",
+  "MaxHealth": 200,
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Neutral",
+  "DefaultNPCAttitude": "Ignore",
+  "StartState": "Idle",
+  "MotionControllerList": [
+    {
+      "Type": "Walk"
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "State",
+        "State": "Idle"
+      },
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ],
+  "InteractionInstruction": {
+    "Instructions": [
+      {
+        "Continue": true,
+        "Sensor": {
+          "Type": "Any"
+        },
+        "Actions": [
+          {
+            "Type": "SetInteractable",
+            "Interactable": true,
+            "Hint": "server.interactionHints.flugmech"
+          }
+        ]
+      },
+      {
+        "Sensor": {
+          "Type": "HasInteracted"
+        },
+        "Instructions": [
+          {
+            "Continue": true,
+            "Actions": [
+              {
+                "Type": "LockOnInteractionTarget",
+                "TargetSlot": "Pilot"
+              }
+            ]
+          },
+          {
+            "Continue": true,
+            "Sensor": {
+              "Type": "Target",
+              "TargetSlot": "Pilot",
+              "Range": 12,
+              "Filters": [
+                {
+                  "Type": "Not",
+                  "Filter": {
+                    "Type": "EntityEffect",
+                    "EffectId": "Flugmech_Drin"
+                  }
+                },
+                {
+                  "Type": "Inventory",
+                  "Items": [
+                    "Vehicle_Flugmech"
+                  ],
+                  "CountRange": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Type": "Inventory",
+                "Operation": "Add",
+                "Item": "Vehicle_Flugmech",
+                "Count": 1,
+                "UseTarget": true
+              }
+            ]
+          },
+          {
+            "Sensor": {
+              "Type": "Target",
+              "TargetSlot": "Pilot",
+              "Range": 12,
+              "Filters": [
+                {
+                  "Type": "Not",
+                  "Filter": {
+                    "Type": "EntityEffect",
+                    "EffectId": "Flugmech_Drin"
+                  }
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Type": "ApplyEntityEffect",
+                "EntityEffect": "Flugmech_Drin",
+                "UseTarget": true
+              },
+              {
+                "Type": "ApplyEntityEffect",
+                "EntityEffect": "Flugmech_Waffe_Laser",
+                "UseTarget": true
+              },
+              {
+                "Type": "Despawn"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "NameTranslationKey": "server.npcRoles.Flugmech.name"
+}

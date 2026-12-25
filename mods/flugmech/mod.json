@@ -1,0 +1,30 @@
+{
+  "name": "Flug-Mech",
+  "kategorie": "fahrzeuge",
+  "reihenfolge": 5,
+  "kurz": "Ein Mech mit Flügeln und Düsen: einsteigen, frei fliegen und mit Laser, Raketen und Bomben schießen.",
+  "status": "Neu, im Spiel noch nicht getestet",
+  "farbe": "#2eb068",
+  "bildtext": "Der Flug-Mech im Flug: grün, weiß und blau, mit breiten Flügeln, zwei Triebwerken, Laserkanonen an den Armen und Raketen unter den Flügeln",
+  "befehl": "/give Vehicle_Flugmech",
+  "kreativ": "Im Inventar bei den Waffen nach „Flug-Mech“ suchen.",
+  "bauen": "An der Werkbank im Bereich Überleben, für 30 Eisenbarren.",
+  "bedienung": [
+    ["Rechtsklick", "Stellt den Flug-Mech auf den Boden. Am besten auf eine freie, ebene Fläche."],
+    ["F", "Einsteigen. Du schwebst sofort."],
+    ["Laufen, Springen, Ducken im Flug-Mech", "Laufen fliegt in die Richtung, Springen steigt, Ducken sinkt."],
+    ["Linksklick im Flug-Mech", "Schießen. Für Dauerfeuer gedrückt halten. Die Bomben fallen nach unten."],
+    ["Rechtsklick im Flug-Mech, kurz", "Waffe wechseln: Doppellaser, Raketen, Bomben. Das Symbol in der Anzeige zeigt, welche gerade dran ist."],
+    ["Q im Flug-Mech", "Turbo: zweieinhalb Sekunden doppelt so schnell."],
+    ["Rechtsklick im Flug-Mech, gedrückt halten", "Aussteigen, nach gut einer halben Sekunde. Schaust du dabei auf den Boden vor dir, bleibt er dort stehen, sonst hast du ihn wieder in der Hand."]
+  ],
+  "hinweise": [
+    "Steigst du hoch oben aus, fällst du 15 Sekunden lang ohne Schaden.",
+    "Zum Schießen, Wechseln und Aussteigen muss der kleine Flug-Mech in der Hand sein. Wer keinen dabei hat, bekommt beim Einsteigen einen.",
+    "Die Waffen machen keine Blöcke kaputt. Andere Mitspieler können sie aber treffen.",
+    "Notausstieg, falls du einmal feststeckst: im Chat /player effect clear eingeben. Das entfernt alle Effekte und braucht die Rechte für Befehle.",
+    "Diese Mod ist eine .jar-Datei. Dein Browser fragt beim Herunterladen eventuell nach, ob du sie behalten willst."
+  ],
+  "vor_entfernen": "Vorher im Spiel aus dem Flug-Mech aussteigen und alle geparkten Flug-Mechs kaputt schlagen.",
+  "entfernen": "Zuerst aussteigen und alle geparkten Flug-Mechs kaputt schlagen. Dann den Haken in der Welt entfernen und die JAR-Datei aus dem Mods-Ordner löschen."
+}

@@ -1,0 +1,321 @@
+{
+  "Model": "NPC/HytaleBuddy/Flugmech/Model.blockymodel",
+  "Texture": "NPC/HytaleBuddy/Flugmech/Texture.png",
+  "EyeHeight": 2.2,
+  "CrouchOffset": 0,
+  "MinScale": 1,
+  "MaxScale": 1,
+  "HitBox": {
+    "Min": {
+      "X": -0.7,
+      "Y": 0,
+      "Z": -0.7
+    },
+    "Max": {
+      "X": 0.7,
+      "Y": 2.5,
+      "Z": 0.7
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "SwimFloat": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "SwimSink": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FlyIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "CrouchSlide": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "JumpFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "SwimJump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FallFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "Fly": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "FlyBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schnellflug.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schnellflug.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "FlyFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Schnellflug.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HytaleBuddy_Flugmech_Flug"
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Flugmech/Animations/Geparkt.blockyanim",
+          "BlendingDuration": 0.25,
+          "Looping": false
+        }
+      ]
+    }
+  },
+  "Light": {
+    "Radius": 6,
+    "Color": "#ffb060"
+  }
+}
