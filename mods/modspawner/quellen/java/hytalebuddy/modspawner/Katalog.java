@@ -1,6 +1,7 @@
 package hytalebuddy.modspawner;
 
 import com.hypixel.hytale.assetstore.AssetPack;
+import com.hypixel.hytale.common.plugin.PluginManifest;
 import com.hypixel.hytale.server.core.asset.AssetModule;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.modules.i18n.I18nModule;
@@ -36,13 +37,19 @@ final class Katalog {
             // Werkzeuge, Waffen und Fahrzeuge zuerst, Baublöcke danach
             liste.sort(Comparator.comparing(Item::hasBlockType)
                     .thenComparing(item -> name(item, sprache), String.CASE_INSENSITIVE_ORDER));
-            var mod = new Mod(paket.getManifest().getName(), liste);
+            var mod = new Mod(modName(paket.getManifest(), sprache), liste);
             if (paket.getName().equals(EIGENE_MOD)) eigene = mod;
             else mods.add(mod);
         }
         mods.sort(Comparator.comparing(Mod::name, String.CASE_INSENSITIVE_ORDER));
         if (eigene != null) mods.add(eigene);
         return mods;
+    }
+
+    /** Für die Mods aus diesem Projekt gibt es schönere Namen, zum Beispiel "Mechs" statt "Mech". */
+    private static String modName(PluginManifest mod, String sprache) {
+        String text = "HytaleBuddy".equals(mod.getGroup()) ? I18nModule.get().getMessage(sprache, "server.hb.modspawner.mod." + mod.getName()) : null;
+        return text == null ? mod.getName() : text;
     }
 
     /**

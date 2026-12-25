@@ -1,16 +1,17 @@
-"""Erzeugt die Mod "Mech" (Modell, Texturen, Animationen, Klänge, Spieldaten) in mods/mech/inhalt und das Vorschaubild.
-Aufruf: python3 mods/mech/quellen/gen.py, danach python3 werkzeuge/bauen.py für ZIP und Übersichtsseite.
-Braucht numpy, Pillow und ffmpeg. Zum Prüfen dienen stub.py, pruefen.sh und MechProbe.java in diesem Ordner.
+"""Erzeugt die Mod "Mech" (auf der Seite "Mechs": Lauf-Mech und Flug-Mech, mit Programm) in mods/mech/inhalt und das Vorschaubild.
+Aufruf: python3 mods/mech/quellen/gen.py, danach python3 werkzeuge/bauen.py für JAR und Übersichtsseite.
+Braucht numpy, Pillow, ffmpeg, Java 25 und ~/srv/Server-0.8.3.jar. Zum Prüfen dienen stub.py, pruefen.sh, MechProbe.java und FlugProbe.java.
+Hier steht der Lauf-Mech, der Flug-Mech in flugmech.py, das Programm zum Fliegen in java/.
 
 Warum kein Reittier wie beim Sportwagen: Seit Hytale 0.8 kann man im Sitzen keine Gegenstände benutzen, also auch nicht schießen.
 Darum verschwindet beim Einsteigen der geparkte Mech, und ein Effekt (Mech_Drin) gibt dem Spieler das Aussehen des Mechs.
 Die gewählte Waffe steckt in einem zweiten Effekt (Mech_Waffe_...), dessen Symbol in der Anzeige zu sehen ist.
 
 Modellraum: Y oben, vorne = +Z, links = +X, 64 Einheiten = 1 Block, Ursprung am Boden unter der Mitte."""
-import json,os,math,subprocess,shutil,wave,random,tempfile
+import json,os,math,subprocess,shutil,sys,wave,random,tempfile,glob
 import numpy as np
 from PIL import Image,ImageDraw
-MOD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R=f'{MOD}/inhalt'; VER='1.2.0'
+HIER=os.path.dirname(os.path.abspath(__file__)); MOD=os.path.dirname(HIER); R=f'{MOD}/inhalt'; VER='2.0.0'
 B=tempfile.mkdtemp(prefix='mech-'); shutil.rmtree(R,ignore_errors=True)
 def out(p,o):
     p=f'{R}/{p}'; os.makedirs(os.path.dirname(p),exist_ok=True)
@@ -224,7 +225,7 @@ for n,par,vol in(('Gehen','Moderate',-9),('Laufen','Moderate',-8),('Sprint','Mod
     if n in('Laser','Rakete','Explosion','Flamme'): L['RandomSettings']={'MinPitch':-1,'MaxPitch':1}
     out(f'Server/Audio/SoundEvents/SFX/HytaleBuddy/Mech/{S_}{n}.json',{'Parent':f'SFX_Attn_{par}','Layers':[L],'Volume':vol})
 # ---------------------------------------------------------------- Spieldaten: Modelle
-out('manifest.json',{'Group':'HytaleBuddy','Name':'Mech','Version':VER,'Description':'Ein Kampfmech zum Einsteigen mit vier Waffen.','Authors':[{'Name':'Hytale-Buddy'}],'ServerVersion':'^0.8.0','IncludesAssetPack':True})
+out('manifest.json',{'Group':'HytaleBuddy','Name':'Mech','Version':VER,'Description':'Mechs to climb into: one that walks and one that flies, both with several weapons.','Authors':[{'Name':'Hytale-Buddy'}],'Main':'hytalebuddy.mech.Mechs','ServerVersion':'^0.8.0','IncludesAssetPack':True})
 P=lambda x,y,z:{'X':x,'Y':y,'Z':z}
 def A(n,snd=None,**k): return {'Animations':[{'Animation':f'{D}/Animations/{n}.blockyanim','BlendingDuration':.15,**({'SoundEventId':S_+snd} if snd else {}),**k}]}
 SETS={'Stand':'Idle Alerted Hurt Spawn SwimIdle SwimFloat SwimSink FluidIdle FlyIdle','Ducken':'Crouch CrouchSlide','Schleichen':'CrouchWalk CrouchWalkBackward','Sprung':'Jump JumpWalk JumpRun JumpFar SwimJump','Fallen':'Fall FallFar Fly FlyFast FlyBackward'}
@@ -346,13 +347,19 @@ out('Server/Item/Items/HytaleBuddy/Vehicle_Mech.json',{'TranslationProperties':{
   'Categories':['Items.Weapons'],'Quality':'Epic','ItemLevel':60,'MaxStack':1,'PlayerAnimationsId':'HytaleBuddy_Mech','Model':f'{I_}/Mech_Item.blockymodel','Texture':f'{I_}/Mech_Item_Textur.png',
   'Icon':'Icons/ItemsGenerated/Vehicle_Mech.png','Tags':{'Type':['Weapon']},'Weapon':{},'Interactions':{'Primary':'Root_Mech_Feuern','Secondary':'Root_Mech_Rechtsklick','Ability1':'Root_Mech_Duesensprung'},
   'Recipe':{'TimeSeconds':8,'KnowledgeRequired':False,'Input':[{'ItemId':'Ingredient_Bar_Iron','Quantity':25}],'BenchRequirement':[{'Type':'Crafting','Id':'Workbench','Categories':['Workbench_Survival']}]}})
-TEXTE={'en-US':{'items.Vehicle_Mech.name':'Mech','items.Vehicle_Mech.description':'Right click the ground to park a mech, then get in. Inside: left click fires, right click switches weapons, hold right click to get out.',
-  'npcRoles.Mech.name':'Mech','interactionHints.mech':'Press [{key}] to get in. To get out, hold right click.','mech.waffe.Laser':'Twin laser','mech.waffe.Raketen':'Rockets','mech.waffe.Flammen':'Flamethrower','mech.waffe.Schockwelle':'Shockwave','mech.brand':'Burning',
-  'mech.hinweis':'Right click the ground to park the mech, then get in.','mech.eingepackt':'The mech is back in your hand. Right click the ground to park it again.'},
- 'de-DE':{'items.Vehicle_Mech.name':'Mech','items.Vehicle_Mech.description':'Rechtsklick auf den Boden stellt einen Mech hin, dann einsteigen. Im Mech: Linksklick schießt, Rechtsklick wechselt die Waffe, Ducken und Rechtsklick auf den Boden zum Aussteigen.',
-  'npcRoles.Mech.name':'Mech','interactionHints.mech':'[{key}] drücken zum Einsteigen. Aussteigen: Rechtsklick halten.','mech.waffe.Laser':'Doppellaser','mech.waffe.Raketen':'Raketen','mech.waffe.Flammen':'Flammenwerfer','mech.waffe.Schockwelle':'Schockwelle','mech.brand':'Brennt',
-  'mech.hinweis':'Stell den Mech mit Rechtsklick auf den Boden und steig dann ein.','mech.eingepackt':'Der Mech ist wieder in deiner Hand. Mit Rechtsklick auf den Boden stellst du ihn neu hin.'}}
-for l,x in TEXTE.items(): out(f'Server/Languages/{l}/server.lang',''.join(f'{k} = {v}\n' for k,v in x.items()))
+# Die Texte sind in jeder Sprache Englisch, damit die Kinder es lernen. Ohne die deutsche Datei waeren sie bei deutscher Spieleinstellung vielleicht leer.
+TEXTE={'items.Vehicle_Mech.name':'Mech','items.Vehicle_Mech.description':'Right click the ground to park it, then get in. Inside: left click fires, right click switches weapons, hold right click to get out.',
+ 'npcRoles.Mech.name':'Mech','interactionHints.mech':'Press [{key}] to get in. To get out, hold right click.','mech.waffe.Laser':'Twin Laser','mech.waffe.Raketen':'Rockets','mech.waffe.Flammen':'Flamethrower','mech.waffe.Schockwelle':'Shockwave','mech.brand':'Burning',
+ 'mech.hinweis':'Right click the ground to park the mech, then get in.','mech.eingepackt':'The mech is back in your hand. Right click the ground to park it again.',
+ 'items.Vehicle_Flugmech.name':'Flying Mech','items.Vehicle_Flugmech.description':'Right click the ground to park it, then get in. Inside: jump to go up, crouch (controller: B) to go down, left click fires, right click switches weapons. To get out, land and keep holding down, or hold right click.',
+ 'npcRoles.Flugmech.name':'Flying Mech','interactionHints.flugmech':'Press [{key}] to get in. To get out, land and keep holding down.','flugmech.waffe.Laser':'Twin Laser','flugmech.waffe.Raketen':'Rockets','flugmech.waffe.Bomben':'Bombs',
+ 'flugmech.turbo':'Turbo','flugmech.fallschutz':'Safe Landing','flugmech.hinweis':'Right click the ground to park the flying mech, then get in.','flugmech.eingepackt':'The flying mech is back in your hand. Right click the ground to park it again.',
+ 'flugmech.start':'Go up: jump. Go down: hold crouch, or B on a controller. To get out: land and keep holding down.','flugmech.taste.name':'Flying Mech: go down','flugmech.taste.text':'Hold to go down. Keep holding on the ground to get out.'}
+for l in('en-US','de-DE'): out(f'Server/Languages/{l}/server.lang',''.join(f'{k} = {v}\n' for k,v in TEXTE.items()))
+# ---------------------------------------------------------------- Flug-Mech und Programm
+subprocess.run([sys.executable,f'{HIER}/flugmech.py',B],check=True)
+umgebung={k:v for k,v in os.environ.items() if k not in('JAVA_TOOL_OPTIONS','_JAVA_OPTIONS')}
+subprocess.run(['/usr/lib/jvm/java-25-openjdk-amd64/bin/javac','--release','25','-Xlint:deprecation','-cp',os.path.expanduser('~/srv/Server-0.8.3.jar'),'-d',R,*sorted(glob.glob(f'{HIER}/java/**/*.java',recursive=True))],check=True,env=umgebung)
 # ---------------------------------------------------------------- Vorschau und Symbol (einfacher Tiefenpuffer)
 TX=np.asarray(T)
 def qm(q): 
@@ -399,7 +406,8 @@ def bild(root,W=1000,H=700,sc=2.35,yaw=33,pit=12,cx=0,cy=112,extra=()): im=rende
 def setz(n,x,y,z): n=json.loads(json.dumps(n)); n['position']=V(x,y,z); return n
 AN=f'{D}/Animations/'
 schuesse=[setz(strahl,62,163,170),setz(strahl,62,163,290),setz(strahl,-62,163,230),setz(rakete,32,216,150),setz(rakete,-32,222,190)]
-bild(gestellt(mech,AN+'Laufen',5),sc=2.4,yaw=38,cx=-45,extra=schuesse).save(f'{MOD}/vorschau.png')
+beide=Image.new('RGB',(1400,800)); beide.paste(bild(gestellt(mech,AN+'Laufen',5),W=700,H=800,sc=2.4,yaw=38,cx=-45,extra=schuesse),(0,0))
+beide.paste(Image.open(f'{B}/flugmech.png'),(700,0)); beide.save(f'{MOD}/vorschau.png')
 felder=[(AN+'Stand',0,35,12),(AN+'Stand',0,215,18),(AN+'Stand',0,90,4),(AN+'Geparkt',0,35,12),(AN+'Gehen',0,90,4),(AN+'Gehen',12,90,4),(AN+'Laufen',5,90,4),(AN+'Laufen',15,90,4),(AN+'Sprint',6,90,4),(AN+'Sprung',0,60,8),(W_+'/Stampfen',12,60,8),(W_+'/Stampfen',23,60,8)]
 tafel=Image.new('RGB',(2000,1500))
 for i,(p,z,yaw,pit) in enumerate(felder): tafel.paste(bild(gestellt(mech,p,z),500,500,1.7,yaw,pit),((i%4)*500,(i//4)*500))

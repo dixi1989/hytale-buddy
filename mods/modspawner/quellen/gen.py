@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / 'inhalt'; VER = '1.0.0'
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / 'inhalt'; VER = '1.1.0'
 sys.path.insert(0, str(MOD.parent.parent / 'werkzeuge'))
 from vorschau import zeichne
 shutil.rmtree(R, ignore_errors=True)
@@ -71,7 +71,7 @@ with tempfile.TemporaryDirectory() as tmp:
 out('Server/Audio/SoundEvents/SFX/HytaleBuddy/SFX_HB_ModSpawner.json', {'Parent': 'SFX_Attn_Moderate', 'Layers': [{'Files': ['Sounds/HytaleBuddy/ModSpawner/Plopp.ogg']}], 'Volume': -4})
 
 # ---------------------------------------------------------------- Spieldaten
-out('manifest.json', {'Group': 'HytaleBuddy', 'Name': 'ModSpawner', 'Version': VER, 'Description': 'Ein Gerät für die Basis, das Gegenstände aus allen installierten Mods ausgibt.',
+out('manifest.json', {'Group': 'HytaleBuddy', 'Name': 'ModSpawner', 'Version': VER, 'Description': 'A device for your base that gives you items from all installed mods.',
     'Authors': [{'Name': 'Hytale-Buddy'}], 'Main': 'hytalebuddy.modspawner.ModSpawner', 'ServerVersion': '^0.8.0', 'IncludesAssetPack': True})
 out('Server/Item/Items/HytaleBuddy/HB_ModSpawner.json', {
     'TranslationProperties': {'Name': 'server.items.HB_ModSpawner.name', 'Description': 'server.items.HB_ModSpawner.description'},
@@ -82,14 +82,15 @@ out('Server/Item/Items/HytaleBuddy/HB_ModSpawner.json', {
         'InteractionHint': 'server.interactionHints.hb_modspawner', 'Interactions': {'Use': {'Interactions': [{'Type': 'OpenCustomUI', 'Page': {'Id': 'HB_ModSpawner'}}]}}},
     'Recipe': {'TimeSeconds': 3, 'KnowledgeRequired': False, 'Input': [{'ItemId': 'Ingredient_Bar_Iron', 'Quantity': 5}],
         'BenchRequirement': [{'Type': 'Crafting', 'Id': 'Workbench', 'Categories': ['Workbench_Survival']}]}})
-TEXTE = {
-    'de-DE': {'items.HB_ModSpawner.name': 'Mod-Spawner', 'items.HB_ModSpawner.description': 'Stell das Gerät in deine Basis. Es gibt dir Gegenstände aus allen Mods, die in dieser Welt an sind.',
-        'interactionHints.hb_modspawner': '[{key}] drücken, um einen Gegenstand auszuwählen', 'hb.modspawner.titel': 'Mod-Spawner', 'hb.modspawner.menge': 'Menge:', 'hb.modspawner.stapel': 'Ganzer Stapel',
-        'hb.modspawner.hinweis': 'Links eine Mod auswählen, dann rechts auf einen Gegenstand klicken.', 'hb.modspawner.ausgegeben': 'Ausgegeben: {anzahl} x {name}'},
-    'en-US': {'items.HB_ModSpawner.name': 'Mod Spawner', 'items.HB_ModSpawner.description': 'Put it in your base. It gives you items from every mod that is enabled in this world.',
-        'interactionHints.hb_modspawner': 'Press [{key}] to choose an item', 'hb.modspawner.titel': 'Mod Spawner', 'hb.modspawner.menge': 'Amount:', 'hb.modspawner.stapel': 'Full stack',
-        'hb.modspawner.hinweis': 'Choose a mod on the left, then click an item on the right.', 'hb.modspawner.ausgegeben': 'Here you go: {anzahl} x {name}'}}
-for sprache, texte in TEXTE.items(): out(f'Server/Languages/{sprache}/server.lang', ''.join(f'{k} = {v}\n' for k, v in texte.items()))
+# Die Texte sind in jeder Sprache Englisch, damit die Kinder es lernen.
+TEXTE = {'items.HB_ModSpawner.name': 'Mod Spawner', 'items.HB_ModSpawner.description': 'Put it in your base. It gives you items from every mod that is enabled in this world.',
+    'interactionHints.hb_modspawner': 'Press [{key}] to choose an item', 'hb.modspawner.titel': 'Mod Spawner', 'hb.modspawner.menge': 'Amount:', 'hb.modspawner.stapel': 'Full stack',
+    'hb.modspawner.hinweis': 'Choose a mod on the left, then click an item on the right.', 'hb.modspawner.ausgegeben': 'Here you go: {anzahl} x {name}'}
+# Schöne Namen für die Mods aus diesem Projekt, zum Beispiel "Mechs" statt "Mech". Alle anderen stehen mit dem Namen aus ihrer manifest.json in der Liste.
+for beschreibung in sorted(MOD.parent.glob('*/mod.json')):
+    if beschreibung.parent != MOD: TEXTE['hb.modspawner.mod.' + json.loads((beschreibung.parent / 'inhalt/manifest.json').read_text())['Name']] = json.loads(beschreibung.read_text())['name']
+TEXTE |= {'hb.modspawner.mod.ModSpawner': 'Mod Spawner', 'hb.modspawner.mod.TowerDefense': 'Castle Defense'}
+for sprache in ('en-US', 'de-DE'): out(f'Server/Languages/{sprache}/server.lang', ''.join(f'{k} = {v}\n' for k, v in TEXTE.items()))
 shutil.copytree(HIER / 'ui', R / 'Common/UI/Custom/HytaleBuddy')
 
 # ---------------------------------------------------------------- Programm

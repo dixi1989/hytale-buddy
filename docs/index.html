@@ -88,8 +88,49 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
   <div class="innen">
     <h2>Mods</h2>
     <p class="einleitung">Each mod is a single file (.zip or .jar) that works on every device. Do not unpack the file. See <a href="#installation">Installation</a> for how to get it into the game.</p>
-    <nav aria-label="Categories"><ul class="kategorien"><li><a href="#fahrzeuge">Vehicles <span>(4)</span></a></li><li><a href="#waffen">Weapons <span>(1)</span></a></li><li><a href="#welten">Worlds and landscapes <span>(3)</span></a></li><li><a href="#geraete">Devices for your base <span>(1)</span></a></li></ul></nav>
+    <nav aria-label="Categories"><ul class="kategorien"><li><a href="#mechs">Mechs <span>(2)</span></a></li><li><a href="#fahrzeuge">Vehicles <span>(2)</span></a></li><li><a href="#waffen">Weapons <span>(1)</span></a></li><li><a href="#welten">Worlds and landscapes <span>(2)</span></a></li><li><a href="#geraete">Devices for your base <span>(1)</span></a></li></ul></nav>
     
+<section class="gruppe" id="mechs" aria-labelledby="t-mechs"><h3 id="t-mechs">Mechs</h3>
+<article class="mod" id="mech" style="--f:#f58420">
+  <div class="bild"><img src="bilder/mech.webp" width="1400" height="800" alt="Two mechs side by side. On the left the big blue and white Mech with orange edges and rocket launchers on its shoulders, on the right the green Flying Mech with wide wings"></div>
+  <div>
+    <h4>Mechs</h4>
+    <p class="kurz">Two mechs you can climb into: one that walks, with four weapons and a jet jump, and one that flies, with lasers, rockets and bombs.</p>
+    <a class="knopf" href="downloads/Mech-2.0.0.jar" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download Mechs</a>
+    <p class="klein" style="margin-top:10px">Latest version 2.0.0, 1072 KB. Tested in the game, except going down with a controller and landing to get out, which are new in 2.0.0.</p>
+    <h5>Controls</h5>
+    <dl><dt>Right click</dt><dd>Puts the mech on the ground. Best on a clear, flat spot.</dd><dt>F</dt><dd>Get in. You then look like the mech yourself. The Flying Mech starts hovering right away.</dd><dt>Left click in the mech</dt><dd>Fire. Hold for continuous fire.</dd><dt>Short right click in the mech</dt><dd>Switch weapons. Mech: twin laser, rockets, flamethrower, shockwave. Flying Mech: twin laser, rockets, bombs. The icon on screen shows which one is active.</dd><dt>Q in the mech</dt><dd>Mech: jet jump. Flying Mech: turbo, twice as fast for two and a half seconds.</dd><dt>Fly up and down</dt><dd>Jump to go up. To go down, hold crouch, or B on a controller.</dd><dt>Get out of the Flying Mech</dt><dd>Land and keep holding down for one second. The mech is then parked next to you. In the air, hold right click instead.</dd><dt>Get out of the Mech</dt><dd>Hold right click for a little over half a second. If you are looking at the ground, the Mech stays parked there. Otherwise it goes back into your hand.</dd></dl>
+    <p>The command for the Flying Mech is /give Vehicle_Flugmech.</p><p>You can change the button for going down in the game settings under Controls. It is called “Flying Mech: go down”.</p><p>To fire, switch weapons and hold right click, you need to hold the small mech in your hand. If you do not have one, you are given one when you get in.</p><p>In a mech you can take much more damage and take no fall damage. If you get out of the Flying Mech high up in the air, you take no fall damage for 15 seconds.</p><p>The weapons do not break blocks, but they can hit other players.</p><p>Did you have the separate Flying Mech mod? It is part of this mod now. The mod manager removes the old file by itself. Without the mod manager, delete Flugmech-1.0.0.jar from the Mods folder.</p><p>Emergency exit if you ever get stuck: type /player effect clear in the chat. It removes all effects and needs permission to use commands.</p><p>This mod is a .jar file. Your browser may ask whether you want to keep it.</p>
+    <h5>How to get it in the game</h5>
+    <ul>
+      <li><b>Creative Mode:</b> Search the weapons in the inventory for “Mech”. You will find “Mech” and “Flying Mech”.</li>
+      <li><b>With a command:</b> open the chat and type <code>/give Vehicle_Mech</code>. If you do not have permission, type <code>/op self</code> first.</li>
+      <li><b>Craft it:</b> At the workbench, in the Survival section, for 25 iron bars (Mech) or 30 iron bars (Flying Mech).</li>
+    </ul>
+    <h5>Remove it</h5>
+    <p>First get out and break all parked mechs. Then untick the mod in your world and delete the JAR file from the Mods folder.</p>
+  </div>
+</article>
+<article class="mod" id="mecharena" style="--f:#8a4fc4">
+  <div class="bild"><img src="bilder/mecharena.webp" width="1200" height="900" alt="Round arena with blue and orange stands. The giant purple Titan with a crown stands in the middle, with smaller robots around it. Below are ten badges in bronze, silver, gold and diamond"></div>
+  <div>
+    <h4>Mech Arena</h4>
+    <p class="kurz">A world of its own with a big arena: get into the Mech and fight 10 waves of robots. Every wave you clear earns you a badge.</p>
+    <a class="knopf" href="downloads/MechArena-1.0.1.jar" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download Mech Arena</a>
+    <p class="klein" style="margin-top:10px">Latest version 1.0.1, 1046 KB. New, not yet tested in the game.</p>
+    <h5>Controls</h5>
+    <dl><dt>Right click</dt><dd>With the ticket in your hand, you travel to the arena. You arrive in the hall.</dd><dt>F</dt><dd>The start button begins the fight and puts you in the Mech right away. At the blue gate in the hall, you travel back home.</dd><dt>Left click</dt><dd>Fire the Mech&#x27;s weapon.</dd><dt>Short right click</dt><dd>Switch weapons.</dd><dt>Q</dt><dd>Jet jump.</dd></dl>
+    <p>You also need the Mechs mod. Tick both mods in your world.</p><p>Robots do not attack anyone in Creative Mode. The command /gamemode adventure starts the real fight.</p><p>You cannot die in the arena. If you are defeated, you are healed, return to the hall and can try the same wave again.</p><p>The Titan is waiting in wave 10. After that, you start again at wave 1.</p><p>You can play together. Then more robots come, and everyone gets the badge.</p><p>If you cannot find the gate, the command /instances exit also takes you home.</p>
+    <h5>How to get it in the game</h5>
+    <ul>
+      <li><b>Creative Mode:</b> Search the inventory for “Ticket”.</li>
+      <li><b>With a command:</b> open the chat and type <code>/give Fahrkarte_Mecharena</code>. If you do not have permission, type <code>/op self</code> first.</li>
+      <li><b>Craft it:</b> At the workbench, in the Survival section, for 1 iron bar.</li>
+    </ul>
+    <h5>Remove it</h5>
+    <p>First travel home through the blue gate. Then untick the mod in your world and delete the JAR file from the Mods folder. Badges you have won stop working after that.</p>
+  </div>
+</article></section>
 <section class="gruppe" id="fahrzeuge" aria-labelledby="t-fahrzeuge"><h3 id="t-fahrzeuge">Vehicles</h3>
 <article class="mod" id="sportwagen" style="--f:#ffc629">
   <div class="bild"><img src="bilder/sportwagen.webp" width="1000" height="726" alt="The Sports Car: a red open car with white stripes and a large rear wing"></div>
@@ -129,46 +170,6 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
     </ul>
     <h5>Remove it</h5>
     <p>First break all parked tractors. Then untick the mod in your world and delete the ZIP file from the Mods folder.</p>
-  </div>
-</article>
-<article class="mod" id="mech" style="--f:#f58420">
-  <div class="bild"><img src="bilder/mech.webp" width="1000" height="700" alt="The Mech: blue and white with orange edges, laser cannons on both arms, rocket launchers on its shoulders and a glowing cockpit"></div>
-  <div>
-    <h4>Mech</h4>
-    <p class="kurz">A combat mech more than three blocks tall that you can climb into, with four weapons and a jet jump.</p>
-    <a class="knopf" href="downloads/Mech-1.2.0.zip" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download Mech</a>
-    <p class="klein" style="margin-top:10px">Latest version 1.2.0, 642 KB. Tested in the game, except the new way to get out in 1.2.0.</p>
-    <h5>Controls</h5>
-    <dl><dt>Right click</dt><dd>Puts the Mech on the ground. Best on a clear, flat spot.</dd><dt>F</dt><dd>Get in. You then look like the Mech yourself.</dd><dt>Left click in the Mech</dt><dd>Fire. Hold for continuous fire.</dd><dt>Short right click in the Mech</dt><dd>Switch weapons: twin laser, rockets, flamethrower, shockwave. The icon on screen shows which one is active.</dd><dt>Q in the Mech</dt><dd>Jet jump.</dd><dt>Hold right click in the Mech</dt><dd>Get out, after a little over half a second. If you are looking at the ground, the Mech stays parked there. Otherwise it goes back into your hand.</dd></dl>
-    <p>To fire, switch weapons and get out, you need to hold the small Mech in your hand. If you do not have one, you are given one when you get in.</p><p>Inside the Mech you are faster, can take much more damage and take no fall damage. It does not fit through normal doors.</p><p>The weapons do not break blocks, but they can hit other players.</p><p>If you look normal again after reloading the world but are still in the Mech, switch weapons once.</p><p>Emergency exit if you ever get stuck: type /player effect clear in the chat. It removes all effects and needs permission to use commands.</p>
-    <h5>How to get it in the game</h5>
-    <ul>
-      <li><b>Creative Mode:</b> Search the weapons in the inventory for “Mech”.</li>
-      <li><b>With a command:</b> open the chat and type <code>/give Vehicle_Mech</code>. If you do not have permission, type <code>/op self</code> first.</li>
-      <li><b>Craft it:</b> At the workbench, in the Survival section, for 25 iron bars.</li>
-    </ul>
-    <h5>Remove it</h5>
-    <p>First get out and break all parked Mechs. Then untick the mod in your world and delete the ZIP file from the Mods folder.</p>
-  </div>
-</article>
-<article class="mod" id="flugmech" style="--f:#2eb068">
-  <div class="bild"><img src="bilder/flugmech.webp" width="1000" height="700" alt="The Flying Mech in flight: green, white and blue, with wide wings, two engines, laser cannons on its arms and rockets under its wings"></div>
-  <div>
-    <h4>Flying Mech</h4>
-    <p class="kurz">A mech with wings and thrusters: climb in, fly freely and fire lasers, rockets and bombs.</p>
-    <a class="knopf" href="downloads/Flugmech-1.0.0.jar" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download Flying Mech</a>
-    <p class="klein" style="margin-top:10px">Latest version 1.0.0, 428 KB. New, not yet tested in the game.</p>
-    <h5>Controls</h5>
-    <dl><dt>Right click</dt><dd>Puts the Flying Mech on the ground. Best on a clear, flat spot.</dd><dt>F</dt><dd>Get in. You start hovering right away.</dd><dt>Move, jump, crouch in the mech</dt><dd>Move to fly in that direction, jump to rise, crouch to sink.</dd><dt>Left click in the mech</dt><dd>Fire. Hold for continuous fire. Bombs drop straight down.</dd><dt>Short right click in the mech</dt><dd>Switch weapons: twin laser, rockets, bombs. The icon on screen shows which one is active.</dd><dt>Q in the mech</dt><dd>Turbo: twice as fast for two and a half seconds.</dd><dt>Hold right click in the mech</dt><dd>Get out, after a little over half a second. If you are looking at the ground in front of you, the mech stays parked there. Otherwise it goes back into your hand.</dd></dl>
-    <p>If you get out high up in the air, you take no fall damage for 15 seconds.</p><p>To fire, switch weapons and get out, you need to hold the small Flying Mech in your hand. If you do not have one, you are given one when you get in.</p><p>The weapons do not break blocks, but they can hit other players.</p><p>Emergency exit if you ever get stuck: type /player effect clear in the chat. It removes all effects and needs permission to use commands.</p><p>This mod is a .jar file. Your browser may ask whether you want to keep it.</p>
-    <h5>How to get it in the game</h5>
-    <ul>
-      <li><b>Creative Mode:</b> Search the weapons in the inventory for “Flying mech” (“Flug-Mech” if your game is set to German).</li>
-      <li><b>With a command:</b> open the chat and type <code>/give Vehicle_Flugmech</code>. If you do not have permission, type <code>/op self</code> first.</li>
-      <li><b>Craft it:</b> At the workbench, in the Survival section, for 30 iron bars.</li>
-    </ul>
-    <h5>Remove it</h5>
-    <p>First get out and break all parked Flying Mechs. Then untick the mod in your world and delete the JAR file from the Mods folder.</p>
   </div>
 </article></section>
 <section class="gruppe" id="waffen" aria-labelledby="t-waffen"><h3 id="t-waffen">Weapons</h3>
@@ -213,26 +214,6 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
     <p>First travel home through the blue gate. Then untick the mod in your world and delete the ZIP file from the Mods folder. After that, you can no longer reach anything you built at the race track.</p>
   </div>
 </article>
-<article class="mod" id="mecharena" style="--f:#8a4fc4">
-  <div class="bild"><img src="bilder/mecharena.webp" width="1200" height="900" alt="Round arena with blue and orange stands. The giant purple Titan with a crown stands in the middle, with smaller robots around it. Below are ten badges in bronze, silver, gold and diamond"></div>
-  <div>
-    <h4>Mech Arena</h4>
-    <p class="kurz">A world of its own with a big arena: get into the Mech and fight 10 waves of robots. Every wave you clear earns you a badge.</p>
-    <a class="knopf" href="downloads/MechArena-1.0.1.jar" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download Mech Arena</a>
-    <p class="klein" style="margin-top:10px">Latest version 1.0.1, 1046 KB. New, not yet tested in the game.</p>
-    <h5>Controls</h5>
-    <dl><dt>Right click</dt><dd>With the ticket in your hand, you travel to the arena. You arrive in the hall.</dd><dt>F</dt><dd>The start button begins the fight and puts you in the Mech right away. At the blue gate in the hall, you travel back home.</dd><dt>Left click</dt><dd>Fire the Mech&#x27;s weapon.</dd><dt>Short right click</dt><dd>Switch weapons.</dd><dt>Q</dt><dd>Jet jump.</dd></dl>
-    <p>You also need the Mech mod. Tick both mods in your world.</p><p>Robots do not attack anyone in Creative Mode. The command /gamemode adventure starts the real fight.</p><p>You cannot die in the arena. If you are defeated, you are healed, return to the hall and can try the same wave again.</p><p>The Titan is waiting in wave 10. After that, you start again at wave 1.</p><p>You can play together. Then more robots come, and everyone gets the badge.</p><p>If you cannot find the gate, the command /instances exit also takes you home.</p>
-    <h5>How to get it in the game</h5>
-    <ul>
-      <li><b>Creative Mode:</b> Search the inventory for “Ticket”.</li>
-      <li><b>With a command:</b> open the chat and type <code>/give Fahrkarte_Mecharena</code>. If you do not have permission, type <code>/op self</code> first.</li>
-      <li><b>Craft it:</b> At the workbench, in the Survival section, for 1 iron bar.</li>
-    </ul>
-    <h5>Remove it</h5>
-    <p>First travel home through the blue gate. Then untick the mod in your world and delete the JAR file from the Mods folder. Badges you have won stop working after that.</p>
-  </div>
-</article>
 <article class="mod" id="towerdefense" style="--f:#c98a1b">
   <div class="bild"><img src="bilder/towerdefense.webp" width="1200" height="900" alt="A stone castle in front of a green field with hedges, with the enemies&#x27; cave at the far end. In the foreground stand a knight, an archer and a wizard, facing goblins, an orc and the big Troll King"></div>
   <div>
@@ -259,14 +240,14 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
   <div>
     <h4>Mod Spawner</h4>
     <p class="kurz">A device for your base that gives you items from all your mods, no Creative Mode needed.</p>
-    <a class="knopf" href="downloads/ModSpawner-1.0.0.jar" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download Mod Spawner</a>
-    <p class="klein" style="margin-top:10px">Latest version 1.0.0, 29 KB. New, not yet tested in the game.</p>
+    <a class="knopf" href="downloads/ModSpawner-1.1.0.jar" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download Mod Spawner</a>
+    <p class="klein" style="margin-top:10px">Latest version 1.1.0, 29 KB. Tested in the game.</p>
     <h5>Controls</h5>
-    <dl><dt>Right click</dt><dd>Places the device in your base.</dd><dt>F</dt><dd>Opens the menu. Your mods are on the left, their items on the right.</dd><dt>Click an item</dt><dd>It pops out of the front of the device and lands in your inventory.</dd><dt>Amount</dt><dd>At the bottom you choose 1, 10 or a full stack.</dd></dl>
+    <dl><dt>Right click</dt><dd>Places the device in your base.</dd><dt>F</dt><dd>Opens the menu. Your mods are on the left, their items on the right. Both mechs are under “Mechs”.</dd><dt>Click an item</dt><dd>It pops out of the front of the device and lands in your inventory.</dd><dt>Amount</dt><dd>At the bottom you choose 1, 10 or a full stack.</dd></dl>
     <p>New mods show up in the menu by themselves, including mods made by others. They have to be ticked in this world.</p><p>Keep one block free in front of the device so the items can come out.</p><p>This mod is a .jar file. Your browser may ask whether you want to keep it.</p>
     <h5>How to get it in the game</h5>
     <ul>
-      <li><b>Creative Mode:</b> Search the inventory for “Mod Spawner” (“Mod-Spawner” if your game is set to German).</li>
+      <li><b>Creative Mode:</b> Search the inventory for “Mod Spawner”.</li>
       <li><b>With a command:</b> open the chat and type <code>/give HB_ModSpawner</code>. If you do not have permission, type <code>/op self</code> first.</li>
       <li><b>Craft it:</b> At the workbench, in the Survival section, for 5 iron bars.</li>
     </ul>

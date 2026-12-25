@@ -140,11 +140,14 @@ finde_ordner() {
 
 # dateien_von FOLDER NAME: all files of this mod, one per line. Other mods never match the pattern.
 # Mods with their own program are .jar files, all others .zip.
+# If this mod replaced other mods ("ersetzt" in the catalog), their files count as its own, so an update or uninstall clears them.
 dateien_von() {
-    local datei rest
-    for datei in "$1/$2"-*.zip "$1/$2"-*.jar; do
-        rest="${datei##*/"$2"-}"
-        if [[ -f "$datei" && "$rest" =~ ^[0-9]+(\.[0-9]+)*\.(zip|jar)$ ]]; then printf '%s\n' "$datei"; fi
+    local datei rest name
+    for name in "$2" ${ersetzt[$2]:-}; do
+        for datei in "$1/$name"-*.zip "$1/$name"-*.jar; do
+            rest="${datei##*/"$name"-}"
+            if [[ -f "$datei" && "$rest" =~ ^[0-9]+(\.[0-9]+)*\.(zip|jar)$ ]]; then printf '%s\n' "$datei"; fi
+        done
     done
 }
 
@@ -156,12 +159,12 @@ version_in() {
 aelter() { [[ "$1" != "$2" && "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -n 1)" == "$1" ]]; }
 
 lies_katalog() {
-    local summe name version datei titel hinweis z v
+    local summe name version datei titel hinweis alte z v
     lade "$PROJEKT/downloads/katalog.txt" "$tmp/katalog.txt" || fehler 'The mod list could not be loaded. Are you connected to the internet?'
-    while IFS='|' read -r summe name version datei titel hinweis; do
+    while IFS='|' read -r summe name version datei titel hinweis alte; do
         [[ "$summe" =~ ^[0-9a-f]{64}$ && "$name" =~ ^[A-Za-z0-9_]+$ && "$version" =~ ^[0-9]+(\.[0-9]+)*$ \
-            && ( "$datei" == "$name-$version.zip" || "$datei" == "$name-$version.jar" ) && -n "$titel" ]] || fehler 'The mod list is damaged. Please try again later.'
-        summen+=("$summe"); namen+=("$name"); versionen+=("$version"); dateien+=("$datei"); titel_von+=("$titel"); hinweise+=("$hinweis")
+            && ( "$datei" == "$name-$version.zip" || "$datei" == "$name-$version.jar" ) && -n "$titel" && "$alte" =~ ^[A-Za-z0-9_\ ]*$ ]] || fehler 'The mod list is damaged. Please try again later.'
+        summen+=("$summe"); namen+=("$name"); versionen+=("$version"); dateien+=("$datei"); titel_von+=("$titel"); hinweise+=("$hinweis"); ersetzt[$name]="$alte"
         # With several Mods folders, the oldest version found counts.
         v=''
         for z in "${ordner[@]}"; do
@@ -461,6 +464,7 @@ biete_steam_an() {
 main() {
     local i gesucht gefunden
     summen=(); namen=(); versionen=(); dateien=(); titel_von=(); hinweise=(); installiert=(); holen=(); weg=()
+    declare -gA ersetzt=()
     neuer_starter=0; neue_bilder=0
     if (( $# > 0 )) && [[ "$1" != --steam ]]; then ui=text; else waehle_oberflaeche; fi
     # Not "local": the trap only runs when the script ends.
