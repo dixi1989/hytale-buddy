@@ -81,7 +81,7 @@ rng=np.random.default_rng(1); b=sweep(1500,55,.9,6,3.5); snd('Laser_Super',b+.25
 for sid,f,par in(('SFX_Laserblaster_Schuss','Laser_Schuss','SFX_Attn_Moderate'),('SFX_Laserblaster_Super','Laser_Super','SFX_Attn_Loud')):
     out(f'Server/Audio/SoundEvents/SFX/Weapons/Laserblaster/{sid}.json',{'Parent':par,'Layers':[{'Files':[f'Sounds/Weapons/Laserblaster/{f}.ogg'],'RandomSettings':{'MinPitch':-1,'MaxPitch':1}}],'Volume':-3})
 # ---- game data
-out('manifest.json',{'Group':'HytaleBuddy','Name':'Laserblaster','Version':'1.0.0','Description':'Eine starke Laserwaffe: Linksklick Laser, Rechtsklick Superstrahl.','Authors':[{'Name':'Hytale-Buddy'}],'ServerVersion':'^0.8.0','IncludesAssetPack':True})
+out('manifest.json',{'Group':'HytaleBuddy','Name':'Laserblaster','Version':'1.0.1','Description':'A powerful laser weapon: left click for laser, right click for super beam.','Authors':[{'Name':'Hytale-Buddy'}],'ServerVersion':'^0.8.0','IncludesAssetPack':True})
 for mid,m,col in(('Laserblaster_Laser_Rot','Laser_Rot','#ff3040'),('Laserblaster_Laser_Super','Laser_Super','#46ebff')):
     h=.1 if m=='Laser_Rot' else .2
     out(f'Server/Models/Projectiles/Laserblaster/{mid}.json',{'Model':f'Items/Projectiles/Laserblaster/{m}.blockymodel','Texture':'Items/Projectiles/Laserblaster/Laser_Texture.png',
@@ -109,9 +109,9 @@ out('Server/Item/Items/Weapon/Laserblaster/Weapon_Laserblaster.json',{
  'Light':{'Radius':2,'Color':'#ff3040'},'Tags':{'Type':['Weapon']},'Weapon':{},'ItemSoundSetId':'ISS_Weapons_Wood',
  'Interactions':{'Primary':'Root_Laserblaster_Schiessen','Secondary':'Root_Laserblaster_Super'},
  'Recipe':{'TimeSeconds':3,'KnowledgeRequired':False,'Input':[{'ItemId':'Ingredient_Bar_Iron','Quantity':10}],'BenchRequirement':[{'Type':'Crafting','Id':'Weapon_Bench','Categories':['Weapon_Sword']}]}})
-for l,nm,ds in(('en-US','Laser Blaster','Left click: laser. Right click: super beam with explosion.'),('de-DE','Laserblaster','Linksklick: Laser. Rechtsklick: Superstrahl mit Explosion.')):
+for l,nm,ds in(('en-US','Laser Blaster','Left click: laser. Right click: super beam with explosion.'),('de-DE','Laser Blaster','Left click: laser. Right click: super beam with explosion.')):
     out(f'Server/Languages/{l}/server.lang',f'items.Weapon_Laserblaster.name = {nm}\nitems.Weapon_Laserblaster.description = {ds}\n')
-z=zipfile.ZipFile('/home/user/build/Laserblaster-1.0.0.zip','w',zipfile.ZIP_DEFLATED)
+z=zipfile.ZipFile('/home/user/build/Laserblaster-1.0.1.zip','w',zipfile.ZIP_DEFLATED)
 for b_,_,fs in sorted(os.walk(R)):
     for f in sorted(fs): p=os.path.join(b_,f); z.write(p,os.path.relpath(p,R))
 z.close()

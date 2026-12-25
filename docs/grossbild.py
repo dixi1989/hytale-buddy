@@ -1,7 +1,7 @@
 """Large view of the mod manager for Steam's Big Picture Mode and Gaming Mode.
 
 installieren.sh calls this program once for each question. It draws into the terminal and works with
-controller, touch, mouse and keyboard. Needs only Python 3 on Linux. Texts shown to the player are German.
+controller, touch, mouse and keyboard. Needs only Python 3 on Linux.
 
   grossbild.py auswahl TEXT BUTTON [0|1 ROW]...    prints the numbers of the ticked rows
   grossbild.py frage TEXT YES NO                   exit code 0 means yes, 1 means no
@@ -77,7 +77,7 @@ class Controller:
         """Yields (button, pressed) for every change."""
         daten = os.read(self.fd, EREIGNIS.size * 64)
         if not daten:
-            raise OSError("Controller getrennt")
+            raise OSError("controller disconnected")
         for stelle in range(0, len(daten) - EREIGNIS.size + 1, EREIGNIS.size):
             _, _, art, nummer, wert = EREIGNIS.unpack_from(daten, stelle)
             if art == TASTE and nummer in KNOEPFE and wert in (0, 1):
@@ -254,8 +254,8 @@ def zeige(bild, text, zeilen, an, knoepfe, tippe):
                 bildzeilen[2 + i] = (NORMAL, "  " + zeile)
             mehr = len(kopf) > oben + sichtbar, oben > 0
         if any(mehr):
-            hinweis = " und ".join(w for w, da in (("oben", mehr[1]), ("unten", mehr[0])) if da)
-            bildzeilen[hoehe - 5] = (LEISE, f"  Weiter nach {hinweis}")
+            hinweis = " and ".join(w for w, da in (("above", mehr[1]), ("below", mehr[0])) if da)
+            bildzeilen[hoehe - 5] = (LEISE, f"  More {hinweis}")
 
         aus = []
         for y in range(hoehe):
@@ -308,11 +308,11 @@ def main():
         if art == "auswahl":
             knopf, *paare = rest
             an, zeilen = [w == "1" for w in paare[::2]], paare[1::2]
-            wahl = zeige(bild, text, zeilen, an, [knopf, "Abbrechen"], "Steuerkreuz: bewegen   A: Haken setzen oder drücken   B: abbrechen")
+            wahl = zeige(bild, text, zeilen, an, [knopf, "Cancel"], "D-pad: move   A: tick or press   B: cancel")
         elif art == "frage":
-            wahl = zeige(bild, text, [], [], rest, "Links/rechts: Knopf wählen   A: drücken   B: abbrechen")
+            wahl = zeige(bild, text, [], [], rest, "Left/right: choose button   A: press   B: cancel")
         else:
-            wahl = zeige(bild, text, [], [], ["Schließen"], "A oder B: schließen")
+            wahl = zeige(bild, text, [], [], ["Close"], "A or B: close")
     if wahl != 0:
         sys.exit(1)
     if art == "auswahl":

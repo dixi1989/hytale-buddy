@@ -1,6 +1,5 @@
 {
   "name": "Race Track",
-  "name_de": "Rennstrecke",
   "kategorie": "welten",
   "reihenfolge": 1,
   "kurz": "A world of its own with a race track, high mountains, waterfalls, fields and a big villa with a pool and palm trees.",
@@ -8,7 +7,7 @@
   "farbe": "#4db8e8",
   "bildtext": "Overview of the world: a winding race track with a grandstand, snowy mountains with three waterfalls behind it, and the white villa with pool and palm trees on the right",
   "befehl": "/give Fahrkarte_Rennstrecke",
-  "kreativ": "Search the inventory for “Ticket” (“Fahrkarte” if your game is set to German).",
+  "kreativ": "Search the inventory for “Ticket”.",
   "bauen": "At the workbench, in the Survival section, for 1 iron bar.",
   "bedienung": [
     ["Right click", "With the ticket in your hand, you travel to the race track. You arrive next to the pits."],
@@ -20,6 +19,6 @@
     "Something is hidden behind the middle waterfall.",
     "If you cannot find the gate, the command /instances exit also takes you home."
   ],
-  "vor_entfernen": "Vorher im Spiel durch das blaue Tor nach Hause reisen. Was an der Rennstrecke gebaut wurde, ist danach nicht mehr erreichbar.",
+  "vor_entfernen": "First travel home through the blue gate in the game. After that, you can no longer reach anything built at the race track.",
   "entfernen": "First travel home through the blue gate. Then untick the mod in your world and delete the ZIP file from the Mods folder. After that, you can no longer reach anything you built at the race track."
 }

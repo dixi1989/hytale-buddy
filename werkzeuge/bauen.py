@@ -7,8 +7,7 @@ Hytale loads mods with their own program ("Main" in manifest.json) only as .jar,
 A file is only built if there is none yet for the version in inhalt/manifest.json.
 So after changing a mod, raise its version there first.
 
-Texts in mod.json are English. Two fields stay German because the mod manager (docs/installieren.sh) shows them:
-"name_de" (German name, only needed if it differs from "name") and "vor_entfernen" (hint before uninstalling).
+All texts in mod.json are English. The mod manager (docs/installieren.sh) shows "name" and "vor_entfernen" (hint before uninstalling).
 """
 import hashlib
 import html
@@ -115,10 +114,10 @@ def main():
         (DOCS / ordner).mkdir(parents=True, exist_ok=True)
     mods = lade_mods()
     summen = {m["id"]: hashlib.sha256((DOCS / "downloads" / m["zip"]).read_bytes()).hexdigest() for m in mods}
-    # Catalog for docs/installieren.sh: checksum|name|version|file|German title|German hint before uninstalling
-    katalog = [[summen[m["id"]], m["mod_name"], m["version"], m["zip"], m.get("name_de", m["name"]), m.get("vor_entfernen", "")] for m in mods]
+    # Catalog for docs/installieren.sh: checksum|name|version|file|title|hint before uninstalling
+    katalog = [[summen[m["id"]], m["mod_name"], m["version"], m["zip"], m["name"], m.get("vor_entfernen", "")] for m in mods]
     if any(re.search(r"[|\n]", feld) for zeile in katalog for feld in zeile):
-        raise SystemExit("name, name_de and vor_entfernen in mod.json must not contain | or a line break.")
+        raise SystemExit("name and vor_entfernen in mod.json must not contain | or a line break.")
     (DOCS / "downloads/katalog.txt").write_text("".join("|".join(z) + "\n" for z in katalog), encoding="utf-8")
     # The same list for older saved copies of the installer, which only know ZIP files
     (DOCS / "downloads/liste.txt").write_text("".join(" ".join(z[:4]) + "\n" for z in katalog if z[3].endswith(".zip")), encoding="utf-8")

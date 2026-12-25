@@ -1,9 +1,9 @@
 #!/usr/bin/env xdg-open
 [Desktop Entry]
 Type=Application
-Name=Hytale-Mods einrichten
-Comment=Mods installieren, aktualisieren und entfernen
-Exec=bash -c "set -o pipefail; curl -fsSL --connect-timeout 20 https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/installieren.sh | bash || { echo 'Das hat leider nicht geklappt.'; read -rp 'Zum Schließen die Eingabetaste drücken.'; }"
+Name=Set up Hytale-Mods
+Comment=Install, update and remove mods
+Exec=bash -c "set -o pipefail; curl -fsSL --connect-timeout 20 https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/installieren.sh | bash || { echo 'Sorry, that did not work.'; read -rp 'Press Enter to close.'; }"
 Icon=applications-games
 Terminal=true
 StartupNotify=false

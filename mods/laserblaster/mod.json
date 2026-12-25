@@ -1,6 +1,5 @@
 {
   "name": "Laser Blaster",
-  "name_de": "Laserblaster",
   "kategorie": "waffen",
   "reihenfolge": 1,
   "kurz": "A powerful laser weapon that needs no ammo.",
@@ -8,7 +7,7 @@
   "farbe": "#9adbe8",
   "bildtext": "The Laser Blaster: a gray laser weapon with red rings and a glowing blue energy cell",
   "befehl": "/give Weapon_Laserblaster",
-  "kreativ": "Search the weapons in the inventory for “Laser Blaster” (“Laserblaster” if your game is set to German).",
+  "kreativ": "Search the weapons in the inventory for “Laser Blaster”.",
   "bauen": "At the weapon bench, with the swords, for 10 iron bars.",
   "bedienung": [
     ["Left click", "Red laser with 40 damage. Hold for continuous fire."],

@@ -1,6 +1,5 @@
 {
   "name": "Tractor",
-  "name_de": "Traktor",
   "kategorie": "fahrzeuge",
   "reihenfolge": 3,
   "kurz": "A green tractor with huge rear wheels that chugs along at a relaxed pace.",
@@ -8,7 +7,7 @@
   "farbe": "#5cc463",
   "bildtext": "The Tractor: green with a cream-colored roof, red rims, large rear wheels and an orange warning light",
   "befehl": "/give Vehicle_Traktor",
-  "kreativ": "Search the inventory for “Tractor” (“Traktor” if your game is set to German).",
+  "kreativ": "Search the inventory for “Tractor”.",
   "bauen": "At the workbench, in the Survival section, for 15 iron bars.",
   "bedienung": [
     ["Right click", "Puts the tractor on the ground. Best on a clear, flat spot."],
@@ -20,6 +19,6 @@
     "Each tractor seats one person. The small tractor in your hand is not used up, so you can park several.",
     "If a tractor is in the way, hit it a few times and it disappears."
   ],
-  "vor_entfernen": "Vorher im Spiel alle geparkten Traktoren kaputt schlagen.",
+  "vor_entfernen": "First break all parked tractors in the game.",
   "entfernen": "First break all parked tractors. Then untick the mod in your world and delete the ZIP file from the Mods folder."
 }

@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / "inhalt"; VER = "1.0.0"
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / "inhalt"; VER = "1.0.1"
 WELT = "HytaleBuddy_Mecharena"; G = 80
 for teil in ("Common", "hytalebuddy", "Server/Item", "Server/NPC", "Server/Models", "Server/Audio", "Server/Languages", "Server/ProjectileConfigs"):
     shutil.rmtree(R / teil, ignore_errors=True)      # die Weltdateien unter Server/Instances bleiben stehen
@@ -346,10 +346,11 @@ for k, de, en in (("bereit", "Mach dich bereit!", "Get ready!"), ("welle", "Well
         ("rest", "Noch {anzahl} Roboter", "{anzahl} robots left"), ("laeuft", "Der Kampf läuft schon.", "The fight is already running."), ("ohnemech", "Für die Arena brauchst du auch die Mod „Mech“. Hake sie in dieser Welt an.", "The arena also needs the mod \"Mech\". Enable it for this world."),
         ("flugmech", "Fliegende Mechs dürfen nicht in die Arena. Du bekommst den normalen Mech.", "Flying mechs are not allowed in the arena. You get the normal mech."), ("hand", "Nimm den kleinen Mech in die Hand, dann kannst du schießen.", "Hold the small mech in your hand to shoot."),
         ("kreativ", "Im Kreativmodus greifen dich die Roboter nicht an. Mit /gamemode adventure wird es spannend.", "Robots ignore you in creative mode. Use /gamemode adventure for a real fight.")): text(f"hb.arena.{k}", de, en)
+texte["de-DE"] = texte["en-US"]  # English even if the game is set to German
 for sprache, x in texte.items(): out(f"Server/Languages/{sprache}/server.lang", "".join(f"{a} = {b}\n" for a, b in x.items()))
-out("manifest.json", {"Group": "HytaleBuddy", "Name": "MechArena", "Version": VER, "Description": "Eine Arena-Welt, in der Roboter in zehn Wellen gegen deinen Mech kämpfen.", "Authors": [{"Name": "Hytale-Buddy"}], "Main": "hytalebuddy.mecharena.MechArena", "ServerVersion": "^0.8.0", "IncludesAssetPack": True})
+out("manifest.json", {"Group": "HytaleBuddy", "Name": "MechArena", "Version": VER, "Description": "An arena world where robots fight your Mech in ten waves.", "Authors": [{"Name": "Hytale-Buddy"}], "Main": "hytalebuddy.mecharena.MechArena", "ServerVersion": "^0.8.0", "IncludesAssetPack": True})
 U = "Env_Zone1_Plains"; lage = lambda a, b, n=None: {"From": a, "To": b, **({"BlockType": n} if n else {}), "Environment": U}
-out(f"Server/Instances/{WELT}/instance.bson", {"Version": 5, "DisplayName": "Mech-Arena", "Seed": 1, "SpawnProvider": {"Id": "Global", "SpawnPoint": {"X": .5, "Y": G + 1.1, "Z": 48.5, "Pitch": 0, "Yaw": 0, "Roll": 0}},
+out(f"Server/Instances/{WELT}/instance.bson", {"Version": 5, "DisplayName": "Mech Arena", "Seed": 1, "SpawnProvider": {"Id": "Global", "SpawnPoint": {"X": .5, "Y": G + 1.1, "Z": 48.5, "Pitch": 0, "Yaw": 0, "Roll": 0}},
     "WorldGen": {"Type": "Flat", "Tint": "#c8a05a", "Layers": [lage(0, 1, "Rock_Bedrock"), lage(1, G - 3, "Rock_Stone"), lage(G - 3, G + 1, "Soil_Sand"), lage(G + 1, 320)]}, "ChunkStorage": {"Type": "Hytale"}, "IsSpawningNPC": False, "ForcedWeather": "Zone1_Sunny",
     "GameTime": "0001-01-01T09:30:00Z", "IsGameTimePaused": True, "DeleteOnUniverseStart": False, "DeleteOnRemove": False, "Plugin": {"Instance": {"RemovalConditions": [], "InheritWorldSettings": True, "InstanceKey": WELT,
     "Discovery": {"TitleKey": "server.hb.arena.titel", "SubtitleKey": "server.hb.arena.untertitel", "Display": True, "AlwaysDisplay": True, "Duration": 4}}}})
