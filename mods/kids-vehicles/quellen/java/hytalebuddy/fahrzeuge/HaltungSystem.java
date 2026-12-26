@@ -19,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Schaut in jedem Takt, worauf ein Spieler sitzt, und spielt die passende Haltung ab, zum Beispiel "Motorcycle_Fahren".
- * Gesendet wird nur, wenn sich die Haltung ändert. Auf Sportwagen, Traktor und Raketenauto passt die normale Reithaltung des Spiels.
+ * Gesendet wird nur, wenn sich die Haltung ändert. Auf Sportwagen und Traktor passt die normale Reithaltung des Spiels.
  */
 final class HaltungSystem extends EntityTickingSystem<EntityStore> {
     /** Datei Server/Item/Animations/HytaleBuddy_Fahrer.json */

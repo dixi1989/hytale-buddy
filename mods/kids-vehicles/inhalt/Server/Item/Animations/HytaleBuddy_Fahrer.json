@@ -47,6 +47,14 @@
       "Speed": 1,
       "BlendingDuration": 0.18,
       "KeepPreviousFirstPersonAnimation": true
+    },
+    "RocketCar_Fahren": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/RocketCar_Fahren.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/RocketCar_Fahren.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
     }
   },
   "Camera": {

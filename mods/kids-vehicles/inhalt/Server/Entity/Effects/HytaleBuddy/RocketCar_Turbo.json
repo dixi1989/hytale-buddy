@@ -1,0 +1,9 @@
+{
+  "Name": "server.rocketcar.turbo",
+  "Duration": 2.5,
+  "OverlapBehavior": "Overwrite",
+  "ApplicationEffects": {
+    "LocalSoundEventId": "SFX_RocketCar_Turbo",
+    "WorldSoundEventId": "SFX_RocketCar_Turbo"
+  }
+}

@@ -14,7 +14,10 @@
   "Texture": "Items/Vehicles/HytaleBuddy/RocketCar_Item_Texture.png",
   "Icon": "Icons/ItemsGenerated/Vehicle_RocketCar.png",
   "Interactions": {
-    "Secondary": "Root_RocketCar_Hinstellen"
+    "Primary": "Root_RocketCar_Feuern",
+    "Secondary": "Root_RocketCar_Rechtsklick",
+    "Ability1": "Root_RocketCar_Turbo_Start",
+    "Use": "Root_RocketCar_Benutzen"
   },
   "Recipe": {
     "TimeSeconds": 5,
@@ -34,5 +37,11 @@
         ]
       }
     ]
-  }
+  },
+  "Tags": {
+    "Type": [
+      "Weapon"
+    ]
+  },
+  "Weapon": {}
 }

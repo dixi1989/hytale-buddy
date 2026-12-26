@@ -1,0 +1,23 @@
+{
+  "Type": "UseBlock",
+  "Failed": {
+    "Type": "UseEntity",
+    "Failed": {
+      "Type": "EffectCondition",
+      "EntityEffectIds": [
+        "RocketCar_Drin"
+      ],
+      "Match": "All",
+      "Entity": "User",
+      "Next": {
+        "Type": "ApplyEffect",
+        "EffectId": "RocketCar_Raus",
+        "Entity": "User"
+      },
+      "Failed": {
+        "Type": "BreakBlock",
+        "Harvest": true
+      }
+    }
+  }
+}

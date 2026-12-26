@@ -1,0 +1,35 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "RocketCar_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "Serial",
+    "Interactions": [
+      {
+        "Type": "Projectile",
+        "Config": "RocketCar_Rakete_L",
+        "Lifetime": 4,
+        "Next": {
+          "Type": "Simple",
+          "RunTime": 0.15
+        }
+      },
+      {
+        "Type": "Projectile",
+        "Config": "RocketCar_Rakete_R",
+        "Lifetime": 4,
+        "Next": {
+          "Type": "Simple",
+          "RunTime": 0.65
+        }
+      }
+    ]
+  },
+  "Failed": {
+    "Type": "SendMessage",
+    "Key": "server.rocketcar.hinweis"
+  }
+}

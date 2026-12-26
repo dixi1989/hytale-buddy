@@ -20,7 +20,7 @@ o('Server/Environments/Env_Zone1_Plains.json',{'WeatherForecasts':{str(h):[{'Wea
 for c in('BlockTextures/Unknown.png','Items/Unknown.png'):
     os.makedirs(os.path.dirname(f'{S}/Common/{c}'),exist_ok=True); shutil.copy(ICON,f'{S}/Common/{c}')
 o('Server/Item/Items/Teststein.json',{'MaxStack':100,'BlockType':{'Material':'Solid','DrawType':'Cube','Textures':[{'All':'BlockTextures/Unknown.png'}]}})
-for c in 'Command Drowning Environment Fall OutOfWorld Physical Projectile Suffocation'.split(): o(f'Server/Entity/Damage/{c}.json',{})
+for c in 'Command Drowning Environment Fall Fire OutOfWorld Physical Projectile Suffocation'.split(): o(f'Server/Entity/Damage/{c}.json',{})
 for c in 'Ammo Health Mana Oxygen SignatureEnergy Stamina'.split(): o(f'Server/Entity/Stats/{c}.json',{'InitialValue':0 if c!='Health' else 100,'Min':0,'Max':100})
-for m in 'NPC_Spawn_Marker Objective_Location_Marker Warp NPC_Path_Marker'.split(): o(f'Server/Models/{m}.json',{'Model':'NPC/HytaleBuddy/Sportwagen/Model.blockymodel','Texture':'NPC/HytaleBuddy/Sportwagen/Texture.png','HitBox':{'Min':{'X':0,'Y':0,'Z':0},'Max':{'X':1,'Y':1,'Z':1}}})
+for m in 'NPC_Spawn_Marker Objective_Location_Marker Warp NPC_Path_Marker Player'.split(): o(f'Server/Models/{m}.json',{'Model':'NPC/HytaleBuddy/Sportwagen/Model.blockymodel','Texture':'NPC/HytaleBuddy/Sportwagen/Texture.png','HitBox':{'Min':{'X':0,'Y':0,'Z':0},'Max':{'X':1,'Y':1,'Z':1}}})
 o('Server/GameplayConfigs/Default.json',{})

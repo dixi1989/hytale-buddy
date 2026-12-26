@@ -5,12 +5,12 @@ Die Kennungen Vehicle_Sportwagen und Vehicle_Traktor bleiben, damit alte Welten 
 import json,os,shutil,subprocess
 from PIL import Image
 import baukasten as b
-VER='2.1.1'; HIER=os.path.dirname(os.path.abspath(__file__)); shutil.rmtree(b.R,ignore_errors=True)
+VER='2.2.0'; HIER=os.path.dirname(os.path.abspath(__file__)); shutil.rmtree(b.R,ignore_errors=True)
 import sportwagen; auto=(sportwagen.car,b.atlas)
 import traktor; trak=(traktor.car,b.atlas)
 import motorrad; rad=(motorrad.bike,b.atlas); proben=[(m,p,b.atlas) for m,p in motorrad.PROBEN]
 import escooter; roller=(escooter.scooter,b.atlas); proben+=[(m,p,b.atlas) for m,p in escooter.PROBEN]
-import raketenauto; rakauto=(raketenauto.car,b.atlas)
+import raketenauto; rakauto=(raketenauto.car,b.atlas); proben+=[(m,p,b.atlas) for m,p in raketenauto.PROBEN]
 import fahrer; fahrer.fertig()
 # Benutzen-Taste an einem geparkten Fahrzeug (Einsteigen.java)
 b.out('Server/Item/Interactions/HytaleBuddy/Fahrzeug_Einsteigen.json',{'Type':'HB_VehicleMount'})
@@ -24,7 +24,7 @@ subprocess.run([java,'--release','25','-Xlint:deprecation','-cp',os.path.expandu
 # Vorschau: alle nebeneinander auf einer Fläche
 def setz(f,x,z): m=json.loads(json.dumps(f[0])); m['position']=b.V(x,0,z); return m,f[1]
 b.bild([setz(rakauto,20,110),setz(auto,215,-110),setz(trak,-190,-90),setz(rad,330,60),setz(roller,-150,190)],1400,800,2,28,20,45,70).save(f'{b.MOD}/vorschau.png')
-tafel=Image.new('RGB',(2000,2000))
+tafel=Image.new('RGB',(2000,2500))
 for i,(m,p,t) in enumerate(proben):
     szene=[(m,t)]+([(p,t)] if p else [])
     for j,(yaw,pit) in enumerate(((35,16),(90,4))): tafel.paste(b.bild(szene,500,500,2.6,yaw,pit,0,72),((i%2)*1000+j*500,(i//2)*500))

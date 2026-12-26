@@ -1,0 +1,10 @@
+{
+  "RequireNewClick": true,
+  "Cooldown": {
+    "Id": "RocketCar_Benutzen",
+    "Cooldown": 0.3
+  },
+  "Interactions": [
+    "RocketCar_Benutzen"
+  ]
+}

@@ -15,6 +15,18 @@
   "HitSphere": {
     "Radius": 0.4
   },
+  "SpawnOffset": {
+    "X": -0.875,
+    "Y": -1.025,
+    "Z": -0.6
+  },
+  "SpawnRotationOffset": {
+    "Yaw": -2.28,
+    "Pitch": 2.67,
+    "Roll": 0
+  },
+  "LaunchLocalSoundEventId": "SFX_RocketCar_Rakete",
+  "LaunchWorldSoundEventId": "SFX_RocketCar_Rakete",
   "Interactions": {
     "ProjectileHit": {
       "Interactions": [
