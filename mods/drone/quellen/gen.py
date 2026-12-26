@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / 'inhalt'; VER = '1.0.0'
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / 'inhalt'; VER = '1.0.1'
 sys.path.insert(0, str(MOD.parent / 'kids-vehicles/quellen'))
 import baukasten as b
 from fahrer import puppe, haltung, spiegel
@@ -109,20 +109,21 @@ klang = lambda n: {'LocalSoundEventId': S_ + n, 'WorldSoundEventId': S_ + n}
 # Das Programm gibt und nimmt diese Effekte. Namen mit "_Drin" am Ende lassen das Jetpack ruhen.
 out(E_ + 'HB_Drone_Drin.json', {'Name': NAME, 'Infinite': True, 'ModelChange': 'HB_Drone', 'Invulnerable': True, 'StatusEffectIcon': 'Icons/ItemsGenerated/HB_Drone.png', 'ApplicationEffects': klang('Start')})
 out(E_ + 'HB_Drone_Fallschutz.json', {'Name': NAME, 'Duration': 5, 'OverlapBehavior': 'Overwrite', 'DamageResistance': {'Fall': [{'CalculationType': 'Percent', 'Amount': 1.0}]}, 'ApplicationEffects': klang('Zurueck')})
-out(E_ + 'HB_Drone_Knopf.json', {'Name': NAME, 'Duration': .5, 'OverlapBehavior': 'Overwrite'})
+for n in ('Knopf', 'Heim'): out(E_ + f'HB_Drone_{n}.json', {'Name': NAME, 'Duration': .5, 'OverlapBehavior': 'Overwrite'})
 wurzel = lambda n, pause, was: out(f'Server/Item/RootInteractions/HytaleBuddy/Root_HB_Drone_{n}.json', {'RequireNewClick': True, 'Cooldown': {'Id': f'HB_Drone_{n}', 'Cooldown': pause}, 'Interactions': [was]})
 wurzel('Knopf', 1, {'Type': 'ApplyEffect', 'EffectId': 'HB_Drone_Knopf', 'Entity': 'User'})
+wurzel('Heim', 1, {'Type': 'ApplyEffect', 'EffectId': 'HB_Drone_Heim', 'Entity': 'User'})
 wurzel('Hupe', .5, {'Type': 'EffectCondition', 'EntityEffectIds': ['HB_Drone_Drin'], 'Match': 'All', 'Entity': 'User', 'Next': {'Type': 'Simple', 'RunTime': .1, 'Effects': klang('Hupe')}})
 out('Server/Item/Items/HytaleBuddy/HB_Drone.json', {
     'TranslationProperties': {'Name': NAME, 'Description': 'server.items.HB_Drone.description'},
     'Categories': ['Items.Tools'], 'Quality': 'Epic', 'ItemLevel': 40, 'MaxStack': 1, 'PlayerAnimationsId': 'Item', 'Model': f'{I_}/HB_Drone.blockymodel', 'Texture': f'{I_}/HB_Drone.png',
-    'Icon': 'Icons/ItemsGenerated/HB_Drone.png', 'Interactions': {'Primary': 'Root_HB_Drone_Hupe', 'Secondary': 'Root_HB_Drone_Knopf'},
+    'Icon': 'Icons/ItemsGenerated/HB_Drone.png', 'Interactions': {'Primary': 'Root_HB_Drone_Hupe', 'Secondary': 'Root_HB_Drone_Knopf', 'Ability1': 'Root_HB_Drone_Heim'},
     'Recipe': {'TimeSeconds': 5, 'KnowledgeRequired': False, 'Input': [{'ItemId': 'Ingredient_Bar_Iron', 'Quantity': 15}],
         'BenchRequirement': [{'Type': 'Crafting', 'Id': 'Workbench', 'Categories': ['Workbench_Survival']}]}})
 # Runter: B am Controller. An der Tastatur sinkt man mit Ducken, darum ist dort keine Taste belegt.
 out('Server/InputActions/HytaleBuddy_Drone_Down.json', {'Name': 'server.drone.taste.name', 'Description': 'server.drone.taste.text', 'GamepadButton': 'East'})
-TEXTE = {'items.HB_Drone.name': 'Drone', 'items.HB_Drone.description': 'Right click to fly the drone. Right click again to come back to where you started.',
-    'drone.start': 'You are flying the drone! Jump: up. Crouch, or B on a controller: down. Left click: beep. Right click: come back.',
+TEXTE = {'items.HB_Drone.name': 'Drone', 'items.HB_Drone.description': 'Right click to fly the drone. To come back, land and wait a moment, or take another item in your hand.',
+    'drone.start': 'You are flying the drone! Jump: up. Crouch, or B on a controller: down. Left click: beep. To come back, land and wait, or take another item in your hand.',
     'drone.back': 'The drone is back.', 'drone.ground': 'Stand on the ground first. Then you can start the drone.', 'drone.busy': 'Get out or get off first. Then you can start the drone.',
     'drone.taste.name': 'Drone: go down', 'drone.taste.text': 'Hold to go down with the drone. Keep holding on the ground to come back'}
 for sprache in ('en-US', 'de-DE'): out(f'Server/Languages/{sprache}/server.lang', ''.join(f'{k} = {v}\n' for k, v in TEXTE.items())) # überall Englisch, damit die Kinder es lernen
