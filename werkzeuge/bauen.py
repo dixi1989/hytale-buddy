@@ -14,6 +14,7 @@ and links to their old pages lead to this mod.
 The icon comes from inhalt/Common/Icons/ItemsGenerated/ITEM.png.
 
 The page: werkzeuge/seite/ holds the templates, docs/stil.css and docs/seite.js are edited by hand.
+The list "What we may build next" on the start page comes from werkzeuge/ideen.json. Remove an idea there once its mod is online.
 docs/index.html, docs/installation/ and docs/mods/ are generated, so do not edit them.
 
 All texts in mod.json are English. The mod manager (docs/installieren.sh) shows "name" and "vor_entfernen" (hint before uninstalling).
@@ -200,6 +201,13 @@ def gruppen(mods):
     return [g for g in alle if g[2]]
 
 
+def ideen():
+    """The list of mods that may come next, by category."""
+    gruppen = json.loads((HAUPT / "werkzeuge/ideen.json").read_text(encoding="utf-8"))
+    return "".join(f"<div><h3>{e(g['titel'])}</h3><ul>" + "".join(f"<li><b>{e(i['name'])}</b> {e(i['text'])}</li>" for i in g["ideen"]) + "</ul></div>"
+                   for g in gruppen if g["ideen"])
+
+
 def seiten_bauen(mods):
     shutil.rmtree(DOCS / "mods", ignore_errors=True)
     shutil.rmtree(DOCS / "bilder/gegenstaende", ignore_errors=True)
@@ -222,6 +230,7 @@ def seiten_bauen(mods):
                        for k, titel, liste in gruppe),
         FILTERREGELN="".join(f':root:has(#category-{k}:checked) .karte:not([data-k="{k}"]){{display:none}}' for k, _, _ in gruppe if k),
         KARTEN="".join(karte(m, "") for m in mods),
+        IDEEN=ideen(),
         ALTE_MODS=json.dumps(adressen))
     schreibe_seite("", "Hytale mods to download", "Homemade mods for Hytale 0.8: download the latest version or install them automatically on Steam Deck and Linux PC.",
                    "start-auto.webp", start)
