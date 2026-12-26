@@ -1,0 +1,14 @@
+{
+  "Type": "Chaining",
+  "ChainId": "RainbowLaser",
+  "ChainingAllowance": 4,
+  "Next": [
+    "RainbowLaser_Shoot_1",
+    "RainbowLaser_Shoot_2",
+    "RainbowLaser_Shoot_3",
+    "RainbowLaser_Shoot_4",
+    "RainbowLaser_Shoot_5",
+    "RainbowLaser_Shoot_6",
+    "RainbowLaser_Shoot_7"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "Model": "Items/Projectiles/RainbowLaser/Beam_Violet.blockymodel",
+  "Texture": "Items/Projectiles/RainbowLaser/Texture.png",
+  "HitBox": {
+    "Min": {
+      "X": -0.1,
+      "Y": -0.1,
+      "Z": -0.1
+    },
+    "Max": {
+      "X": 0.1,
+      "Y": 0.1,
+      "Z": 0.1
+    }
+  },
+  "MinScale": 1,
+  "MaxScale": 1,
+  "Light": {
+    "Radius": 3,
+    "Color": "#be46ff"
+  }
+}

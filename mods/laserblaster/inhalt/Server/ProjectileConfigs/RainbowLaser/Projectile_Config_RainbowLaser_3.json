@@ -1,0 +1,44 @@
+{
+  "Model": "RainbowLaser_Beam_3",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 150,
+    "TerminalVelocityWater": 150,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 120,
+  "HitSphere": {
+    "Radius": 0.25
+  },
+  "SpawnOffset": {
+    "X": 0.2,
+    "Y": -0.2,
+    "Z": -0.8
+  },
+  "SpawnRotationOffset": {
+    "Yaw": 0,
+    "Pitch": 0,
+    "Roll": 0
+  },
+  "LaunchLocalSoundEventId": "SFX_RainbowLaser_Shot_3",
+  "LaunchWorldSoundEventId": "SFX_RainbowLaser_Shot_3",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "RainbowLaser_Damage_3",
+        "RainbowLaser_Paint_3",
+        "RainbowLaser_Beam_Gone"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "RainbowLaser_Beam_Gone"
+      ]
+    }
+  }
+}
