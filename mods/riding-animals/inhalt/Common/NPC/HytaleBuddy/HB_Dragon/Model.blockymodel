@@ -1,7 +1,7 @@
 {
   "nodes": [
     {
-      "id": "177",
+      "id": "178",
       "name": "Drache",
       "position": {
         "x": 0,
@@ -37,7 +37,7 @@
       },
       "children": [
         {
-          "id": "176",
+          "id": "177",
           "name": "Koerper",
           "position": {
             "x": 0,
@@ -16702,6 +16702,43 @@
                 "x": 0,
                 "y": 0,
                 "z": -14
+              },
+              "orientation": {
+                "x": 0.0,
+                "y": 0,
+                "z": 0,
+                "w": 1.0
+              },
+              "shape": {
+                "type": "none",
+                "offset": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "stretch": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "settings": {
+                  "isPiece": false
+                },
+                "textureLayout": {},
+                "unwrapMode": "custom",
+                "visible": true,
+                "doubleSided": false,
+                "shadingMode": "flat"
+              },
+              "children": []
+            },
+            {
+              "id": "176",
+              "name": "Mount-Attachment",
+              "position": {
+                "x": 0,
+                "y": 20,
+                "z": 14
               },
               "orientation": {
                 "x": 0.0,

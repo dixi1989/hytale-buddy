@@ -25,12 +25,30 @@ public class DrachenProbe extends JavaPlugin {
   <T> T on(Callable<T> c)throws Exception{ CompletableFuture<T> f=new CompletableFuture<>(); w.execute(()->{try{f.complete(c.call());}catch(Throwable t){t.printStackTrace();f.complete(null);}}); return f.get(20,TimeUnit.SECONDS); }
   Store<EntityStore> s(){return w.getEntityStore().getStore();}
   Object kanal(Object self,Method m,Object[] a){
-    if(m.getName().startsWith("write")) for(Object o:a[0] instanceof Object[] x?x:new Object[]{a[0]}) if(o.getClass().getSimpleName().equals("ServerMessage")) nachrichten.add(text(o));
+    if(m.getName().startsWith("write")) for(Object o:a[0] instanceof Object[] x?x:new Object[]{a[0]}) if(o.getClass().getSimpleName().equals("ServerMessage")) nachrichten.add(text(o)); else merke(o);
     if(m.getName().equals("setupAuxiliaryChannels")) { for(NetworkChannel n:NetworkChannel.values()) ((java.util.function.BiConsumer<NetworkChannel,ChannelConnection>)a[1]).accept(n,(ChannelConnection)self); return CompletableFuture.completedFuture(null); }
     if(m.getName().equals("setChannelHandler")) griff=(com.hypixel.hytale.server.core.io.handlers.game.GamePacketHandler)a[0];
     if(m.getName().equals("execute")) { ((Runnable)a[0]).run(); return null; }
     if(m.getName().equals("hashCode")) return 1; if(m.getName().equals("equals")) return self==a[0]; if(m.getName().equals("toString")) return "Attrappe";
     Class<?> r=m.getReturnType(); if(r==boolean.class) return true; if(r==String.class) return "attrappe"; if(r==java.net.SocketAddress.class) return new java.net.InetSocketAddress("127.0.0.1",1); return null; }
+  /** Was der Spieler ueber den Reiter geschickt bekommt: Nummer der Figur -> Befestigung, Haltung und Teile. */
+  final Map<Integer,Set<String>> gesendet=new ConcurrentHashMap<>();
+  void notiere(int id,String was){ gesendet.computeIfAbsent(id,k->Collections.synchronizedSet(new TreeSet<>())).add(was); }
+  void merke(Object o){ if(o instanceof com.hypixel.hytale.protocol.packets.entities.PlayAnimation a) notiere(a.entityId,"Bewegung "+a.itemAnimationsId+"/"+a.animationId);
+    if(o instanceof com.hypixel.hytale.protocol.packets.entities.EntityUpdates u&&u.updates!=null) for(var e:u.updates) if(e.updates!=null) for(var t:e.updates){ notiere(e.networkId,t.getClass().getSimpleName()); if(t instanceof MountedUpdate m) notiere(e.networkId,"befestigt an "+m.mountedToEntity+" "+m.anchorNodeName+" "+m.movementControllerType); } }
+  int nummer(Ref<EntityStore> r){ return s().getComponent(r,com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId.getComponentType()).getId(); }
+  List<Ref<EntityStore>> reiter(){ var l=new ArrayList<Ref<EntityStore>>(); var art=com.hypixel.hytale.builtin.mounts.MountedComponent.getComponentType(); s().forEachChunk(art,(c,b)->{for(int i=0;i<c.size();i++) if(c.getComponent(i,ModelComponent.getComponentType())!=null&&!c.getReferenceTo(i).equals(spieler)) l.add(c.getReferenceTo(i));}); return l; }
+  /** Die eigene Figur auf dem Ruecken des Drachen. */
+  void pruefeReiter()throws Exception{ gleich("eine Figur auf dem Drachen",on(()->reiter().size()),1); var f=on(()->reiter().get(0)); int n=on(()->nummer(f)); Thread.sleep(600);
+    on(()->{ var g=gesendet.getOrDefault(n,Set.of()); p("an den Spieler gesendet: "+g); gleich("Figur ist beim Spieler befestigt und in Haltung",g.contains("befestigt an "+nummer(spieler)+" Mount-Attachment Passenger")+" "+g.contains("Bewegung HytaleBuddy_HB_Dragon/Reiten"),"true true");
+      var h=s().getComponent(f,com.hypixel.hytale.server.core.modules.entity.player.PlayerSkinComponent.getComponentType()); var e=s().getComponent(spieler,com.hypixel.hytale.server.core.modules.entity.player.PlayerSkinComponent.getComponentType()); gleich("Haut des Spielers",h!=null&&e!=null&&h.getPlayerSkin()==e.getPlayerSkin(),true);
+      var m=s().getComponent(f,ModelComponent.getComponentType()).getModel(); gleich("Aussehen",m.getModelAssetId()+" "+m.getAnimationSetMap().values().stream().allMatch(a->a.getAnimations()[0].getAnimation().endsWith("Reiten.blockyanim")),"Player true");
+      gleich("Drache selbst sitzt auf nichts",sitz()+" "+s().getComponent(spieler,com.hypixel.hytale.builtin.mounts.MountedComponent.getComponentType()),"0 null"); return 0;});
+    on(()->{ s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(30,25,40)); return 0;}); Thread.sleep(300); gleich("Figur fliegt mit",on(()->{ var o=s().getComponent(f,TransformComponent.getComponentType()).getPosition(); return f.isValid()&&o.distance(new org.joml.Vector3d(30,26.2,40))<.3; }),true);
+    on(()->{ s().getComponent(spieler,InventoryComponent.Armor.getComponentType()).getInventory().setItemStackForSlot((short)ItemArmorSlot.Chest.ordinal(),new ItemStack("HB_Jetpack",1)); return 0;}); Thread.sleep(500);
+    gleich("Ruestung angezogen, Figur traegt sie",on(()->{ var l=reiter(); var t=l.isEmpty()?null:s().getComponent(l.get(0),InventoryComponent.Armor.getComponentType()).getInventory().getItemStack((short)ItemArmorSlot.Chest.ordinal()); return l.size()+" "+(t==null?null:t.getItemId()); }),"1 HB_Jetpack");
+    on(()->{ s().getComponent(spieler,InventoryComponent.Armor.getComponentType()).getInventory().removeItemStackFromSlot((short)ItemArmorSlot.Chest.ordinal()); return 0;}); Thread.sleep(500); gleich("wieder ausgezogen",on(()->reiter().size()+" "+s().getComponent(reiter().get(0),InventoryComponent.Armor.getComponentType()).getInventory().isEmpty()),"1 true");
+    on(()->{ s().removeEntity(reiter().get(0),RemoveReason.REMOVE); return 0;}); Thread.sleep(400); gleich("Figur verschwunden, kommt wieder",on(()->reiter().size()),1); hoehe(10); }
   String text(Object o){ try{ for(Field f:o.getClass().getFields()) if(f.getName().equals("message")){ Object m=f.get(o); return String.valueOf(m.getClass().getField("messageId").get(m)); } }catch(Exception e){return e.toString();} return "?"; }
   String zustand(){ var ec=s().getComponent(spieler,EffectControllerComponent.getComponentType()); var l=new ArrayList<String>(); for(var e:ec.getActiveEffects().values()) l.add(com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect.getAssetMap().getAsset(e.getEntityEffectIndex()).getId());
     Collections.sort(l); var m=s().getComponent(spieler,ModelComponent.getComponentType()); return "effekte="+l+" aussehen="+(m==null?null:m.getModel().getModelAssetId())+" box="+s().getComponent(spieler,BoundingBox.getComponentType()).getBoundingBox()+" steuerung="+anzahl()+" flug="+flug(); }
@@ -93,11 +111,12 @@ public class DrachenProbe extends JavaPlugin {
     on(()->{ var mensch=com.hypixel.hytale.server.core.asset.type.model.config.Model.createUnitScaleModel(com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset.getAssetMap().getAsset("Warp")); // Ersatz fuer die Spielerfigur
       s().putComponent(spieler,ModelComponent.getComponentType(),new ModelComponent(mensch)); s().putComponent(spieler,BoundingBox.getComponentType(),new BoundingBox(mensch.getBoundingBox()));
       s().putComponent(spieler,InteractionModule.get().getInteractionManagerComponent(),new InteractionManager(null,knopfdruck()));
-      s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(8.5,10,8.5)); s().putComponent(spieler,HeadRotation.getComponentType(),new HeadRotation(new Rotation3f(0,(float)Math.PI,0))); return 0;});
+      s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(8.5,10,8.5)); s().putComponent(spieler,HeadRotation.getComponentType(),new HeadRotation(new Rotation3f(0,(float)Math.PI,0))); s().putComponent(spieler,com.hypixel.hytale.server.core.modules.entity.player.PlayerSkinComponent.getComponentType(),new com.hypixel.hytale.server.core.modules.entity.player.PlayerSkinComponent(new PlayerSkin())); return 0;});
     final BlockPosition boden=new BlockPosition(12,9,8); final var rechts=InteractionType.Secondary; final String knopf="Root_HB_Dragon_Sekundaer";
     p("vorher: "+on(this::zustand)); knopf(InteractionType.Primary,"Root_HB_Dragon_Primaer",null); Thread.sleep(300); p("Schuss ohne Drachen, Nachricht: "+nachrichten);
     knopf(rechts,knopf,boden); Thread.sleep(1200); p("hingestellt: Drachen="+on(()->npcs("HB_Dragon"))+" "+on(this::zustand));
     einsteigen(); p("eingestiegen: Drachen="+on(()->npcs("HB_Dragon"))+" "+on(this::zustand));
+    pruefeReiter();
     schiessen(InteractionType.Primary,"Root_HB_Dragon_Primaer","Feuer nah",5); schiessen(InteractionType.Primary,"Root_HB_Dragon_Primaer","Feuer weit",9); schiessen(InteractionType.Primary,"Root_HB_Dragon_Primaer","Feuer zu weit",16);
     knopf(InteractionType.Ability1,"Root_HB_Dragon_Schub",null); Thread.sleep(300); schiessen(InteractionType.Primary,"Root_HB_Dragon_Primaer","Feuer im schnellen Flug",5); Thread.sleep(3500);
     schiessen(InteractionType.Secondary,"Root_HB_Dragon_Sekundaer","Feuerball",24);
@@ -112,13 +131,13 @@ public class DrachenProbe extends JavaPlugin {
     Thread.sleep(1300); p("am Boden weiter gehalten: Drachen="+on(()->npcs("HB_Dragon"))+" "+on(this::zustand)); taste(InputActionTrigger.Completed); taste(InputActionTrigger.Started); taste(InputActionTrigger.Completed); p("Taste ohne Drachen: "+on(this::flug));
     einsteigen(); hoehe(10); on(()->{ s().getComponent(spieler,MovementStatesComponent.getComponentType()).getMovementStates().crouching=true; return 0;}); Thread.sleep(1500); p("Ducken am Boden: Drachen="+on(()->npcs("HB_Dragon"))+" "+on(this::zustand));
     on(()->{ s().getComponent(spieler,MovementStatesComponent.getComponentType()).getMovementStates().crouching=false; return 0;}); Thread.sleep(1000);
-    einsteigen(); on(()->{ s().getComponent(spieler,EffectControllerComponent.getComponentType()).clearEffects(spieler,s()); return 0;}); Thread.sleep(300); p("Befehl effect clear: "+on(this::zustand));
+    einsteigen(); on(()->{ s().getComponent(spieler,EffectControllerComponent.getComponentType()).clearEffects(spieler,s()); return 0;}); Thread.sleep(300); p("Befehl effect clear: "+on(this::zustand)); gleich("Figur ist weg",on(()->reiter().size()),0);
     knopf(rechts,knopf,boden); Thread.sleep(1200); einsteigen(); var karte=com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect.getAssetMap();
     // Neu geladene Welt: Der Effekt kommt aus dem Speicher zurueck, das Aussehen und die Flugwerte sind weg.
     on(()->{ var e=s().getComponent(spieler,EffectControllerComponent.getComponentType()); var neu=new EffectControllerComponent(); neu.addActiveEntityEffects(e.getAllActiveEntityEffects()); s().putComponent(spieler,EffectControllerComponent.getComponentType(),neu);
-      s().putComponent(spieler,ModelComponent.getComponentType(),new ModelComponent(com.hypixel.hytale.server.core.asset.type.model.config.Model.createUnitScaleModel(com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset.getAssetMap().getAsset("Warp")))); return 0;}); Thread.sleep(300); p("Welt neu geladen: "+on(this::zustand));
+      s().putComponent(spieler,ModelComponent.getComponentType(),new ModelComponent(com.hypixel.hytale.server.core.asset.type.model.config.Model.createUnitScaleModel(com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset.getAssetMap().getAsset("Warp")))); return 0;}); Thread.sleep(300); p("Welt neu geladen: "+on(this::zustand)); gleich("Figur ist da",on(()->reiter().size()),1);
     // Mech dazu: Der Drache geht und wartet daneben.
-    on(()->{ var e=s().getComponent(spieler,EffectControllerComponent.getComponentType()); e.addInfiniteEffect(spieler,karte.getIndex("Mech_Drin"),karte.getAsset("Mech_Drin"),s()); return 0;}); Thread.sleep(500); p("Lauf-Mech dazu: Drachen="+on(()->npcs("HB_Dragon"))+" "+on(this::zustand));
+    on(()->{ var e=s().getComponent(spieler,EffectControllerComponent.getComponentType()); e.addInfiniteEffect(spieler,karte.getIndex("Mech_Drin"),karte.getAsset("Mech_Drin"),s()); return 0;}); Thread.sleep(500); p("Lauf-Mech dazu: Drachen="+on(()->npcs("HB_Dragon"))+" "+on(this::zustand)); gleich("Figur ist weg",on(()->reiter().size()),0);
     on(()->{ s().getComponent(spieler,EffectControllerComponent.getComponentType()).clearEffects(spieler,s()); return 0;}); Thread.sleep(500);
     // Jetpack auf dem Ruecken: Es ruht auf dem Drachen und geht danach wieder.
     on(()->{ s().getComponent(spieler,InventoryComponent.Armor.getComponentType()).getInventory().setItemStackForSlot((short)ItemArmorSlot.Chest.ordinal(),new ItemStack("HB_Jetpack",1)); return 0;}); Thread.sleep(400); p("mit Jetpack zu Fuss: "+on(this::flug));
@@ -130,6 +149,7 @@ public class DrachenProbe extends JavaPlugin {
     druecke("HB_Tiger"); p("danach auf dem Tiger: sitzt "+(on(this::sitz)!=0)+", "+on(this::tempo));
     on(()->{ com.hypixel.hytale.builtin.mounts.MountPlugin.checkDismountNpc(s(),spieler,s().getComponent(spieler,com.hypixel.hytale.server.core.entity.entities.Player.getComponentType())); s().getComponent(spieler,InventoryComponent.Armor.getComponentType()).getInventory().removeItemStackFromSlot((short)ItemArmorSlot.Chest.ordinal()); return 0;}); Thread.sleep(500);
     for(String n:List.of("HB_Dragon","Flugmech")){ frisch(n,n.equals("Flugmech")?"Vehicle_Flugmech":n); hoehe(20); for(String a:List.of("Drone","Jetpack","Mech","Dragon")) { var id="HytaleBuddy_"+a+"_Down"; griff.handle(new com.hypixel.hytale.protocol.packets.player.ClientInputAction(id,InputActionTrigger.Started)); Thread.sleep(200); String an=on(this::flug); griff.handle(new com.hypixel.hytale.protocol.packets.player.ClientInputAction(id,InputActionTrigger.Completed)); Thread.sleep(200); gleich(n+", Knopf kommt als "+a+" an",an.startsWith("Disabled")+" "+on(this::flug).startsWith("Forced"),"true true"); } }
-    ohneTaste("HB_Dragon","HB_Dragon","server.HB_Dragon");
+    ohneTaste("HB_Dragon","HB_Dragon","server.HB_Dragon"); gleich("am Ende keine Figur uebrig",on(()->reiter().size()),0);
+    frisch("HB_Dragon","HB_Dragon"); gleich("nochmal aufgestiegen",on(()->reiter().size()),1); on(()->{ s().removeEntity(spieler,RemoveReason.UNLOAD); return 0;}); Thread.sleep(400); gleich("Spieler hat das Spiel verlassen, keine Figur uebrig",on(()->reiter().size()),0);
   }catch(Throwable t){t.printStackTrace();} finally{ p("ENDE"); Runtime.getRuntime().halt(0);} }
 }

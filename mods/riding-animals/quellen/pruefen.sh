@@ -8,6 +8,8 @@ export PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH
 python3 "$MODS/mech/quellen/stub.py"; rm -rf "$P"; mkdir -p "$P/laden/mods"
 # Die Platzhalter brauchen Bilder und Klänge der Mechs. Dazu kommen die Tigergeräusche des Spiels, die nur dort vorhanden sind.
 for s in Alerted Hurt Run; do echo '{"Layers":[{"Files":["Sounds/HytaleBuddy/Mech/Laser.ogg"]}]}' > "$SRV/stub/Server/Audio/SoundEvents/SFX_Tiger_Sabertooth_$s.json"; done
+# Die Spielerfigur, damit der Reiter auf dem Drachen entsteht.
+echo '{"Model":"NPC/HytaleBuddy/Mech/Model.blockymodel","Texture":"NPC/HytaleBuddy/Mech/Texture.png","EyeHeight":1.6,"HitBox":{"Min":{"X":-0.3,"Y":0,"Z":-0.3},"Max":{"X":0.3,"Y":1.8,"Z":0.3}},"AnimationSets":{"Idle":{"Animations":[{"Animation":"NPC/HytaleBuddy/Mech/Animations/Ducken.blockyanim"}]},"Fly":{"Animations":[{"Animation":"NPC/HytaleBuddy/Mech/Animations/Ducken.blockyanim"}]}}}' > "$SRV/stub/Server/Models/Player.json"
 (cd "$MODS/mech/inhalt"; zip -qr "$P/laden/mods/Mech.jar" .); (cd "$MODS/jetpack/inhalt"; zip -qr "$P/laden/mods/Jetpack.jar" .); (cd "$MODS/drone/inhalt"; zip -qr "$P/laden/mods/Drone.jar" .); (cd "$HIER/../inhalt"; zip -qr "$P/laden/mods/Riding-Animals.jar" .)
 OPT="--assets $SRV/stub --bare --disable-sentry --disable-file-watcher --auth-mode offline"
 (cd "$P/laden"; r=0; timeout 90 java -jar "$J" $OPT --validate-assets --shutdown-after-validate > out.log 2>&1 || r=$?; echo "Ergebnis $r (0 = gut)" > erg.txt) &
