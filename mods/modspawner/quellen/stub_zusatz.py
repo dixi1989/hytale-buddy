@@ -18,3 +18,12 @@ def f(p, d): p = F / p; p.parent.mkdir(parents=True, exist_ok=True); p.write_tex
 f('manifest.json', {'Group': 'Fremd', 'Name': 'Grosse Mod', 'Version': '1.0.0', 'ServerVersion': '^0.8.0', 'IncludesAssetPack': True})
 for i in range(95): f(f'Server/Item/Items/Fremd_{i:02}.json', {'MaxStack': 5, 'Categories': ['Items.Tools']})
 o('Server/Item/Animations/Rifle.json', {'WiggleWeights': {}}); o('Server/Audio/ItemSounds/ISS_Weapons_Wood.json', {})
+
+# Eine fremde Mod mit eigener Welt: Im Menü darf nur ihr Schwert stehen
+import shutil
+W = F.parent / 'Fremde_Welt'
+def g(p, d): p = W / p; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(d))
+g('manifest.json', {'Group': 'Fremd', 'Name': 'Zauberwelt', 'Version': '1.0.0', 'ServerVersion': '^0.8.0', 'IncludesAssetPack': True})
+for n, d in {'Schwert': {'Weapon': {}}, 'Fahrkarte': {}, 'Block': {'BlockType': {'Material': 'Solid', 'DrawType': 'Cube', 'Textures': [{'All': 'BlockTextures/Unknown.png'}]}}}.items():
+    g(f'Server/Item/Items/Welt_{n}.json', {'MaxStack': 1, 'Categories': ['Items.Tools'], **d})
+shutil.copytree(Path(__file__).resolve().parents[2] / 'rennstrecke/inhalt/Server/Instances/HytaleBuddy_Rennstrecke', W / 'Server/Instances/Fremde_Welt')
