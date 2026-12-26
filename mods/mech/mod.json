@@ -3,7 +3,7 @@
   "kategorie": "mechs",
   "reihenfolge": 1,
   "kurz": "Two mechs you can climb into: one that walks, with four weapons and a jet jump, and one that flies, with lasers, rockets and bombs.",
-  "status": "Tested in the game, except going down with a controller and landing to get out, which are new in 2.0.0",
+  "status": "Tested in the game, except going down with a controller, landing to get out, and the new ways to get in and out in 2.0.1",
   "farbe": "#f58420",
   "bildtext": "Two mechs side by side. On the left the big blue and white Mech with orange edges and rocket launchers on its shoulders, on the right the green Flying Mech with wide wings",
   "befehl": "/give Vehicle_Mech",
@@ -27,8 +27,8 @@
       "Puts the mech on the ground. Best on a clear, flat spot."
     ],
     [
-      "F",
-      "Get in. You then look like the mech yourself. The Flying Mech starts hovering right away."
+      "F, or the use button on a controller",
+      "Get in. Works in Creative Mode too. You then look like the mech yourself. The Flying Mech starts hovering right away."
     ],
     [
       "Left click in the mech",
@@ -49,6 +49,10 @@
     [
       "Get out of the Flying Mech",
       "Land and keep holding down for one second. The mech is then parked next to you. In the air, hold right click instead."
+    ],
+    [
+      "Get out without a special button",
+      "Take another item in your hand and wait. The Flying Mech goes down and lets you out when it lands, the Mech lets you out after three seconds. If you change your mind, take the mech in your hand again."
     ],
     [
       "Get out of the Mech",

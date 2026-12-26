@@ -8,6 +8,8 @@ import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 public class Jetpack extends JavaPlugin {
     /** Die Taste zum Sinken, Datei Server/InputActions/HytaleBuddy_Jetpack_Down.json. Spieler können sie in den Einstellungen ändern. */
     private static final String SINKEN = "HytaleBuddy_Jetpack_Down";
+    /** Die Mechs, der Drache und die Drohne nutzen am Controller denselben Knopf. Falls das Spiel nur eine der Aktionen meldet, zählt jede davon. */
+    private static final String[] TASTEN = {SINKEN, "HytaleBuddy_Mech_Down", "HytaleBuddy_Dragon_Down", "HytaleBuddy_Drone_Down"};
 
     public Jetpack(JavaPluginInit init) {
         super(init);
@@ -18,8 +20,10 @@ public class Jetpack extends JavaPlugin {
         var system = new JetpackSystem();
         getEntityStoreRegistry().registerSystem(system);
         var ereignisse = getEventRegistry();
-        ereignisse.register(PlayerInputActionEvent.Started.class, SINKEN, e -> system.taste(e.getPlayerRefComponent(), true));
-        ereignisse.register(PlayerInputActionEvent.Completed.class, SINKEN, e -> system.taste(e.getPlayerRefComponent(), false));
-        ereignisse.register(PlayerInputActionEvent.Canceled.class, SINKEN, e -> system.taste(e.getPlayerRefComponent(), false));
+        for (var taste : TASTEN) {
+            ereignisse.register(PlayerInputActionEvent.Started.class, taste, e -> system.taste(e.getPlayerRefComponent(), true));
+            ereignisse.register(PlayerInputActionEvent.Completed.class, taste, e -> system.taste(e.getPlayerRefComponent(), false));
+            ereignisse.register(PlayerInputActionEvent.Canceled.class, taste, e -> system.taste(e.getPlayerRefComponent(), false));
+        }
     }
 }

@@ -7,6 +7,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
+import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.protocol.FlyMode;
 import com.hypixel.hytale.protocol.ItemArmorSlot;
 import com.hypixel.hytale.server.core.Message;
@@ -34,7 +35,7 @@ import org.joml.Vector3d;
 /**
  * Schaut in jedem Takt, wer das Jetpack trägt, und erlaubt nur diesen Spielern das Fliegen.
  * Abheben: in der Luft noch einmal springen. Hoch: springen halten. Runter: ducken oder die eigene Taste (B am Controller).
- * Landen: am Boden weiter "runter" drücken. Doppelt springen schaltet das Jetpack in der Luft aus, das macht das Spiel selbst.
+ * Landen: am Boden weiter "runter" drücken oder dort kurz stillstehen, das braucht keine besondere Taste. Doppelt springen schaltet das Jetpack in der Luft aus, das macht das Spiel selbst.
  */
 final class JetpackSystem extends EntityTickingSystem<EntityStore> {
     private static final String GEGENSTAND = "HB_Jetpack";
@@ -50,12 +51,21 @@ final class JetpackSystem extends EntityTickingSystem<EntityStore> {
     /** So lang ist der Klang, danach kommt er noch einmal. */
     private static final float KLANGDAUER = 1.5f;
 
+    /** So nah über dem Boden gilt man als gelandet. Das Spiel meldet die Höhe nicht genau. */
+    private static final double BODENNAH = .25;
+    /** So viele Sekunden muss man am Boden ohne Taste stillstehen, bis das Jetpack ausgeht. */
+    private static final float RUHE = 1.5f;
+    /** So weit darf man dabei verrutschen. */
+    private static final double RUHE_WEG = .3;
+
     private static final class Zustand {
         /** Setzt die Taste. Alles andere ändert nur der Takt der Welt. */
         volatile boolean taste;
         boolean sinkt;
         byte spruenge;
         float klang;
+        float ruht;
+        Vector3d ruheplatz = new Vector3d();
     }
 
     /** Spieler, deren Jetpack gerade arbeitet. Im Mech und beim Fahren oder Reiten ruht es. */
@@ -125,10 +135,19 @@ final class JetpackSystem extends EntityTickingSystem<EntityStore> {
             traeger.put(id, zustand);
             if (begruesst.add(id)) verbindung.sendMessage(Message.translation("server.jetpack.start"));
         }
-        boolean amBoden = amBoden(store, chunk.getComponent(index, BoundingBox.getComponentType()), chunk.getComponent(index, TransformComponent.getComponentType()).getPosition());
+        var ort = chunk.getComponent(index, TransformComponent.getComponentType()).getPosition();
+        var koerper = chunk.getComponent(index, BoundingBox.getComponentType());
+        boolean amBoden = amBoden(store, koerper, ort);
         boolean nochmalGesprungen = lage.extraJumpsUsed > zustand.spruenge;
         zustand.spruenge = lage.extraJumpsUsed;
         boolean fliegt = lage.flying;
+        boolean bodennah = fliegt && (amBoden || bodennah(store, koerper, ort));
+        if (bodennah && ort.distance(zustand.ruheplatz) <= RUHE_WEG) {
+            zustand.ruht += dt;
+        } else {
+            zustand.ruht = 0;
+            zustand.ruheplatz = new Vector3d(ort);
+        }
 
         if (zustand.sinkt) {
             if (amBoden) { // Gelandet
@@ -142,7 +161,7 @@ final class JetpackSystem extends EntityTickingSystem<EntityStore> {
                 stelleEin(verbindung, bewegung, false);
                 spieler.setFlying(ref, fliegt, buffer);
             }
-        } else if (fliegt && amBoden && (lage.crouching || zustand.taste)) { // Gelandet
+        } else if (bodennah && (lage.crouching || zustand.taste || zustand.ruht >= RUHE)) { // Gelandet
             fliegt = false;
             spieler.setFlying(ref, false, buffer);
         } else if (fliegt && zustand.taste) {
@@ -196,6 +215,13 @@ final class JetpackSystem extends EntityTickingSystem<EntityStore> {
     private static boolean amBoden(Store<EntityStore> store, BoundingBox koerper, Vector3d ort) {
         int lage = CollisionModule.get().validatePosition(store.getExternalData().getWorld(), koerper.getBoundingBox(), ort, new CollisionResult());
         return lage != CollisionModule.VALIDATE_INVALID && (lage & CollisionModule.VALIDATE_ON_GROUND) != 0;
+    }
+
+    /** Prüft eine dünne Platte unter dem Körper. Sie ist etwas schmaler als er, damit eine Wand daneben nicht als Boden zählt. */
+    private static boolean bodennah(Store<EntityStore> store, BoundingBox koerper, Vector3d ort) {
+        var box = koerper.getBoundingBox();
+        var platte = new Box(box.min.x + .05, box.min.y - BODENNAH, box.min.z + .05, box.max.x - .05, box.min.y, box.max.z - .05);
+        return CollisionModule.get().validatePosition(store.getExternalData().getWorld(), platte, ort, new CollisionResult()) == CollisionModule.VALIDATE_INVALID;
     }
 
     private static void zeigeFlammen(Ref<EntityStore> ref, EffectControllerComponent effekte, boolean an, CommandBuffer<EntityStore> buffer) {

@@ -77,25 +77,18 @@ out(R + 'Schub.json', {'RequireNewClick': True, 'Cooldown': {'Id': f'{N}_Schub',
 # Taste zum Sinken: B am Controller, denn dort lässt sich das Ducken im Flug nicht benutzen. An der Tastatur sinkt man mit Ducken.
 out('Server/InputActions/HytaleBuddy_Dragon_Down.json', {'Name': f'server.{N}.taste.name', 'Description': f'server.{N}.taste.text', 'GamepadButton': 'East'})
 # ---------------------------------------------------------------- wartender Drache und Gegenstand
-person = lambda *f: {'Type': 'Target', 'TargetSlot': 'Reiter', 'Range': 12, 'Filters': list(f)}
-FREI = {'Type': 'Not', 'Filter': {'Type': 'EntityEffect', 'EffectId': f'{N}_Drin'}}
 out(f'Server/NPC/Roles/HytaleBuddy/{N}.json', {'Type': 'Generic', 'Appearance': f'{N}_Wild', 'MaxHealth': 100, 'KnockbackScale': 0, 'BreathesInWater': True,
     'DefaultPlayerAttitude': 'Neutral', 'DefaultNPCAttitude': 'Ignore', 'StartState': 'Idle', 'MotionControllerList': [{'Type': 'Walk'}],
     'Instructions': [{'Sensor': {'Type': 'State', 'State': 'Idle'}, 'Instructions': [
         {'Sensor': {'Type': 'Player', 'Range': 8}, 'HeadMotion': {'Type': 'Watch'}, 'BodyMotion': {'Type': 'Nothing'}}, {'Sensor': {'Type': 'Any'}, 'BodyMotion': {'Type': 'Nothing'}}]}],
-    'InteractionInstruction': {'Instructions': [
-        {'Continue': True, 'Sensor': {'Type': 'Any'}, 'Actions': [{'Type': 'SetInteractable', 'Interactable': True, 'Hint': f'server.interactionHints.{N}'}]},
-        {'Sensor': {'Type': 'HasInteracted'}, 'Instructions': [
-            {'Continue': True, 'Actions': [{'Type': 'LockOnInteractionTarget', 'TargetSlot': 'Reiter'}]},
-            # Despawn statt Remove: sofortiges Entfernen mitten in der Aktion bringt die Welt zum Absturz.
-            {'Continue': True, 'Sensor': person(FREI, {'Type': 'Inventory', 'Items': [N], 'CountRange': [0, 0]}), 'Actions': [{'Type': 'Inventory', 'Operation': 'Add', 'Item': N, 'Count': 1, 'UseTarget': True}]},
-            {'Sensor': person(FREI), 'Actions': [{'Type': 'ApplyEntityEffect', 'EntityEffect': f'{N}_Drin', 'UseTarget': True}, {'Type': 'Despawn'}]}]}]},
+    # Aufsteigen: ParkSystem.java und Aufsteigen.java
     'NameTranslationKey': f'server.npcRoles.{N}.name'})
 out(f'Server/Item/Items/HytaleBuddy/{N}.json', {'TranslationProperties': {'Name': f'server.items.{N}.name', 'Description': f'server.items.{N}.description'},
     'Categories': ['Items.Tools'], 'Quality': 'Epic', 'ItemLevel': 60, 'MaxStack': 1, 'PlayerAnimationsId': f'HytaleBuddy_{N}', 'Model': f'{b.I_}/{N}_Item.blockymodel', 'Texture': f'{b.I_}/{N}_Item_Texture.png',
     'Icon': f'Icons/ItemsGenerated/{N}.png', 'Tags': {'Type': ['Weapon']}, 'Weapon': {}, 'Interactions': {'Primary': f'Root_{N}_Primaer', 'Secondary': f'Root_{N}_Sekundaer', 'Ability1': f'Root_{N}_Schub'},
     'Recipe': {'TimeSeconds': 8, 'KnowledgeRequired': False, 'Input': [{'ItemId': 'Ingredient_Bar_Iron', 'Quantity': 30}], 'BenchRequirement': [{'Type': 'Crafting', 'Id': 'Workbench', 'Categories': ['Workbench_Survival']}]}})
-b.TEXTE.update({f'items.{N}.name': 'Fire Dragon', f'items.{N}.description': 'Right click the ground to call the dragon, then get on. While you fly: jump to go up, crouch (controller: B) to go down, left click breathes fire, right click shoots a fireball, Q makes it faster. To get off, land and keep holding down, or hold right click.',
-    f'npcRoles.{N}.name': 'Fire Dragon', f'interactionHints.{N}': 'Press [{key}] to get on', f'{N}.start': 'Go up: jump. Go down: hold crouch, or B on a controller. Left click: fire. To get off: land and keep holding down.',
+b.TEXTE.update({f'items.{N}.name': 'Fire Dragon', f'items.{N}.description': 'Right click the ground to call the dragon, then get on. While you fly: jump to go up, crouch (controller: B) to go down, left click breathes fire, right click shoots a fireball, Q makes it faster. To get off, land and keep holding down, hold right click, or hold another item.',
+    f'npcRoles.{N}.name': 'Fire Dragon', f'interactionHints.{N}': 'Press [{key}] to get on', f'{N}.start': 'Go up: jump. Go down: hold crouch, or B on a controller. Left click: fire. To get off: land and keep holding down, or take another item in your hand.',
+    f'{N}.weggelegt': 'The dragon is landing to let you off. To keep flying, take it in your hand again.', f'{N}.voll': 'Make room in your inventory first, then get on.',
     f'{N}.hinweis': 'Right click the ground to call the dragon, then get on.', f'{N}.eingepackt': 'The dragon is back in your hand. Right click the ground to call it again.',
     f'{N}.turbo': 'Fast Flight', f'{N}.fallschutz': 'Safe Landing', f'{N}.brand': 'Burning', f'{N}.taste.name': 'Fire Dragon: go down', f'{N}.taste.text': 'Hold to go down. Keep holding on the ground to get off.'})

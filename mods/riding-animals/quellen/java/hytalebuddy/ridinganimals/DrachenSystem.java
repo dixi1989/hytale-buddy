@@ -8,6 +8,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
+import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.protocol.FlyMode;
 import com.hypixel.hytale.server.core.Message;
@@ -16,11 +17,13 @@ import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
+import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.modules.collision.CollisionModule;
 import com.hypixel.hytale.server.core.modules.collision.CollisionResult;
 import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
@@ -33,13 +36,15 @@ import org.joml.Vector3d;
 
 /**
  * Schaut in jedem Takt, ob ein Spieler den Effekt "HB_Dragon_Drin" hat, und schaltet das Fliegen passend ein oder aus.
+ * Absteigen geht auch ohne besondere Taste: einen anderen Gegenstand in die Hand nehmen, dann landet der Drache von selbst (Ablage.java).
  * So stimmt es auch nach dem Tod, nach "/player effect clear", nach einem Weltwechsel und nach dem Neuladen.
  */
 final class DrachenSystem extends EntityTickingSystem<EntityStore> {
     /** So heißen Drache, Aussehen und Gegenstand. Die Effekte beginnen auch so. */
-    private static final String DRACHE = "HB_Dragon";
+    static final String DRACHE = "HB_Dragon";
     /** So enden die Effekte, die einen Spieler in etwas verwandeln, auch in anderen Mods, zum Beispiel in einen Mech. */
-    private static final String DRIN = "_Drin";
+    static final String DRIN = "_Drin";
+    private static final String FALLSCHUTZ = DRACHE + "_Fallschutz";
     private static final String TURBO = DRACHE + "_Turbo";
     private static final float TEMPO = 15f;
     private static final float TEMPO_TURBO = 30f;
@@ -48,6 +53,8 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
     private static final float BREMSE = 16f;
     /** So viele Sekunden muss man am Boden weiter "runter" drücken, um abzusteigen. */
     private static final float ABSTIEG = 1f;
+    /** So nah über dem Boden gilt der Drache als gelandet. Das Spiel meldet die Höhe nicht genau. */
+    private static final double BODENNAH = .25;
     /** So weit neben dem Spieler steht der Drache nach dem Absteigen. */
     private static final double ABSTAND = 2.5;
 
@@ -57,6 +64,8 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
     private final Set<UUID> sinkende = ConcurrentHashMap.newKeySet();
     /** Seit wie vielen Sekunden jemand am Boden weiter "runter" drückt. */
     private final Map<UUID, Float> gelandet = new ConcurrentHashMap<>();
+    /** Wer auf dem Drachen sitzt, mit der Zeit, die sein Gegenstand schon weggelegt ist. */
+    private final Map<UUID, Ablage> ablagen = new ConcurrentHashMap<>();
 
     /** Die Taste zum Sinken wurde gedrückt oder losgelassen. Wer nicht auf dem Drachen sitzt, merkt davon nichts. */
     void sinke(PlayerRef spieler, boolean an) {
@@ -100,15 +109,29 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
             steigeAb(ref, effekte, chunk.getComponent(index, TransformComponent.getComponentType()).getPosition(), buffer);
             aufDrache = false;
         }
+        var ort = chunk.getComponent(index, TransformComponent.getComponentType()).getPosition();
+        var ablage = aufDrache ? ablagen.computeIfAbsent(id, i -> new Ablage()) : null;
+        if (ablage == null) {
+            ablagen.remove(id);
+        } else if (chunk.getComponent(index, DeathComponent.getComponentType()) == null) {
+            if (ablage.zaehle(haelt(store, ref, DRACHE), ort.y, dt)) {
+                verbindung.sendMessage(Message.translation("server." + DRACHE + ".weggelegt"));
+            }
+            if (ablage.unten()) {
+                ablagen.remove(id);
+                steigeAb(ref, effekte, ort, buffer);
+                effekte.addEffect(ref, EntityEffect.getAssetMap().getAsset(FALLSCHUTZ), buffer); // Falls der Drache doch noch in der Luft war.
+                aufDrache = false;
+            }
+        }
         if (aufDrache) {
             stelleAussehenHer(ref, effekte, chunk.getComponent(index, ModelComponent.getComponentType()), buffer);
             if (fliegende.add(id)) {
                 verbindung.sendMessage(Message.translation("server." + DRACHE + ".start"));
             }
-            boolean sinkt = sinkende.contains(id);
-            fliege(ref, spieler, verbindung, bewegung, hat(effekte, TURBO) ? TEMPO_TURBO : TEMPO, sinkt, buffer);
-            boolean runter = sinkt || chunk.getComponent(index, MovementStatesComponent.getComponentType()).getMovementStates().crouching;
-            var ort = chunk.getComponent(index, TransformComponent.getComponentType()).getPosition();
+            boolean taste = sinkende.contains(id);
+            fliege(ref, spieler, verbindung, bewegung, hat(effekte, TURBO) ? TEMPO_TURBO : TEMPO, taste || ablage.sinkt(), buffer);
+            boolean runter = taste || chunk.getComponent(index, MovementStatesComponent.getComponentType()).getMovementStates().crouching;
             if (!runter || !amBoden(store, chunk.getComponent(index, BoundingBox.getComponentType()), ort)) {
                 gelandet.remove(id);
             } else if (gelandet.merge(id, dt, Float::sum) >= ABSTIEG) {
@@ -139,9 +162,16 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
         }
     }
 
+    /** Prüft eine dünne Platte unter dem Körper. Sie ist etwas schmaler als er, damit eine Wand daneben nicht als Boden zählt. */
     private static boolean amBoden(Store<EntityStore> store, BoundingBox koerper, Vector3d ort) {
-        int lage = CollisionModule.get().validatePosition(store.getExternalData().getWorld(), koerper.getBoundingBox(), ort, new CollisionResult());
-        return lage != CollisionModule.VALIDATE_INVALID && (lage & CollisionModule.VALIDATE_ON_GROUND) != 0;
+        var box = koerper.getBoundingBox();
+        var platte = new Box(box.min.x + .05, box.min.y - BODENNAH, box.min.z + .05, box.max.x - .05, box.min.y, box.max.z - .05);
+        return CollisionModule.get().validatePosition(store.getExternalData().getWorld(), platte, ort, new CollisionResult()) == CollisionModule.VALIDATE_INVALID;
+    }
+
+    private static boolean haelt(Store<EntityStore> store, Ref<EntityStore> ref, String gegenstand) {
+        var hand = InventoryComponent.getItemInHand(store, ref);
+        return hand != null && gegenstand.equals(hand.getItemId());
     }
 
     private static void steigeAb(Ref<EntityStore> ref, EffectControllerComponent effekte, Vector3d ort, CommandBuffer<EntityStore> buffer) {
@@ -178,6 +208,11 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
                 effekte.removeEffect(ref, effekt, buffer);
             }
         }
+    }
+
+    /** Ob der Spieler gerade etwas anderes ist, auch aus einer anderen Mod. */
+    static boolean verwandelt(EffectControllerComponent effekte) {
+        return hat(effekte, DRACHE + DRIN) || andersVerwandelt(effekte);
     }
 
     private static boolean andersVerwandelt(EffectControllerComponent effekte) {

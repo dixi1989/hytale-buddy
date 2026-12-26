@@ -254,19 +254,10 @@ out(RI+'Root_Flugmech_Feuern.json',{'RequireNewClick':False,'Cooldown':{'Id':'Fl
 out(RI+'Root_Flugmech_Rechtsklick.json',{'RequireNewClick':True,'Cooldown':{'Id':'Flugmech_Rechtsklick','Cooldown':.6},'Interactions':['Flugmech_Rechtsklick']})
 out(RI+'Root_Flugmech_Turbo.json',{'RequireNewClick':True,'Cooldown':{'Id':'Flugmech_Turbo','Cooldown':6},'Interactions':['Flugmech_Turbo']})
 # ---------------------------------------------------------------- Spieldaten: geparkter Mech und Gegenstand
-ZIELPERSON=lambda *f:{'Type':'Target','TargetSlot':'Pilot','Range':12,'Filters':list(f)}
-DRAUSSEN={'Type':'Not','Filter':{'Type':'EntityEffect','EffectId':'Flugmech_Drin'}}
 out('Server/NPC/Roles/HytaleBuddy/Flugmech.json',{'Type':'Generic','Appearance':'Flugmech_Geparkt','MaxHealth':200,'KnockbackScale':0,'BreathesInWater':True,
   'DefaultPlayerAttitude':'Neutral','DefaultNPCAttitude':'Ignore','StartState':'Idle','MotionControllerList':[{'Type':'Walk'}],
   'Instructions':[{'Sensor':{'Type':'State','State':'Idle'},'BodyMotion':{'Type':'Nothing'}}],
-  'InteractionInstruction':{'Instructions':[
-    {'Continue':True,'Sensor':{'Type':'Any'},'Actions':[{'Type':'SetInteractable','Interactable':True,'Hint':'server.interactionHints.flugmech'}]},
-    {'Sensor':{'Type':'HasInteracted'},'Instructions':[
-      {'Continue':True,'Actions':[{'Type':'LockOnInteractionTarget','TargetSlot':'Pilot'}]},
-      # Despawn statt Remove: sofortiges Entfernen mitten in der Aktion bringt die Welt zum Absturz.
-      {'Continue':True,'Sensor':ZIELPERSON(DRAUSSEN,{'Type':'Inventory','Items':['Vehicle_Flugmech'],'CountRange':[0,0]}),'Actions':[{'Type':'Inventory','Operation':'Add','Item':'Vehicle_Flugmech','Count':1,'UseTarget':True}]},
-      {'Sensor':ZIELPERSON(DRAUSSEN),'Actions':[
-        {'Type':'ApplyEntityEffect','EntityEffect':'Flugmech_Drin','UseTarget':True},{'Type':'ApplyEntityEffect','EntityEffect':'Flugmech_Waffe_Laser','UseTarget':True},{'Type':'Despawn'}]}]}]},
+  # Einsteigen wie beim Lauf-Mech, siehe gen.py
   'NameTranslationKey':'server.npcRoles.Flugmech.name'})
 out('Server/Item/Items/HytaleBuddy/Vehicle_Flugmech.json',{'TranslationProperties':{'Name':'server.items.Vehicle_Flugmech.name','Description':'server.items.Vehicle_Flugmech.description'},
   'Categories':['Items.Weapons'],'Quality':'Epic','ItemLevel':60,'MaxStack':1,'PlayerAnimationsId':'HytaleBuddy_Flugmech','Model':f'{I_}/Flugmech_Item.blockymodel','Texture':f'{I_}/Flugmech_Item_Textur.png',
