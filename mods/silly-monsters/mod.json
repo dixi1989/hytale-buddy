@@ -1,0 +1,33 @@
+{
+  "name": "Silly Monsters",
+  "kategorie": "gegner",
+  "reihenfolge": 1,
+  "kurz": "Fight the giant Poop Monster. It wears a bicycle as glasses and throws small piles of poop at you.",
+  "status": "New, not yet tested in the game",
+  "farbe": "#b7dd7a",
+  "bildtext": "A giant brown pile of poop with big eyes, two teeth and a pink tongue. Its glasses are a red bicycle with one wheel in front of each eye. Two flies buzz around it and three small piles of poop fly through the air",
+  "befehl": "/give HB_PoopMonster",
+  "kreativ": "Search the inventory for “Poop Monster”.",
+  "bauen": "At the workbench, in the Survival section, for 5 iron bars.",
+  "bedienung": [
+    [
+      "Right click",
+      "With the small monster in your hand, you call the giant Poop Monster to the spot you point at. Best on a clear, flat spot, then run!"
+    ],
+    [
+      "Left click",
+      "Fight it with any weapon. It has 350 health."
+    ]
+  ],
+  "hinweise": [
+    "The Poop Monster only attacks in Adventure Mode. In Creative Mode it just hops around. The command /gamemode adventure starts the real fight.",
+    "Far away, it throws one pile at a time. Closer, it throws three at once. Right next to you, it jumps up and lands with a big splat.",
+    "If it hits you, you stink for three seconds: you turn green and walk a little slower.",
+    "The piles fly in a high arc, so keep moving and they will miss you.",
+    "You can call it in any world and as often as you like. Every right click calls one more, so start with one.",
+    "The small monster in your hand is not used up.",
+    "It does not break any blocks."
+  ],
+  "vor_entfernen": "First defeat all Poop Monsters in your world.",
+  "entfernen": "First defeat all Poop Monsters in your world. Then untick the mod in your world and delete the ZIP file from the Mods folder."
+}

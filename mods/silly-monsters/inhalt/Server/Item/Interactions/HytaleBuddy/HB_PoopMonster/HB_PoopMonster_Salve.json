@@ -1,0 +1,21 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "RunTime": 0.64,
+      "Effects": {
+        "ItemPlayerAnimationsId": "HB_PoopMonster",
+        "ItemAnimationId": "Salve",
+        "WorldSoundEventId": "SFX_HB_PoopMonster_Salve"
+      }
+    },
+    "HB_PoopMonster_Flug_Salve_L",
+    "HB_PoopMonster_Flug_Salve_M",
+    "HB_PoopMonster_Flug_Salve_R",
+    {
+      "Type": "Simple",
+      "RunTime": 0.5
+    }
+  ]
+}

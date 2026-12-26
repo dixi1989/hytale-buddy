@@ -38,7 +38,7 @@
     <h2>Mods</h2>
     <fieldset class="filter">
       <legend class="unsichtbar">Show category</legend>
-      <div class="wahl"><label><input type="radio" name="kategorie" id="category-all" checked>All <span>12</span></label><label><input type="radio" name="kategorie" id="category-mechs">Mechs <span>2</span></label><label><input type="radio" name="kategorie" id="category-fahrzeuge">Vehicles and flying <span>3</span></label><label><input type="radio" name="kategorie" id="category-tiere">Animals to ride <span>1</span></label><label><input type="radio" name="kategorie" id="category-waffen">Weapons <span>1</span></label><label><input type="radio" name="kategorie" id="category-welten">Worlds and landscapes <span>3</span></label><label><input type="radio" name="kategorie" id="category-geraete">Devices for your base <span>2</span></label></div>
+      <div class="wahl"><label><input type="radio" name="kategorie" id="category-all" checked>All <span>13</span></label><label><input type="radio" name="kategorie" id="category-mechs">Mechs <span>2</span></label><label><input type="radio" name="kategorie" id="category-fahrzeuge">Vehicles and flying <span>3</span></label><label><input type="radio" name="kategorie" id="category-tiere">Animals to ride <span>1</span></label><label><input type="radio" name="kategorie" id="category-waffen">Weapons <span>1</span></label><label><input type="radio" name="kategorie" id="category-gegner">Enemies <span>1</span></label><label><input type="radio" name="kategorie" id="category-welten">Worlds and landscapes <span>3</span></label><label><input type="radio" name="kategorie" id="category-geraete">Devices for your base <span>2</span></label></div>
     </fieldset>
     <ul class="karten">
 <li class="karte" id="mech" data-k="mechs">
@@ -95,6 +95,14 @@
     <h3><a href="mods/laserblaster/">Weapons</a></h3>
     <p>Three powerful weapons that need no ammo: the Laser Blaster, the Rainbow Laser and the Water Cannon, which shoots big waves that sweep enemies away.</p>
     <div class="fuss"><span class="klein">Weapons</span><a class="laden" href="downloads/Laserblaster-2.1.0.zip" download aria-label="Download Weapons"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
+  </div>
+</li>
+<li class="karte" id="silly-monsters" data-k="gegner">
+  <div class="bild frei" style="--f:#b7dd7a"><img src="bilder/silly-monsters.webp" width="1200" height="900" alt=""></div>
+  <div class="text">
+    <h3><a href="mods/silly-monsters/">Silly Monsters</a></h3>
+    <p>Fight the giant Poop Monster. It wears a bicycle as glasses and throws small piles of poop at you.</p>
+    <div class="fuss"><span class="klein">Enemies</span><a class="laden" href="downloads/Silly-Monsters-1.0.0.zip" download aria-label="Download Silly Monsters"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
   </div>
 </li>
 <li class="karte" id="rennstrecke" data-k="welten">
@@ -162,11 +170,11 @@
     </div>
   </div>
 </section>
-<style>:root:has(#category-mechs:checked) .karte:not([data-k="mechs"]){display:none}:root:has(#category-fahrzeuge:checked) .karte:not([data-k="fahrzeuge"]){display:none}:root:has(#category-tiere:checked) .karte:not([data-k="tiere"]){display:none}:root:has(#category-waffen:checked) .karte:not([data-k="waffen"]){display:none}:root:has(#category-welten:checked) .karte:not([data-k="welten"]){display:none}:root:has(#category-geraete:checked) .karte:not([data-k="geraete"]){display:none}</style>
+<style>:root:has(#category-mechs:checked) .karte:not([data-k="mechs"]){display:none}:root:has(#category-fahrzeuge:checked) .karte:not([data-k="fahrzeuge"]){display:none}:root:has(#category-tiere:checked) .karte:not([data-k="tiere"]){display:none}:root:has(#category-waffen:checked) .karte:not([data-k="waffen"]){display:none}:root:has(#category-gegner:checked) .karte:not([data-k="gegner"]){display:none}:root:has(#category-welten:checked) .karte:not([data-k="welten"]){display:none}:root:has(#category-geraete:checked) .karte:not([data-k="geraete"]){display:none}</style>
 <script>
 {
   // Links to the old single page (#modspawner, #waffen, #hilfe) lead to the right place.
-  const mods = {"flugmech": "mech", "sportwagen": "kids-vehicles", "traktor": "kids-vehicles", "mech": "mech", "mecharena": "mecharena", "kids-vehicles": "kids-vehicles", "jetpack": "jetpack", "drone": "drone", "riding-animals": "riding-animals", "laserblaster": "laserblaster", "rennstrecke": "rennstrecke", "towerdefense": "towerdefense", "football": "football", "modspawner": "modspawner", "worldportal": "worldportal"}, seiten = ["installation", "hilfe", "big-picture"];
+  const mods = {"flugmech": "mech", "sportwagen": "kids-vehicles", "traktor": "kids-vehicles", "mech": "mech", "mecharena": "mecharena", "kids-vehicles": "kids-vehicles", "jetpack": "jetpack", "drone": "drone", "riding-animals": "riding-animals", "laserblaster": "laserblaster", "silly-monsters": "silly-monsters", "rennstrecke": "rennstrecke", "towerdefense": "towerdefense", "football": "football", "modspawner": "modspawner", "worldportal": "worldportal"}, seiten = ["installation", "hilfe", "big-picture"];
   const oeffnen = () => {
     const ziel = decodeURIComponent(location.hash.slice(1));
     if (Object.hasOwn(mods, ziel)) location.replace("mods/" + mods[ziel] + "/");

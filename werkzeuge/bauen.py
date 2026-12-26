@@ -41,6 +41,7 @@ KATEGORIEN = {
     "fahrzeuge": "Vehicles and flying",
     "tiere": "Animals to ride",
     "waffen": "Weapons",
+    "gegner": "Enemies",
     "welten": "Worlds and landscapes",
     "geraete": "Devices for your base",
 }

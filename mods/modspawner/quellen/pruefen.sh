@@ -10,6 +10,8 @@ python3 "$MODS/mech/quellen/stub.py"; python3 "$HIER/stub_zusatz.py" $SRV/stub $
 for m in "$MODS"/*/; do n=$(basename "$m"); if [ $n = modspawner ]; then continue; fi
   # Mods mit eigenem Programm laden nur als JAR
   if grep -q '"Main"' "$m/inhalt/manifest.json"; then (cd "$m/inhalt"; zip -qr "$SRV/ms1/mods/$n.jar" .); else cp -r "$m/inhalt" "$SRV/ms1/mods/$n"; fi; done
+# Tigergeräusche des Spiels, die nur dort vorhanden sind (für Riding Animals)
+for s in Alerted Hurt Run; do echo '{"Layers":[{"Files":["Sounds/HytaleBuddy/Mech/Laser.ogg"]}]}' > "$SRV/stub/Server/Audio/SoundEvents/SFX_Tiger_Sabertooth_$s.json"; done
 for z in mecharena towerdefense; do python3 "$MODS/$z/quellen/stub_zusatz.py" $SRV/stub; done
 (cd "$HIER/../inhalt"; zip -qr $SRV/ms1/mods/ModSpawner-Test.jar .)
 cp -r $SRV/ms1/mods/. $SRV/ms2/mods/; echo '{"users":{},"groups":{}}' > $SRV/ms2/permissions.json

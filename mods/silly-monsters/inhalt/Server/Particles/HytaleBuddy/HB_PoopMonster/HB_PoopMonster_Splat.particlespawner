@@ -1,0 +1,114 @@
+{
+  "RenderMode": "BlendLinear",
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": true,
+  "LightInfluence": 0.7,
+  "MaxConcurrentParticles": 26,
+  "ParticleLifeSpan": {
+    "Min": 0.48,
+    "Max": 0.8
+  },
+  "SpawnRate": {
+    "Min": 1,
+    "Max": 1
+  },
+  "EmitOffset": {
+    "X": {
+      "Min": -0.4,
+      "Max": 0.4
+    },
+    "Y": {
+      "Min": 0,
+      "Max": 0.5
+    },
+    "Z": {
+      "Min": -0.4,
+      "Max": 0.4
+    }
+  },
+  "Particle": {
+    "Texture": "Particles/HytaleBuddy/HB_PoopMonster_Klecks.png",
+    "FrameSize": {
+      "Width": 32,
+      "Height": 32
+    },
+    "ScaleRatioConstraint": "OneToOne",
+    "InitialAnimationFrame": {
+      "FrameIndex": {
+        "Min": 0,
+        "Max": 0
+      },
+      "Opacity": 1,
+      "Color": "#8a5630",
+      "Scale": {
+        "X": {
+          "Min": 0.20400000000000001,
+          "Max": 0.34
+        }
+      }
+    },
+    "Animation": {
+      "0": {
+        "FrameIndex": {
+          "Min": 0,
+          "Max": 0
+        },
+        "Opacity": 1,
+        "Color": "#8a5630",
+        "Scale": {
+          "X": {
+            "Min": 0.20400000000000001,
+            "Max": 0.34
+          }
+        }
+      },
+      "40": {
+        "FrameIndex": {
+          "Min": 0,
+          "Max": 0
+        },
+        "Opacity": 0.95,
+        "Color": "#744426",
+        "Scale": {
+          "X": {
+            "Min": 0.20400000000000001,
+            "Max": 0.30600000000000005
+          }
+        }
+      },
+      "100": {
+        "FrameIndex": {
+          "Min": 0,
+          "Max": 0
+        },
+        "Opacity": 0,
+        "Color": "#4a2a18",
+        "Scale": {
+          "X": {
+            "Min": 0.068,
+            "Max": 0.136
+          }
+        }
+      }
+    }
+  },
+  "InitialVelocity": {
+    "Speed": {
+      "Min": 2.0,
+      "Max": 5
+    },
+    "Yaw": {
+      "Min": -180,
+      "Max": 180
+    },
+    "Pitch": {
+      "Min": 15,
+      "Max": 90
+    }
+  },
+  "SpawnBurst": true,
+  "TotalParticles": {
+    "Min": 17,
+    "Max": 26
+  }
+}

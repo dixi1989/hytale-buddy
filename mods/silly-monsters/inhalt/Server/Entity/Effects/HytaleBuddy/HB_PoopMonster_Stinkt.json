@@ -1,0 +1,18 @@
+{
+  "Name": "server.HB_PoopMonster.stinkt",
+  "Duration": 3,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "StatusEffectIcon": "Icons/ItemsGenerated/HB_PoopMonster.png",
+  "ApplicationEffects": {
+    "EntityBottomTint": "#5a7a18",
+    "EntityTopTint": "#a8d850",
+    "HorizontalSpeedMultiplier": 0.8,
+    "Particles": [
+      {
+        "SystemId": "HB_PoopMonster_Mief",
+        "Scale": 0.6
+      }
+    ]
+  }
+}
