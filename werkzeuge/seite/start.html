@@ -2,10 +2,11 @@
   <div class="innen">
     <div>
       <h1>Our mods for Hytale</h1>
-      <p>Homemade for Hytale 0.8. You always get the latest version here, for Steam Deck and Linux PC.</p>
-      <a class="knopf" href="installation/">Install mods</a>
+      <p>Pick them with your controller, right in Gaming Mode. <span style="white-space:nowrap">“Hytale-Mods”</span> installs, updates and removes them for you.</p>
+      <a class="knopf" href="installation/">Get Hytale-Mods</a>
+      <p class="klein">Free, for Steam Deck and Linux PC</p>
     </div>
-    <div class="bilder"><img src="bilder/start-auto.webp" width="1000" height="726" alt=""><img src="bilder/start-laser.webp" width="1000" height="422" alt=""></div>
+    <img class="geraet" src="bilder/gaming-mode.webp" width="1280" height="800" alt="Hytale-Mods in Gaming Mode: a list of mods to tick, with large buttons and controller help at the bottom">
   </div>
 </section>
 <section class="band" id="mods">
@@ -16,6 +17,22 @@
       <div class="wahl">{{FILTER}}</div>
     </fieldset>
     <ul class="karten">{{KARTEN}}</ul>
+  </div>
+</section>
+<section class="band grau" id="hytale-mods">
+  <div class="innen">
+    <h2>Set it up once, then just pick</h2>
+    <div class="vorteile">
+      <div><h3>In Gaming Mode</h3><p>“Hytale-Mods” sits in your Steam library like a game. Open it, tick the mods you want with A and choose “Next”. Then turn them on in your world.</p></div>
+      <div><h3>Always up to date</h3><p>It shows you when there is a new version of a mod and installs it for you. You never have to look for a folder.</p></div>
+      <div><h3>Remove with one tick</h3><p>Untick a mod and it is gone. Mods from other people stay untouched.</p></div>
+    </div>
+    <div class="wege">
+      <div><h3>Steam Deck</h3><p>Download the installer once in Desktop Mode and say yes to the Steam library.</p><a class="knopf" href="installation/">Show me how</a></div>
+      <div><h3>Linux PC</h3><p>Paste this one line into a terminal:</p>
+        <code class="befehl">curl -fsSL https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/installieren.sh | bash</code>
+        <button class="knopf kopieren" type="button">Copy line</button></div>
+    </div>
   </div>
 </section>
 <style>{{FILTERREGELN}}</style>
