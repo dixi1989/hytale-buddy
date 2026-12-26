@@ -162,8 +162,8 @@ lies_katalog() {
     local summe name version datei titel hinweis alte z v
     lade "$PROJEKT/downloads/katalog.txt" "$tmp/katalog.txt" || fehler 'The mod list could not be loaded. Are you connected to the internet?'
     while IFS='|' read -r summe name version datei titel hinweis alte; do
-        [[ "$summe" =~ ^[0-9a-f]{64}$ && "$name" =~ ^[A-Za-z0-9_]+$ && "$version" =~ ^[0-9]+(\.[0-9]+)*$ \
-            && ( "$datei" == "$name-$version.zip" || "$datei" == "$name-$version.jar" ) && -n "$titel" && "$alte" =~ ^[A-Za-z0-9_\ ]*$ ]] || fehler 'The mod list is damaged. Please try again later.'
+        [[ "$summe" =~ ^[0-9a-f]{64}$ && "$name" =~ ^[A-Za-z0-9_-]+$ && "$version" =~ ^[0-9]+(\.[0-9]+)*$ \
+            && ( "$datei" == "$name-$version.zip" || "$datei" == "$name-$version.jar" ) && -n "$titel" && "$alte" =~ ^[A-Za-z0-9_\ -]*$ ]] || fehler 'The mod list is damaged. Please try again later.'
         summen+=("$summe"); namen+=("$name"); versionen+=("$version"); dateien+=("$datei"); titel_von+=("$titel"); hinweise+=("$hinweis"); ersetzt[$name]="$alte"
         # With several Mods folders, the oldest version found counts.
         v=''
