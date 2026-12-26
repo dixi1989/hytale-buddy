@@ -1,7 +1,12 @@
-import json,os,math,subprocess,shutil,wave,zipfile
+"""Erzeugt die Mod "Weapons" (Laser Blaster und Rainbow Laser) in mods/laserblaster/inhalt und das Vorschaubild.
+Aufruf: python3 mods/laserblaster/quellen/gen.py, danach pruefen.sh und werkzeuge/bauen.py. Braucht numpy, Pillow und ffmpeg.
+Ordner und Name in manifest.json heissen weiter "Laserblaster", damit die Mod in bestehenden Welten angehakt bleibt.
+Der Rainbow Laser steht in regenbogen.py; weitere Waffen kommen genauso als eigene Datei dazu."""
+import json,os,math,subprocess,shutil,sys,tempfile,wave
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
-R='/home/user/build/Laserblaster'; shutil.rmtree(R,ignore_errors=True)
+VER='2.0.0'; HIER=os.path.dirname(os.path.abspath(__file__)); MOD=os.path.dirname(HIER)
+R=MOD+'/inhalt'; shutil.rmtree(R,ignore_errors=True); TMP=tempfile.mkdtemp()
 def out(p,o):
     p=f'{R}/{p}'; os.makedirs(os.path.dirname(p),exist_ok=True)
     if isinstance(o,str): open(p,'w',encoding='utf-8').write(o)
@@ -67,12 +72,11 @@ for k,p,s,f,g,r in sorted(P,key=lambda t:(t[0].startswith('Cell'),t[4])):
     if g: G.polygon(pts,fill=COL[f]+(255,))
 glow=glow.filter(ImageFilter.GaussianBlur(3*S)); icon=Image.alpha_composite(glow,im)
 png('Common/Icons/ItemsGenerated/Weapon_Laserblaster.png',icon.resize((64,64),Image.LANCZOS))
-icon.resize((400,400)).save('/home/user/build/icon_preview.png')
 # ---- sounds
 def snd(name,x):
-    x=x/np.abs(x).max()*.8; w=wave.open('t.wav','wb'); w.setparams((1,2,44100,0,'NONE','')); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
+    x=x/np.abs(x).max()*.8; w=wave.open(TMP+'/t.wav','wb'); w.setparams((1,2,44100,0,'NONE','')); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
     p=f'{R}/Common/Sounds/Weapons/Laserblaster/{name}.ogg'; os.makedirs(os.path.dirname(p),exist_ok=True)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','t.wav','-ac','1','-c:a','libvorbis','-q:a','5','-map_metadata','-1',p],check=True)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',TMP+'/t.wav','-ac','1','-c:a','libvorbis','-q:a','5','-map_metadata','-1',p],check=True)
 def sweep(f0,f1,T,k,dec):
     t=np.arange(int(T*44100))/44100; f=f1+(f0-f1)*np.exp(-t*k); ph=2*np.pi*np.cumsum(f)/44100
     return (np.sin(ph)+.35*np.sign(np.sin(ph))+.2*np.sin(2*ph))*np.exp(-t*dec)*np.minimum(1,t*400)*np.minimum(1,(T-t)*100)
@@ -81,15 +85,16 @@ rng=np.random.default_rng(1); b=sweep(1500,55,.9,6,3.5); snd('Laser_Super',b+.25
 for sid,f,par in(('SFX_Laserblaster_Schuss','Laser_Schuss','SFX_Attn_Moderate'),('SFX_Laserblaster_Super','Laser_Super','SFX_Attn_Loud')):
     out(f'Server/Audio/SoundEvents/SFX/Weapons/Laserblaster/{sid}.json',{'Parent':par,'Layers':[{'Files':[f'Sounds/Weapons/Laserblaster/{f}.ogg'],'RandomSettings':{'MinPitch':-1,'MaxPitch':1}}],'Volume':-3})
 # ---- game data
-out('manifest.json',{'Group':'HytaleBuddy','Name':'Laserblaster','Version':'1.0.1','Description':'A powerful laser weapon: left click for laser, right click for super beam.','Authors':[{'Name':'Hytale-Buddy'}],'ServerVersion':'^0.8.0','IncludesAssetPack':True})
+out('manifest.json',{'Group':'HytaleBuddy','Name':'Laserblaster','Version':VER,'Description':'Powerful laser weapons: the Laser Blaster and the Rainbow Laser.','Authors':[{'Name':'Hytale-Buddy'}],'ServerVersion':'^0.8.0','IncludesAssetPack':True})
 for mid,m,col in(('Laserblaster_Laser_Rot','Laser_Rot','#ff3040'),('Laserblaster_Laser_Super','Laser_Super','#46ebff')):
     h=.1 if m=='Laser_Rot' else .2
     out(f'Server/Models/Projectiles/Laserblaster/{mid}.json',{'Model':f'Items/Projectiles/Laserblaster/{m}.blockymodel','Texture':'Items/Projectiles/Laserblaster/Laser_Texture.png',
       'HitBox':{'Min':{'X':-h,'Y':-h,'Z':-h},'Max':{'X':h,'Y':h,'Z':h}},'MinScale':1,'MaxScale':1,'Light':{'Radius':3,'Color':col}})
 rm={'Type':'RemoveEntity','Entity':'User'}
 phys={'Type':'Standard','Gravity':0,'TerminalVelocityAir':120,'TerminalVelocityWater':120,'RotationMode':'Velocity','Bounciness':0.0,'SticksVertically':False,'ComputeYaw':True,'ComputePitch':True}
+# Versatz im Blick des Spielers: x rechts, y oben, z nach HINTEN (vorne ist minus)
 def cfg(i,model,snd_,force,hit,miss):
-    out(f'Server/ProjectileConfigs/Laserblaster/{i}.json',{'Model':model,'Physics':phys,'LaunchForce':force,'SpawnOffset':{'X':0.2,'Y':-0.2,'Z':1.2},
+    out(f'Server/ProjectileConfigs/Laserblaster/{i}.json',{'Model':model,'Physics':phys,'LaunchForce':force,'SpawnOffset':{'X':0.2,'Y':-0.2,'Z':-0.8},
      'LaunchLocalSoundEventId':snd_,'LaunchWorldSoundEventId':snd_,'Interactions':{'ProjectileHit':{'Interactions':hit},'ProjectileMiss':{'Interactions':miss}}})
 cfg('Projectile_Config_Laserblaster_Rot','Laserblaster_Laser_Rot','SFX_Laserblaster_Schuss',120,['Laserblaster_Schaden','Laserblaster_Strahl_Weg'],['Laserblaster_Strahl_Weg'])
 cfg('Projectile_Config_Laserblaster_Super','Laserblaster_Laser_Super','SFX_Laserblaster_Super',90,['Laserblaster_Explosion','Laserblaster_Strahl_Weg'],['Laserblaster_Explosion','Laserblaster_Strahl_Weg'])
@@ -109,9 +114,9 @@ out('Server/Item/Items/Weapon/Laserblaster/Weapon_Laserblaster.json',{
  'Light':{'Radius':2,'Color':'#ff3040'},'Tags':{'Type':['Weapon']},'Weapon':{},'ItemSoundSetId':'ISS_Weapons_Wood',
  'Interactions':{'Primary':'Root_Laserblaster_Schiessen','Secondary':'Root_Laserblaster_Super'},
  'Recipe':{'TimeSeconds':3,'KnowledgeRequired':False,'Input':[{'ItemId':'Ingredient_Bar_Iron','Quantity':10}],'BenchRequirement':[{'Type':'Crafting','Id':'Weapon_Bench','Categories':['Weapon_Sword']}]}})
-for l,nm,ds in(('en-US','Laser Blaster','Left click: laser. Right click: super beam with explosion.'),('de-DE','Laser Blaster','Left click: laser. Right click: super beam with explosion.')):
-    out(f'Server/Languages/{l}/server.lang',f'items.Weapon_Laserblaster.name = {nm}\nitems.Weapon_Laserblaster.description = {ds}\n')
-z=zipfile.ZipFile('/home/user/build/Laserblaster-1.0.1.zip','w',zipfile.ZIP_DEFLATED)
-for b_,_,fs in sorted(os.walk(R)):
-    for f in sorted(fs): p=os.path.join(b_,f); z.write(p,os.path.relpath(p,R))
-z.close()
+TEXTE={'Weapon_Laserblaster':('Laser Blaster','Left click: laser. Right click: super beam with explosion.')}
+import regenbogen
+TEXTE.update(regenbogen.bauen(out,png,snd,R))
+# Die Texte sind in jeder Sprache Englisch, damit die Kinder es lernen.
+for l in('en-US','de-DE'): out(f'Server/Languages/{l}/server.lang',''.join(f'items.{k}.name = {n_}\nitems.{k}.description = {d_}\n' for k,(n_,d_) in TEXTE.items()))
+regenbogen.vorschaubild(R,MOD+'/vorschau.png'); shutil.rmtree(TMP)

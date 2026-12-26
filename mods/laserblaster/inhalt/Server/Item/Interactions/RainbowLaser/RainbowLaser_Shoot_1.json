@@ -1,0 +1,12 @@
+{
+  "Type": "Projectile",
+  "Config": "Projectile_Config_RainbowLaser_1",
+  "Lifetime": 3,
+  "Effects": {
+    "ItemAnimationId": "Shoot"
+  },
+  "Next": {
+    "Type": "Simple",
+    "RunTime": 0.1
+  }
+}

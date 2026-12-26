@@ -1,0 +1,42 @@
+{
+  "Model": "RainbowLaser_Rainbow_6",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 150,
+    "TerminalVelocityWater": 150,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 90,
+  "HitSphere": {
+    "Radius": 0.25
+  },
+  "SpawnOffset": {
+    "X": 0.44,
+    "Y": -0.2,
+    "Z": -0.9
+  },
+  "SpawnRotationOffset": {
+    "Yaw": -5.0,
+    "Pitch": -1.2,
+    "Roll": 0
+  },
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "RainbowLaser_Rainbow_Damage_6",
+        "RainbowLaser_Paint_6",
+        "RainbowLaser_Beam_Gone"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "RainbowLaser_Beam_Gone"
+      ]
+    }
+  }
+}

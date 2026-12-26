@@ -1,18 +1,36 @@
 {
-  "name": "Laser Blaster",
+  "name": "Weapons",
   "kategorie": "waffen",
   "reihenfolge": 1,
-  "kurz": "A powerful laser weapon that needs no ammo.",
-  "status": "Tested in the game",
+  "kurz": "Two powerful laser weapons that need no ammo: the Laser Blaster and the Rainbow Laser, which shoots in all the colors of the rainbow.",
+  "status": "Laser Blaster tested in the game, Rainbow Laser new and not yet tested there",
   "farbe": "#9adbe8",
-  "bildtext": "The Laser Blaster: a gray laser weapon with red rings and a glowing blue energy cell",
+  "bildtext": "Two laser weapons. At the top the white and gold Rainbow Laser with seven colorful rings, firing a rainbow of seven beams. Below it the gray Laser Blaster with red rings and a glowing blue energy cell",
   "befehl": "/give Weapon_Laserblaster",
-  "kreativ": "Search the weapons in the inventory for “Laser Blaster”.",
-  "bauen": "At the weapon bench, with the swords, for 10 iron bars.",
-  "bedienung": [
-    ["Left click", "Red laser with 40 damage. Hold for continuous fire."],
-    ["Right click", "Blue super beam with an explosion, up to 150 damage, every 3 seconds."]
+  "gegenstaende": [
+    {
+      "name": "Laser Blaster",
+      "text": "Red laser for continuous fire, plus a blue super beam with an explosion.",
+      "befehl": "/give Weapon_Laserblaster"
+    },
+    {
+      "name": "Rainbow Laser",
+      "text": "Every shot has the next color of the rainbow, and it can fire a whole rainbow at once.",
+      "befehl": "/give Weapon_Rainbow_Laser"
+    }
   ],
-  "hinweise": ["Keep your distance when you use the super beam. The explosion can hit you too."],
+  "kreativ": "Search the weapons in the inventory for “Laser”. You will find “Laser Blaster” and “Rainbow Laser”.",
+  "bauen": "At the weapon bench, with the swords, for 10 iron bars (Laser Blaster) or 15 iron bars (Rainbow Laser).",
+  "bedienung": [
+    ["Laser Blaster: left click", "Red laser with 40 damage. Hold for continuous fire."],
+    ["Laser Blaster: right click", "Blue super beam with an explosion, up to 150 damage, every 3 seconds."],
+    ["Rainbow Laser: left click", "Very fast lasers with 25 damage each. Hold to fire through all seven colors. Whatever you hit glows in the color of the beam for a moment."],
+    ["Rainbow Laser: right click", "A rainbow of seven big beams side by side, 60 damage each, every 3 seconds."]
+  ],
+  "hinweise": [
+    "Keep your distance when you use the super beam of the Laser Blaster. The explosion can hit you too.",
+    "The weapons do not break blocks, but they can hit other players.",
+    "Did you have the Laser Blaster mod? This is its new version. Your Laser Blaster stays in your world. Without the mod manager, delete the old Laserblaster file from the Mods folder."
+  ],
   "entfernen": "Untick the mod in your world, then delete the ZIP file from the Mods folder."
 }
