@@ -1,0 +1,39 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_Drone.name",
+    "Description": "server.items.HB_Drone.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 40,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Tools/HytaleBuddy/HB_Drone.blockymodel",
+  "Texture": "Items/Tools/HytaleBuddy/HB_Drone.png",
+  "Icon": "Icons/ItemsGenerated/HB_Drone.png",
+  "Interactions": {
+    "Primary": "Root_HB_Drone_Hupe",
+    "Secondary": "Root_HB_Drone_Knopf"
+  },
+  "Recipe": {
+    "TimeSeconds": 5,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 15
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "Model": "NPC/HytaleBuddy/Drone/Model.blockymodel",
+  "Texture": "NPC/HytaleBuddy/Drone/Texture.png",
+  "EyeHeight": 0.3,
+  "CrouchOffset": 0,
+  "MinScale": 1,
+  "MaxScale": 1,
+  "HitBox": {
+    "Min": {
+      "X": -0.4,
+      "Y": 0,
+      "Z": -0.4
+    },
+    "Max": {
+      "X": 0.4,
+      "Y": 0.5,
+      "Z": 0.4
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "SwimFloat": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "SwimSink": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "FlyIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "CrouchSlide": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "JumpFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "SwimJump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "FallFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Vorwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Vorwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Vorwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Vorwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Vorwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Fly": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Vorwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "FlyBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schnell.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schnell.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "FlyFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Schnell.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Drone_Flug"
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Drone/Animations/Aus.blockyanim",
+          "Looping": false
+        }
+      ]
+    }
+  },
+  "Light": {
+    "Radius": 6,
+    "Color": "#bfeeff"
+  }
+}

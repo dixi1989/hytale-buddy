@@ -1,0 +1,17 @@
+{
+  "Name": "server.items.HB_Drone.name",
+  "Duration": 5,
+  "OverlapBehavior": "Overwrite",
+  "DamageResistance": {
+    "Fall": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 1.0
+      }
+    ]
+  },
+  "ApplicationEffects": {
+    "LocalSoundEventId": "SFX_HB_Drone_Zurueck",
+    "WorldSoundEventId": "SFX_HB_Drone_Zurueck"
+  }
+}

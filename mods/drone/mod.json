@@ -1,0 +1,32 @@
+{
+  "name": "Drone",
+  "kategorie": "fahrzeuge",
+  "reihenfolge": 3,
+  "kurz": "Fly a small drone, look around from above and come back to where you started. It works with a controller too.",
+  "status": "New, not yet tested in the game",
+  "farbe": "#96c6e2",
+  "bildtext": "A small white and blue drone with four rotors in the air, next to a player who holds the remote control with both hands",
+  "befehl": "/give HB_Drone",
+  "kreativ": "Search the inventory for “Drone”.",
+  "bauen": "At the workbench, in the Survival section, for 15 iron bars.",
+  "bedienung": [
+    ["Start", "Stand on the ground, hold the remote control in your hand and right click. You turn into the drone, and your figure stays where it is."],
+    ["Fly", "Look where you want to go and walk as usual."],
+    ["Fly up", "Hold jump."],
+    ["Fly down", "Hold crouch, or B on a controller."],
+    ["Beep", "Left click."],
+    ["Come back", "Right click with the remote control. You are back with your figure at once, no matter how far away you are."],
+    ["Come back by landing", "Fly down to the ground and keep holding crouch or B for one second."]
+  ],
+  "hinweise": [
+    "The drone is small. It fits through windows and gaps that are one block wide.",
+    "Nothing can hurt you while you fly the drone, and nothing can hurt the figure at the start.",
+    "If you quit the game while you fly, you are back at the start when you return.",
+    "You cannot start the drone in a mech or while you drive or ride.",
+    "If you wear the Jetpack, it pauses while you fly the drone and works again afterwards.",
+    "You can change the controller button for going down in the game settings under Controls. It is called “Drone: go down”.",
+    "This mod is a .jar file. Your browser may ask whether you want to keep it."
+  ],
+  "vor_entfernen": "First bring the drone back to the start in the game.",
+  "entfernen": "First bring the drone back to the start. Then untick the mod in your world and delete the JAR file from the Mods folder."
+}
