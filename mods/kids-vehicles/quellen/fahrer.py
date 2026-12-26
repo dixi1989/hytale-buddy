@@ -54,9 +54,9 @@ def schreibe(name,dauer,bilder):
     out(f'Common/{ORDNER}/{name}.blockyanim',{'formatVersion':1,'duration':dauer,'holdLastKeyframe':False,'nodeAnimations':N})
     d=f'{ORDNER}/{name}.blockyanim'
     LISTE[name]={'ThirdPerson':d,'ThirdPersonMoving':d,'Looping':True,'Speed':1,'BlendingDuration':.18,'KeepPreviousFirstPersonAnimation':True}
-def fertig():
+def fertig(datei='HytaleBuddy_Fahrer'):
     w=lambda:{'AngleRange':{'Max':45,'Min':-45},'TargetNodes':['Head']}
-    out('Server/Item/Animations/HytaleBuddy_Fahrer.json',{'Animations':LISTE,'Camera':{'Pitch':w(),'Yaw':w()},
+    out(f'Server/Item/Animations/{datei}.json',{'Animations':LISTE,'Camera':{'Pitch':w(),'Yaw':w()},
         'WiggleWeights':{**{k:g for k,g in(('X',3),('Y',.1),('Z',.1),('Pitch',2),('Roll',.1))},**{k+'Deceleration':.1 for k in('X','Y','Z','Pitch','Roll')}}})
 
 PUPPE=((186,140,108),(150,90,170),(60,66,90),(240,240,240)) # Haut, Hemd, Hose, Schuhe

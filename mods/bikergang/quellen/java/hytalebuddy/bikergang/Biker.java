@@ -44,6 +44,8 @@ final class Biker {
     private float schlagPause = 1;
     private float treffer = -1;
     float leben = 1;
+    /** Sekunden, bis ihn ein Motorrad wieder anfahren kann. */
+    float schonzeit;
 
     Biker(Ref<EntityStore> ref, Art art, boolean nurStrasse, Vector3d ort) {
         this.ref = ref;
@@ -83,6 +85,7 @@ final class Biker {
         ort.set(store.getComponent(ref, TransformComponent.getComponentType()).getPosition());
         fahrzeit += dt;
         schlagPause -= dt;
+        schonzeit -= dt;
         if (opfer != null && (spieler == null || spieler.z > Lager.SICHER || ort.distance(spieler) > AUFGEBEN)) vergessen();
         if (opfer != null) angreifen(store, spieler, dt);
         else if (fahrzeit > 7 || nahAmZiel(3)) runde();

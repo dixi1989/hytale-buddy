@@ -1,0 +1,132 @@
+{
+  "Animations": {
+    "HB_GangBike_Scout_Stand": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Scout_Stand.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Scout_Stand.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "HB_GangBike_Scout_Fahren": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Scout_Fahren.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Scout_Fahren.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "HB_GangBike_Scout_Vollgas": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Scout_Vollgas.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Scout_Vollgas.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "HB_GangBike_Rider_Stand": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Rider_Stand.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Rider_Stand.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "HB_GangBike_Rider_Fahren": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Rider_Fahren.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Rider_Fahren.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "HB_GangBike_Rider_Vollgas": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Rider_Vollgas.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Rider_Vollgas.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "HB_GangBike_Bruiser_Stand": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Bruiser_Stand.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Bruiser_Stand.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "HB_GangBike_Bruiser_Fahren": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Bruiser_Fahren.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Bruiser_Fahren.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "HB_GangBike_Bruiser_Vollgas": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Bruiser_Vollgas.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Bruiser_Vollgas.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "HB_GangBike_Boss_Stand": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Boss_Stand.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Boss_Stand.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "HB_GangBike_Boss_Fahren": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Boss_Fahren.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Boss_Fahren.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "HB_GangBike_Boss_Vollgas": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Boss_Vollgas.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/HB_GangBike_Boss_Vollgas.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    }
+  },
+  "Camera": {
+    "Pitch": {
+      "AngleRange": {
+        "Max": 45,
+        "Min": -45
+      },
+      "TargetNodes": [
+        "Head"
+      ]
+    },
+    "Yaw": {
+      "AngleRange": {
+        "Max": 45,
+        "Min": -45
+      },
+      "TargetNodes": [
+        "Head"
+      ]
+    }
+  },
+  "WiggleWeights": {
+    "X": 3,
+    "Y": 0.1,
+    "Z": 0.1,
+    "Pitch": 2,
+    "Roll": 0.1,
+    "XDeceleration": 0.1,
+    "YDeceleration": 0.1,
+    "ZDeceleration": 0.1,
+    "PitchDeceleration": 0.1,
+    "RollDeceleration": 0.1
+  }
+}
