@@ -1,4 +1,4 @@
-"""Builds the ZIP and JAR files, the download page (docs/) and the list in README.md from the mods/ folder.
+"""Builds the ZIP and JAR files, the download pages (docs/) and the list in README.md from the mods/ folder.
 
 Run from the repository root: python3 werkzeuge/bauen.py
 Needs only Python 3, plus Pillow for the images.
@@ -7,7 +7,14 @@ Hytale loads mods with their own program ("Main" in manifest.json) only as .jar,
 A file is only built if there is none yet for the version in inhalt/manifest.json.
 So after changing a mod, raise its version there first.
 
-"ersetzt" in mod.json lists the manifest names of older mods that are now part of this one. The mod manager then removes their files.
+"ersetzt" in mod.json lists the manifest names of older mods that are now part of this one. The mod manager then removes their files,
+and links to their old pages lead to this mod.
+
+"gegenstaende" in mod.json (optional) lists the items of a mod that has several: [{"name": ..., "text": ..., "befehl": "/give ITEM"}, ...].
+The icon comes from inhalt/Common/Icons/ItemsGenerated/ITEM.png.
+
+The page: werkzeuge/seite/ holds the templates, docs/stil.css and docs/seite.js are edited by hand.
+docs/index.html, docs/installation/ and docs/mods/ are generated, so do not edit them.
 
 All texts in mod.json are English. The mod manager (docs/installieren.sh) shows "name" and "vor_entfernen" (hint before uninstalling).
 """
@@ -15,6 +22,7 @@ import hashlib
 import html
 import json
 import re
+import shutil
 import zipfile
 from pathlib import Path
 
@@ -22,6 +30,7 @@ from PIL import Image
 
 HAUPT = Path(__file__).resolve().parent.parent
 DOCS = HAUPT / "docs"
+VORLAGEN = HAUPT / "werkzeuge/seite"
 e = html.escape
 
 # Categories in page order. mod.json holds the key, for example "kategorie": "fahrzeuge".
@@ -72,6 +81,12 @@ def lade_mods():
         bild = Image.open(ordner / "vorschau.png")
         bild.save(DOCS / "bilder" / f"{ordner.name}.webp", quality=88)
         mod["breite"], mod["hoehe"] = bild.size
+        # Cut-out pictures get a colored background with some space, full scenes fill the frame
+        ecken = {bild.convert("RGBA").getpixel((x, y)) for x in (0, bild.width - 1) for y in (0, bild.height - 1)}
+        ecke = ecken.pop()
+        mod["art"] = "voll" if ecken else "frei" if ecke[3] < 255 else "einfarbig"
+        if mod["art"] == "einfarbig":  # Pictures on a plain color continue in that color
+            mod["farbe"] = "#%02x%02x%02x" % ecke[:3]
         mods.append(mod)
     return sorted(mods, key=lambda m: (list(KATEGORIEN).index(m["kategorie"]), m["reihenfolge"], m["name"]))
 
@@ -80,36 +95,138 @@ PFEIL = ('<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="cu
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>')
 
 
-def abschnitt(m):
-    bedienung = "".join(f"<dt>{e(t)}</dt><dd>{e(x)}</dd>" for t, x in m["bedienung"])
-    hinweise = "".join(f"<p>{e(x)}</p>" for x in m["hinweise"])
+def fuelle(vorlage, **werte):
+    """Replaces every {{NAME}} in a template and stops if one is left over."""
+    return re.sub(r"\{\{(\w+)\}\}", lambda t: werte[t[1]], (VORLAGEN / vorlage).read_text(encoding="utf-8"))
+
+
+def schreibe_seite(pfad, titel, beschreibung, bild, inhalt):
+    """Writes docs/<pfad>/index.html with the shared header and footer."""
+    ziel = DOCS / pfad / "index.html"
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    # The checksum makes browsers load a changed stylesheet right away
+    stand = hashlib.sha256((DOCS / "stil.css").read_bytes()).hexdigest()[:8]
+    ziel.write_text(fuelle("rahmen.html", W="../" * len(Path(pfad).parts) or "./", TITEL=e(titel), BESCHREIBUNG=e(beschreibung),
+                           BILD=bild, STAND=stand, INHALT=inhalt), encoding="utf-8")
+
+
+def bild(m, w, alt=""):
+    return (f'<div class="bild {m["art"]}" style="--f:{e(m["farbe"])}">'
+            f'<img src="{w}bilder/{m["id"]}.webp" width="{m["breite"]}" height="{m["hoehe"]}" alt="{e(alt)}"></div>')
+
+
+def karte(m, w):
     return f"""
-<article class="mod" id="{m['id']}" style="--f:{e(m['farbe'])}">
-  <div class="bild"><img src="bilder/{m['id']}.webp" width="{m['breite']}" height="{m['hoehe']}" alt="{e(m['bildtext'])}"></div>
-  <div>
-    <h4>{e(m['name'])}</h4>
-    <p class="kurz">{e(m['kurz'])}</p>
-    <a class="knopf" href="downloads/{e(m['zip'])}" download>{PFEIL}Download {e(m['name'])}</a>
-    <p class="klein" style="margin-top:10px">Latest version {e(m['version'])}, {m['kb']} KB. {e(m['status'])}.</p>
-    <h5>Controls</h5>
+<li class="karte" id="{m['id']}" data-k="{m['kategorie']}">
+  {bild(m, w)}
+  <div class="text">
+    <h3><a href="{w}mods/{m['id']}/">{e(m['name'])}</a></h3>
+    <p>{e(m['kurz'])}</p>
+    <div class="fuss"><span class="klein">{e(KATEGORIEN[m['kategorie']])}</span><a class="laden" href="{w}downloads/{e(m['zip'])}" download aria-label="Download {e(m['name'])}">{PFEIL}Download</a></div>
+  </div>
+</li>"""
+
+
+def groesse(kb):
+    return f"{kb / 1000:.1f} MB" if kb >= 1000 else f"{kb} KB"
+
+
+def gegenstaende(m, w):
+    """The items of a mod with their icons, for mods with several items."""
+    zeilen = ""
+    for g in m.get("gegenstaende", []):
+        icon = HAUPT / "mods" / m["id"] / "inhalt/Common/Icons/ItemsGenerated" / f"{g['befehl'].split()[1]}.png"
+        symbol = ""
+        if icon.exists():
+            (DOCS / "bilder/gegenstaende").mkdir(exist_ok=True)
+            shutil.copyfile(icon, DOCS / "bilder/gegenstaende" / icon.name)
+            symbol = f'<img src="{w}bilder/gegenstaende/{e(icon.name)}" width="64" height="64" alt="">'
+        zeilen += f"<li>{symbol}<div><h3>{e(g['name'])}</h3><p>{e(g['text'])}</p><code>{e(g['befehl'])}</code></div></li>"
+    return f'<h2>What’s inside</h2><ul class="teile">{zeilen}</ul>' if zeilen else ""
+
+
+def modseite(m, mods):
+    w = "../../"
+    kategorie = e(KATEGORIEN[m["kategorie"]])
+    bedienung = "".join(f"<dt>{e(t)}</dt><dd>{e(x)}</dd>" for t, x in m["bedienung"])
+    hinweise = "".join(f"<li>{e(x)}</li>" for x in m["hinweise"])
+    befehl = "use one of the commands listed under “What’s inside”" if m.get("gegenstaende") else f"type <code>{e(m['befehl'])}</code>"
+    # Same category first, then the others in page order
+    weitere = sorted((x for x in mods if x is not m), key=lambda x: x["kategorie"] != m["kategorie"])[:3]
+    return f"""<div class="innen">
+<nav class="pfad" aria-label="Breadcrumb"><ol><li><a href="{w}#mods">Mods</a></li><li><a href="{w}#category-{m['kategorie']}">{kategorie}</a></li><li aria-current="page">{e(m['name'])}</li></ol></nav>
+<article class="modseite">
+  <header class="kopf">
+    <h1>{e(m['name'])}</h1>
+    <p>{e(m['kurz'])}</p>
+    {bild(m, w, m['bildtext'])}
+  </header>
+  <aside class="seitenspalte" aria-label="Download and details">
+    <div class="kasten">
+      <a class="knopf" href="{w}downloads/{e(m['zip'])}" download>{PFEIL}Download</a>
+      <a class="knopf" href="{w}installation/">How to install</a>
+      <dl>
+        <dt>Version</dt><dd>{e(m['version'])}</dd>
+        <dt>Game</dt><dd>Hytale 0.8</dd>
+        <dt>File</dt><dd>.{m['zip'].rsplit('.', 1)[1]}, {groesse(m['kb'])}</dd>
+        <dt>Status</dt><dd>{e(m['status'])}</dd>
+      </dl>
+    </div>
+  </aside>
+  <div class="modtext">
+    {gegenstaende(m, w)}
+    <h2>Controls</h2>
     <dl>{bedienung}</dl>
-    {hinweise}
-    <h5>How to get it in the game</h5>
+    <h2>How to get it in the game</h2>
     <ul>
       <li><b>Creative Mode:</b> {e(m['kreativ'])}</li>
-      <li><b>With a command:</b> open the chat and type <code>{e(m['befehl'])}</code>. If you do not have permission, type <code>/op self</code> first.</li>
+      <li><b>With a command:</b> open the chat and {befehl}. If you do not have permission, type <code>/op self</code> first.</li>
       <li><b>Craft it:</b> {e(m['bauen'])}</li>
     </ul>
-    <h5>Remove it</h5>
+    <h2>Good to know</h2>
+    <ul>{hinweise}</ul>
+    <h2>Remove it</h2>
     <p>{e(m['entfernen'])}</p>
   </div>
-</article>"""
+</article>
+</div>
+<section class="band grau weitere"><div class="innen"><h2>More mods</h2><ul class="karten">{"".join(karte(x, w) for x in weitere)}</ul></div></section>"""
 
 
 def gruppen(mods):
     """Mods by category, without empty categories: [(key, title, mods), ...]"""
     alle = [(k, titel, [m for m in mods if m["kategorie"] == k]) for k, titel in KATEGORIEN.items()]
     return [g for g in alle if g[2]]
+
+
+def seiten_bauen(mods):
+    shutil.rmtree(DOCS / "mods", ignore_errors=True)
+    shutil.rmtree(DOCS / "bilder/gegenstaende", ignore_errors=True)
+    for m in mods:
+        schreibe_seite(f"mods/{m['id']}", f"{m['name']} – Hytale Mods", m["kurz"], f"{m['id']}.webp", modseite(m, mods))
+    # Old addresses: mods that are now part of another one
+    adressen = {name.lower(): m["id"] for m in mods for name in m.get("ersetzt", [])}
+    adressen.update((m["id"], m["id"]) for m in mods)
+    for alt, neu in adressen.items():
+        if alt != neu:
+            (DOCS / "mods" / alt).mkdir()
+            (DOCS / "mods" / alt / "index.html").write_text(
+                f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0;url=../{neu}/">'
+                f'<p>This mod has moved: <a href="../{neu}/">open the new page</a>.</p></html>\n', encoding="utf-8")
+
+    gruppe = [("", "All", mods)] + gruppen(mods)
+    start = fuelle(
+        "start.html",
+        FILTER="".join(f'<label><input type="radio" name="kategorie" id="category-{k or "all"}"{"" if k else " checked"}>{e(titel)} <span>{len(liste)}</span></label>'
+                       for k, titel, liste in gruppe),
+        FILTERREGELN="".join(f':root:has(#category-{k}:checked) .karte:not([data-k="{k}"]){{display:none}}' for k, _, _ in gruppe if k),
+        KARTEN="".join(karte(m, "") for m in mods),
+        ALTE_MODS=json.dumps(adressen))
+    schreibe_seite("", "Hytale mods to download", "Homemade mods for Hytale 0.8: download the latest version or install them automatically on Steam Deck and Linux PC.",
+                   "start-auto.webp", start)
+    anleitung = fuelle("installation.html", W="../", PFEIL=PFEIL)
+    schreibe_seite("installation", "Installation and help – Hytale Mods", "How to install, update and remove our Hytale mods on Steam Deck and Linux PC.",
+                   "start-auto.webp", anleitung + '<script src="../seite.js"></script>')
 
 
 def main():
@@ -124,14 +241,7 @@ def main():
     (DOCS / "downloads/katalog.txt").write_text("".join("|".join(z) + "\n" for z in katalog), encoding="utf-8")
     # The same list for older saved copies of the installer, which only know ZIP files
     (DOCS / "downloads/liste.txt").write_text("".join(" ".join(z[:4]) + "\n" for z in katalog if z[3].endswith(".zip")), encoding="utf-8")
-    seite = (HAUPT / "werkzeuge/seite.html").read_text(encoding="utf-8")
-    seite = seite.replace("<!--MODS-->", "".join(
-        f'\n<section class="gruppe" id="{k}" aria-labelledby="t-{k}"><h3 id="t-{k}">{e(titel)}</h3>{"".join(map(abschnitt, liste))}</section>'
-        for k, titel, liste in gruppen(mods)))
-    seite = seite.replace("<!--KATEGORIEN-->", "".join(
-        f'<li><a href="#{k}">{e(titel)} <span>({len(liste)})</span></a></li>' for k, titel, liste in gruppen(mods)))
-    seite = seite.replace("<!--PFEIL-->", PFEIL)
-    (DOCS / "index.html").write_text(seite, encoding="utf-8")
+    seiten_bauen(mods)
 
     zeilen = ["| Category | Mod | What it does | Status | Download |", "| --- | --- | --- | --- | --- |"]
     zeilen += [f"| {KATEGORIEN[m['kategorie']]} | [{m['name']}](mods/{m['id']}) | {m['kurz']} | {m['status']} | [{m['zip']}](docs/downloads/{m['zip']}) |" for m in mods]

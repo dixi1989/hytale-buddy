@@ -7,6 +7,18 @@
   "farbe": "#f58420",
   "bildtext": "Two mechs side by side. On the left the big blue and white Mech with orange edges and rocket launchers on its shoulders, on the right the green Flying Mech with wide wings",
   "befehl": "/give Vehicle_Mech",
+  "gegenstaende": [
+    {
+      "name": "Mech",
+      "text": "Walks, jumps with its jets and has four weapons: twin laser, rockets, flamethrower and shockwave.",
+      "befehl": "/give Vehicle_Mech"
+    },
+    {
+      "name": "Flying Mech",
+      "text": "Flies freely, has a turbo and three weapons: twin laser, rockets and bombs.",
+      "befehl": "/give Vehicle_Flugmech"
+    }
+  ],
   "kreativ": "Search the weapons in the inventory for “Mech”. You will find “Mech” and “Flying Mech”.",
   "bauen": "At the workbench, in the Survival section, for 25 iron bars (Mech) or 30 iron bars (Flying Mech).",
   "bedienung": [
@@ -44,7 +56,6 @@
     ]
   ],
   "hinweise": [
-    "The command for the Flying Mech is /give Vehicle_Flugmech.",
     "You can change the button for going down in the game settings under Controls. It is called “Flying Mech: go down”.",
     "To fire, switch weapons and hold right click, you need to hold the small mech in your hand. If you do not have one, you are given one when you get in.",
     "In a mech you can take much more damage and take no fall damage. If you get out of the Flying Mech high up in the air, you take no fall damage for 15 seconds.",
