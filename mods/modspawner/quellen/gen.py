@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / 'inhalt'; VER = '1.1.1'
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / 'inhalt'; VER = '1.1.2'
 sys.path.insert(0, str(MOD.parent.parent / 'werkzeuge'))
 from vorschau import zeichne
 shutil.rmtree(R, ignore_errors=True)

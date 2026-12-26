@@ -1,0 +1,38 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Vehicle_EScooter.name",
+    "Description": "server.items.Vehicle_EScooter.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 50,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Vehicles/HytaleBuddy/EScooter_Item.blockymodel",
+  "Texture": "Items/Vehicles/HytaleBuddy/EScooter_Item_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Vehicle_EScooter.png",
+  "Interactions": {
+    "Secondary": "Root_EScooter_Hinstellen"
+  },
+  "Recipe": {
+    "TimeSeconds": 5,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 8
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}
