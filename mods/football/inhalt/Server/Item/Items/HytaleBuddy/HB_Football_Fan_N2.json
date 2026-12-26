@@ -1,0 +1,20 @@
+{
+  "MaxStack": 100,
+  "Icon": "Icons/ItemsGenerated/HB_Football_Fan_N2.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Empty",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/HytaleBuddy_Football/Fan_N2.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/HytaleBuddy_Football/Textur.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#c8a040",
+    "BlockSoundSetId": "Stone",
+    "BlockParticleSetId": "Stone"
+  }
+}

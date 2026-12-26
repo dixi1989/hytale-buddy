@@ -38,7 +38,7 @@
     <h2>Mods</h2>
     <fieldset class="filter">
       <legend class="unsichtbar">Show category</legend>
-      <div class="wahl"><label><input type="radio" name="kategorie" id="category-all" checked>All <span>12</span></label><label><input type="radio" name="kategorie" id="category-mechs">Mechs <span>2</span></label><label><input type="radio" name="kategorie" id="category-fahrzeuge">Vehicles and flying <span>3</span></label><label><input type="radio" name="kategorie" id="category-tiere">Animals to ride <span>1</span></label><label><input type="radio" name="kategorie" id="category-waffen">Weapons <span>1</span></label><label><input type="radio" name="kategorie" id="category-gegner">Enemies <span>1</span></label><label><input type="radio" name="kategorie" id="category-welten">Worlds and landscapes <span>2</span></label><label><input type="radio" name="kategorie" id="category-geraete">Devices for your base <span>2</span></label></div>
+      <div class="wahl"><label><input type="radio" name="kategorie" id="category-all" checked>All <span>13</span></label><label><input type="radio" name="kategorie" id="category-mechs">Mechs <span>2</span></label><label><input type="radio" name="kategorie" id="category-fahrzeuge">Vehicles and flying <span>3</span></label><label><input type="radio" name="kategorie" id="category-tiere">Animals to ride <span>1</span></label><label><input type="radio" name="kategorie" id="category-waffen">Weapons <span>1</span></label><label><input type="radio" name="kategorie" id="category-gegner">Enemies <span>1</span></label><label><input type="radio" name="kategorie" id="category-welten">Worlds and landscapes <span>3</span></label><label><input type="radio" name="kategorie" id="category-geraete">Devices for your base <span>2</span></label></div>
     </fieldset>
     <ul class="karten">
 <li class="karte" id="mech" data-k="mechs">
@@ -121,6 +121,14 @@
     <div class="fuss"><span class="klein">Worlds and landscapes</span><a class="laden" href="downloads/TowerDefense-1.1.0.jar" download aria-label="Download Castle Defense"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
   </div>
 </li>
+<li class="karte" id="football" data-k="welten">
+  <div class="bild voll" style="--f:#3f9b4a"><img src="bilder/football.webp" width="1200" height="900" alt=""></div>
+  <div class="text">
+    <h3><a href="mods/football/">Football Stadium</a></h3>
+    <p>A world of its own with a big football stadium: dribble past the red team and shoot the ball into their goal. Win a match and take the cup home.</p>
+    <div class="fuss"><span class="klein">Worlds and landscapes</span><a class="laden" href="downloads/Football-1.0.0.jar" download aria-label="Download Football Stadium"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
+  </div>
+</li>
 <li class="karte" id="modspawner" data-k="geraete">
   <div class="bild frei" style="--f:#c3b1f5"><img src="bilder/modspawner.webp" width="1200" height="900" alt=""></div>
   <div class="text">
@@ -143,7 +151,7 @@
   <div class="innen">
     <h2>What we may build next</h2>
     <p class="einleitung">These are ideas, so you cannot download them yet. Some may change while we build them.</p>
-    <div class="ideenliste"><div><h3>Worlds and adventures</h3><ul><li><b>Biker Gang Camp</b> A camp full of bikers with swords. Can you defeat the whole gang?</li><li><b>Football Stadium</b> Dribble past your opponents and shoot the ball into their goal.</li></ul></div></div>
+    <div class="ideenliste"><div><h3>Worlds and adventures</h3><ul><li><b>Biker Gang Camp</b> A camp full of bikers with swords. Can you defeat the whole gang?</li></ul></div></div>
   </div>
 </section>
 <section class="band grau" id="hytale-mods">
@@ -166,7 +174,7 @@
 <script>
 {
   // Links to the old single page (#modspawner, #waffen, #hilfe) lead to the right place.
-  const mods = {"flugmech": "mech", "sportwagen": "kids-vehicles", "traktor": "kids-vehicles", "mech": "mech", "mecharena": "mecharena", "kids-vehicles": "kids-vehicles", "jetpack": "jetpack", "drone": "drone", "riding-animals": "riding-animals", "laserblaster": "laserblaster", "silly-monsters": "silly-monsters", "rennstrecke": "rennstrecke", "towerdefense": "towerdefense", "modspawner": "modspawner", "worldportal": "worldportal"}, seiten = ["installation", "hilfe", "big-picture"];
+  const mods = {"flugmech": "mech", "sportwagen": "kids-vehicles", "traktor": "kids-vehicles", "mech": "mech", "mecharena": "mecharena", "kids-vehicles": "kids-vehicles", "jetpack": "jetpack", "drone": "drone", "riding-animals": "riding-animals", "laserblaster": "laserblaster", "silly-monsters": "silly-monsters", "rennstrecke": "rennstrecke", "towerdefense": "towerdefense", "football": "football", "modspawner": "modspawner", "worldportal": "worldportal"}, seiten = ["installation", "hilfe", "big-picture"];
   const oeffnen = () => {
     const ziel = decodeURIComponent(location.hash.slice(1));
     if (Object.hasOwn(mods, ziel)) location.replace("mods/" + mods[ziel] + "/");
