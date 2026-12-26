@@ -1,0 +1,73 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_WorldPortal.name",
+    "Description": "server.items.HB_WorldPortal.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "MaxStack": 10,
+  "Icon": "Icons/ItemsGenerated/HB_WorldPortal.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/HytaleBuddy/WorldPortal.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/HytaleBuddy/WorldPortal.png",
+        "Weight": 1
+      }
+    ],
+    "CustomModelAnimation": "Blocks/HytaleBuddy/WorldPortal.blockyanim",
+    "Looping": true,
+    "HitboxType": "HB_WorldPortal",
+    "VariantRotation": "NESW",
+    "ParticleColor": "#9660f0",
+    "BlockSoundSetId": "Stone",
+    "BlockParticleSetId": "Stone",
+    "Light": {
+      "Color": "#a7f",
+      "Radius": 8
+    },
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Rocks"
+      }
+    },
+    "InteractionHint": "server.interactionHints.hb_worldportal",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "OpenCustomUI",
+            "Page": {
+              "Id": "HB_WorldPortal"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Recipe": {
+    "TimeSeconds": 3,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 5
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

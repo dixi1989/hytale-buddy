@@ -1,0 +1,27 @@
+{
+  "name": "World Portal",
+  "kategorie": "geraete",
+  "reihenfolge": 2,
+  "kurz": "A portal for your base that lists the worlds of all your mods and takes you there with one click, no ticket needed.",
+  "status": "New, not yet tested in the game",
+  "farbe": "#8f7ae8",
+  "bildtext": "The World Portal: a tall blue frame with a glowing purple portal and a bright spiral in it, standing on a white machine with a small screen that shows three worlds",
+  "befehl": "/give HB_WorldPortal",
+  "kreativ": "Search the inventory for “World Portal”.",
+  "bauen": "At the workbench, in the Survival section, for 5 iron bars.",
+  "bedienung": [
+    ["Right click", "Places the portal in your base. It is one block wide and two blocks high."],
+    ["F", "Opens the menu with all worlds from your mods."],
+    ["Click a world", "You travel there right away. The first trip to a world takes a little longer."],
+    ["Blue gate", "The blue gate in that world takes you back to your portal."]
+  ],
+  "hinweise": [
+    "The portal has no worlds of its own. It shows Race Track, Mech Arena and Castle Defense if you have installed these mods and ticked them in this world.",
+    "New worlds show up in the menu by themselves, as soon as you install their mod.",
+    "Your tickets still work. Portal and ticket lead to the same place, so everything you built there is still there.",
+    "You can also place a portal in another world, for example at the race track, and travel on from there. The blue gate then still takes you home.",
+    "This mod is a .jar file. Your browser may ask whether you want to keep it."
+  ],
+  "vor_entfernen": "First travel home through the blue gate in the game.",
+  "entfernen": "First travel home through the blue gate. Then untick the mod in your world and delete the JAR file from the Mods folder. Your worlds and tickets stay."
+}
