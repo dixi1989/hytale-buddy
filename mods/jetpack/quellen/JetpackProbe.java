@@ -47,6 +47,11 @@ public class JetpackProbe extends JavaPlugin {
   void rechtsklick()throws Exception{ on(()->s().getComponent(spieler,InventoryComponent.Hotbar.getComponentType()).getInventory().moveItemStackFromSlot((short)0,1,s().getComponent(spieler,InventoryComponent.Armor.getComponentType()).getInventory())); Thread.sleep(300); }
   float leben()throws Exception{ return on(()->s().getComponent(spieler,EntityStatMap.getComponentType()).get(com.hypixel.hytale.server.core.modules.entitystats.asset.EntityStatType.getAssetMap().getIndex("Health")).get()); }
   float schaden(String art,float n)throws Exception{ float vor=leben(); on(()->{ DamageSystems.executeDamage(spieler,s(),new Damage(Damage.NULL_SOURCE,com.hypixel.hytale.server.core.modules.entity.damage.DamageCause.getAssetMap().getAsset(art),n)); return 0;}); Thread.sleep(300); return vor-leben(); }
+  int sitz()throws Exception{ return on(()->s().getComponent(spieler,com.hypixel.hytale.server.core.entity.entities.Player.getComponentType()).getMountEntityId()); }
+  /** Alle Bewegungswerte, so wie sie der Spieler zuletzt bekommen hat. */
+  String werte()throws Exception{ return on(()->{ var e=s().getComponent(spieler,MovementManager.getComponentType()).getSettings(); var t=new StringBuilder(); for(Field f:e.getClass().getFields()) if(!java.lang.reflect.Modifier.isStatic(f.getModifiers())) t.append(f.getName()).append('=').append(f.get(e)).append(' '); return t.toString(); }); }
+  void aufsteigen()throws Exception{ on(()->{ s().forEachChunk(com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) com.hypixel.hytale.server.npc.role.support.StateSupport.get(k.getReferenceTo(i),s()).addInteraction(spieler);}); return 0;}); Thread.sleep(1000); }
+  void absteigen()throws Exception{ on(()->{ com.hypixel.hytale.builtin.mounts.MountPlugin.checkDismountNpc(s(),spieler,s().getComponent(spieler,com.hypixel.hytale.server.core.entity.entities.Player.getComponentType())); return 0;}); Thread.sleep(500); }
   void run(){ try{
     WorldConfig c=new WorldConfig(); c.setWorldGenProvider(new FlatWorldGenProvider(FlatWorldGenProvider.DEFAULT_TINT,new FlatWorldGenProvider.Layer[]{new FlatWorldGenProvider.Layer(0,10,"Env_Zone1_Plains","Teststein")})); c.setDeleteOnRemove(true);
     w=Universe.get().makeWorld("probe",Path.of("probeworld"),c).get(20,TimeUnit.SECONDS);
@@ -79,6 +84,14 @@ public class JetpackProbe extends JavaPlugin {
     ruestung(null); on(()->{effekte().clearEffects(spieler,s());return 0;});
     // Kreativmodus: Fliegen bleibt nach dem Ablegen an
     on(()->{ com.hypixel.hytale.server.core.entity.entities.Player.setGameMode(spieler,GameMode.Creative,s()); return 0;}); Thread.sleep(300); setze(l->l.flying=true); String kreativ=ist(); ruestung("HB_Jetpack"); soll("Kreativmodus","Allowed 13 fliegt [Flammen]"); ruestung(null); soll("Kreativmodus, abgelegt",kreativ);
+    // Auf einem Fahrzeug oder Reittier: Dort gelten dessen Bewegungswerte, das Jetpack darf sie nicht anfassen
+    on(()->{ com.hypixel.hytale.server.core.entity.entities.Player.setGameMode(spieler,GameMode.Adventure,s()); return 0;}); setze(l->l.flying=false); hoehe(10);
+    on(()->com.hypixel.hytale.server.npc.NPCPlugin.get().spawnNPCWithSpaceValidation(s(),"Sportwagen",null,new org.joml.Vector3d(11.5,10,8.5),new Rotation3f(),null,true,false)); Thread.sleep(700);
+    String zuFuss=werte(); aufsteigen(); String fahrt=werte(); gleich("aufgestiegen, andere Bewegungswerte",!fahrt.equals(zuFuss)&&sitz()!=0,true);
+    ruestung("HB_Jetpack"); gleich("Jetpack beim Fahren angezogen",werte().equals(fahrt),true); setze(l->l.extraJumpsUsed=1); setze(l->l.extraJumpsUsed=0); hoehe(12); setze(l->l.extraJumpsUsed=1); gleich("beim Fahren in der Luft gesprungen",werte().equals(fahrt)+" "+ist().contains("Flammen"),"true false"); setze(l->l.extraJumpsUsed=0);
+    ruestung(null); gleich("beim Fahren abgelegt",werte().equals(fahrt),true); ruestung("HB_Jetpack"); hoehe(10); absteigen(); soll("abgestiegen","Allowed 13 []"); nachrichten.clear();
+    hoehe(12); setze(l->l.extraJumpsUsed=1); soll("danach abgehoben","Allowed 13 fliegt [Flammen]"); setze(l->l.extraJumpsUsed=0); hoehe(10); aufsteigen(); { var a=fahrt.split(" "); var b=werte().split(" "); for(int i=0;i<a.length;i++) if(!a[i].equals(b[i])) p("anders: "+a[i]+" -> "+b[i]); } gleich("im Flug aufgestiegen",werte().equals(fahrt)+" "+ist().contains("Flammen"),"true false");
+    absteigen(); setze(l->l.flying=false); soll("wieder abgestiegen","Allowed 13 []"); aufsteigen(); gleich("zu Fuß mit Jetpack aufgestiegen",werte().equals(fahrt),true); absteigen(); soll("und abgestiegen","Allowed 13 []"); gleich("kein neuer Hinweis beim Absteigen",nachrichten.contains("server.jetpack.start"),false); ruestung(null); gleich("abgelegt wie vorher zu Fuß",werte().equals(zuFuss),true);
     if(Item.getAssetMap().getAsset("Testpanzer")!=null){ ruestung("Testpanzer"); inHand("HB_Jetpack"); rechtsklick(); p("Rechtsklick mit angezogenem Brustpanzer: trägt "+traegt()+", Hand "+hand()); }
   }catch(Throwable t){fehler++; t.printStackTrace(); p("ABBRUCH "+t);} finally{ p("ENDE, Fehler: "+fehler); Runtime.getRuntime().halt(0);} }
 }
