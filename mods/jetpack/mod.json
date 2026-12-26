@@ -1,0 +1,30 @@
+{
+  "name": "Jetpack",
+  "kategorie": "fahrzeuge",
+  "reihenfolge": 2,
+  "kurz": "Wear it on your back, take off and fly wherever you like. No fuel needed, and it works with a controller too.",
+  "status": "New, not yet tested in the game",
+  "farbe": "#96c6e2",
+  "bildtext": "A player seen from behind, flying with the Jetpack: two white rockets with red tips and fins on the back, with orange flames shooting out below",
+  "befehl": "/give HB_Jetpack",
+  "kreativ": "Search the inventory for “Jetpack”.",
+  "bauen": "At the workbench, in the Survival section, for 20 iron bars.",
+  "bedienung": [
+    ["Put it on", "Hold the Jetpack in your hand and right click, or drag it to the chest armor slot in your inventory. If you wear chest armor, take that off first."],
+    ["Take off", "Jump, then press jump again while you are in the air."],
+    ["Fly up", "Hold jump."],
+    ["Fly down", "Hold crouch, or B on a controller."],
+    ["Land", "Keep going down until you touch the ground. Then you can walk again."],
+    ["Turn it off in the air", "Press jump twice quickly. You fall, but you do not get hurt."]
+  ],
+  "hinweise": [
+    "Your hands stay free. You can build, mine and use your weapons while you fly.",
+    "You take no fall damage while you wear it, and a little less damage from attacks.",
+    "If you take it off high up in the air, you take no fall damage for 15 seconds.",
+    "You can change the controller button for going down in the game settings under Controls. It is called “Jetpack: go down”.",
+    "In a mech the Jetpack pauses. It works again as soon as you get out.",
+    "This mod is a .jar file. Your browser may ask whether you want to keep it."
+  ],
+  "vor_entfernen": "First land and take off the Jetpack in the game.",
+  "entfernen": "First land and take off the Jetpack. Then untick the mod in your world and delete the JAR file from the Mods folder."
+}

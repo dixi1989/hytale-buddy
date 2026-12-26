@@ -1,0 +1,14 @@
+{
+  "Group": "HytaleBuddy",
+  "Name": "Jetpack",
+  "Version": "1.0.0",
+  "Description": "A jetpack for your back. Take off, hover and fly wherever you like.",
+  "Authors": [
+    {
+      "Name": "Hytale-Buddy"
+    }
+  ],
+  "Main": "hytalebuddy.jetpack.Jetpack",
+  "ServerVersion": "^0.8.0",
+  "IncludesAssetPack": true
+}
