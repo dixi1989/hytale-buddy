@@ -1,0 +1,14 @@
+{
+  "Group": "HytaleBuddy",
+  "Name": "Kids-Vehicles",
+  "Version": "2.0.0",
+  "Description": "Vehicles you can drive: sports car, tractor, motorcycle and e-scooter.",
+  "Authors": [
+    {
+      "Name": "Hytale-Buddy"
+    }
+  ],
+  "Main": "hytalebuddy.fahrzeuge.Fahrzeuge",
+  "ServerVersion": "^0.8.0",
+  "IncludesAssetPack": true
+}

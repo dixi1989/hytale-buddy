@@ -1,0 +1,38 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Vehicle_Motorcycle.name",
+    "Description": "server.items.Vehicle_Motorcycle.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 50,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Vehicles/HytaleBuddy/Motorcycle_Item.blockymodel",
+  "Texture": "Items/Vehicles/HytaleBuddy/Motorcycle_Item_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Vehicle_Motorcycle.png",
+  "Interactions": {
+    "Secondary": "Root_Motorcycle_Hinstellen"
+  },
+  "Recipe": {
+    "TimeSeconds": 5,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 18
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

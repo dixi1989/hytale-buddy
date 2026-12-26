@@ -1,0 +1,300 @@
+{
+  "Model": "NPC/HytaleBuddy/Motorcycle/Model.blockymodel",
+  "Texture": "NPC/HytaleBuddy/Motorcycle/Texture.png",
+  "EyeHeight": 1.2,
+  "MinScale": 1,
+  "MaxScale": 1,
+  "HitBox": {
+    "Min": {
+      "X": -0.45,
+      "Y": 0,
+      "Z": -0.45
+    },
+    "Max": {
+      "X": 0.45,
+      "Y": 1.3,
+      "Z": 0.45
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimFloat": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimSink": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FlyIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15,
+          "Looping": false
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Langsam.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Langsam.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Langsam.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Langsam.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Fly": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Langsam.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FlyBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Fahren.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_Motorcycle_Fahren"
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Vollgas.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_Motorcycle_Vollgas"
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Fahren.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Fahren.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Fahren.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "JumpFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Fahren.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Fahren.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FallFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Fahren.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Fahren.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Fahren.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimJump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Fahren.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FlyFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/Motorcycle/Animations/Fahren.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    }
+  },
+  "Light": {
+    "Radius": 4,
+    "Color": "#ffe9b0"
+  }
+}

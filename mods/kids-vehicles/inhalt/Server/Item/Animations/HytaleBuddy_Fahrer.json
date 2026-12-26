@@ -1,0 +1,84 @@
+{
+  "Animations": {
+    "Motorcycle_Stand": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/Motorcycle_Stand.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/Motorcycle_Stand.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Motorcycle_Fahren": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/Motorcycle_Fahren.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/Motorcycle_Fahren.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Motorcycle_Vollgas": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/Motorcycle_Vollgas.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/Motorcycle_Vollgas.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "EScooter_Stand": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/EScooter_Stand.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/EScooter_Stand.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "EScooter_Fahren": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/EScooter_Fahren.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/EScooter_Fahren.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "EScooter_Vollgas": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/EScooter_Vollgas.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/EScooter_Vollgas.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    }
+  },
+  "Camera": {
+    "Pitch": {
+      "AngleRange": {
+        "Max": 45,
+        "Min": -45
+      },
+      "TargetNodes": [
+        "Head"
+      ]
+    },
+    "Yaw": {
+      "AngleRange": {
+        "Max": 45,
+        "Min": -45
+      },
+      "TargetNodes": [
+        "Head"
+      ]
+    }
+  },
+  "WiggleWeights": {
+    "X": 3,
+    "Y": 0.1,
+    "Z": 0.1,
+    "Pitch": 2,
+    "Roll": 0.1,
+    "XDeceleration": 0.1,
+    "YDeceleration": 0.1,
+    "ZDeceleration": 0.1,
+    "PitchDeceleration": 0.1,
+    "RollDeceleration": 0.1
+  }
+}

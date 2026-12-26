@@ -6,7 +6,7 @@
 # The first run puts "Hytale-Mods" on the desktop and in the start menu. That launcher
 # fetches the latest version of this script every time, so nobody has to download it again.
 #
-# Install without questions:  bash installieren.sh Laserblaster Traktor   or   bash installieren.sh --alle
+# Install without questions:  bash installieren.sh Laserblaster Mech   or   bash installieren.sh --alle
 # Other Mods folder:          HYTALE_MODS=/path/to/Mods bash installieren.sh
 # Window or terminal:         HYTALE_OBERFLAECHE=kdialog, zenity, text or gross (Big Picture, with controller)
 # Add to the Steam library:   bash installieren.sh --steam   (then it also starts in Big Picture and Gaming Mode)

@@ -1,4 +1,4 @@
-"""Ergaenzt die Platzhalter aus ../../sportwagen/quellen/stub.py um die Originalbloecke dieser Welt (nur zur Pruefung ohne Spieldaten).
+"""Ergaenzt die Platzhalter aus ../../kids-vehicles/quellen/stub.py um die Originalbloecke dieser Welt (nur zur Pruefung ohne Spieldaten).
 
 Aufruf: python3 stub_zusatz.py PLATZHALTERORDNER namen.txt
 """
