@@ -6,7 +6,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
-/** Das Fahrzeug, das ein Spieler gerade fährt. Der Name ist die NPC-Rolle, zum Beispiel "RocketCar". */
+/** Das Fahrzeug, das ein Spieler gerade fährt. Der Name ist die NPC-Rolle, zum Beispiel "Sportwagen". */
 record Sitz(Ref<EntityStore> fahrzeug, String name) {
     /** Worauf der Spieler sitzt, oder null, wenn er zu Fuß ist. Das kann auch ein Pferd sein. */
     static Sitz von(Player spieler, ComponentAccessor<EntityStore> welt) {

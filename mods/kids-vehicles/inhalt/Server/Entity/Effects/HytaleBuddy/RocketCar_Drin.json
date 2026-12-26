@@ -1,0 +1,43 @@
+{
+  "Name": "server.npcRoles.RocketCar.name",
+  "Infinite": true,
+  "ModelChange": "RocketCar_Fahrt",
+  "StatusEffectIcon": "Icons/ItemsGenerated/Vehicle_RocketCar.png",
+  "DamageResistance": {
+    "Physical": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.5
+      }
+    ],
+    "Projectile": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.5
+      }
+    ],
+    "Fire": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.5
+      }
+    ],
+    "Environment": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.5
+      }
+    ],
+    "Fall": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 1.0
+      }
+    ]
+  },
+  "ApplicationEffects": {
+    "KnockbackMultiplier": 0,
+    "LocalSoundEventId": "SFX_RocketCar_Start",
+    "WorldSoundEventId": "SFX_RocketCar_Start"
+  }
+}
