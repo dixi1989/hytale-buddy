@@ -1,0 +1,53 @@
+{
+  "Parent": "Item",
+  "Animations": {
+    "Schuss": {
+      "ThirdPerson": "NPC/HytaleBuddy/Football/Schuss.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/Football/Schuss.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Fangen": {
+      "ThirdPerson": "NPC/HytaleBuddy/Football/Fangen.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/Football/Fangen.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Taumeln": {
+      "ThirdPerson": "NPC/HytaleBuddy/Football/Taumeln.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/Football/Taumeln.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Jubel": {
+      "ThirdPerson": "NPC/HytaleBuddy/Football/Jubel.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/Football/Jubel.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Spieler_Schuss": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Football/Schuss.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Football/Schuss.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Spieler_Trick": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Football/Trick.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Football/Trick.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    }
+  }
+}

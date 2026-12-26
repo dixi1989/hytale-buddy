@@ -1,0 +1,16 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_Football_Boots.name",
+    "Description": "server.items.HB_Football_Boots.description"
+  },
+  "Quality": "Epic",
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/HytaleBuddy/HB_Football_Boots.blockymodel",
+  "Texture": "Items/HytaleBuddy/HB_Football_Boots.png",
+  "Icon": "Icons/ItemsGenerated/HB_Football_Boots.png",
+  "Interactions": {
+    "Primary": "Root_HB_Football_Schuss",
+    "Secondary": "Root_HB_Football_Trick"
+  }
+}

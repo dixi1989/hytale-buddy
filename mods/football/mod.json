@@ -1,0 +1,31 @@
+{
+  "name": "Football Stadium",
+  "kategorie": "welten",
+  "reihenfolge": 4,
+  "kurz": "A world of its own with a big football stadium: dribble past the red team and shoot the ball into their goal. Win a match and take the cup home.",
+  "status": "New, not yet tested in the game",
+  "farbe": "#3f9b4a",
+  "bildtext": "Football stadium with blue and red stands, a striped green pitch and two goals. In front are three players in red shirts, a goalkeeper in green, a football and a golden cup",
+  "befehl": "/give Fahrkarte_Football",
+  "kreativ": "Search the inventory for “Ticket”.",
+  "bauen": "At the workbench, in the Survival section, for 1 iron bar.",
+  "bedienung": [
+    ["Right click", "With the ticket in your hand, you travel to the stadium. You get the football boots there automatically."],
+    ["F", "Press a star button to start a match: one star is easy, two are medium, three are hard. At the blue gate, you travel back home."],
+    ["Run to the ball", "The ball sticks to your feet and follows you."],
+    ["Left click", "Short: pass or soft shot. Hold it: hard shot. Look up to shoot higher."],
+    ["Right click", "With the ball, you dribble: you get faster, opponents near you stumble and nobody can take the ball. Without the ball, you win it back."]
+  ],
+  "hinweise": [
+    "Keep the football boots in your hand, otherwise you cannot shoot or dribble. They disappear when you go home, everything else stays in your bag.",
+    "A match lasts 3 minutes. The first team with 5 goals wins right away.",
+    "You attack the goal under the big scoreboard. Your own goalkeeper wears yellow.",
+    "Win a match to get a cup: bronze on easy, silver on medium, gold on hard. You can put it up at home.",
+    "Without a match you can practice your shots.",
+    "You can play together. Everyone plays for Blue, and Red gets more players.",
+    "To stop a match early, press a star button twice.",
+    "If you cannot find the gate, the command /instances exit also takes you home."
+  ],
+  "vor_entfernen": "First travel home through the blue gate in the game. Cups you have won disappear after that.",
+  "entfernen": "First travel home through the blue gate. Then untick the mod in your world and delete the JAR file from the Mods folder. Cups you have won disappear after that."
+}

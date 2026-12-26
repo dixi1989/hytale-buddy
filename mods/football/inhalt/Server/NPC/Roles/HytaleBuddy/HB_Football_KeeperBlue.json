@@ -1,0 +1,45 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_Football_KeeperBlue",
+  "MaxHealth": 100,
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
+  "ApplySeparation": true,
+  "SeparationDistance": 1.4,
+  "SpawnLockTime": 0.1,
+  "NameTranslationKey": "server.npcRoles.HB_Football_KeeperBlue.name",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 3.8,
+      "Acceleration": 18,
+      "Gravity": 20,
+      "MaxFallSpeed": 20,
+      "MaxRotationSpeed": 540,
+      "MaxClimbHeight": 0.6
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "ReadPosition",
+        "Slot": "Ziel",
+        "Range": 200,
+        "MinRange": 0.5
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 0.3,
+        "SlowDownDistance": 0.8,
+        "UsePathfinder": false
+      }
+    },
+    {
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ]
+}
