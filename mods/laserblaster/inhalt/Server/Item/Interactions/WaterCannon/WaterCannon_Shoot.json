@@ -1,0 +1,41 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "LaunchAbilityProjectile",
+      "Projectile": "WaterCannon_Wave_1",
+      "Pierce": true,
+      "Distance": 24,
+      "Lifetime": 2,
+      "TrailParticles": "WaterCannon_Trail",
+      "TrailInterval": 0.1,
+      "Effects": {
+        "ItemAnimationId": "Shoot",
+        "WorldSoundEventId": "SFX_WaterCannon_Shot",
+        "LocalSoundEventId": "SFX_WaterCannon_Shot"
+      }
+    },
+    {
+      "Type": "LaunchAbilityProjectile",
+      "Projectile": "WaterCannon_Wave_2",
+      "Pierce": true,
+      "Distance": 24,
+      "Lifetime": 2,
+      "TrailParticles": "WaterCannon_Trail",
+      "TrailInterval": 0.1
+    },
+    {
+      "Type": "LaunchAbilityProjectile",
+      "Projectile": "WaterCannon_Wave_3",
+      "Pierce": true,
+      "Distance": 24,
+      "Lifetime": 2,
+      "TrailParticles": "WaterCannon_Trail",
+      "TrailInterval": 0.1
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 0.2
+    }
+  ]
+}

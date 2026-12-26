@@ -2,10 +2,10 @@
   "name": "Weapons",
   "kategorie": "waffen",
   "reihenfolge": 1,
-  "kurz": "Two powerful laser weapons that need no ammo: the Laser Blaster and the Rainbow Laser, which shoots in all the colors of the rainbow.",
-  "status": "Laser Blaster tested in the game, Rainbow Laser new and not yet tested there",
+  "kurz": "Three powerful weapons that need no ammo: the Laser Blaster, the Rainbow Laser and the Water Cannon, which shoots big waves that sweep enemies away.",
+  "status": "Laser Blaster tested in the game, Rainbow Laser and Water Cannon new and not yet tested there",
   "farbe": "#9adbe8",
-  "bildtext": "Two laser weapons. At the top the white and gold Rainbow Laser with seven colorful rings, firing a rainbow of seven beams. Below it the gray Laser Blaster with red rings and a glowing blue energy cell",
+  "bildtext": "Three weapons. At the top the white and gold Rainbow Laser with seven colorful rings, firing a rainbow of seven beams. Below it the gray Laser Blaster with red rings and a glowing blue energy cell. At the bottom the blue and yellow Water Cannon with a water tank on top, shooting a giant wave with white foam",
   "befehl": "/give Weapon_Laserblaster",
   "gegenstaende": [
     {
@@ -17,18 +17,26 @@
       "name": "Rainbow Laser",
       "text": "Every shot has the next color of the rainbow, and it can fire a whole rainbow at once.",
       "befehl": "/give Weapon_Rainbow_Laser"
+    },
+    {
+      "name": "Water Cannon",
+      "text": "Shoots waves that push enemies back, and a giant wave that sweeps a whole group away.",
+      "befehl": "/give Weapon_Water_Cannon"
     }
   ],
-  "kreativ": "Search the weapons in the inventory for “Laser”. You will find “Laser Blaster” and “Rainbow Laser”.",
-  "bauen": "At the weapon bench, with the swords, for 10 iron bars (Laser Blaster) or 15 iron bars (Rainbow Laser).",
+  "kreativ": "Search the weapons in the inventory for “Laser”. You will find “Laser Blaster” and “Rainbow Laser”. Search for “Water Cannon” to find the third weapon.",
+  "bauen": "At the weapon bench, with the swords, for 10 iron bars (Laser Blaster), 15 iron bars (Rainbow Laser) or 12 iron bars (Water Cannon).",
   "bedienung": [
     ["Laser Blaster: left click", "Red laser with 40 damage. Hold for continuous fire."],
     ["Laser Blaster: right click", "Blue super beam with an explosion, up to 150 damage, every 3 seconds."],
     ["Rainbow Laser: left click", "Very fast lasers with 25 damage each. Hold to fire through all seven colors. Whatever you hit glows in the color of the beam for a moment."],
-    ["Rainbow Laser: right click", "A rainbow of seven big beams side by side, 60 damage each, every 3 seconds."]
+    ["Rainbow Laser: right click", "A rainbow of seven big beams side by side, 60 damage each, every 3 seconds."],
+    ["Water Cannon: left click", "A wave that flies where you aim and pushes everything in its way back about 11 blocks. At least 12 damage. Hold to keep shooting."],
+    ["Water Cannon: right click", "A giant wave, more than 7 blocks wide, that rolls over the ground, up steps and down hills. It sweeps enemies away about 18 blocks, at least 20 damage, every 4 seconds."]
   ],
   "hinweise": [
     "Keep your distance when you use the super beam of the Laser Blaster. The explosion can hit you too.",
+    "The waves of the Water Cannon are not real water. They do not flood your world.",
     "The weapons do not break blocks, but they can hit other players.",
     "Did you have the Laser Blaster mod? This is its new version. Your Laser Blaster stays in your world. Without the mod manager, delete the old Laserblaster file from the Mods folder."
   ],

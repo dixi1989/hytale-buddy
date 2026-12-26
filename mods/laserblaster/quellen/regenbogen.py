@@ -29,21 +29,22 @@ def textur():
     return im
 
 
-def knoten(name, pos, groesse=None, feld='', dreh=(0, 0, 0, 1), kinder=()):
+def knoten(name, pos, groesse=None, feld='', dreh=(0, 0, 0, 1), kinder=(), ort=ORT, leuchtet=LEUCHTET):
     knoten.nr += 1
     form = {'type': 'box' if groesse else 'none', 'offset': V(0, 0, 0), 'stretch': V(1, 1, 1), 'settings': {'isPiece': False}, 'visible': True, 'doubleSided': False,
-            'shadingMode': 'fullbright' if feld in LEUCHTET else 'flat', 'unwrapMode': 'custom', 'textureLayout': {}}
+            'shadingMode': 'fullbright' if feld in leuchtet else 'flat', 'unwrapMode': 'custom', 'textureLayout': {}}
     if groesse:
         form['settings']['size'] = V(*groesse)
-        x, y = ORT[feld]
+        x, y = ort[feld]
         form['textureLayout'] = {f: {'offset': {'x': x, 'y': y}, 'mirror': {'x': False, 'y': False}, 'angle': 0} for f in ('top', 'bottom', 'front', 'back', 'left', 'right')}
     r = {'id': str(knoten.nr), 'name': name, 'position': V(*pos), 'orientation': dict(zip('xyzw', dreh)), 'shape': form}
     return {**r, 'children': list(kinder)} if kinder else r
 
 
-def modell(teile, *huellen):
+def modell(teile, *huellen, **farben):
+    """farben: eigene Farbfelder (ort, leuchtet), sonst die des Rainbow Lasers"""
     knoten.nr = 0
-    k = [knoten(*t) for t in teile]
+    k = [knoten(*t, **farben) for t in teile]
     for h in huellen:
         k = [knoten(h, (0, 0, 0), kinder=k)]
     return {'nodes': k, 'format': 'prop', 'lod': 'auto'}
@@ -146,8 +147,8 @@ def bauen(out, png, snd, R):
     return {'Weapon_Rainbow_Laser': ('Rainbow Laser', 'Left click: lasers in all colors of the rainbow. Right click: a whole rainbow at once.')}
 
 
-def vorschaubild(R, ziel):
-    """Beide Waffen untereinander, der Rainbow Laser schießt gerade seinen Regenbogen."""
+def vorschaubild(R):
+    """Beide Laserwaffen untereinander, der Rainbow Laser schießt gerade seinen Regenbogen."""
     with tempfile.TemporaryDirectory() as tmp:
         m = modell(waffe() + [(f'S{f}', ((i - 3) * 5, 10 - (i - 3) ** 2 * .9, 84), (5, 5, 44), f) for i, (f, _) in enumerate(FARBEN)], 'Handle')
         json.dump(m, open(tmp + '/m.blockymodel', 'w'))
@@ -157,4 +158,4 @@ def vorschaubild(R, ziel):
     b = Image.new('RGBA', (1000, oben.height + unten.height - 40))
     b.alpha_composite(oben, (0, 0))
     b.alpha_composite(unten, (0, b.height - unten.height))
-    b.save(ziel)
+    return b

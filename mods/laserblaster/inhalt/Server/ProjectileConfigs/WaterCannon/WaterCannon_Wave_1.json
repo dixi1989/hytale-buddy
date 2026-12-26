@@ -1,0 +1,37 @@
+{
+  "Model": "WaterCannon_Wave_1",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 60,
+    "TerminalVelocityWater": 60,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 18,
+  "SpawnOffset": {
+    "X": 0,
+    "Y": -0.3,
+    "Z": -1.2
+  },
+  "HitSphere": {
+    "Radius": 0.45
+  },
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "WaterCannon_Push",
+        "WaterCannon_Wet"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "WaterCannon_Splash",
+        "WaterCannon_Gone"
+      ]
+    }
+  }
+}

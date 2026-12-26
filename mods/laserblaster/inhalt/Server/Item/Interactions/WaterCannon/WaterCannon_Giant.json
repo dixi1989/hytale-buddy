@@ -1,0 +1,69 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "LaunchAbilityProjectile",
+      "Projectile": "WaterCannon_Giant_1",
+      "IgnorePitch": true,
+      "Pierce": true,
+      "Distance": 32,
+      "Lifetime": 4,
+      "TrailParticles": "WaterCannon_Trail",
+      "TrailInterval": 0.1,
+      "TrailScale": 1.6,
+      "Effects": {
+        "ItemAnimationId": "Shoot",
+        "WorldSoundEventId": "SFX_WaterCannon_Wave",
+        "LocalSoundEventId": "SFX_WaterCannon_Wave"
+      }
+    },
+    {
+      "Type": "LaunchAbilityProjectile",
+      "Projectile": "WaterCannon_Giant_2",
+      "IgnorePitch": true,
+      "Pierce": true,
+      "Distance": 32,
+      "Lifetime": 4,
+      "TrailParticles": "WaterCannon_Trail",
+      "TrailInterval": 0.1,
+      "TrailScale": 1.6
+    },
+    {
+      "Type": "LaunchAbilityProjectile",
+      "Projectile": "WaterCannon_Giant_3",
+      "IgnorePitch": true,
+      "Pierce": true,
+      "Distance": 32,
+      "Lifetime": 4,
+      "TrailParticles": "WaterCannon_Trail",
+      "TrailInterval": 0.1,
+      "TrailScale": 1.6
+    },
+    {
+      "Type": "LaunchAbilityProjectile",
+      "Projectile": "WaterCannon_Giant_4",
+      "IgnorePitch": true,
+      "Pierce": true,
+      "Distance": 32,
+      "Lifetime": 4,
+      "TrailParticles": "WaterCannon_Trail",
+      "TrailInterval": 0.1,
+      "TrailScale": 1.6
+    },
+    {
+      "Type": "LaunchAbilityProjectile",
+      "Projectile": "WaterCannon_Giant_5",
+      "IgnorePitch": true,
+      "Pierce": true,
+      "Distance": 32,
+      "Lifetime": 4,
+      "TrailParticles": "WaterCannon_Trail",
+      "TrailInterval": 0.1,
+      "TrailScale": 1.6
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 0.4
+    }
+  ]
+}
