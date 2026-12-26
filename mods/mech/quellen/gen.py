@@ -11,7 +11,7 @@ Modellraum: Y oben, vorne = +Z, links = +X, 64 Einheiten = 1 Block, Ursprung am 
 import json,os,math,subprocess,shutil,sys,wave,random,tempfile,glob
 import numpy as np
 from PIL import Image,ImageDraw
-HIER=os.path.dirname(os.path.abspath(__file__)); MOD=os.path.dirname(HIER); R=f'{MOD}/inhalt'; VER='2.0.0'
+HIER=os.path.dirname(os.path.abspath(__file__)); MOD=os.path.dirname(HIER); R=f'{MOD}/inhalt'; VER='2.0.1'
 B=tempfile.mkdtemp(prefix='mech-'); shutil.rmtree(R,ignore_errors=True)
 def out(p,o):
     p=f'{R}/{p}'; os.makedirs(os.path.dirname(p),exist_ok=True)
@@ -329,33 +329,28 @@ out(RI+'Root_Mech_Feuern.json',{'RequireNewClick':False,'Cooldown':{'Id':'Mech_F
 out(RI+'Root_Mech_Rechtsklick.json',{'RequireNewClick':True,'Cooldown':{'Id':'Mech_Rechtsklick','Cooldown':.6},'Interactions':['Mech_Rechtsklick']})
 out(RI+'Root_Mech_Duesensprung.json',{'RequireNewClick':True,'Cooldown':{'Id':'Mech_Duesen','Cooldown':1.5},'Interactions':['Mech_Duesensprung']})
 # ---------------------------------------------------------------- Spieldaten: geparkter Mech und Gegenstand
-ZIELPERSON=lambda *f:{'Type':'Target','TargetSlot':'Pilot','Range':12,'Filters':list(f)}
 out('Server/NPC/Roles/HytaleBuddy/Mech.json',{'Type':'Generic','Appearance':'Mech_Geparkt','MaxHealth':200,'KnockbackScale':0,'BreathesInWater':True,
   'DefaultPlayerAttitude':'Neutral','DefaultNPCAttitude':'Ignore','StartState':'Idle','MotionControllerList':[{'Type':'Walk'}],
   'Instructions':[{'Sensor':{'Type':'State','State':'Idle'},'BodyMotion':{'Type':'Nothing'}}],
-  'InteractionInstruction':{'Instructions':[
-    {'Continue':True,'Sensor':{'Type':'Any'},'Actions':[{'Type':'SetInteractable','Interactable':True,'Hint':'server.interactionHints.mech'}]},
-    {'Sensor':{'Type':'HasInteracted'},'Instructions':[
-      {'Continue':True,'Actions':[{'Type':'LockOnInteractionTarget','TargetSlot':'Pilot'}]},
-      # Despawn statt Remove: sofortiges Entfernen mitten in der Aktion bringt die Welt zum Absturz.
-      # wer die Mech-Steuerung nicht dabei hat, bekommt sie beim Einsteigen
-      {'Continue':True,'Sensor':ZIELPERSON({'Type':'Not','Filter':{'Type':'EntityEffect','EffectId':'Mech_Drin'}},{'Type':'Inventory','Items':['Vehicle_Mech'],'CountRange':[0,0]}),'Actions':[{'Type':'Inventory','Operation':'Add','Item':'Vehicle_Mech','Count':1,'UseTarget':True}]},
-      {'Sensor':ZIELPERSON({'Type':'Not','Filter':{'Type':'EntityEffect','EffectId':'Mech_Drin'}}),'Actions':[
-        {'Type':'ApplyEntityEffect','EntityEffect':'Mech_Drin','UseTarget':True},{'Type':'ApplyEntityEffect','EntityEffect':'Mech_Waffe_Laser','UseTarget':True},{'Type':'Despawn'}]}]}]},
+  # Einsteigen: ParkSystem.java und Einsteigen.java. Die NPC-Aktionen bemerken im Kreativmodus keinen Spieler.
   'NameTranslationKey':'server.npcRoles.Mech.name'})
 out('Server/Item/Items/HytaleBuddy/Vehicle_Mech.json',{'TranslationProperties':{'Name':'server.items.Vehicle_Mech.name','Description':'server.items.Vehicle_Mech.description'},
   'Categories':['Items.Weapons'],'Quality':'Epic','ItemLevel':60,'MaxStack':1,'PlayerAnimationsId':'HytaleBuddy_Mech','Model':f'{I_}/Mech_Item.blockymodel','Texture':f'{I_}/Mech_Item_Textur.png',
   'Icon':'Icons/ItemsGenerated/Vehicle_Mech.png','Tags':{'Type':['Weapon']},'Weapon':{},'Interactions':{'Primary':'Root_Mech_Feuern','Secondary':'Root_Mech_Rechtsklick','Ability1':'Root_Mech_Duesensprung'},
   'Recipe':{'TimeSeconds':8,'KnowledgeRequired':False,'Input':[{'ItemId':'Ingredient_Bar_Iron','Quantity':25}],'BenchRequirement':[{'Type':'Crafting','Id':'Workbench','Categories':['Workbench_Survival']}]}})
 # Die Texte sind in jeder Sprache Englisch, damit die Kinder es lernen. Ohne die deutsche Datei waeren sie bei deutscher Spieleinstellung vielleicht leer.
-TEXTE={'items.Vehicle_Mech.name':'Mech','items.Vehicle_Mech.description':'Right click the ground to park it, then get in. Inside: left click fires, right click switches weapons, hold right click to get out.',
+TEXTE={'items.Vehicle_Mech.name':'Mech','items.Vehicle_Mech.description':'Right click the ground to park it, then get in. Inside: left click fires, right click switches weapons, hold right click to get out. Holding another item also gets you out.',
+ 'mech.weggelegt':'You are getting out. To stay in, take the mech in your hand again.','mech.voll':'Make room in your inventory first, then get in.','flugmech.weggelegt':'Going down to let you out. To keep flying, take the mech in your hand again.',
  'npcRoles.Mech.name':'Mech','interactionHints.mech':'Press [{key}] to get in. To get out, hold right click.','mech.waffe.Laser':'Twin Laser','mech.waffe.Raketen':'Rockets','mech.waffe.Flammen':'Flamethrower','mech.waffe.Schockwelle':'Shockwave','mech.brand':'Burning',
  'mech.hinweis':'Right click the ground to park the mech, then get in.','mech.eingepackt':'The mech is back in your hand. Right click the ground to park it again.',
- 'items.Vehicle_Flugmech.name':'Flying Mech','items.Vehicle_Flugmech.description':'Right click the ground to park it, then get in. Inside: jump to go up, crouch (controller: B) to go down, left click fires, right click switches weapons. To get out, land and keep holding down, or hold right click.',
+ 'items.Vehicle_Flugmech.name':'Flying Mech','items.Vehicle_Flugmech.description':'Right click the ground to park it, then get in. Inside: jump to go up, crouch (controller: B) to go down, left click fires, right click switches weapons. To get out, land and keep holding down, hold right click, or hold another item.',
  'npcRoles.Flugmech.name':'Flying Mech','interactionHints.flugmech':'Press [{key}] to get in. To get out, land and keep holding down.','flugmech.waffe.Laser':'Twin Laser','flugmech.waffe.Raketen':'Rockets','flugmech.waffe.Bomben':'Bombs',
  'flugmech.turbo':'Turbo','flugmech.fallschutz':'Safe Landing','flugmech.hinweis':'Right click the ground to park the flying mech, then get in.','flugmech.eingepackt':'The flying mech is back in your hand. Right click the ground to park it again.',
- 'flugmech.start':'Go up: jump. Go down: hold crouch, or B on a controller. To get out: land and keep holding down.','flugmech.taste.name':'Flying Mech: go down','flugmech.taste.text':'Hold to go down. Keep holding on the ground to get out.'}
+ 'flugmech.start':'Go up: jump. Go down: hold crouch, or B on a controller. To get out: land and keep holding down, or take another item in your hand.','flugmech.taste.name':'Flying Mech: go down','flugmech.taste.text':'Hold to go down. Keep holding on the ground to get out.'}
 for l in('en-US','de-DE'): out(f'Server/Languages/{l}/server.lang',''.join(f'{k} = {v}\n' for k,v in TEXTE.items()))
+# Benutzen-Taste an einem geparkten Mech (Einsteigen.java)
+out('Server/Item/Interactions/HytaleBuddy/Mech_Einsteigen.json',{'Type':'HB_MechMount'})
+out('Server/Item/RootInteractions/HytaleBuddy/Root_Mech_Einsteigen.json',{'RequireNewClick':True,'Cooldown':{'Id':'Mech_Einsteigen','Cooldown':.3},'Interactions':['Mech_Einsteigen']})
 # ---------------------------------------------------------------- Flug-Mech und Programm
 subprocess.run([sys.executable,f'{HIER}/flugmech.py',B],check=True)
 umgebung={k:v for k,v in os.environ.items() if k not in('JAVA_TOOL_OPTIONS','_JAVA_OPTIONS')}

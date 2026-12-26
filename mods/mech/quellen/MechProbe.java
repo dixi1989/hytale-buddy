@@ -46,7 +46,7 @@ public class MechProbe extends JavaPlugin {
   Object laden(Object ziel,Method m,Object[] a)throws Throwable{ if(m.getName().equals("isCharging")) return (Float)a[1]<halten; if(m.getName().equals("getChargeValue")) return a[1]; return m.invoke(ziel,a); }
   com.hypixel.hytale.server.core.modules.interaction.IInteractionSimulationHandler knopfdruck(){ var art=com.hypixel.hytale.server.core.modules.interaction.IInteractionSimulationHandler.class; var npc=new NPCInteractionSimulationHandler();
     return art.cast(Proxy.newProxyInstance(getClass().getClassLoader(),new Class[]{art},(x,m,a)->laden(npc,m,a))); }
-  void einsteigen()throws Exception{ on(()->{ s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) StateSupport.get(k.getReferenceTo(i),s()).addInteraction(spieler);}); return 0;}); Thread.sleep(800); }
+  void einsteigen()throws Exception{ druecke("Mech"); }
   void schiessen(String was,double weit)throws Exception{
     Ref<EntityStore> ziel=on(()->npc("Empty_Role",8.5,8.5+weit)); Thread.sleep(700); float vor=on(()->leben(ziel)); knopf(InteractionType.Primary,"Root_Mech_Feuern",null);
     Set<String> g=new LinkedHashSet<>(); Set<Ref<EntityStore>> alt=new HashSet<>(); long ende=System.currentTimeMillis()+2600; double[] nah={99};
@@ -54,6 +54,19 @@ public class MechProbe extends JavaPlugin {
          if(alt.add(r)) g.add(c.getComponent(i,ModelComponent.getComponentType()).getModel().getModelAssetId()+String.format("(%.2f %.2f %.2f)",pos.x,pos.y,pos.z)); if(Math.abs(pos.z-8.5-weit)<2.5) nah[0]=Math.min(nah[0],Math.hypot(pos.x-8.5,pos.y-13)); }}); return 0;}); Thread.sleep(25);}
     float nach=on(()->leben(ziel)); p(was+": Ziel in "+weit+" Bloecken, Leben "+vor+" -> "+nach+", Geschosse "+alt.size()+" "+g+String.format(", Abstand zur Blicklinie am Ziel %.2f",nah[0]));
     on(()->{ if(ziel.isValid()) s().removeEntity(ziel,RemoveReason.REMOVE); return 0;}); }
+  void hoehe(double y)throws Exception{ on(()->{ s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(8.5,y,8.5)); return 0;}); }
+  /** Drueckt die Benutzen-Taste, so wie es das Spiel macht: mit der Aktion, die das NPC fuer "Use" meldet. Meldet es keine Benutzbarkeit, passiert nichts. */
+  void druecke(String... rollen)throws Exception{ on(()->{ var l=new ArrayList<Ref<EntityStore>>(); s().forEachChunk(com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) if(List.of(rollen).contains(k.getComponent(i,com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType()).getRoleName())) l.add(k.getReferenceTo(i));});
+      if(l.isEmpty()||s().getComponent(l.get(0),com.hypixel.hytale.server.core.modules.entity.component.Interactable.getComponentType())==null){ p("FEHLER, kein Hinweis zum Einsteigen: "+List.of(rollen)+" "+l.size()); return 0; } var r=l.get(0);
+      var m=s().getComponent(spieler,InteractionModule.get().getInteractionManagerComponent()); var c=InteractionContext.forInteraction(m,spieler,InteractionType.Use,s()); c.getMetaStore().putMetaObject(com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction.TARGET_ENTITY,r);
+      m.queueExecuteChain(m.initChain(InteractionType.Use,c,RootInteraction.getRootInteractionOrUnknown(s().getComponent(r,com.hypixel.hytale.server.core.modules.interaction.Interactions.getComponentType()).getInteractionId(InteractionType.Use)),false)); return 0;}); Thread.sleep(900); }
+  void modus(GameMode g)throws Exception{ on(()->{ com.hypixel.hytale.server.core.entity.entities.Player.setGameMode(spieler,g,s()); return 0;}); Thread.sleep(400); }
+  void gleich(String was,Object ist,Object soll){ p((String.valueOf(ist).equals(String.valueOf(soll))?"gut    ":"FEHLER ")+was+": "+ist+(String.valueOf(ist).equals(String.valueOf(soll))?"":", erwartet "+soll)); }
+  void fach(int n)throws Exception{ on(()->{ s().getComponent(spieler,InventoryComponent.Hotbar.getComponentType()).setActiveSlot((byte)n,spieler,s()); return 0;}); }
+  void leeren()throws Exception{ on(()->{ s().getComponent(spieler,EffectControllerComponent.getComponentType()).clearEffects(spieler,s()); var l=new ArrayList<Ref<EntityStore>>(); s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) l.add(k.getReferenceTo(i));}); for(var r:l) s().removeEntity(r,RemoveReason.REMOVE); return 0;}); Thread.sleep(300); }
+  boolean drin(String e)throws Exception{ return on(()->zustand().contains(e+"_Drin")); }
+  /** Raeumt auf, stellt eines hin und steigt ein, mit dem Gegenstand in der Hand. */
+  void frisch(String rolle,String gegenstand)throws Exception{ leeren(); hoehe(10); on(()->{ s().getComponent(spieler,InventoryComponent.Hotbar.getComponentType()).getInventory().setItemStackForSlot((short)0,new ItemStack(gegenstand,1)); return 0;}); fach(0); on(()->npc(rolle,12.5,8.5)); Thread.sleep(700); nachrichten.clear(); druecke(rolle); }
   void run(){ try{
     WorldConfig c=new WorldConfig(); c.setWorldGenProvider(new FlatWorldGenProvider(FlatWorldGenProvider.DEFAULT_TINT,new FlatWorldGenProvider.Layer[]{new FlatWorldGenProvider.Layer(0,10,"Env_Zone1_Plains","Teststein")})); c.setDeleteOnRemove(true);
     w=Universe.get().makeWorld("probe",Path.of("probeworld"),c).get(20,TimeUnit.SECONDS);
@@ -81,5 +94,8 @@ public class MechProbe extends JavaPlugin {
     halten=.1f; einsteigen(); on(()->{ s().getComponent(spieler,MovementStatesComponent.getComponentType()).getMovementStates().crouching=true; return 0;});
     knopf(InteractionType.Secondary,"Root_Mech_Rechtsklick",new BlockPosition(12,9,8)); Thread.sleep(1200); p("Ducken und Rechtsklick: Mechs="+on(()->npcs("Mech"))+" "+on(this::zustand));
     einsteigen(); on(()->{ s().getComponent(spieler,EffectControllerComponent.getComponentType()).clearEffects(spieler,s()); return 0;}); Thread.sleep(300); p("Befehl effect clear: "+on(this::zustand));
+    for(var g:new GameMode[]{GameMode.Creative,GameMode.Adventure}){ modus(g); frisch("Mech","Vehicle_Mech"); gleich("einsteigen "+g,drin("Mech")+" "+on(()->npcs("Mech")),"true 0"); }
+    fach(1); Thread.sleep(1500); gleich("weggelegt",drin("Mech")+" "+nachrichten,"true [server.mech.weggelegt]"); Thread.sleep(700); fach(0); Thread.sleep(1500); gleich("wieder in der Hand",drin("Mech"),true);
+    fach(1); Thread.sleep(3400); gleich("laenger weggelegt",drin("Mech")+" "+on(()->npcs("Mech")),"false 1");
   }catch(Throwable t){t.printStackTrace();} finally{ p("ENDE"); Runtime.getRuntime().halt(0);} }
 }

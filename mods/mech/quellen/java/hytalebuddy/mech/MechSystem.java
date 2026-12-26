@@ -6,6 +6,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
+import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.protocol.FlyMode;
 import com.hypixel.hytale.server.core.Message;
@@ -14,11 +15,13 @@ import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
+import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.modules.collision.CollisionModule;
 import com.hypixel.hytale.server.core.modules.collision.CollisionResult;
 import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
@@ -31,13 +34,19 @@ import org.joml.Vector3d;
 
 /**
  * Schaut in jedem Takt, ob ein Spieler den Effekt "Flugmech_Drin" hat, und schaltet das Fliegen passend ein oder aus.
+ * Heraus kommt man aus beiden Mechs auch ohne besondere Taste: einen anderen Gegenstand in die Hand nehmen und kurz warten (Ablage.java).
  * So stimmt es auch nach dem Tod, nach "/player effect clear", nach einem Weltwechsel und nach dem Neuladen.
  */
 final class MechSystem extends EntityTickingSystem<EntityStore> {
     /** Die Effekte heißen wie die Modelle der Spieler im Mech, mit diesem Anhang. */
-    private static final String DRIN = "_Drin";
+    static final String DRIN = "_Drin";
     private static final String FLUGMECH = "Flugmech";
     private static final String LAUFMECH = "Mech";
+    /** So heißen auch die NPC-Rollen der geparkten Mechs. */
+    static final Set<String> MECHS = Set.of(LAUFMECH, FLUGMECH);
+    private static final String FALLSCHUTZ = "Flugmech_Fallschutz";
+    /** So heißt der Gegenstand zum Mech, mit dem Namen des Mechs dahinter. */
+    static final String GEGENSTAND = "Vehicle_";
     private static final String TURBO = "Flugmech_Turbo";
     private static final float TEMPO = 15f;
     private static final float TEMPO_TURBO = 30f;
@@ -46,6 +55,8 @@ final class MechSystem extends EntityTickingSystem<EntityStore> {
     private static final float BREMSE = 16f;
     /** So viele Sekunden muss man am Boden weiter "runter" drücken, um auszusteigen. */
     private static final float AUSSTIEG = 1f;
+    /** So nah über dem Boden gilt der Mech als gelandet. Das Spiel meldet die Höhe nicht genau. */
+    private static final double BODENNAH = .25;
     /** So weit neben dem Spieler steht der Mech nach dem Aussteigen. */
     private static final double ABSTAND = 2.5;
 
@@ -55,6 +66,8 @@ final class MechSystem extends EntityTickingSystem<EntityStore> {
     private final Set<UUID> sinkende = ConcurrentHashMap.newKeySet();
     /** Seit wie vielen Sekunden jemand am Boden weiter "runter" drückt. */
     private final Map<UUID, Float> gelandet = new ConcurrentHashMap<>();
+    /** Wer in einem Mech sitzt, mit der Zeit, die sein Gegenstand schon weggelegt ist. */
+    private final Map<UUID, Ablage> ablagen = new ConcurrentHashMap<>();
 
     /** Die Taste zum Sinken wurde gedrückt oder losgelassen. Wer nicht im Flug-Mech sitzt, merkt davon nichts. */
     void sinke(PlayerRef spieler, boolean an) {
@@ -88,23 +101,37 @@ final class MechSystem extends EntityTickingSystem<EntityStore> {
 
         boolean imLaufmech = hat(effekte, LAUFMECH + DRIN);
         if (imLaufmech && hat(effekte, FLUGMECH + DRIN)) { // Beide gleichzeitig geht nicht.
-            verlasse(ref, effekte, buffer);
+            verlasse(ref, effekte, FLUGMECH, buffer);
         }
-        if (hat(effekte, FLUGMECH + DRIN)) {
+        boolean imFlugmech = hat(effekte, FLUGMECH + DRIN);
+        var ort = chunk.getComponent(index, TransformComponent.getComponentType()).getPosition();
+        var ablage = imLaufmech || imFlugmech ? ablagen.computeIfAbsent(id, i -> new Ablage()) : null;
+        if (ablage == null) {
+            ablagen.remove(id);
+        } else if (chunk.getComponent(index, DeathComponent.getComponentType()) == null) {
+            if (ablage.zaehle(haelt(store, ref, GEGENSTAND + (imFlugmech ? FLUGMECH : LAUFMECH)), ort.y, dt)) {
+                verbindung.sendMessage(Message.translation(imFlugmech ? "server.flugmech.weggelegt" : "server.mech.weggelegt"));
+            }
+            if (imFlugmech ? ablage.unten() : ablage.abgelaufen()) {
+                ablagen.remove(id);
+                steigeAus(ref, effekte, imFlugmech ? FLUGMECH : LAUFMECH, ort, buffer);
+                effekte.addEffect(ref, EntityEffect.getAssetMap().getAsset(FALLSCHUTZ), buffer); // Falls der Mech doch noch in der Luft war.
+                imFlugmech = false;
+                imLaufmech = false;
+            }
+        }
+        if (imFlugmech) {
             stelleAussehenHer(ref, effekte, aussehen, FLUGMECH, buffer);
             if (fliegende.add(id)) {
                 verbindung.sendMessage(Message.translation("server.flugmech.start"));
             }
-            boolean sinkt = sinkende.contains(id);
-            fliege(ref, spieler, verbindung, bewegung, hat(effekte, TURBO) ? TEMPO_TURBO : TEMPO, sinkt, buffer);
-            boolean runter = sinkt || chunk.getComponent(index, MovementStatesComponent.getComponentType()).getMovementStates().crouching;
-            var ort = chunk.getComponent(index, TransformComponent.getComponentType()).getPosition();
+            boolean taste = sinkende.contains(id);
+            fliege(ref, spieler, verbindung, bewegung, hat(effekte, TURBO) ? TEMPO_TURBO : TEMPO, taste || ablage.sinkt(), buffer);
+            boolean runter = taste || chunk.getComponent(index, MovementStatesComponent.getComponentType()).getMovementStates().crouching;
             if (!runter || !amBoden(store, chunk.getComponent(index, BoundingBox.getComponentType()), ort)) {
                 gelandet.remove(id);
             } else if (gelandet.merge(id, dt, Float::sum) >= AUSSTIEG) {
-                verlasse(ref, effekte, buffer);
-                var hier = new Vector3d(ort);
-                buffer.run(welt -> parke(welt, hier));
+                steigeAus(ref, effekte, FLUGMECH, ort, buffer);
             }
         } else {
             if (fliegende.remove(id)) {
@@ -136,17 +163,30 @@ final class MechSystem extends EntityTickingSystem<EntityStore> {
         }
     }
 
+    /** Prüft eine dünne Platte unter dem Körper. Sie ist etwas schmaler als er, damit eine Wand daneben nicht als Boden zählt. */
     private static boolean amBoden(Store<EntityStore> store, BoundingBox koerper, Vector3d ort) {
-        int lage = CollisionModule.get().validatePosition(store.getExternalData().getWorld(), koerper.getBoundingBox(), ort, new CollisionResult());
-        return lage != CollisionModule.VALIDATE_INVALID && (lage & CollisionModule.VALIDATE_ON_GROUND) != 0;
+        var box = koerper.getBoundingBox();
+        var platte = new Box(box.min.x + .05, box.min.y - BODENNAH, box.min.z + .05, box.max.x - .05, box.min.y, box.max.z - .05);
+        return CollisionModule.get().validatePosition(store.getExternalData().getWorld(), platte, ort, new CollisionResult()) == CollisionModule.VALIDATE_INVALID;
+    }
+
+    private static boolean haelt(Store<EntityStore> store, Ref<EntityStore> ref, String gegenstand) {
+        var hand = InventoryComponent.getItemInHand(store, ref);
+        return hand != null && gegenstand.equals(hand.getItemId());
+    }
+
+    private static void steigeAus(Ref<EntityStore> ref, EffectControllerComponent effekte, String mech, Vector3d ort, CommandBuffer<EntityStore> buffer) {
+        verlasse(ref, effekte, mech, buffer);
+        var hier = new Vector3d(ort);
+        buffer.run(welt -> parke(welt, mech, hier));
     }
 
     /** Stellt den Mech neben den Spieler, wo Platz ist. Ist es überall zu eng, hat der Spieler ihn weiter als Gegenstand. */
-    private static void parke(Store<EntityStore> store, Vector3d ort) {
+    private static void parke(Store<EntityStore> store, String mech, Vector3d ort) {
         for (int i = 0; i < 8; i++) {
             double winkel = i * Math.PI / 4;
             var platz = new Vector3d(ort).add(Math.sin(winkel) * ABSTAND, 0.1, Math.cos(winkel) * ABSTAND);
-            if (NPCPlugin.get().spawnNPCWithSpaceValidation(store, FLUGMECH, null, platz, new Rotation3f()) == SpawnTestResult.TEST_OK) {
+            if (NPCPlugin.get().spawnNPCWithSpaceValidation(store, mech, null, platz, new Rotation3f()) == SpawnTestResult.TEST_OK) {
                 return;
             }
         }
@@ -160,18 +200,18 @@ final class MechSystem extends EntityTickingSystem<EntityStore> {
         }
     }
 
-    /** Nimmt dem Spieler alle Effekte des Flug-Mechs. */
-    private static void verlasse(Ref<EntityStore> ref, EffectControllerComponent effekte, CommandBuffer<EntityStore> buffer) {
+    /** Nimmt dem Spieler alle Effekte dieses Mechs. */
+    private static void verlasse(Ref<EntityStore> ref, EffectControllerComponent effekte, String mech, CommandBuffer<EntityStore> buffer) {
         var karte = EntityEffect.getAssetMap();
         for (int effekt : effekte.getActiveEffects().keySet().toIntArray()) {
             var daten = karte.getAsset(effekt);
-            if (daten != null && daten.getId().startsWith(FLUGMECH + "_")) {
+            if (daten != null && daten.getId().startsWith(mech + "_")) {
                 effekte.removeEffect(ref, effekt, buffer);
             }
         }
     }
 
-    private static boolean hat(EffectControllerComponent effekte, String id) {
+    static boolean hat(EffectControllerComponent effekte, String id) {
         int index = EntityEffect.getAssetMap().getIndex(id);
         return index != Integer.MIN_VALUE && effekte.hasEffect(index);
     }

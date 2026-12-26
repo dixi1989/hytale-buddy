@@ -40,6 +40,12 @@ public class TierProbe extends JavaPlugin {
   void bewege(int nr,double y,double z,boolean lauf,boolean sprint)throws Exception{ var m=new MovementStates(); m.running=lauf; m.sprinting=sprint; m.onGround=y==10; m.jumping=y>10; m.idle=!lauf&&!sprint;
     on(()->{ s().tryRemoveComponent(spieler,com.hypixel.hytale.server.core.modules.entity.teleport.PendingTeleport.getComponentType()); griff.handleMountMovement(new MountMovement(new Position(12.5,y,z),new Direction(0,0,0),m),s().getComponent(spieler,PlayerRef.getComponentType()),spieler,w,s()); return 0;}); Thread.sleep(250); }
   List<String> neu(){ synchronized(pakete){ var l=List.copyOf(pakete); pakete.clear(); return l; } }
+  /** Drueckt die Benutzen-Taste, so wie es das Spiel macht: mit der Aktion, die das NPC fuer "Use" meldet. Meldet es keine Benutzbarkeit, passiert nichts. */
+  void druecke(String... rollen)throws Exception{ on(()->{ var l=new ArrayList<Ref<EntityStore>>(); s().forEachChunk(com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) if(List.of(rollen).contains(k.getComponent(i,com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType()).getRoleName())) l.add(k.getReferenceTo(i));});
+      if(l.isEmpty()||s().getComponent(l.get(0),com.hypixel.hytale.server.core.modules.entity.component.Interactable.getComponentType())==null){ p("FEHLER, kein Hinweis zum Einsteigen: "+List.of(rollen)+" "+l.size()); return 0; } var r=l.get(0);
+      var m=s().getComponent(spieler,InteractionModule.get().getInteractionManagerComponent()); var c=InteractionContext.forInteraction(m,spieler,InteractionType.Use,s()); c.getMetaStore().putMetaObject(com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction.TARGET_ENTITY,r);
+      m.queueExecuteChain(m.initChain(InteractionType.Use,c,RootInteraction.getRootInteractionOrUnknown(s().getComponent(r,com.hypixel.hytale.server.core.modules.interaction.Interactions.getComponentType()).getInteractionId(InteractionType.Use)),false)); return 0;}); Thread.sleep(900); }
+  void modus(GameMode g)throws Exception{ on(()->{ com.hypixel.hytale.server.core.entity.entities.Player.setGameMode(spieler,g,s()); return 0;}); Thread.sleep(400); }
   void run(){ try{
     WorldConfig c0=new WorldConfig(); c0.setWorldGenProvider(new FlatWorldGenProvider(FlatWorldGenProvider.DEFAULT_TINT,new FlatWorldGenProvider.Layer[]{new FlatWorldGenProvider.Layer(0,10,"Env_Zone1_Plains","Teststein")})); c0.setDeleteOnRemove(true); w=Universe.get().makeWorld("probe",Path.of("probeworld"),c0).get(20,TimeUnit.SECONDS);
     for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++) w.getChunkStore().getChunkSectionReferenceAtBlockAsync(x*32+8,8,z*32+8,4).get(20,TimeUnit.SECONDS);
@@ -52,19 +58,19 @@ public class TierProbe extends JavaPlugin {
       s().putComponent(spieler,InteractionModule.get().getInteractionManagerComponent(),new InteractionManager(null,new NPCInteractionSimulationHandler()));
       s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(8.5,10,8.5)); return 0;});
     p("zu Fuss: Tempo "+on(this::tempo));
-    for(String n:ALLE){ p("---- "+n); neu();
+    for(var g:new GameMode[]{GameMode.Creative,GameMode.Adventure}) for(String n:ALLE){ if(on(this::sitz)!=0) griff.handle(new Dismount(on(this::sitz))); Thread.sleep(500); on(()->{ var l=new ArrayList<Ref<EntityStore>>(); s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) l.add(k.getReferenceTo(i));}); for(var r:l) s().removeEntity(r,RemoveReason.REMOVE); return 0;}); modus(g); p("---- "+n+" "+g); neu();
       on(()->{ var m=s().getComponent(spieler,InteractionModule.get().getInteractionManagerComponent()); var c=InteractionContext.forInteraction(m,spieler,InteractionType.Secondary,s()); var b=new BlockPosition(12,9,8);
         c.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK,b); c.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK_RAW,b); m.queueExecuteChain(m.initChain(InteractionType.Secondary,c,RootInteraction.getRootInteractionOrUnknown("Root_"+n+"_Rufen"),false)); return 0;});
       Thread.sleep(1500); p("gerufen: "+on(this::npcs));
-      on(()->{ s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) StateSupport.get(k.getReferenceTo(i),s()).addInteraction(spieler);}); return 0;}); Thread.sleep(1200);
+      druecke(n); Thread.sleep(1200);
       int nr=on(this::sitz); p("aufgestiegen: "+(nr!=0)+", Tempo "+on(this::tempo)+", gesendet "+neu());
       bewege(nr,9,true,false); p("laeuft: "+on(this::npcs)+" gesendet "+neu()); bewege(nr,10,true,false); p("laeuft weiter: gesendet "+neu()); bewege(nr,11,false,true); p("rennt: gesendet "+neu()); bewege(nr,11,false,false); p("haelt an: gesendet "+neu());
       bewege(nr,14,12,true,false); p("springt: "+on(this::npcs)); bewege(nr,10,13,false,false);
       griff.handle(new Dismount(nr)); Thread.sleep(900); p("abgestiegen: "+(on(this::sitz)==0)+", Tempo "+on(this::tempo)+", "+on(this::npcs)+" gesendet "+neu());
-      on(()->{ s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) StateSupport.get(k.getReferenceTo(i),s()).addInteraction(spieler);}); return 0;}); Thread.sleep(900); p("wieder aufgestiegen: "+(on(this::sitz)!=0)+" gesendet "+neu());
+      druecke(n); Thread.sleep(900); p("wieder aufgestiegen: "+(on(this::sitz)!=0)+" gesendet "+neu());
       on(()->{ var l=new ArrayList<Ref<EntityStore>>(); s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) l.add(k.getReferenceTo(i));});
         for(var r:l) com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent.tryAddComponent(s(),r,new com.hypixel.hytale.server.core.modules.entity.damage.Damage(com.hypixel.hytale.server.core.modules.entity.damage.Damage.NULL_SOURCE,com.hypixel.hytale.server.core.modules.entity.damage.DamageCause.PHYSICAL,100)); return 0;}); Thread.sleep(6000); p("Tier unter dem Reiter vertrieben: sitzt "+(on(this::sitz)!=0)+", Tempo "+on(this::tempo)+", "+on(this::npcs)); neu();
       on(()->NPCPlugin.get().spawnNPCWithSpaceValidation(s(),n,null,new org.joml.Vector3d(12.5,10,8.5),new Rotation3f(),null,true,false)); Thread.sleep(1200);
-      on(()->{ s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) StateSupport.get(k.getReferenceTo(i),s()).addInteraction(spieler);}); return 0;}); Thread.sleep(900); p("auf ein neues Tier: Tempo "+on(this::tempo)+", "+on(this::npcs)+" gesendet "+neu()); }
+      druecke(n); Thread.sleep(900); p("auf ein neues Tier: Tempo "+on(this::tempo)+", "+on(this::npcs)+" gesendet "+neu()); }
   }catch(Throwable t){t.printStackTrace();} finally{ p("ENDE"); Runtime.getRuntime().halt(0); } }
 }

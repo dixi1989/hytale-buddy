@@ -6,7 +6,7 @@ import os, shutil, subprocess, sys
 from pathlib import Path
 from PIL import Image
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; VER = '1.1.0'
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; VER = '1.1.1'
 sys.path.insert(0, str(MOD.parent / 'kids-vehicles/quellen'))
 import baukasten as b
 b.R = str(MOD / 'inhalt'); b.I_ = 'Items/Animals/HytaleBuddy'; shutil.rmtree(b.R, ignore_errors=True)
@@ -42,9 +42,7 @@ def spieldaten(titel, tempo, sprint, sprung, leben, augen, breite, hoehe, eisen)
         'DefaultPlayerAttitude': 'Neutral', 'DefaultNPCAttitude': 'Ignore', 'StartState': 'Idle', 'MotionControllerList': [{'Type': 'Walk'}],
         'Instructions': [{'Sensor': {'Type': 'State', 'State': 'Idle'}, 'Instructions': [
             {'Sensor': {'Type': 'Player', 'Range': 8}, 'HeadMotion': {'Type': 'Watch'}, 'BodyMotion': {'Type': 'Nothing'}}, {'Sensor': {'Type': 'Any'}, 'BodyMotion': {'Type': 'Nothing'}}]}],
-        'InteractionInstruction': {'Instructions': [
-            {'Continue': True, 'Sensor': {'Type': 'Any'}, 'Actions': [{'Type': 'SetInteractable', 'Interactable': True, 'Hint': f'server.interactionHints.{N}'}]},
-            {'Sensor': {'Type': 'HasInteracted'}, 'Actions': [{'Type': 'PlaySound', 'SoundEventId': SPIEL + 'Alerted'}, {'Type': 'Mount', 'AnchorNodeName': 'Mount-Attachment', 'MovementConfig': f'{N}_Reiten'}]}]},
+        # Aufsteigen: ParkSystem.java und Aufsteigen.java. Die NPC-Aktion "Mount" bemerkt im Kreativmodus keinen Spieler.
         'NameTranslationKey': f'server.npcRoles.{N}.name'})
     out(f'Server/Item/Interactions/HytaleBuddy/{N}_Rufen.json', {'Type': 'SpawnNPC', 'EntityId': N, 'SpawnOffset': P(0, .5, 0), 'AlternateSpawnMaxSearchDistance': 4, 'RequireFullCubeClearance': False, 'RunTime': .3, 'Effects': {'WorldSoundEventId': f'SFX_{N}_Schnurren'}})
     out(f'Server/Item/RootInteractions/HytaleBuddy/Root_{N}_Rufen.json', {'RequireNewClick': True, 'Cooldown': {'Id': f'{N}_Rufen', 'Cooldown': 2}, 'Interactions': [f'{N}_Rufen']})
@@ -55,6 +53,9 @@ def spieldaten(titel, tempo, sprint, sprung, leben, augen, breite, hoehe, eisen)
     b.TEXTE.update({f'items.{N}.name': titel, f'items.{N}.description': f'Right click the ground to call a {titel.lower()} you can ride. You can use this again and again.', f'npcRoles.{N}.name': titel, f'interactionHints.{N}': 'Press [{key}] to ride'})
 spieldaten('Sabertooth Tiger', 10, 1.75, 18, 60, 1.35, .55, 1.4, 15); TIGER, TA, REITER = b.NAME, b.atlas, attrappe()
 import drache as d, drachendaten; DA = b.atlas # ab hier gehört das Texturblatt dem Drachen
+# Benutzen-Taste an einem Tier (Aufsteigen.java)
+out('Server/Item/Interactions/HytaleBuddy/HB_Tier_Aufsteigen.json', {'Type': 'HB_AnimalMount'})
+out('Server/Item/RootInteractions/HytaleBuddy/Root_HB_Tier_Aufsteigen.json', {'RequireNewClick': True, 'Cooldown': {'Id': 'HB_Tier_Aufsteigen', 'Cooldown': .3}, 'Interactions': ['HB_Tier_Aufsteigen']})
 # Die Texte sind in jeder Sprache Englisch, damit die Kinder es lernen.
 for l in ('en-US', 'de-DE'): out(f'Server/Languages/{l}/server.lang', ''.join(f'{k} = {v}\n' for k, v in b.TEXTE.items()))
 out('manifest.json', {'Group': 'HytaleBuddy', 'Name': 'Riding-Animals', 'Version': VER, 'Description': 'Animals you can ride: a sabertooth tiger and a fire dragon that flies.', 'Authors': [{'Name': 'Hytale-Buddy'}], 'Main': 'hytalebuddy.ridinganimals.RidingAnimals', 'ServerVersion': '^0.8.0', 'IncludesAssetPack': True})
