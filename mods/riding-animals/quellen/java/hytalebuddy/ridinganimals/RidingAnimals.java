@@ -24,7 +24,9 @@ public class RidingAnimals extends JavaPlugin {
     protected void setup() {
         getCodecRegistry(Interaction.CODEC).register("HB_AnimalMount", Aufsteigen.class, Aufsteigen.CODEC);
         getEntityStoreRegistry().registerSystem(new ParkSystem());
-        var system = new DrachenSystem();
+        var reiter = new ReiterSystem(getEntityStoreRegistry().registerComponent(Reiter.class, Reiter::new));
+        getEntityStoreRegistry().registerSystem(reiter);
+        var system = new DrachenSystem(reiter);
         getEntityStoreRegistry().registerSystem(system);
         var ereignisse = getEventRegistry();
         for (var taste : TASTEN) {

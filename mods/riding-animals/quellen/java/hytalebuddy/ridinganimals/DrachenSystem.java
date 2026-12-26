@@ -67,6 +67,12 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
     /** Wer auf dem Drachen sitzt, mit der Zeit, die sein Gegenstand schon weggelegt ist. */
     private final Map<UUID, Ablage> ablagen = new ConcurrentHashMap<>();
 
+    private final ReiterSystem reiter;
+
+    DrachenSystem(ReiterSystem reiter) {
+        this.reiter = reiter;
+    }
+
     /** Die Taste zum Sinken wurde gedrückt oder losgelassen. Wer nicht auf dem Drachen sitzt, merkt davon nichts. */
     void sinke(PlayerRef spieler, boolean an) {
         if (!an) {
@@ -96,7 +102,7 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
         var effekte = chunk.getComponent(index, EffectControllerComponent.getComponentType());
         var id = verbindung.getUuid();
 
-        boolean aufDrache = hat(effekte, DRACHE + DRIN);
+        boolean aufDrache = istDrache(effekte);
         if (aufDrache && (spieler.getMountEntityId() != 0 || chunk.getComponent(index, MountedComponent.getComponentType()) != null)) {
             // Ein Drache fährt nicht Auto: gleich wieder absteigen. Beim Zurückverwandeln gingen sonst die Werte des Fahrzeugs verloren.
             buffer.run(welt -> {
@@ -125,6 +131,7 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
             }
         }
         if (aufDrache) {
+            reiter.sitze(id, ref, store, buffer);
             stelleAussehenHer(ref, effekte, chunk.getComponent(index, ModelComponent.getComponentType()), buffer);
             if (fliegende.add(id)) {
                 verbindung.sendMessage(Message.translation("server." + DRACHE + ".start"));
@@ -140,6 +147,7 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
         } else if (fliegende.remove(id)) {
             sinkende.remove(id);
             gelandet.remove(id);
+            reiter.steigeAb(id);
             bewegung.resetDefaultsAndUpdate(ref, buffer);
             spieler.setFlying(ref, false, buffer);
         }
@@ -210,9 +218,13 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
         }
     }
 
+    static boolean istDrache(EffectControllerComponent effekte) {
+        return hat(effekte, DRACHE + DRIN);
+    }
+
     /** Ob der Spieler gerade etwas anderes ist, auch aus einer anderen Mod. */
     static boolean verwandelt(EffectControllerComponent effekte) {
-        return hat(effekte, DRACHE + DRIN) || andersVerwandelt(effekte);
+        return istDrache(effekte) || andersVerwandelt(effekte);
     }
 
     private static boolean andersVerwandelt(EffectControllerComponent effekte) {
