@@ -63,6 +63,10 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
 .karte p{margin-bottom:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .karte .fuss{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
 .karte .laden{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;background:var(--flaeche);font-weight:650;text-decoration:none}.karte .laden:hover{background:var(--ink);color:var(--bg)}
+/* Ideas for new mods */
+.ideen{border-top:1px solid var(--linie)}
+.ideenliste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,5vw,72px)}
+.ideenliste ul{list-style:none;margin:0;padding:0}.ideenliste li{padding:14px 0;border-top:1px solid var(--linie)}.ideenliste b{display:block}
 /* Page of a single mod */
 .pfad{padding-top:20px}.pfad ol{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:.9375rem}
 .pfad li:not(:last-child)::after{content:"/";margin:0 10px;color:var(--leise)}.pfad a{display:inline-block;padding:10px 0}.pfad li[aria-current]{padding:10px 0;color:var(--leise)}
@@ -80,7 +84,7 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
 .werbung img{border:5px solid #0b0b0e;border-radius:9px;margin-bottom:14px}.werbung b{display:block;font-size:1.0625rem;margin-bottom:4px}
 .weitere h2{font-size:1.75rem}
 @media(max-width:900px){.modseite{grid-template:"kopf" "seite" "text"/minmax(0,1fr)}.seitenspalte{position:static;margin-top:24px}.werbung img{display:none}}
-@media(max-width:820px){.start .innen,.schritte,.fragen,.vorteile,.wege{grid-template-columns:minmax(0,1fr)}.schritte .knopf{width:100%}}
+@media(max-width:820px){.start .innen,.schritte,.fragen,.vorteile,.wege,.ideenliste{grid-template-columns:minmax(0,1fr)}.schritte .knopf{width:100%}}
 @media(max-width:620px){.geraet{border-width:8px;border-radius:14px}.wege .knopf{width:100%}.start .knopf{width:100%}.filter .wahl{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}.filter label{flex:none}}
 @media(max-width:420px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
