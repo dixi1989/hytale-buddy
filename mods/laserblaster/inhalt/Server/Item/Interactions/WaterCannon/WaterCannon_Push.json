@@ -1,0 +1,33 @@
+{
+  "Type": "DamageEntity",
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Projectile": 12
+    }
+  },
+  "DamageEffects": {
+    "Knockback": {
+      "Type": "Angled",
+      "Angle": 0,
+      "AngleReference": "Rotation",
+      "Force": 20,
+      "VelocityY": 3,
+      "VelocityType": "Set",
+      "Duration": 0.2,
+      "VelocityConfig": {
+        "GroundResistance": 0.92,
+        "GroundResistanceMax": 0.82,
+        "AirResistance": 0.98,
+        "AirResistanceMax": 0.96,
+        "Threshold": 3,
+        "Style": "Linear"
+      }
+    },
+    "WorldParticles": [
+      {
+        "SystemId": "WaterCannon_Splash",
+        "Scale": 1
+      }
+    ]
+  }
+}

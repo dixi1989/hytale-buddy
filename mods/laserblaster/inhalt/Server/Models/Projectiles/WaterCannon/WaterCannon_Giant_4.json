@@ -1,0 +1,22 @@
+{
+  "Model": "Items/Projectiles/WaterCannon/WaterCannon_Giant_4.blockymodel",
+  "Texture": "Items/Projectiles/WaterCannon/Texture.png",
+  "HitBox": {
+    "Min": {
+      "X": -0.8,
+      "Y": 0,
+      "Z": -0.8
+    },
+    "Max": {
+      "X": 0.8,
+      "Y": 2.27,
+      "Z": 0.8
+    }
+  },
+  "MinScale": 1,
+  "MaxScale": 1,
+  "Light": {
+    "Radius": 3,
+    "Color": "#50b4ff"
+  }
+}

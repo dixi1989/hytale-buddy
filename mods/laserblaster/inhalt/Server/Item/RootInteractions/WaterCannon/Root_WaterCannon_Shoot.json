@@ -1,0 +1,10 @@
+{
+  "RequireNewClick": false,
+  "Cooldown": {
+    "Id": "WaterCannon_Shoot",
+    "Cooldown": 0.45
+  },
+  "Interactions": [
+    "WaterCannon_Shoot"
+  ]
+}

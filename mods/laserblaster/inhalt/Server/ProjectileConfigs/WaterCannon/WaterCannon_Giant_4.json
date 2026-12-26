@@ -1,0 +1,36 @@
+{
+  "Model": "WaterCannon_Giant_4",
+  "Physics": {
+    "Type": "GroundFollow",
+    "MaxClimb": 2,
+    "MaxDrop": 5,
+    "Gravity": 0,
+    "TerminalVelocityAir": 60,
+    "TerminalVelocityWater": 60,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 15,
+  "SpawnOffset": {
+    "X": -3,
+    "Y": -1.5,
+    "Z": -1.1500000000000001
+  },
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "WaterCannon_Sweep",
+        "WaterCannon_Wet"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "WaterCannon_Splash",
+        "WaterCannon_Gone"
+      ]
+    }
+  }
+}

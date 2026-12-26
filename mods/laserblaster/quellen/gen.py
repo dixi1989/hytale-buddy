@@ -1,11 +1,11 @@
-"""Erzeugt die Mod "Weapons" (Laser Blaster und Rainbow Laser) in mods/laserblaster/inhalt und das Vorschaubild.
+"""Erzeugt die Mod "Weapons" (Laser Blaster, Rainbow Laser und Water Cannon) in mods/laserblaster/inhalt und das Vorschaubild.
 Aufruf: python3 mods/laserblaster/quellen/gen.py, danach pruefen.sh und werkzeuge/bauen.py. Braucht numpy, Pillow und ffmpeg.
 Ordner und Name in manifest.json heissen weiter "Laserblaster", damit die Mod in bestehenden Welten angehakt bleibt.
-Der Rainbow Laser steht in regenbogen.py; weitere Waffen kommen genauso als eigene Datei dazu."""
+Der Rainbow Laser steht in regenbogen.py, die Water Cannon in wasser.py; weitere Waffen kommen genauso als eigene Datei dazu."""
 import json,os,math,subprocess,shutil,sys,tempfile,wave
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
-VER='2.0.0'; HIER=os.path.dirname(os.path.abspath(__file__)); MOD=os.path.dirname(HIER)
+VER='2.1.0'; HIER=os.path.dirname(os.path.abspath(__file__)); MOD=os.path.dirname(HIER)
 R=MOD+'/inhalt'; shutil.rmtree(R,ignore_errors=True); TMP=tempfile.mkdtemp()
 def out(p,o):
     p=f'{R}/{p}'; os.makedirs(os.path.dirname(p),exist_ok=True)
@@ -85,7 +85,7 @@ rng=np.random.default_rng(1); b=sweep(1500,55,.9,6,3.5); snd('Laser_Super',b+.25
 for sid,f,par in(('SFX_Laserblaster_Schuss','Laser_Schuss','SFX_Attn_Moderate'),('SFX_Laserblaster_Super','Laser_Super','SFX_Attn_Loud')):
     out(f'Server/Audio/SoundEvents/SFX/Weapons/Laserblaster/{sid}.json',{'Parent':par,'Layers':[{'Files':[f'Sounds/Weapons/Laserblaster/{f}.ogg'],'RandomSettings':{'MinPitch':-1,'MaxPitch':1}}],'Volume':-3})
 # ---- game data
-out('manifest.json',{'Group':'HytaleBuddy','Name':'Laserblaster','Version':VER,'Description':'Powerful laser weapons: the Laser Blaster and the Rainbow Laser.','Authors':[{'Name':'Hytale-Buddy'}],'ServerVersion':'^0.8.0','IncludesAssetPack':True})
+out('manifest.json',{'Group':'HytaleBuddy','Name':'Laserblaster','Version':VER,'Description':'Powerful weapons: the Laser Blaster, the Rainbow Laser and the Water Cannon.','Authors':[{'Name':'Hytale-Buddy'}],'ServerVersion':'^0.8.0','IncludesAssetPack':True})
 for mid,m,col in(('Laserblaster_Laser_Rot','Laser_Rot','#ff3040'),('Laserblaster_Laser_Super','Laser_Super','#46ebff')):
     h=.1 if m=='Laser_Rot' else .2
     out(f'Server/Models/Projectiles/Laserblaster/{mid}.json',{'Model':f'Items/Projectiles/Laserblaster/{m}.blockymodel','Texture':'Items/Projectiles/Laserblaster/Laser_Texture.png',
@@ -115,8 +115,8 @@ out('Server/Item/Items/Weapon/Laserblaster/Weapon_Laserblaster.json',{
  'Interactions':{'Primary':'Root_Laserblaster_Schiessen','Secondary':'Root_Laserblaster_Super'},
  'Recipe':{'TimeSeconds':3,'KnowledgeRequired':False,'Input':[{'ItemId':'Ingredient_Bar_Iron','Quantity':10}],'BenchRequirement':[{'Type':'Crafting','Id':'Weapon_Bench','Categories':['Weapon_Sword']}]}})
 TEXTE={'Weapon_Laserblaster':('Laser Blaster','Left click: laser. Right click: super beam with explosion.')}
-import regenbogen
-TEXTE.update(regenbogen.bauen(out,png,snd,R))
+import regenbogen,wasser
+for waffe in(regenbogen,wasser): TEXTE.update(waffe.bauen(out,png,snd,R))
 # Die Texte sind in jeder Sprache Englisch, damit die Kinder es lernen.
 for l in('en-US','de-DE'): out(f'Server/Languages/{l}/server.lang',''.join(f'items.{k}.name = {n_}\nitems.{k}.description = {d_}\n' for k,(n_,d_) in TEXTE.items()))
-regenbogen.vorschaubild(R,MOD+'/vorschau.png'); shutil.rmtree(TMP)
+wasser.vorschaubild(R,regenbogen.vorschaubild(R),MOD+'/vorschau.png'); shutil.rmtree(TMP)

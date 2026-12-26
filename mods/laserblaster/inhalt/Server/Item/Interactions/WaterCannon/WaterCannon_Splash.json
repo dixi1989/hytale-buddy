@@ -1,0 +1,14 @@
+{
+  "Type": "Explode",
+  "Config": {
+    "DamageEntities": false,
+    "DamageBlocks": false,
+    "DetonateExplosiveBlocks": false,
+    "Particles": [
+      {
+        "SystemId": "WaterCannon_Splash",
+        "Scale": 1
+      }
+    ]
+  }
+}
