@@ -1,0 +1,15 @@
+{
+  "Type": "Explode",
+  "Config": {
+    "DamageEntities": false,
+    "DamageBlocks": false,
+    "DetonateExplosiveBlocks": false,
+    "Particles": [
+      {
+        "SystemId": "HB_PoopMonster_Splat",
+        "Scale": 1
+      }
+    ],
+    "SoundEventId": "SFX_HB_PoopMonster_Platsch"
+  }
+}

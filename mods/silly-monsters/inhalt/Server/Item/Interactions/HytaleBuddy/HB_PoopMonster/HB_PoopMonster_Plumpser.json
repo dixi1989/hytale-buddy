@@ -1,0 +1,22 @@
+{
+  "Type": "DamageEntity",
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Physical": 12
+    }
+  },
+  "DamageEffects": {
+    "Knockback": {
+      "Type": "Point",
+      "Force": 9,
+      "VelocityY": 6
+    },
+    "WorldParticles": [
+      {
+        "SystemId": "HB_PoopMonster_Splat",
+        "Scale": 1
+      }
+    ],
+    "WorldSoundEventId": "SFX_HB_PoopMonster_Platsch"
+  }
+}

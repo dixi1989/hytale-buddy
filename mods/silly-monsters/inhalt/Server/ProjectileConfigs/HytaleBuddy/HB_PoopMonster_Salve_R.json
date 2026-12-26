@@ -1,0 +1,43 @@
+{
+  "Model": "HB_PoopMonster_Haeufchen",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 14,
+    "TerminalVelocityAir": 60,
+    "TerminalVelocityWater": 20,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 20,
+  "HitSphere": {
+    "Radius": 0.35
+  },
+  "SpawnOffset": {
+    "X": 0.9,
+    "Y": 0.5,
+    "Z": -1.7
+  },
+  "SpawnRotationOffset": {
+    "Yaw": -11,
+    "Pitch": 0,
+    "Roll": 0
+  },
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "HB_PoopMonster_Treffer",
+        "HB_PoopMonster_Stinken",
+        "HB_PoopMonster_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "HB_PoopMonster_Spritzer",
+        "HB_PoopMonster_Weg"
+      ]
+    }
+  }
+}

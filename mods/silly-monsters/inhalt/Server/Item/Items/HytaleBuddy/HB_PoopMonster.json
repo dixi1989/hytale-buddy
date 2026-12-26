@@ -1,0 +1,38 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_PoopMonster.name",
+    "Description": "server.items.HB_PoopMonster.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 50,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Monsters/HytaleBuddy/HB_PoopMonster_Item.blockymodel",
+  "Texture": "Items/Monsters/HytaleBuddy/HB_PoopMonster_Item_Texture.png",
+  "Icon": "Icons/ItemsGenerated/HB_PoopMonster.png",
+  "Interactions": {
+    "Secondary": "Root_HB_PoopMonster_Rufen"
+  },
+  "Recipe": {
+    "TimeSeconds": 5,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 5
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

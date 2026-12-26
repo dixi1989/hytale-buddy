@@ -1,0 +1,25 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "RunTime": 0.46,
+      "Effects": {
+        "ItemPlayerAnimationsId": "HB_PoopMonster",
+        "ItemAnimationId": "Werfen"
+      }
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 0.02,
+      "Effects": {
+        "WorldSoundEventId": "SFX_HB_PoopMonster_Wurf"
+      }
+    },
+    "HB_PoopMonster_Flug_Wurf",
+    {
+      "Type": "Simple",
+      "RunTime": 0.35
+    }
+  ]
+}
