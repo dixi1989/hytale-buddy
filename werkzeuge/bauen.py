@@ -104,8 +104,8 @@ def schreibe_seite(pfad, titel, beschreibung, bild, inhalt):
     """Writes docs/<pfad>/index.html with the shared header and footer."""
     ziel = DOCS / pfad / "index.html"
     ziel.parent.mkdir(parents=True, exist_ok=True)
-    # The checksum makes browsers load a changed stylesheet right away
-    stand = hashlib.sha256((DOCS / "stil.css").read_bytes()).hexdigest()[:8]
+    # The checksum makes browsers load a changed stylesheet or script right away
+    stand = hashlib.sha256((DOCS / "stil.css").read_bytes() + (DOCS / "seite.js").read_bytes()).hexdigest()[:8]
     ziel.write_text(fuelle("rahmen.html", W="../" * len(Path(pfad).parts) or "./", TITEL=e(titel), BESCHREIBUNG=e(beschreibung),
                            BILD=bild, STAND=stand, INHALT=inhalt), encoding="utf-8")
 
@@ -172,6 +172,7 @@ def modseite(m, mods):
         <dt>Status</dt><dd>{e(m['status'])}</dd>
       </dl>
     </div>
+    <a class="werbung" href="{w}installation/"><img src="{w}bilder/gaming-mode.webp" width="1280" height="800" alt=""><b>Even easier with Hytale-Mods</b> Tick {e(m['name'])} with your controller in Gaming Mode, and it is installed.</a>
   </aside>
   <div class="modtext">
     {gegenstaende(m, w)}
@@ -226,7 +227,7 @@ def seiten_bauen(mods):
                    "start-auto.webp", start)
     anleitung = fuelle("installation.html", W="../", PFEIL=PFEIL)
     schreibe_seite("installation", "Installation and help – Hytale Mods", "How to install, update and remove our Hytale mods on Steam Deck and Linux PC.",
-                   "start-auto.webp", anleitung + '<script src="../seite.js"></script>')
+                   "start-auto.webp", anleitung)
 
 
 def main():

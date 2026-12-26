@@ -37,10 +37,8 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
 .schritte{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}.schritte h2{font-size:1.25rem;font-weight:700}
 /* Start page */
 .start{background:var(--blau);color:#fff}
-.start .innen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(24px,3vw,40px)}
+.start .innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(24px,3vw,40px)}
 .start h1{font-size:clamp(2rem,4vw,3rem)}.start p{font-size:1.1875rem;line-height:1.5;max-width:28em;margin-bottom:20px}
-.start .bilder{position:relative;width:min(100%,340px);justify-self:end}.start .bilder img:last-child{position:absolute;top:-3%;left:0;width:47%}
-.start .bilder img:first-child{width:92%;margin:6% 0 0 auto}
 .start .knopf{background:var(--gelb);border-color:var(--gelb);color:#17181c}
 #mods{padding-top:clamp(28px,3.5vw,48px)}
 .filter{margin-bottom:24px}.filter .wahl{gap:8px}
@@ -49,6 +47,10 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
 .filter span{color:var(--leise);font-weight:500}
 .filter label:has(:checked){background:var(--ink);color:var(--bg)}.filter label:has(:checked) span{color:inherit}
 .filter label:hover{text-decoration:underline}
+.start p.klein{font-size:.9375rem;color:#d5cfee;margin:14px 0 0}
+.geraet{border:12px solid #0b0b0e;border-radius:20px;width:100%;box-shadow:0 0 0 1px #6a5ca8}
+.vorteile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,48px)}.vorteile p{margin:0}
+.wege{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}.wege>div{background:var(--bg);border-radius:12px;padding:24px}
 /* Mod cards */
 .karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;list-style:none;margin:0;padding:0}
 .karte{position:relative;display:flex;flex-direction:column;border:1px solid var(--linie);border-radius:12px;overflow:hidden;background:var(--bg)}
@@ -69,14 +71,16 @@ footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px
 .kopf .bild{border-radius:12px;aspect-ratio:auto;max-height:560px}.kopf .bild.frei{aspect-ratio:16/9;padding:4%}
 .modtext{grid-area:text}.modtext h2{font-size:1.5rem;margin:40px 0 14px}.modtext ul{padding-left:1.2em}.modtext li{margin-bottom:8px}
 .modtext dl>div{display:contents}
-.seitenspalte{grid-area:seite}.kasten{position:sticky;top:20px;border:1px solid var(--linie);border-radius:12px;padding:22px}
+.seitenspalte{grid-area:seite}.seitenspalte{align-self:start;position:sticky;top:20px}.kasten{border:1px solid var(--linie);border-radius:12px;padding:22px}
 .kasten .knopf{width:100%}.kasten .knopf+.knopf{margin-top:10px;background:none;color:inherit}
 .kasten dl{grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin:22px 0 0;font-size:.9375rem}.kasten dt{font-weight:500;color:var(--leise)}.kasten dd{font-weight:600;text-align:right}
 .modtext .teile{list-style:none;padding:0;display:grid;gap:10px}.teile li{display:flex;gap:16px;align-items:center;margin:0;padding:14px 16px;border-radius:12px;background:var(--flaeche)}
 .teile img{flex:none;width:64px;height:64px}.teile h3{font-size:1.0625rem;margin:0}.teile p{margin:0 0 4px}
+.werbung{display:block;margin-top:16px;padding:18px;border-radius:12px;background:var(--blau);color:#fff;font-size:.9375rem;line-height:1.45;text-decoration:none}.werbung:hover b{text-decoration:underline}
+.werbung img{border:5px solid #0b0b0e;border-radius:9px;margin-bottom:14px}.werbung b{display:block;font-size:1.0625rem;margin-bottom:4px}
 .weitere h2{font-size:1.75rem}
-@media(max-width:900px){.modseite{grid-template:"kopf" "seite" "text"/minmax(0,1fr)}.kasten{position:static;margin-top:24px}}
-@media(max-width:820px){.start .innen,.schritte,.fragen{grid-template-columns:minmax(0,1fr)}.schritte .knopf{width:100%}}
-@media(max-width:620px){.start .bilder{display:none}.start .knopf{width:100%}.filter .wahl{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}.filter label{flex:none}}
+@media(max-width:900px){.modseite{grid-template:"kopf" "seite" "text"/minmax(0,1fr)}.seitenspalte{position:static;margin-top:24px}.werbung img{display:none}}
+@media(max-width:820px){.start .innen,.schritte,.fragen,.vorteile,.wege{grid-template-columns:minmax(0,1fr)}.schritte .knopf{width:100%}}
+@media(max-width:620px){.geraet{border-width:8px;border-radius:14px}.wege .knopf{width:100%}.start .knopf{width:100%}.filter .wahl{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px)}.filter label{flex:none}}
 @media(max-width:420px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
