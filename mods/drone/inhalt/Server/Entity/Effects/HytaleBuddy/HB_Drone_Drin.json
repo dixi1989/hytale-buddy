@@ -1,0 +1,11 @@
+{
+  "Name": "server.items.HB_Drone.name",
+  "Infinite": true,
+  "ModelChange": "HB_Drone",
+  "Invulnerable": true,
+  "StatusEffectIcon": "Icons/ItemsGenerated/HB_Drone.png",
+  "ApplicationEffects": {
+    "LocalSoundEventId": "SFX_HB_Drone_Start",
+    "WorldSoundEventId": "SFX_HB_Drone_Start"
+  }
+}

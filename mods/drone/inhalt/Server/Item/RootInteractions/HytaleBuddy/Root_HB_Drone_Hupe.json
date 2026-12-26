@@ -1,0 +1,25 @@
+{
+  "RequireNewClick": true,
+  "Cooldown": {
+    "Id": "HB_Drone_Hupe",
+    "Cooldown": 0.5
+  },
+  "Interactions": [
+    {
+      "Type": "EffectCondition",
+      "EntityEffectIds": [
+        "HB_Drone_Drin"
+      ],
+      "Match": "All",
+      "Entity": "User",
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.1,
+        "Effects": {
+          "LocalSoundEventId": "SFX_HB_Drone_Hupe",
+          "WorldSoundEventId": "SFX_HB_Drone_Hupe"
+        }
+      }
+    }
+  ]
+}
