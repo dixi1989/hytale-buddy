@@ -1,0 +1,29 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_TD_Deko_Wache",
+  "MaxHealth": 100,
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
+  "SpawnLockTime": 0.2,
+  "NameTranslationKey": "server.npcRoles.HB_TD_Deko.name",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 1,
+      "Acceleration": 8,
+      "Gravity": 20,
+      "MaxFallSpeed": 20,
+      "MaxRotationSpeed": 180,
+      "MaxClimbHeight": 0.6
+    }
+  ],
+  "Instructions": [
+    {
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ]
+}

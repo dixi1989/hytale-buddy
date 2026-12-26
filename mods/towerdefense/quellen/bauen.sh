@@ -24,5 +24,5 @@ cp -r "$Q/../../mech/inhalt" "$A/lauf/mods/Mech"; echo '{"users":{},"groups":{}}
 grep -a "BAU" "$A/lauf/log.txt"; rm -rf "$I/chunks"; cp -r "$A/lauf/bauwelt/chunks" "$I/chunks"; du -sh "$I/chunks"
 # Vorschaubild
 sed -E 's/#define N 512/#define N 256/;s/#define H 224/#define H 160/;s/#define O 256/#define O 128/;s/\.36\*\(1-ne\)/.80*(1-ne)/;s/\.60\*\(1-ne\)/.68*(1-ne)/;s/\.17\*\(1-ne\)/.46*(1-ne)/' "$Q/../../rennstrecke/quellen/bild.c" > "$A/bild.c"
-gcc -O3 -march=native -fopenmp -w "$A/bild.c" -lm -o "$A/bild"; "$A/bild" "$A/daten" "$Q/farben.txt" "$A/vorschau.ppm" 1200 900 -34 124 58 -1 78 2 46
+gcc -O3 -march=native -fopenmp -w "$A/bild.c" -lm -o "$A/bild"; "$A/bild" "$A/daten" "$Q/farben.txt" "$A/vorschau.ppm" 1200 900 -55 133 74 2 80 2 50
 python3 "$Q/vorschau.py" "$A" "$Q/../vorschau.png"

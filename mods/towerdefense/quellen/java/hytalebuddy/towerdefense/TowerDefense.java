@@ -22,5 +22,6 @@ public class TowerDefense extends JavaPlugin {
         systeme.registerSystem(new Schutz());
         systeme.registerSystem(new KeinBau.Setzen());
         systeme.registerSystem(new KeinBau.Abbauen());
+        systeme.registerSystem(new Flug());
     }
 }

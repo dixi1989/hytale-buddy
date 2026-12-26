@@ -1,0 +1,19 @@
+{
+  "MaxStack": 100,
+  "Icon": "Icons/ItemsGenerated/HB_TD_Dach_Rot.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Cube",
+    "Opacity": "Solid",
+    "Textures": [
+      {
+        "All": "BlockTextures/HytaleBuddy/HB_TD_Dach_Rot.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#ad402f",
+    "BlockSoundSetId": "Stone",
+    "BlockParticleSetId": "Stone"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "MaxStack": 100,
+  "Icon": "Icons/ItemsGenerated/HB_TD_Putz.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Cube",
+    "Opacity": "Solid",
+    "Textures": [
+      {
+        "All": "BlockTextures/HytaleBuddy/HB_TD_Putz.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#ece0c8",
+    "BlockSoundSetId": "Stone",
+    "BlockParticleSetId": "Stone"
+  }
+}

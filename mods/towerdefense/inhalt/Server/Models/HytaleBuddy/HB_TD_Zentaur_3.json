@@ -1,0 +1,302 @@
+{
+  "Model": "NPC/HytaleBuddy/TD/Zentaur_3/Model.blockymodel",
+  "Texture": "NPC/HytaleBuddy/TD/Textur2.png",
+  "EyeHeight": 1.68,
+  "MinScale": 1,
+  "MaxScale": 1,
+  "HitBox": {
+    "Min": {
+      "X": -0.5,
+      "Y": 0,
+      "Z": -0.5
+    },
+    "Max": {
+      "X": 0.5,
+      "Y": 2.1,
+      "Z": 0.5
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "SwimFloat": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "SwimSink": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "FlyIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "CrouchSlide": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "FallFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Fly": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "FlyFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "FlyBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "JumpFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "SwimJump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Stand.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Gehen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Gehen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Gehen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Gehen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Gehen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Gehen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Gehen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Gehen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Gehen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Rennen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Rennen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Rennen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Rennen.blockyanim",
+          "BlendingDuration": 0.12
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/TD/Zentaur_3/Tod.blockyanim",
+          "BlendingDuration": 0.12,
+          "Looping": false
+        }
+      ]
+    }
+  }
+}

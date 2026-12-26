@@ -11,7 +11,7 @@ Homemade mods for Hytale 0.8, each with a ready-to-use file to download and its 
 | Vehicles | [Tractor](mods/traktor) | A green tractor with huge rear wheels that chugs along at a relaxed pace. | New, not yet tested in the game | [Traktor-1.0.1.zip](docs/downloads/Traktor-1.0.1.zip) |
 | Weapons | [Laser Blaster](mods/laserblaster) | A powerful laser weapon that needs no ammo. | Tested in the game | [Laserblaster-1.0.1.zip](docs/downloads/Laserblaster-1.0.1.zip) |
 | Worlds and landscapes | [Race Track](mods/rennstrecke) | A world of its own with a race track, high mountains, waterfalls, fields and a big villa with a pool and palm trees. | New, not yet tested in the game | [Rennstrecke-1.0.1.zip](docs/downloads/Rennstrecke-1.0.1.zip) |
-| Worlds and landscapes | [Castle Defense](mods/towerdefense) | A tower defense world: three waves of enemies march on your castle. Place knights, archers and wizards anywhere on the field, block the way and send the enemies on a detour. | New, not yet tested in the game | [TowerDefense-1.0.1.jar](docs/downloads/TowerDefense-1.0.1.jar) |
+| Worlds and landscapes | [Castle Defense](mods/towerdefense) | A tower defense world: ten waves of enemies march and fly towards your castle. Place six kinds of units anywhere on the field, block the way and give your units ice, lightning, fire or poison. | Version 1.0 works in the game. The new parts of 1.1 are not yet tested there | [TowerDefense-1.1.0.jar](docs/downloads/TowerDefense-1.1.0.jar) |
 | Devices for your base | [Mod Spawner](mods/modspawner) | A device for your base that gives you items from all your mods, no Creative Mode needed. | Tested in the game | [ModSpawner-1.1.0.jar](docs/downloads/ModSpawner-1.1.0.jar) |
 <!-- /MODS -->
 

@@ -1,7 +1,7 @@
 {
   "nodes": [
     {
-      "id": "418",
+      "id": "1187",
       "name": "Handle",
       "position": {
         "x": 0,
@@ -37,7 +37,7 @@
       },
       "children": [
         {
-          "id": "414",
+          "id": "1183",
           "name": "Schaft",
           "position": {
             "x": 0,
@@ -73,8 +73,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 376,
-                  "y": 623
+                  "x": 1012,
+                  "y": 56
                 },
                 "mirror": {
                   "x": false,
@@ -84,8 +84,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 379,
-                  "y": 623
+                  "x": 1015,
+                  "y": 56
                 },
                 "mirror": {
                   "x": false,
@@ -95,8 +95,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 1002,
-                  "y": 25
+                  "x": 680,
+                  "y": 481
                 },
                 "mirror": {
                   "x": false,
@@ -106,8 +106,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 1005,
-                  "y": 25
+                  "x": 683,
+                  "y": 481
                 },
                 "mirror": {
                   "x": false,
@@ -117,8 +117,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 165,
-                  "y": 702
+                  "x": 686,
+                  "y": 481
                 },
                 "mirror": {
                   "x": false,
@@ -128,8 +128,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 165,
-                  "y": 702
+                  "x": 686,
+                  "y": 481
                 },
                 "mirror": {
                   "x": false,
@@ -146,7 +146,7 @@
           "children": []
         },
         {
-          "id": "415",
+          "id": "1184",
           "name": "Spitze",
           "position": {
             "x": 0,
@@ -182,8 +182,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 552,
-                  "y": 613
+                  "x": 145,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -193,8 +193,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 558,
-                  "y": 613
+                  "x": 151,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -204,8 +204,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 564,
-                  "y": 613
+                  "x": 386,
+                  "y": 486
                 },
                 "mirror": {
                   "x": false,
@@ -215,8 +215,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 570,
-                  "y": 613
+                  "x": 392,
+                  "y": 486
                 },
                 "mirror": {
                   "x": false,
@@ -226,8 +226,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 576,
-                  "y": 613
+                  "x": 398,
+                  "y": 486
                 },
                 "mirror": {
                   "x": false,
@@ -237,8 +237,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 576,
-                  "y": 613
+                  "x": 398,
+                  "y": 486
                 },
                 "mirror": {
                   "x": false,
@@ -255,7 +255,7 @@
           "children": []
         },
         {
-          "id": "416",
+          "id": "1185",
           "name": "Feder1",
           "position": {
             "x": 0,
@@ -291,8 +291,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 583,
-                  "y": 613
+                  "x": 157,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -302,8 +302,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 595,
-                  "y": 613
+                  "x": 169,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -313,8 +313,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 1008,
-                  "y": 25
+                  "x": 300,
+                  "y": 104
                 },
                 "mirror": {
                   "x": false,
@@ -324,8 +324,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 986,
-                  "y": 111
+                  "x": 312,
+                  "y": 104
                 },
                 "mirror": {
                   "x": false,
@@ -335,8 +335,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 998,
-                  "y": 111
+                  "x": 324,
+                  "y": 104
                 },
                 "mirror": {
                   "x": false,
@@ -346,8 +346,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 998,
-                  "y": 111
+                  "x": 324,
+                  "y": 104
                 },
                 "mirror": {
                   "x": false,
@@ -364,7 +364,7 @@
           "children": []
         },
         {
-          "id": "417",
+          "id": "1186",
           "name": "Feder2",
           "position": {
             "x": 0,
@@ -400,8 +400,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 607,
-                  "y": 613
+                  "x": 181,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -411,8 +411,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 609,
-                  "y": 613
+                  "x": 183,
+                  "y": 492
                 },
                 "mirror": {
                   "x": false,
@@ -422,8 +422,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 1020,
-                  "y": 29
+                  "x": 250,
+                  "y": 628
                 },
                 "mirror": {
                   "x": false,
@@ -433,8 +433,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 1022,
-                  "y": 29
+                  "x": 252,
+                  "y": 628
                 },
                 "mirror": {
                   "x": false,
@@ -444,8 +444,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 1014,
-                  "y": 74
+                  "x": 254,
+                  "y": 628
                 },
                 "mirror": {
                   "x": false,
@@ -455,8 +455,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 1014,
-                  "y": 74
+                  "x": 254,
+                  "y": 628
                 },
                 "mirror": {
                   "x": false,

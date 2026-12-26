@@ -1,0 +1,10 @@
+{
+  "Name": "server.hb.td.element.feuer",
+  "Duration": 3,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#ff5a00",
+    "EntityTopTint": "#ffb040"
+  }
+}

@@ -12,3 +12,6 @@ o("Server/Audio/ItemSounds/ISS_Weapons_Wood.json", {}); o("Server/Weathers/Zone1
 for n in ("Rock_Bedrock", "Rock_Stone", "Soil_Sand", "Soil_Dirt", "Soil_Grass"):
     o(f"Server/Item/Items/{n}.json", {"MaxStack": 100, "BlockType": {"Material": "Solid", "DrawType": "Cube", "Opacity": "Solid", "Textures": [{"All": "BlockTextures/Unknown.png"}]}})
 o("Server/BlockTypeList/Opaque.json", {"Blocks": ["Rock_Stone"]})
+# Ein Bild des Spiels, das unsere Teilchen benutzen
+import shutil
+g = S / "Common/Particles/Textures/Basic/Glow.png"; g.parent.mkdir(parents=True, exist_ok=True); shutil.copy(S / "Common/Particles/t.png", g)

@@ -1,68 +1,137 @@
-// Menü für ein Feld: kaufen oder ausbauen. Texte und Bilder setzt BauSeite.java ein.
+// Menü für ein Feld: kaufen, ausbauen oder verzaubern. Texte und Bilder setzt BauSeite.java ein.
 $C = "../Common.ui";
-@Name = (FontSize: 20, RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center);
-@Text = (FontSize: 15, TextColor: #d5e4ee, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true);
+@Name = (FontSize: 19, RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center);
+@Text = (FontSize: 14, TextColor: #d5e4ee, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true);
 @Klein = (FontSize: 14, TextColor: #9fd8ff, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true);
 $C.@PageOverlay { LayoutMode: Middle;
- $C.@DecoratedContainer { Anchor: (Width: 890, Height: 560);
+ $C.@DecoratedContainer { Anchor: (Width: 1070, Height: 610);
   #Title { Label #Titel { Text: ""; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
-  #Content { LayoutMode: Top; Padding: (Full: 18);
+  #Content { LayoutMode: Top; Padding: (Full: 16);
    Label #Geld { Text: ""; Anchor: (Height: 30); Style: (FontSize: 18, RenderBold: true, TextColor: #ffd257, HorizontalAlignment: Center, VerticalAlignment: Center); }
-   Group #Neu { LayoutMode: Left; Anchor: (Height: 340);
-    Group { LayoutMode: Top; Anchor: (Width: 270, Right: 14); Padding: (Full: 14); Background: #1f2f3d;
-     Group { LayoutMode: Left; Anchor: (Height: 100);
-      Group { FlexWeight: 1; }
-      ItemIcon #Bild0 { Anchor: (Width: 96, Height: 96); }
-      Group { FlexWeight: 1; }
+   Group #Neu { LayoutMode: Top; Anchor: (Height: 390);
+    Group { LayoutMode: Left; Anchor: (Height: 184, Bottom: 10);
+    Group { LayoutMode: Top; Anchor: (Width: 330, Height: 184, Right: 10); Padding: (Full: 10); Background: #1f2f3d;
+     Group { LayoutMode: Left; Anchor: (Height: 84);
+      ItemIcon #Bild0 { Anchor: (Width: 80, Height: 80); }
+      Group { LayoutMode: Top; Anchor: (Width: 222, Left: 8);
+       Label #Name0 { Text: ""; Anchor: (Height: 28); Style: @Name; }
+       Label #Text0 { Text: ""; Anchor: (Height: 56); Style: @Text; }
+      }
      }
-     Label #Name0 { Text: ""; Anchor: (Height: 32); Style: @Name; }
-     Label #Text0 { Text: ""; Anchor: (Height: 66); Style: @Text; }
-     Label #Werte0 { Text: ""; Anchor: (Height: 48); Style: @Klein; }
-     $C.@TextButton #Kaufen0 { Text: ""; Anchor: (Height: 48, Top: 8); }
+     Label #Werte0 { Text: ""; Anchor: (Height: 22); Style: @Klein; }
+     Label #Luft0 { Text: ""; Anchor: (Height: 16); Style: (FontSize: 13, RenderBold: true, TextColor: #ffd257, HorizontalAlignment: Center, VerticalAlignment: Center); }
+     Group { FlexWeight: 1; }
+     $C.@TextButton #Kaufen0 { Text: ""; Anchor: (Height: 40); }
     }
-    Group { LayoutMode: Top; Anchor: (Width: 270, Right: 14); Padding: (Full: 14); Background: #1f2f3d;
-     Group { LayoutMode: Left; Anchor: (Height: 100);
-      Group { FlexWeight: 1; }
-      ItemIcon #Bild1 { Anchor: (Width: 96, Height: 96); }
-      Group { FlexWeight: 1; }
+    Group { LayoutMode: Top; Anchor: (Width: 330, Height: 184, Right: 10); Padding: (Full: 10); Background: #1f2f3d;
+     Group { LayoutMode: Left; Anchor: (Height: 84);
+      ItemIcon #Bild1 { Anchor: (Width: 80, Height: 80); }
+      Group { LayoutMode: Top; Anchor: (Width: 222, Left: 8);
+       Label #Name1 { Text: ""; Anchor: (Height: 28); Style: @Name; }
+       Label #Text1 { Text: ""; Anchor: (Height: 56); Style: @Text; }
+      }
      }
-     Label #Name1 { Text: ""; Anchor: (Height: 32); Style: @Name; }
-     Label #Text1 { Text: ""; Anchor: (Height: 66); Style: @Text; }
-     Label #Werte1 { Text: ""; Anchor: (Height: 48); Style: @Klein; }
-     $C.@TextButton #Kaufen1 { Text: ""; Anchor: (Height: 48, Top: 8); }
+     Label #Werte1 { Text: ""; Anchor: (Height: 22); Style: @Klein; }
+     Label #Luft1 { Text: ""; Anchor: (Height: 16); Style: (FontSize: 13, RenderBold: true, TextColor: #ffd257, HorizontalAlignment: Center, VerticalAlignment: Center); }
+     Group { FlexWeight: 1; }
+     $C.@TextButton #Kaufen1 { Text: ""; Anchor: (Height: 40); }
     }
-    Group { LayoutMode: Top; Anchor: (Width: 270, Right: 0); Padding: (Full: 14); Background: #1f2f3d;
-     Group { LayoutMode: Left; Anchor: (Height: 100);
-      Group { FlexWeight: 1; }
-      ItemIcon #Bild2 { Anchor: (Width: 96, Height: 96); }
-      Group { FlexWeight: 1; }
+    Group { LayoutMode: Top; Anchor: (Width: 330, Height: 184, Right: 0); Padding: (Full: 10); Background: #1f2f3d;
+     Group { LayoutMode: Left; Anchor: (Height: 84);
+      ItemIcon #Bild2 { Anchor: (Width: 80, Height: 80); }
+      Group { LayoutMode: Top; Anchor: (Width: 222, Left: 8);
+       Label #Name2 { Text: ""; Anchor: (Height: 28); Style: @Name; }
+       Label #Text2 { Text: ""; Anchor: (Height: 56); Style: @Text; }
+      }
      }
-     Label #Name2 { Text: ""; Anchor: (Height: 32); Style: @Name; }
-     Label #Text2 { Text: ""; Anchor: (Height: 66); Style: @Text; }
-     Label #Werte2 { Text: ""; Anchor: (Height: 48); Style: @Klein; }
-     $C.@TextButton #Kaufen2 { Text: ""; Anchor: (Height: 48, Top: 8); }
+     Label #Werte2 { Text: ""; Anchor: (Height: 22); Style: @Klein; }
+     Label #Luft2 { Text: ""; Anchor: (Height: 16); Style: (FontSize: 13, RenderBold: true, TextColor: #ffd257, HorizontalAlignment: Center, VerticalAlignment: Center); }
+     Group { FlexWeight: 1; }
+     $C.@TextButton #Kaufen2 { Text: ""; Anchor: (Height: 40); }
+    }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 184, Bottom: 10);
+    Group { LayoutMode: Top; Anchor: (Width: 330, Height: 184, Right: 10); Padding: (Full: 10); Background: #1f2f3d;
+     Group { LayoutMode: Left; Anchor: (Height: 84);
+      ItemIcon #Bild3 { Anchor: (Width: 80, Height: 80); }
+      Group { LayoutMode: Top; Anchor: (Width: 222, Left: 8);
+       Label #Name3 { Text: ""; Anchor: (Height: 28); Style: @Name; }
+       Label #Text3 { Text: ""; Anchor: (Height: 56); Style: @Text; }
+      }
+     }
+     Label #Werte3 { Text: ""; Anchor: (Height: 22); Style: @Klein; }
+     Label #Luft3 { Text: ""; Anchor: (Height: 16); Style: (FontSize: 13, RenderBold: true, TextColor: #ffd257, HorizontalAlignment: Center, VerticalAlignment: Center); }
+     Group { FlexWeight: 1; }
+     $C.@TextButton #Kaufen3 { Text: ""; Anchor: (Height: 40); }
+    }
+    Group { LayoutMode: Top; Anchor: (Width: 330, Height: 184, Right: 10); Padding: (Full: 10); Background: #1f2f3d;
+     Group { LayoutMode: Left; Anchor: (Height: 84);
+      ItemIcon #Bild4 { Anchor: (Width: 80, Height: 80); }
+      Group { LayoutMode: Top; Anchor: (Width: 222, Left: 8);
+       Label #Name4 { Text: ""; Anchor: (Height: 28); Style: @Name; }
+       Label #Text4 { Text: ""; Anchor: (Height: 56); Style: @Text; }
+      }
+     }
+     Label #Werte4 { Text: ""; Anchor: (Height: 22); Style: @Klein; }
+     Label #Luft4 { Text: ""; Anchor: (Height: 16); Style: (FontSize: 13, RenderBold: true, TextColor: #ffd257, HorizontalAlignment: Center, VerticalAlignment: Center); }
+     Group { FlexWeight: 1; }
+     $C.@TextButton #Kaufen4 { Text: ""; Anchor: (Height: 40); }
+    }
+    Group { LayoutMode: Top; Anchor: (Width: 330, Height: 184, Right: 0); Padding: (Full: 10); Background: #1f2f3d;
+     Group { LayoutMode: Left; Anchor: (Height: 84);
+      ItemIcon #Bild5 { Anchor: (Width: 80, Height: 80); }
+      Group { LayoutMode: Top; Anchor: (Width: 222, Left: 8);
+       Label #Name5 { Text: ""; Anchor: (Height: 28); Style: @Name; }
+       Label #Text5 { Text: ""; Anchor: (Height: 56); Style: @Text; }
+      }
+     }
+     Label #Werte5 { Text: ""; Anchor: (Height: 22); Style: @Klein; }
+     Label #Luft5 { Text: ""; Anchor: (Height: 16); Style: (FontSize: 13, RenderBold: true, TextColor: #ffd257, HorizontalAlignment: Center, VerticalAlignment: Center); }
+     Group { FlexWeight: 1; }
+     $C.@TextButton #Kaufen5 { Text: ""; Anchor: (Height: 40); }
+    }
     }
    }
-   Group #Vorhanden { LayoutMode: Top; Anchor: (Height: 340); Visible: false;
-    Group { LayoutMode: Left; Anchor: (Height: 136);
+   Group #Vorhanden { LayoutMode: Top; Anchor: (Height: 390); Visible: false;
+    Group { LayoutMode: Left; Anchor: (Height: 110);
      Group { FlexWeight: 1; }
-     ItemIcon #Bild { Anchor: (Width: 128, Height: 128); }
+     ItemIcon #Bild { Anchor: (Width: 104, Height: 104); }
      Group { FlexWeight: 1; }
     }
-    Label #Text { Text: ""; Anchor: (Height: 34); Style: @Text; }
-    Label #Werte { Text: ""; Anchor: (Height: 30); Style: @Klein; }
-    Label #Nachher { Text: ""; Anchor: (Height: 30); Style: @Klein; }
-    Group { LayoutMode: Left; Anchor: (Height: 48, Top: 14);
+    Label #Text { Text: ""; Anchor: (Height: 26); Style: @Text; }
+    Label #Werte { Text: ""; Anchor: (Height: 24); Style: @Klein; }
+    Label #Nachher { Text: ""; Anchor: (Height: 24); Style: @Klein; }
+    Group { LayoutMode: Left; Anchor: (Height: 46, Top: 8);
      Group { FlexWeight: 1; }
      $C.@TextButton #Ausbauen { Text: ""; Anchor: (Width: 280, Right: 14); }
      $C.@SecondaryTextButton #Verkaufen { Text: ""; Anchor: (Width: 280); }
      Group { FlexWeight: 1; }
     }
+    Label #Kraft { Text: ""; Anchor: (Height: 34, Top: 14); Style: @Name; }
+    Group { LayoutMode: Left; Anchor: (Height: 86, Top: 4);
+     Group { LayoutMode: Top; Anchor: (Width: 245, Right: 14);
+      $C.@SecondaryTextButton #Element0 { Text: ""; Anchor: (Height: 40); }
+      Label #Wirkung0 { Text: ""; Anchor: (Height: 44); Style: @Klein; }
+     }
+     Group { LayoutMode: Top; Anchor: (Width: 245, Right: 14);
+      $C.@SecondaryTextButton #Element1 { Text: ""; Anchor: (Height: 40); }
+      Label #Wirkung1 { Text: ""; Anchor: (Height: 44); Style: @Klein; }
+     }
+     Group { LayoutMode: Top; Anchor: (Width: 245, Right: 14);
+      $C.@SecondaryTextButton #Element2 { Text: ""; Anchor: (Height: 40); }
+      Label #Wirkung2 { Text: ""; Anchor: (Height: 44); Style: @Klein; }
+     }
+     Group { LayoutMode: Top; Anchor: (Width: 245, Right: 0);
+      $C.@SecondaryTextButton #Element3 { Text: ""; Anchor: (Height: 40); }
+      Label #Wirkung3 { Text: ""; Anchor: (Height: 44); Style: @Klein; }
+     }
+    }
    }
-   Label #Meldung { Text: ""; Anchor: (Height: 28, Top: 6); Style: (FontSize: 16, RenderBold: true, TextColor: #ff9d8a, HorizontalAlignment: Center, VerticalAlignment: Center); }
+   Label #Meldung { Text: ""; Anchor: (Height: 28); Style: (FontSize: 16, RenderBold: true, TextColor: #ff9d8a, HorizontalAlignment: Center, VerticalAlignment: Center); }
    Group { LayoutMode: Left; Anchor: (Height: 44);
     Group { FlexWeight: 1; }
-    $C.@SecondaryTextButton #Starten { Text: ""; Anchor: (Width: 280); }
+    $C.@TextButton #Starten { Text: ""; Anchor: (Width: 300, Right: 14); }
+    $C.@SecondaryTextButton #VonSelbst { Text: ""; Anchor: (Width: 340); }
     Group { FlexWeight: 1; }
    }
   }

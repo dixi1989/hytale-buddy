@@ -13,8 +13,11 @@ import com.hypixel.hytale.protocol.packets.interface_.EventTitleStyle;
 import com.hypixel.hytale.protocol.packets.interface_.NotificationStyle;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
+import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
+import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBehavior;
 import com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent;
 import com.hypixel.hytale.server.core.entity.AnimationUtils;
+import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.Interactable;
@@ -41,6 +44,7 @@ import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -57,6 +61,9 @@ final class Spiel {
         final int zelle;
         final Figur figur;
         int stufe = 1;
+        /** Zauberkraft oder null. */
+        Element element;
+        private int fuerElemente;
         private Ref<EntityStore> ref;
         private float warten;
 
@@ -71,10 +78,28 @@ final class Spiel {
         private final Wellen.Gegner art;
         private final Vector3d zuletzt = new Vector3d();
         private float still;
+        /** Fliegende halten ihre eigene Bahn, links oder rechts von der Mitte. */
+        private double bahn;
+        private float unterwegs;
+        private float vereist;
+        private float brennt;
+        private float brandschaden;
+        private float bisZumBrand;
+        private float bisZumGift;
+        private final ArrayDeque<Gift> gift = new ArrayDeque<>();
 
         private Laeufer(Ref<EntityStore> ref, Wellen.Gegner art) {
             this.ref = ref;
             this.art = art;
+        }
+    }
+
+    private static final class Gift {
+        private float rest = Element.GIFT_DAUER;
+        private final float schaden;
+
+        private Gift(float schaden) {
+            this.schaden = schaden;
         }
     }
 
@@ -99,6 +124,12 @@ final class Spiel {
     private static final double EINGANG = -23;
     private static final double BURGTOR = 18.5;
     private static final double ZIEL = 21;
+    /** Fliegende kommen über der Höhle hervor, ziehen über alle Figuren hinweg und sind vor der Mauer am Ziel. */
+    private static final double FLUGHOEHE = STAND + 4.2;
+    private static final double START_IN_DER_LUFT = STAND + 13;
+    private static final double UEBERM_FELS = 7;
+    private static final double GLEITFLUG = 11;
+    private static final double MAUER = 15;
     /** Höhe, aus der eine Figur schießt: Sockel und Schulter. */
     private static final double SCHULTER = STAND + 2.4;
 
@@ -124,6 +155,10 @@ final class Spiel {
     private float bisZumNaechsten;
     private float bisZurKontrolle;
     private boolean zielSeite;
+    /** Sekunden bis zur nächsten Welle, 0 heißt: Sie wartet auf den Knopf. */
+    private float bisZurWelle;
+    private boolean vonSelbst = true;
+    private final Bewohner bewohner = new Bewohner();
 
     private Spiel(World welt) {
         this.welt = new java.lang.ref.WeakReference<>(welt);
@@ -158,6 +193,17 @@ final class Spiel {
         return geld;
     }
 
+    boolean vonSelbst() {
+        return vonSelbst;
+    }
+
+    /** Schaltet um, ob die nächste Welle nach einer Pause von selbst kommt. */
+    void vonSelbstUmschalten() {
+        vonSelbst = !vonSelbst;
+        if (!vonSelbst) bisZurWelle = 0;
+        else if (phase == Phase.BAUEN && welle > 0) bisZurWelle = Wellen.BAUZEIT;
+    }
+
     Turm turm(int zelle) {
         return tuerme.get(zelle);
     }
@@ -172,10 +218,15 @@ final class Spiel {
             return;
         }
         if (!aufgebaut && !(aufgebaut = feldLeeren(store))) return;
+        for (PlayerRef p : spieler) Gepaeck.verstecken(p, store);
         bisZurKontrolle -= dt;
         if (bisZurKontrolle <= 0) {
             bisZurKontrolle = 1;
             figurenPruefen(store);
+        }
+        if (phase == Phase.BAUEN && bisZurWelle > 0 && spieler.stream().noneMatch(p -> bautGerade(p, store))) {
+            bisZurWelle -= dt;
+            if (bisZurWelle <= 0) losgehen(store);
         }
         if (phase == Phase.WELLE) {
             nachschub(store, dt);
@@ -190,14 +241,22 @@ final class Spiel {
         anzeigen(spieler, store);
     }
 
+    /** Solange ein Baumenü offen ist, bleibt die Uhr stehen. */
+    private static boolean bautGerade(PlayerRef p, Store<EntityStore> store) {
+        Player figur = store.getComponent(p.getReference(), Player.getComponentType());
+        return figur != null && figur.getPageManager().getCustomPage() instanceof BauSeite;
+    }
+
     private void anzeigen(List<PlayerRef> spieler, Store<EntityStore> store) {
         int rest = gegner.size() + warten.size();
         Message hinweis = switch (phase) {
-            case BAUEN -> text("bauzeit");
+            case BAUEN -> bisZurWelle > 0
+                    ? text("countdown").param("sekunden", (int) Math.ceil(bisZurWelle)).param("anzahl", Wellen.fruehstart(bisZurWelle))
+                    : text(Wellen.mitFliegern(welle) ? "bauzeit.flieger" : "bauzeit");
             case WELLE -> text("gegner").param("anzahl", rest);
             case ENDE -> text("ende");
         };
-        String stand = geld + "/" + leben + "/" + welle + "/" + phase + "/" + rest;
+        String stand = geld + "/" + leben + "/" + welle + "/" + phase + "/" + rest + "/" + (int) Math.ceil(bisZurWelle);
         for (PlayerRef p : spieler) {
             Anzeige.zeigen(p, store, stand, text("muenzen").param("anzahl", geld), text("leben").param("anzahl", leben),
                     text("welle").param("nr", Math.min(welle + 1, Wellen.ANZAHL)).param("alle", Wellen.ANZAHL), hinweis);
@@ -225,7 +284,7 @@ final class Spiel {
         if (zuTeuer != null) return zuTeuer;
         var store = store();
         var orte = new ArrayList<Vector3d>();
-        for (Laeufer g : gegner) if (g.ref.isValid()) orte.add(ort(g.ref, store));
+        for (Laeufer g : gegner) if (g.ref.isValid() && !g.art.fliegt) orte.add(ort(g.ref, store));
         for (Vector3d o : orte) if (nahAn(o, zelle, 0.6)) return text("besetzt");
         if (!feld.bleibtFrei(tuerme.keySet(), zelle, orte)) return text("versperrt");
         var turm = new Turm(zelle, figur);
@@ -237,7 +296,7 @@ final class Spiel {
             store.putComponent(p.getReference(), Teleport.getComponentType(),
                     Teleport.createForPlayer(new Vector3d(o.x, STAND + 1.1, o.z), blick == null ? new Rotation3f() : new Rotation3f(blick.getRotation())));
         }
-        sockel(zelle, "HB_TD_Sockel");
+        sockel(turm);
         aufstellen(turm, store);
         tuerme.put(zelle, turm);
         geld -= figur.preis(1);
@@ -262,12 +321,33 @@ final class Spiel {
         return null;
     }
 
+    /** Gibt der Figur eine Zauberkraft oder tauscht sie gegen eine andere. */
+    Message verzaubern(int zelle, Element element) {
+        Turm turm = tuerme.get(zelle);
+        if (phase == Phase.ENDE) return text("vorbei");
+        if (turm == null || turm.element == element) return text("element.schon");
+        Message zuTeuer = zuTeuer(Element.PREIS);
+        if (zuTeuer != null) return zuTeuer;
+        var store = store();
+        geld -= Element.PREIS;
+        turm.element = element;
+        turm.fuerElemente += Element.PREIS;
+        sockel(turm);
+        ParticleUtil.spawnParticleEffect(element.teilchen(), Feld.mitte(zelle, STAND + 2), store);
+        klang("Ausbau", Feld.mitte(zelle, STAND), store);
+        return null;
+    }
+
+    int verkaufspreis(Turm turm) {
+        return turm.figur.verkaufspreis(turm.stufe, turm.fuerElemente);
+    }
+
     Message verkaufen(int zelle) {
         if (phase == Phase.ENDE) return text("vorbei");
         Turm turm = tuerme.remove(zelle);
         if (turm == null) return null;
         var store = store();
-        geld += turm.figur.verkaufspreis(turm.stufe);
+        geld += verkaufspreis(turm);
         if (turm.ref != null && turm.ref.isValid()) store.removeEntity(turm.ref, RemoveReason.REMOVE);
         sockel(zelle, "Empty");
         wegGeaendert(store);
@@ -294,6 +374,11 @@ final class Spiel {
         store.putComponent(turm.ref, Interactable.getComponentType(), Interactable.INSTANCE);
     }
 
+    /** Der Sockel leuchtet in der Farbe der Zauberkraft. */
+    private void sockel(Turm turm) {
+        sockel(turm.zelle, turm.element == null ? "HB_TD_Sockel" : "HB_TD_Sockel_" + turm.element.kennung);
+    }
+
     private boolean sockel(int zelle, String block) {
         boolean alle = true;
         for (int i = 0; i < 4; i++) alle &= setzen(Feld.blockX(zelle) + i % 2, Feld.BODEN + 1, Feld.blockZ(zelle) + i / 2, block);
@@ -314,11 +399,13 @@ final class Spiel {
     private void wegGeaendert(Store<EntityStore> store) {
         feld.neuBerechnen(tuerme.keySet());
         zielSeite = !zielSeite;
-        for (Laeufer g : gegner) if (g.ref.isValid()) zielGeben(g.ref, store);
+        for (Laeufer g : gegner) if (g.ref.isValid()) zielGeben(g, store);
     }
 
-    private void zielGeben(Ref<EntityStore> ref, Store<EntityStore> store) {
-        MarkedEntitySupport.get(ref, store).getStoredPosition(0).set(zielSeite ? 0.5 : -0.5, STAND, ZIEL);
+    private void zielGeben(Laeufer g, Store<EntityStore> store) {
+        if (g.art.fliegt) return;
+        var ziel = MarkedEntitySupport.get(g.ref, store).getStoredPosition(0);
+        ziel.set(zielSeite ? 0.5 : -0.5, STAND, ZIEL);
     }
 
     /** Ohne Speicherstand beginnt jede neu geladene Welt mit einem leeren Feld. */
@@ -334,6 +421,7 @@ final class Spiel {
     /** Schlief dieser Teil der Welt, sind die Figuren weg oder doppelt da. Danach steht jede genau einmal. */
     private void figurenPruefen(Store<EntityStore> store) {
         for (Turm t : tuerme.values()) if (t.ref == null || !t.ref.isValid()) aufstellen(t, store);
+        bewohner.pruefen(store);
         fremdeEntfernen(store);
     }
 
@@ -341,6 +429,7 @@ final class Spiel {
         var bekannt = new HashSet<Ref<EntityStore>>();
         for (Turm t : tuerme.values()) if (t.ref != null) bekannt.add(t.ref);
         for (Laeufer g : gegner) bekannt.add(g.ref);
+        bekannt.addAll(bewohner.alle());
         var weg = new ArrayList<Ref<EntityStore>>();
         store.forEachChunk(NPCComponent.getComponentType(), (chunk, puffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
@@ -368,16 +457,23 @@ final class Spiel {
                     melde(spieler, "keinefigur", NotificationStyle.Warning);
                     return;
                 }
-                phase = Phase.WELLE;
-                warten.addAll(Wellen.gegner(welle));
-                bisZumNaechsten = 0;
-                verdient = 0;
-                lebenVorher = leben;
-                titel(text("welle").param("nr", welle + 1).param("alle", Wellen.ANZAHL),
-                        Wellen.mitTroll(welle) ? text("boss") : text("welle.unter").param("anzahl", warten.size()), 3);
-                klang("Welle", null, store);
+                geld += Wellen.fruehstart(bisZurWelle);
+                losgehen(store);
             }
         }
+    }
+
+    private void losgehen(Store<EntityStore> store) {
+        phase = Phase.WELLE;
+        warten.addAll(Wellen.gegner(welle));
+        bisZurWelle = 0;
+        bisZumNaechsten = 0;
+        verdient = 0;
+        lebenVorher = leben;
+        String warnung = Wellen.warnung(welle);
+        titel(text("welle").param("nr", welle + 1).param("alle", Wellen.ANZAHL),
+                warnung != null ? text(warnung) : text("welle.unter").param("anzahl", warten.size()), 3);
+        klang("Welle", null, store);
     }
 
     private void neuesSpiel(Store<EntityStore> store) {
@@ -391,21 +487,25 @@ final class Spiel {
         geld = Wellen.STARTGELD;
         leben = Wellen.LEBEN;
         welle = 0;
+        bisZurWelle = 0;
     }
 
     private void nachschub(Store<EntityStore> store, float dt) {
         bisZumNaechsten -= dt;
         if (bisZumNaechsten > 0 || warten.isEmpty()) return;
         var art = warten.peek();
-        var ort = new Vector3d(warten.size() % 2 == 0 ? -0.5 : 0.5, STAND + 0.05, EINGANG);
+        // Fliegende verteilen sich über die ganze Breite, der Drache kommt in der Mitte.
+        double bahn = art == Wellen.Gegner.DRACHE ? 0 : (warten.size() * 5 % 19) - 9;
+        var ort = art.fliegt ? new Vector3d(bahn, START_IN_DER_LUFT, EINGANG) : new Vector3d(warten.size() % 2 == 0 ? -0.5 : 0.5, STAND + 0.05, EINGANG);
         var npc = NPCPlugin.get().spawnNPC(store, art.rolle, null, ort, new Rotation3f(0, (float) Math.PI, 0));
         if (npc == null) return;
         warten.remove();
-        bisZumNaechsten = art == Wellen.Gegner.KOBOLD ? 1.1f : 1.8f;
+        bisZumNaechsten = art.abstand * (0.9f - 0.05f * welle);
         var neu = new Laeufer(npc.first(), art);
         neu.zuletzt.set(ort);
+        neu.bahn = bahn;
         gegner.add(neu);
-        zielGeben(neu.ref, store);
+        zielGeben(neu, store);
     }
 
     private void laufen(Store<EntityStore> store, float dt) {
@@ -424,7 +524,7 @@ final class Spiel {
                 continue;
             }
             var ort = ort(g.ref, store);
-            if (ort.z > BURGTOR) {
+            if (ort.z > (g.art.fliegt ? MAUER : BURGTOR)) {
                 gegner.remove(g);
                 store.removeEntity(g.ref, RemoveReason.REMOVE);
                 leben = Math.max(0, leben - g.art.schaden);
@@ -435,12 +535,32 @@ final class Spiel {
                 }
                 continue;
             }
+            nachwirken(g, store, dt);
             if (ort.distance(g.zuletzt) > 0.7) {
                 g.zuletzt.set(ort);
                 g.still = 0;
-            } else if ((g.still += dt) > HAENGT_NACH) {
+            } else if (!g.art.fliegt && (g.still += dt) > HAENGT_NACH) {
                 weiterschieben(g, ort, store);
             }
+        }
+    }
+
+    /**
+     * Bewegt alles, was fliegt, in jedem Takt der Welt ein Stück. Die Flugsteuerung des Spiels lässt Figuren in der Luft stehen,
+     * darum rechnet das Programm die Bahn selbst aus: erst über den Fels, dann im Gleitflug herunter und gerade auf die Burg zu.
+     */
+    void fliegen(Store<EntityStore> store, float dt) {
+        bewohner.fliegen(store, dt);
+        if (phase != Phase.WELLE) return;
+        for (Laeufer g : gegner) {
+            if (!g.art.fliegt || !lebt(g, store)) continue;
+            g.vereist -= dt;
+            g.unterwegs += dt;
+            var ort = ort(g.ref, store);
+            double z = ort.z + g.art.flugtempo * dt * (g.vereist > 0 ? Element.EIS_TEMPO : 1);
+            double t = Math.clamp((z - EINGANG - UEBERM_FELS) / GLEITFLUG, 0, 1);
+            double y = FLUGHOEHE + (START_IN_DER_LUFT - FLUGHOEHE) * (1 - t * t * (3 - 2 * t)) + 0.25 * Math.sin(g.unterwegs * 2);
+            store.getComponent(g.ref, TransformComponent.getComponentType()).setPosition(new Vector3d(g.bahn, y, z));
         }
     }
 
@@ -463,8 +583,10 @@ final class Spiel {
             klang("Sieg", null, store);
         } else {
             phase = Phase.BAUEN;
-            geld += Wellen.BELOHNUNG;
-            titel(text("geschafft").param("nr", welle), text("geschafft.unter").param("anzahl", Wellen.BELOHNUNG), 4);
+            int belohnung = Wellen.belohnung(welle);
+            geld += belohnung;
+            if (vonSelbst) bisZurWelle = Wellen.BAUZEIT;
+            titel(text("geschafft").param("nr", welle), text("geschafft.unter").param("anzahl", belohnung), 4);
             klang("Geschafft", null, store);
         }
     }
@@ -510,7 +632,7 @@ final class Spiel {
             store.getComponent(t.ref, TransformComponent.getComponentType()).setRotation(new Rotation3f(0, blick, 0));
             store.getComponent(t.ref, HeadRotation.getComponentType()).setRotation(new Rotation3f(0, blick, 0));
             AnimationUtils.playAnimation(t.ref, AnimationSlot.Action, "HB_TD_Figuren", t.figur.rolle + "_Angriff", store);
-            if (t.figur.tempo == 0) {
+            if (t.figur.geschoss == null) {
                 treffer.add(new Treffer(t, ziel, auf, 0.25f));
                 klang("Schwert", von, store);
             } else {
@@ -529,7 +651,7 @@ final class Spiel {
 
     private static void geschoss(Schuss s, CommandBuffer<EntityStore> puffer) {
         var turm = s.treffer.turm;
-        var art = ProjectileConfig.getAssetMap().getAsset(turm.figur == Figur.MAGIER ? "HB_TD_Kugel" : "HB_TD_Pfeil");
+        var art = ProjectileConfig.getAssetMap().getAsset("HB_TD_" + turm.figur.geschoss);
         if (art != null) s.treffer.geschoss = ProjectileModule.get().spawnProjectile(turm.ref, puffer, art, s.von, s.richtung);
     }
 
@@ -540,11 +662,11 @@ final class Spiel {
         int schritte = 0;
         double nah = 0;
         for (Laeufer g : gegner) {
-            if (!lebt(g, store)) continue;
+            if (!lebt(g, store) || g.art.fliegt && !t.figur.trifftLuft) continue;
             var o = ort(g.ref, store);
             double weit = Math.hypot(o.x - mitte.x, o.z - mitte.z);
             if (weit > t.figur.weite(t.stufe)) continue;
-            int s = feld.schritte(o.x, o.z);
+            int s = g.art.fliegt ? (int) (BURGTOR - o.z) / 2 : feld.schritte(o.x, o.z);
             if (bester == null || s < schritte || s == schritte && weit < nah) {
                 bester = g;
                 schritte = s;
@@ -562,19 +684,107 @@ final class Spiel {
             geschossWeg(t, store);
             if (t.turm.ref == null || !t.turm.ref.isValid()) continue;
             if (t.turm.figur.umkreis == 0) {
-                if (lebt(t.ziel, store)) schaden(t, t.ziel, store);
+                if (lebt(t.ziel, store)) treffen(t.turm, t.ziel, 1, store);
                 continue;
             }
             // Die Kugel platzt dort, wo der Gegner jetzt ist, und trifft alle ringsum.
             var ort = lebt(t.ziel, store) ? new Vector3d(ort(t.ziel.ref, store)).add(0, 0.7, 0) : t.ort;
-            ParticleUtil.spawnParticleEffect("Explosion_Medium", ort, store);
-            klang("Knall", ort, store);
-            for (Laeufer g : gegner) {
-                if (!lebt(g, store)) continue;
+            if (t.turm.figur == Figur.DRACHE) {
+                ParticleUtil.spawnParticleEffect(Element.FEUER.teilchen(), ort, store);
+            } else {
+                ParticleUtil.spawnParticleEffect("Explosion_Medium", ort, store);
+                klang("Knall", ort, store);
+            }
+            for (Laeufer g : List.copyOf(gegner)) {
+                if (!lebt(g, store) || g.art.fliegt && !t.turm.figur.trifftLuft) continue;
                 var o = ort(g.ref, store);
-                if (Math.hypot(o.x - ort.x, o.z - ort.z) <= t.turm.figur.umkreis) schaden(t, g, store);
+                if (Math.hypot(o.x - ort.x, o.z - ort.z) <= t.turm.figur.umkreis) treffen(t.turm, g, 1, store);
             }
         }
+    }
+
+    // ------------------------------------------------------------ Schaden und Zauberkräfte
+
+    private void treffen(Turm turm, Laeufer ziel, float teil, Store<EntityStore> store) {
+        float menge = turm.figur.schaden(turm.stufe) * teil;
+        var ort = new Vector3d(ort(ziel.ref, store)).add(0, 0.8, 0);
+        if (turm.element != null) {
+            ParticleUtil.spawnParticleEffect(turm.element.teilchen(), ort, store);
+            switch (turm.element) {
+                case EIS -> {
+                    ziel.vereist = Element.EIS_DAUER;
+                    effekt(ziel, Element.EIS, Element.EIS_DAUER, store);
+                }
+                case FEUER -> {
+                    ziel.brandschaden = Math.max(ziel.brennt > 0 ? ziel.brandschaden : 0, menge * Element.FEUER_TEIL);
+                    ziel.brennt = Element.FEUER_DAUER;
+                    effekt(ziel, Element.FEUER, Element.FEUER_DAUER, store);
+                }
+                case GIFT -> {
+                    if (ziel.gift.size() == Element.GIFT_HOECHSTENS) ziel.gift.remove();
+                    ziel.gift.add(new Gift(menge * Element.GIFT_TEIL));
+                    effekt(ziel, Element.GIFT, Element.GIFT_DAUER, store);
+                }
+                case BLITZ -> {
+                    if (teil == 1) ueberspringen(turm, ziel, ort, store);
+                }
+            }
+        }
+        schaden(turm.ref, ziel, menge, turm.figur.geschoss == null ? "Physical" : "Projectile", store);
+    }
+
+    /** Der Blitz springt auf die nächsten Gegner über. Auch er erreicht Fliegende nur vom Bogen aus. */
+    private void ueberspringen(Turm turm, Laeufer von, Vector3d ort, Store<EntityStore> store) {
+        gegner.stream()
+                .filter(g -> g != von && lebt(g, store) && (turm.figur.trifftLuft || !g.art.fliegt) && ort(g.ref, store).distance(ort) <= Element.BLITZ_WEITE)
+                .sorted(Comparator.comparingDouble(g -> ort(g.ref, store).distance(ort)))
+                .limit(Element.BLITZ_SPRUENGE).toList()
+                .forEach(g -> {
+                    var nach = new Vector3d(ort(g.ref, store)).add(0, 0.8, 0);
+                    for (int i = 1; i < 5; i++) ParticleUtil.spawnParticleEffect("HB_TD_Funke", new Vector3d(ort).lerp(nach, i / 5.0), store);
+                    treffen(turm, g, Element.BLITZ_TEIL, store);
+                });
+        klang("Blitz", ort, store);
+    }
+
+    /** Färbt den Gegner ein, Eis bremst ihn dabei auch. */
+    private static void effekt(Laeufer g, Element element, float dauer, Store<EntityStore> store) {
+        var wirkung = store.getComponent(g.ref, EffectControllerComponent.getComponentType());
+        var art = EntityEffect.getAssetMap().getAsset(element.effekt());
+        if (wirkung != null && art != null) wirkung.addEffect(g.ref, art, dauer, OverlapBehavior.OVERWRITE, store);
+    }
+
+    /** Feuer und Gift schaden weiter, zweimal in der Sekunde. */
+    private void nachwirken(Laeufer g, Store<EntityStore> store, float dt) {
+        if (g.brennt > 0) {
+            g.brennt -= dt;
+            g.bisZumBrand += dt;
+            if (g.bisZumBrand >= 0.5f) {
+                g.bisZumBrand -= 0.5f;
+                schaden(irgendeineFigur(), g, g.brandschaden / 2, "Fire", store);
+            }
+        }
+        if (g.gift.isEmpty() || !lebt(g, store)) return;
+        g.gift.forEach(x -> x.rest -= dt);
+        g.gift.removeIf(x -> x.rest <= 0);
+        g.bisZumGift += dt;
+        if (g.bisZumGift < 0.5f) return;
+        g.bisZumGift -= 0.5f;
+        float summe = 0;
+        for (Gift x : g.gift) summe += x.schaden;
+        if (summe > 0) schaden(irgendeineFigur(), g, summe / 2, "Physical", store);
+    }
+
+    /** Schaden zählt nur von einer Figur. Die, die es angezündet hat, kann schon verkauft sein. */
+    private Ref<EntityStore> irgendeineFigur() {
+        for (Turm t : tuerme.values()) if (t.ref != null && t.ref.isValid()) return t.ref;
+        return null;
+    }
+
+    private void schaden(Ref<EntityStore> figur, Laeufer ziel, float menge, String ursache, Store<EntityStore> store) {
+        if (figur == null || !lebt(ziel, store)) return;
+        int art = DamageCause.getAssetMap().getIndex(ursache);
+        DamageSystems.executeDamage(ziel.ref, store, new Damage(new Damage.EntitySource(figur), art, menge / Wellen.haerte(welle)));
     }
 
     /** Das Geschoss ist nur fürs Auge und verschwindet, sobald der Treffer zählt. */
@@ -585,11 +795,6 @@ final class Spiel {
     private void alleGeschosseWeg(Store<EntityStore> store) {
         for (Treffer t : treffer) geschossWeg(t, store);
         treffer.clear();
-    }
-
-    private static void schaden(Treffer t, Laeufer ziel, Store<EntityStore> store) {
-        int art = DamageCause.getAssetMap().getIndex(t.turm.figur.tempo == 0 ? "Physical" : "Projectile");
-        DamageSystems.executeDamage(ziel.ref, store, new Damage(new Damage.EntitySource(t.turm.ref), art, t.turm.figur.schaden(t.turm.stufe)));
     }
 
     private static boolean lebt(Laeufer g, Store<EntityStore> store) {

@@ -1,0 +1,11 @@
+{
+  "Name": "server.hb.td.element.eis",
+  "Duration": 3,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#3aa8ff",
+    "EntityTopTint": "#d8f6ff",
+    "HorizontalSpeedMultiplier": 0.5
+  }
+}

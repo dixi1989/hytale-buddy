@@ -1,0 +1,20 @@
+{
+  "MaxStack": 100,
+  "Icon": "Icons/ItemsGenerated/HB_TD_Kiste.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/HytaleBuddy_TD/Kiste.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/HytaleBuddy_TD/Deko.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#8a6a44",
+    "BlockSoundSetId": "Stone",
+    "BlockParticleSetId": "Stone"
+  }
+}

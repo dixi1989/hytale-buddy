@@ -1,0 +1,36 @@
+{
+  "Model": "HB_TD_Flamme",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 100,
+    "TerminalVelocityWater": 100,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 20,
+  "HitSphere": {
+    "Radius": 0.15
+  },
+  "SpawnOffset": {
+    "X": 0,
+    "Y": 0,
+    "Z": 0
+  },
+  "LaunchWorldSoundEventId": "SFX_HB_TD_Fauchen",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "HB_TD_Geschoss_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "HB_TD_Geschoss_Weg"
+      ]
+    }
+  }
+}
