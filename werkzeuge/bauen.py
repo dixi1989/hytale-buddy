@@ -38,7 +38,7 @@ e = html.escape
 # The page only shows categories that already have mods.
 KATEGORIEN = {
     "mechs": "Mechs",
-    "fahrzeuge": "Vehicles",
+    "fahrzeuge": "Vehicles and flying",
     "waffen": "Weapons",
     "welten": "Worlds and landscapes",
     "geraete": "Devices for your base",

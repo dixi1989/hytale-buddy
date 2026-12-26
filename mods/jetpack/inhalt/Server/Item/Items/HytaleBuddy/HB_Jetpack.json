@@ -1,0 +1,74 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_Jetpack.name",
+    "Description": "server.items.HB_Jetpack.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 40,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Armors/HytaleBuddy/Jetpack.blockymodel",
+  "Texture": "Items/Armors/HytaleBuddy/Jetpack.png",
+  "Icon": "Icons/ItemsGenerated/HB_Jetpack.png",
+  "Interactions": {
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "EquipItem"
+        }
+      ]
+    }
+  },
+  "Armor": {
+    "ArmorSlot": "Chest",
+    "BaseDamageResistance": 0,
+    "CosmeticsToHide": [
+      "Cape"
+    ],
+    "MovementSettings": {
+      "ExtraJumpCount": 1
+    },
+    "DamageResistance": {
+      "Physical": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.15
+        }
+      ],
+      "Projectile": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 0.15
+        }
+      ],
+      "Fall": [
+        {
+          "CalculationType": "Percent",
+          "Amount": 1.0
+        }
+      ]
+    }
+  },
+  "Recipe": {
+    "TimeSeconds": 5,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 20
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

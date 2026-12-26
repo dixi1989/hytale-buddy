@@ -1,0 +1,44 @@
+{
+  "Name": "server.items.HB_Jetpack.name",
+  "Infinite": true,
+  "ApplicationEffects": {
+    "Particles": [
+      {
+        "SystemId": "Flamethrower",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Chest",
+        "Scale": 0.35,
+        "ClearParticlesOnRemove": true,
+        "PositionOffset": {
+          "X": 0.156,
+          "Y": -0.219,
+          "Z": -0.312
+        },
+        "RotationOffset": {
+          "Yaw": 0,
+          "Pitch": -90,
+          "Roll": 0
+        }
+      },
+      {
+        "SystemId": "Flamethrower",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Chest",
+        "Scale": 0.35,
+        "ClearParticlesOnRemove": true,
+        "PositionOffset": {
+          "X": -0.156,
+          "Y": -0.219,
+          "Z": -0.312
+        },
+        "RotationOffset": {
+          "Yaw": 0,
+          "Pitch": -90,
+          "Roll": 0
+        }
+      }
+    ],
+    "LocalSoundEventId": "SFX_HB_Jetpack_Start",
+    "WorldSoundEventId": "SFX_HB_Jetpack_Start"
+  }
+}
