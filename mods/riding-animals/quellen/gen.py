@@ -6,7 +6,7 @@ import os, shutil, subprocess, sys
 from pathlib import Path
 from PIL import Image
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; VER = '1.2.0'
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; VER = '1.3.0'
 sys.path.insert(0, str(MOD.parent / 'kids-vehicles/quellen'))
 import baukasten as b
 b.R = str(MOD / 'inhalt'); b.I_ = 'Items/Animals/HytaleBuddy'; shutil.rmtree(b.R, ignore_errors=True)

@@ -61,7 +61,11 @@ public class DrohnenProbe extends JavaPlugin {
   /** Ein echter Druck auf den Knopf des Gegenstands, über die Interaktionen des Spiels. */
   void knopf(InteractionType t,String wurzel)throws Exception{ on(()->{ var m=s().getComponent(spieler,InteractionModule.get().getInteractionManagerComponent()); m.queueExecuteChain(m.initChain(t,InteractionContext.forInteraction(m,spieler,t,s()),RootInteraction.getRootInteractionOrUnknown(wurzel),false)); return 0;}); Thread.sleep(500); angekommen(); }
   void rechts()throws Exception{ Thread.sleep(1200); rechtsSofort(); }
-  void rechtsSofort()throws Exception{ knopf(InteractionType.Secondary,"Root_HB_Drone_Knopf"); }
+  void rechtsSofort()throws Exception{ boolean fliegt=modell().equals("HB_Drone"); halten=fliegt?5:.1f; knopf(InteractionType.Secondary,"Root_HB_Drone_Knopf"); if(fliegt) Thread.sleep(700); angekommen(); halten=.1f; }
+  /** So lange haelt die Attrappe den Knopf gedrueckt (Sekunden). */
+  volatile float halten=.1f;
+  com.hypixel.hytale.server.core.modules.interaction.IInteractionSimulationHandler knopfdruck(){ var art=com.hypixel.hytale.server.core.modules.interaction.IInteractionSimulationHandler.class; var npc=new NPCInteractionSimulationHandler();
+    return art.cast(Proxy.newProxyInstance(getClass().getClassLoader(),new Class[]{art},(x,m,a)->m.getName().equals("isCharging")?(Object)((Float)a[1]<halten):m.getName().equals("getChargeValue")?a[1]:m.invoke(npc,a))); }
   /** Das Spiel bestätigt jedes Versetzen, die Attrappe kann das nicht selbst. */
   void angekommen()throws Exception{ on(()->{ s().tryRemoveComponent(spieler,com.hypixel.hytale.server.core.modules.entity.teleport.PendingTeleport.getComponentType()); return 0;}); }
   org.joml.Vector3d ort()throws Exception{ return on(()->new org.joml.Vector3d(s().getComponent(spieler,TransformComponent.getComponentType()).getPosition())); }
@@ -82,7 +86,11 @@ public class DrohnenProbe extends JavaPlugin {
   void setze(int x,int y,int z,String b){ var t=com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType.getAssetMap(); com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations.setBlock(w.getChunkStore(),w.getChunkStore().getChunkSectionReference(x>>5,y>>5,z>>5),x,y,z,t.getIndex(b),t.getAsset(b),0,0,0); }
   Model mensch(){ return Model.createUnitScaleModel(ModelAsset.getAssetMap().getAsset("Warp")); } // Ersatz für die Spielerfigur
   void ausstatten()throws Exception{ on(()->{ s().putComponent(spieler,ModelComponent.getComponentType(),new ModelComponent(mensch())); s().putComponent(spieler,BoundingBox.getComponentType(),new BoundingBox(mensch().getBoundingBox()));
-      s().putComponent(spieler,InteractionModule.get().getInteractionManagerComponent(),new InteractionManager(null,new NPCInteractionSimulationHandler())); s().putComponent(spieler,HeadRotation.getComponentType(),new HeadRotation(new Rotation3f(0,(float)Math.PI,0))); return 0;}); Thread.sleep(200); }
+      s().putComponent(spieler,InteractionModule.get().getInteractionManagerComponent(),new InteractionManager(null,knopfdruck())); s().putComponent(spieler,HeadRotation.getComponentType(),new HeadRotation(new Rotation3f(0,(float)Math.PI,0))); return 0;}); Thread.sleep(200); }
+  /** Beim echten Spiel meldet das Spiel, welches Lebewesen gemeint ist. Die Attrappe kann das nicht, deshalb kommt die Angabe hier aus dem Test. */
+  void meldeZiel(String wurzel)throws Exception{ var f=RootInteraction.class.getDeclaredField("operations"); f.setAccessible(true); var o=(Object[])f.get(RootInteraction.getRootInteractionOrUnknown(wurzel)); var art=com.hypixel.hytale.server.core.modules.interaction.interaction.operation.Operation.class;
+    for(int i=0;i<o.length;i++){ var alt=(com.hypixel.hytale.server.core.modules.interaction.interaction.operation.Operation)o[i]; if(alt.getInnerOperation() instanceof com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.UseEntityInteraction) o[i]=Proxy.newProxyInstance(getClass().getClassLoader(),new Class[]{art},(x,m,a)->{
+      if(m.getName().equals("simulateTick")) for(Object y:a) if(y instanceof InteractionContext k) { var wen=k.getTargetEntity(); if(wen!=null) k.getState().entityId=s().getComponent(wen,com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId.getComponentType()).getId(); k.getEntry().setClientState(k.getState()); } return m.invoke(alt,a); }); } }
   void run(){ try{
     WorldConfig c=new WorldConfig(); c.setWorldGenProvider(new FlatWorldGenProvider(FlatWorldGenProvider.DEFAULT_TINT,new FlatWorldGenProvider.Layer[]{new FlatWorldGenProvider.Layer(0,10,"Env_Zone1_Plains","Teststein")})); c.setDeleteOnRemove(true);
     w=Universe.get().makeWorld("probe",Path.of("probeworld"),c).get(20,TimeUnit.SECONDS);
@@ -90,6 +98,7 @@ public class DrohnenProbe extends JavaPlugin {
     leitung=(ChannelConnection)Proxy.newProxyInstance(getClass().getClassLoader(),new Class[]{ChannelConnection.class},this::kanal);
     var pr=verbinde(); bereit(pr); p("Spieler da: "+(spieler!=null&&spieler.isValid())); ausstatten(); hoehe(10); inHand("HB_Drone");
     final String FIGUR="[8.5 10.0 8.5 Warp HB_Drone -]", FLIEGT="Forced 12 fliegt [Drin]"; String ohne=ist(); String zuFuss=werte(); String da=ohne.replace("[]","[Fallschutz]"); p("zu Fuß: "+ohne); nachrichten.clear();
+    meldeZiel("Root_HB_Drone_Benutzen");
     if(teil==1){
     knopf(InteractionType.Primary,"Root_HB_Drone_Hupe"); soll("Hupe am Boden macht nichts",ohne);
     hoehe(14); rechts(); soll("Start in der Luft geht nicht",ohne); gleich("Hinweis",nachrichten,"[server.drone.ground]"); gleich("keine Figur",figuren(),"[]"); nachrichten.clear(); hoehe(10);
@@ -98,15 +107,16 @@ public class DrohnenProbe extends JavaPlugin {
     int einst=pakete.getOrDefault("UpdateMovementSettings",0); int kl=pakete.getOrDefault("PlaySoundEvent3D",0); Thread.sleep(1000); gleich("keine Flut an Bewegungswerten",pakete.getOrDefault("UpdateMovementSettings",0)-einst,0);
     gleich("Schaden als Drohne",schaden("Physical",30)+schaden("Fall",30),0f); knopf(InteractionType.Primary,"Root_HB_Drone_Hupe"); soll("Hupe im Flug",FLIEGT);
     hoehe(40); taste(InputActionTrigger.Started); soll("Taste runter","Disabled 12 gebremst [Drin]"); Thread.sleep(1300); taste(InputActionTrigger.Completed); soll("losgelassen",FLIEGT); gleich("noch oben",wo(),"8.5 40.0 8.5");
-    on(()->{ s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(20.5,30,-9.5)); return 0;}); rechts(); soll("Rechtsklick bringt zurück",da); gleich("steht wieder am Start",wo(),"8.5 10.0 8.5"); gleich("sieht aus wie",modell(),"Warp"); gleich("Figur weg",figuren(),"[]"); gleich("Bewegung wie vorher",werte().equals(zuFuss),true); gleich("Meldung",nachrichten,"[server.drone.back]"); ohneEffekte();
+    on(()->{ s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(20.5,30,-9.5)); return 0;}); rechts(); soll("Rechtsklick gehalten bringt zurück",da); gleich("steht wieder am Start",wo(),"8.5 10.0 8.5"); gleich("sieht aus wie",modell(),"Warp"); gleich("Figur weg",figuren(),"[]"); gleich("Bewegung wie vorher",werte().equals(zuFuss),true); gleich("Meldung",nachrichten,"[server.drone.back]"); ohneEffekte();
     gleich("Schaden zu Fuß",schaden("Physical",5),5f);
     // Landen und weiter halten
     rechts(); hoehe(10.2); Thread.sleep(600); soll("gerade gelandet",FLIEGT); for(int i=0;i<10;i++){ double x=8.5+i*.5; on(()->{ s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(x,10,8.5)); return 0;}); Thread.sleep(200); } soll("fliegt dicht über dem Boden weiter",FLIEGT);
     Thread.sleep(1700); angekommen(); soll("gelandet, ohne Taste",da); gleich("Ort und Figur",wo()+figuren(),"8.5 10.0 8.5[]"); ohneEffekte();
     rechts(); hoehe(10.4); Thread.sleep(2000); soll("schwebt knapp darüber",FLIEGT); on(()->{ for(int y=10;y<=14;y++) setze(9,y,8,"Teststein"); s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(8.61,12,8.5)); return 0;}); Thread.sleep(2000); soll("streift in der Luft eine Wand",FLIEGT); on(()->{ for(int y=10;y<=14;y++) setze(9,y,8,"Empty"); return 0;}); Thread.sleep(200);
-    slot(1); soll("anderer Gegenstand in der Hand",da); gleich("Ort und Figur",wo()+figuren(),"8.5 10.0 8.5[]"); slot(0); ohneEffekte();
-    rechts(); knopf(InteractionType.Ability1,"Root_HB_Drone_Heim"); soll("Taste für Fähigkeiten",da); ohneEffekte(); knopf(InteractionType.Ability1,"Root_HB_Drone_Heim"); soll("am Boden startet sie nichts",ohne);
-    rechts(); effekt("HB_Drone_Knopf",true); effekt("HB_Drone_Knopf",true); soll("doppelt gedrückt, startet nicht neu",da); ohneEffekte();
+    slot(1); Thread.sleep(300); slot(0); Thread.sleep(900); soll("kurz ein anderer Gegenstand in der Hand",FLIEGT); slot(1); Thread.sleep(1000); angekommen(); soll("anderer Gegenstand in der Hand",da); gleich("Ort und Figur",wo()+figuren(),"8.5 10.0 8.5[]"); slot(0); ohneEffekte();
+    rechts(); hoehe(20); Thread.sleep(1200); nachrichten.clear(); knopf(InteractionType.Secondary,"Root_HB_Drone_Knopf"); soll("kurzer Rechtsklick im Flug",FLIEGT); gleich("Hinweis",nachrichten,"[server.drone.hold]");
+    knopf(InteractionType.Ability1,"Root_HB_Drone_Turbo"); soll("Turbo","Forced 24 fliegt [Drin, Turbo]"); Thread.sleep(2600); soll("Turbo vorbei",FLIEGT); knopf(InteractionType.Use,"Root_HB_Drone_Benutzen"); soll("Benutzen-Taste",da); gleich("Ort",wo(),"8.5 10.0 8.5"); ohneEffekte(); knopf(InteractionType.Use,"Root_HB_Drone_Benutzen"); knopf(InteractionType.Ability1,"Root_HB_Drone_Turbo"); soll("zu Fuß machen beide nichts",ohne);
+    rechts(); effekt("HB_Drone_Knopf",true); effekt("HB_Drone_Knopf",true); soll("Startknopf im Flug macht nichts",FLIEGT); effekt("HB_Drone_Heim",true); effekt("HB_Drone_Knopf",true); soll("zurück, startet nicht gleich neu",da); ohneEffekte();
     rechts(); hoehe(40); taste("Mech",InputActionTrigger.Started); soll("Knopf kommt als Mech-Aktion an","Disabled 12 gebremst [Drin]"); taste("Mech",InputActionTrigger.Completed); soll("losgelassen",FLIEGT);
     hoehe(10); taste(InputActionTrigger.Started); Thread.sleep(300); gleich("kurz gehalten, noch Drohne",modell(),"HB_Drone"); Thread.sleep(700); angekommen(); soll("lange gehalten",da); gleich("Ort",wo(),"8.5 10.0 8.5"); taste(InputActionTrigger.Completed); ohneEffekte();
     rechts(); hoehe(10); setze(l->l.crouching=true); Thread.sleep(1300); angekommen(); soll("mit Ducken",da); setze(l->l.crouching=false); ohneEffekte();

@@ -1,0 +1,50 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "Effects": {
+        "WorldSoundEventId": "SFX_HB_Dragon_Schnauben",
+        "LocalSoundEventId": "SFX_HB_Dragon_Schnauben"
+      }
+    },
+    {
+      "Type": "EffectCondition",
+      "EntityEffectIds": [
+        "HB_Dragon_Waffe_Feuerball"
+      ],
+      "Match": "All",
+      "Entity": "User",
+      "Next": {
+        "Type": "Serial",
+        "Interactions": [
+          {
+            "Type": "ClearEntityEffect",
+            "EntityEffectId": "HB_Dragon_Waffe_Feuerball",
+            "Entity": "User"
+          },
+          {
+            "Type": "ApplyEffect",
+            "EffectId": "HB_Dragon_Waffe_Feuer",
+            "Entity": "User"
+          }
+        ]
+      },
+      "Failed": {
+        "Type": "Serial",
+        "Interactions": [
+          {
+            "Type": "ClearEntityEffect",
+            "EntityEffectId": "HB_Dragon_Waffe_Feuer",
+            "Entity": "User"
+          },
+          {
+            "Type": "ApplyEffect",
+            "EffectId": "HB_Dragon_Waffe_Feuerball",
+            "Entity": "User"
+          }
+        ]
+      }
+    }
+  ]
+}

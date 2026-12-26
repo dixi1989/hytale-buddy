@@ -81,6 +81,7 @@ public class Aufsteigen extends SimpleInstantInteraction {
             return;
         }
         effekte.addEffect(spieler, EntityEffect.getAssetMap().getAsset(DrachenSystem.DRACHE + DrachenSystem.DRIN), store);
+        effekte.addEffect(spieler, EntityEffect.getAssetMap().getAsset(DrachenSystem.WAFFE), store);
         store.removeEntity(tier, RemoveReason.REMOVE);
     }
 

@@ -1,0 +1,9 @@
+{
+  "Name": "server.drone.turbo",
+  "Duration": 2.5,
+  "OverlapBehavior": "Overwrite",
+  "ApplicationEffects": {
+    "LocalSoundEventId": "SFX_HB_Drone_Start",
+    "WorldSoundEventId": "SFX_HB_Drone_Start"
+  }
+}

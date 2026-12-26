@@ -261,7 +261,7 @@ out('Server/NPC/Roles/HytaleBuddy/Flugmech.json',{'Type':'Generic','Appearance':
   'NameTranslationKey':'server.npcRoles.Flugmech.name'})
 out('Server/Item/Items/HytaleBuddy/Vehicle_Flugmech.json',{'TranslationProperties':{'Name':'server.items.Vehicle_Flugmech.name','Description':'server.items.Vehicle_Flugmech.description'},
   'Categories':['Items.Weapons'],'Quality':'Epic','ItemLevel':60,'MaxStack':1,'PlayerAnimationsId':'HytaleBuddy_Flugmech','Model':f'{I_}/Flugmech_Item.blockymodel','Texture':f'{I_}/Flugmech_Item_Textur.png',
-  'Icon':'Icons/ItemsGenerated/Vehicle_Flugmech.png','Tags':{'Type':['Weapon']},'Weapon':{},'Interactions':{'Primary':'Root_Flugmech_Feuern','Secondary':'Root_Flugmech_Rechtsklick','Ability1':'Root_Flugmech_Turbo'},
+  'Icon':'Icons/ItemsGenerated/Vehicle_Flugmech.png','Tags':{'Type':['Weapon']},'Weapon':{},'Interactions':{'Primary':'Root_Flugmech_Feuern','Secondary':'Root_Flugmech_Rechtsklick','Ability1':'Root_Flugmech_Turbo','Use':'Root_Mech_Benutzen'},
   'Recipe':{'TimeSeconds':8,'KnowledgeRequired':False,'Input':[{'ItemId':'Ingredient_Bar_Iron','Quantity':30}],'BenchRequirement':[{'Type':'Crafting','Id':'Workbench','Categories':['Workbench_Survival']}]}})
 # Taste zum Sinken: B am Controller, denn dort laesst sich das Ducken im Flug nicht benutzen. An der Tastatur sinkt man mit Ducken, darum ist dort keine Taste belegt.
 out('Server/InputActions/HytaleBuddy_Mech_Down.json',{'Name':'server.flugmech.taste.name','Description':'server.flugmech.taste.text','GamepadButton':'East'})

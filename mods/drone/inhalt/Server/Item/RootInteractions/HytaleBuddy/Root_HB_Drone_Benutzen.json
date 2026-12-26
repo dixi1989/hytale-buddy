@@ -1,0 +1,28 @@
+{
+  "RequireNewClick": true,
+  "Interactions": [
+    {
+      "Type": "UseBlock",
+      "Failed": {
+        "Type": "UseEntity",
+        "Failed": {
+          "Type": "EffectCondition",
+          "EntityEffectIds": [
+            "HB_Drone_Drin"
+          ],
+          "Match": "All",
+          "Entity": "User",
+          "Next": {
+            "Type": "ApplyEffect",
+            "EffectId": "HB_Drone_Heim",
+            "Entity": "User"
+          },
+          "Failed": {
+            "Type": "BreakBlock",
+            "Harvest": true
+          }
+        }
+      }
+    }
+  ]
+}

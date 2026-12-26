@@ -51,19 +51,21 @@ import org.joml.Vector3d;
 /**
  * Steuert jeden Flug mit der Drohne, vom Start bis zur Rückkehr.
  * Der Rechtsklick mit der Fernbedienung gibt dem Spieler kurz den Effekt KNOPF. Am Boden startet dann die Drohne: Der Spieler sieht aus wie eine
- * Drohne und fliegt, seine Figur bleibt stehen. Zurück führen mehrere Wege, damit einer davon immer klappt, auch mit dem Controller: derselbe Knopf,
- * die Taste für Fähigkeiten, landen und kurz warten oder einen anderen Gegenstand in die Hand nehmen.
+ * Drohne und fliegt, seine Figur bleibt stehen. Zurück führen mehrere Wege, damit einer davon immer klappt, auch mit dem Controller: die Benutzen-Taste
+ * oder rechts gedrückt halten (beides gibt den Effekt HEIM), landen und kurz warten oder einen anderen Gegenstand in die Hand nehmen.
  */
 final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
     private static final String GEGENSTAND = "HB_Drone";
     private static final String MODELL = "HB_Drone";
     private static final String KNOPF = "HB_Drone_Knopf";
     private static final String HEIM = "HB_Drone_Heim";
+    private static final String TURBO = "HB_Drone_Turbo";
     private static final String FALLSCHUTZ = "HB_Drone_Fallschutz";
     /** So enden die Effekte, die einen Spieler in etwas anderes verwandeln, zum Beispiel in einen Mech. Das Jetpack ruht dann. */
     private static final String VERWANDELT = "_Drin";
     private static final String DRIN = "HB_Drone" + VERWANDELT;
     private static final float TEMPO = 12f;
+    private static final float TEMPO_TURBO = 24f;
     private static final float TEMPO_HOCH = 8f;
     /** Beim Sinken mit der Taste fällt die Drohne. Mehr Luftwiderstand bremst sie dabei, die Endgeschwindigkeit sinkt mit der Wurzel dieses Werts. */
     private static final float BREMSE = 16f;
@@ -71,6 +73,8 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
     private static final float RUECKKEHR = 1f;
     /** So viele Sekunden muss die gelandete Drohne ohne Taste stillstehen, bis es zurückgeht. */
     private static final float RUHE = 1.5f;
+    /** So viele Sekunden muss ein anderer Gegenstand in der Hand sein. Wer nur aus Versehen wechselt, fliegt weiter. */
+    private static final float WEGGELEGT = 1f;
     /** So weit darf sie dabei verrutschen. */
     private static final double RUHE_WEG = .3;
     /** So nah über dem Boden gilt die Drohne als gelandet. Das Spiel meldet die Höhe nicht genau. */
@@ -92,6 +96,7 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
         /** Ob die Drohne seit dem Start schon einmal in der Luft war. */
         boolean abgehoben;
         float ruht;
+        float weggelegt;
         Vector3d ruheplatz = new Vector3d();
 
         Flug(Ref<EntityStore> spieler, Startplatz start, Model aussehen) {
@@ -195,14 +200,14 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
             flug.ruheplatz = new Vector3d(ort);
         }
         var hand = InventoryComponent.getItemInHand(store, ref);
-        boolean weggelegt = hand == null || !GEGENSTAND.equals(hand.getItemId());
-        if (knopf || heim || weggelegt || flug.gelandet >= RUECKKEHR || flug.ruht >= RUHE || !effekte.hasEffect(EntityEffect.getAssetMap().getIndex(DRIN))) {
+        flug.weggelegt = hand == null || !GEGENSTAND.equals(hand.getItemId()) ? flug.weggelegt + dt : 0;
+        if (heim || flug.weggelegt >= WEGGELEGT || flug.gelandet >= RUECKKEHR || flug.ruht >= RUHE || !effekte.hasEffect(EntityEffect.getAssetMap().getIndex(DRIN))) {
             beende(ref, spieler, verbindung, bewegung, effekte, flug.start, buffer);
             zurueck.put(verbindung.getUuid(), System.nanoTime());
             verbindung.sendMessage(Message.translation("server.drone.back"));
             return;
         }
-        fliege(ref, spieler, verbindung, bewegung, flug.taste, buffer);
+        fliege(ref, spieler, verbindung, bewegung, effekte.hasEffect(EntityEffect.getAssetMap().getIndex(TURBO)) ? TEMPO_TURBO : TEMPO, flug.taste, buffer);
         if (!flug.figur.isValid() && geladen(welt, flug.start.ort())) { // War weit weg vom Startplatz, dort wurde inzwischen aufgeräumt.
             flug.figur = stelleFigur(ref, verbindung.getUuid(), flug, store, buffer);
         }
@@ -249,6 +254,7 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
         if (flug != null) buffer.tryRemoveEntity(flug.figur, RemoveReason.REMOVE);
         buffer.tryRemoveComponent(ref, startplatz);
         nimm(ref, effekte, DRIN, buffer);
+        nimm(ref, effekte, TURBO, buffer);
         gib(ref, effekte, FALLSCHUTZ, buffer);
         bewegung.resetDefaultsAndUpdate(ref, buffer);
         if (bewegung.getDefaultSettings().fly == FlyMode.Disabled) spieler.setFlying(ref, false, buffer);
@@ -256,16 +262,17 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
     }
 
     /** Das Spiel setzt die Werte manchmal zurück, zum Beispiel wenn sich das Aussehen ändert. Gesendet wird nur, wenn etwas nicht stimmt. */
-    private static void fliege(Ref<EntityStore> ref, Player spieler, PlayerRef verbindung, MovementManager bewegung, boolean sinkt, CommandBuffer<EntityStore> buffer) {
+    private static void fliege(Ref<EntityStore> ref, Player spieler, PlayerRef verbindung, MovementManager bewegung, float tempo, boolean sinkt, CommandBuffer<EntityStore> buffer) {
         var werte = bewegung.getSettings();
         var art = sinkt ? FlyMode.Disabled : FlyMode.Forced;
-        if (werte.fly == art && werte.horizontalFlySpeed == TEMPO) return;
+        if (werte.fly == art && werte.horizontalFlySpeed == tempo) return;
+        boolean wechselt = werte.fly != art;
         werte.fly = art;
-        werte.horizontalFlySpeed = TEMPO;
+        werte.horizontalFlySpeed = tempo;
         werte.verticalFlySpeed = TEMPO_HOCH;
         werte.dragCoefficient = bewegung.getDefaultSettings().dragCoefficient * (sinkt ? BREMSE : 1);
         bewegung.update(verbindung.getPacketHandler());
-        spieler.setFlying(ref, !sinkt, buffer);
+        if (wechselt) spieler.setFlying(ref, !sinkt, buffer);
     }
 
     /** Stellt eine Figur an den Startplatz, die aussieht wie der Spieler, mit seiner Rüstung und der Fernbedienung in der Hand. */
