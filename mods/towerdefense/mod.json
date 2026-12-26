@@ -2,17 +2,28 @@
   "name": "Castle Defense",
   "kategorie": "welten",
   "reihenfolge": 3,
-  "kurz": "A tower defense world: ten waves of enemies march and fly towards your castle. Place six kinds of units anywhere on the field, block the way and give your units ice, lightning, fire or poison.",
-  "status": "Version 1.0 works in the game. The new parts of 1.1 are not yet tested there",
+  "kurz": "Tower defense with two worlds: a sunny castle with ten waves and the dark Shadow Castle, a big maze of ruins with fifteen. Place six kinds of units, block the way and combine ice, lightning, fire and poison into stronger powers.",
+  "status": "Version 1.0 works in the game. The new parts of 1.1 and 1.2 are not yet tested there",
   "farbe": "#c98a1b",
-  "bildtext": "A stone castle with a village in front of a green field with hedges. In the foreground stand a knight, a baby dragon, a centaur, a dwarf and an elf archer, facing a wolf, a stone golem, a goblin and the big Troll King. A shadow dragon and a bat fly above them",
-  "befehl": "/give Fahrkarte_TowerDefense",
+  "bildtext": "Two castles side by side. On the left a sunny stone castle with a knight, a baby dragon, a centaur, a dwarf and an elf archer. On the right a dark maze of ruins with glowing lights and purple towers, where a shadow dragon, a bat, a wolf, a stone golem, a goblin and the big Troll King are waiting",
+  "gegenstaende": [
+    {
+      "name": "Castle Ticket",
+      "text": "Takes you to the sunny castle: ten waves on a short field, best to start with.",
+      "befehl": "/give Fahrkarte_TowerDefense"
+    },
+    {
+      "name": "Shadow Castle Ticket",
+      "text": "Takes you to the Shadow Castle at dusk: fifteen waves in a maze of ruins that is more than twice as big, with a graveyard, haunted houses and ravens.",
+      "befehl": "/give Fahrkarte_TowerDefense_Dark"
+    }
+  ],
   "kreativ": "Search the inventory for “Ticket”.",
-  "bauen": "At the workbench, in the Survival section, for 1 iron bar.",
+  "bauen": "At the workbench, in the Survival section, for 1 iron bar each.",
   "bedienung": [
     [
       "Right click",
-      "With the ticket in your hand, you travel to the castle. You arrive in the courtyard."
+      "With a ticket in your hand, you travel to its castle. You arrive in the courtyard."
     ],
     [
       "F on the field",
@@ -21,6 +32,10 @@
     [
       "F on a unit",
       "Upgrade it (up to level 3), sell it again or give it a power. Ice slows enemies down, lightning jumps to others, fire burns and poison keeps hurting them."
+    ],
+    [
+      "Second power",
+      "Give a unit a second power for 120 coins and the two combine: Ice Storm, Steam Blast, Frostbite, Plasma, Toxic Storm or Dragonfire. The menu tells you what each one does."
     ],
     [
       "F on a green button",
@@ -35,6 +50,8 @@
     "Your coins, the castle's lives and the wave are shown on the screen. The castle has 20 lives, and every enemy that gets through costs some of them.",
     "Units block the way, so enemies look for another path. One path to the castle must always stay open.",
     "Every enemy you defeat gives you coins, and so does every wave you clear.",
+    "In the Shadow Castle, jump over the low broken walls to take a shortcut through the maze. Enemies cannot do that.",
+    "In the Shadow Castle, the last waves are hard. Combined powers make the difference.",
     "Bats, gargoyles and the shadow dragon fly over everything. Only the elf archer and the centaur can hit them.",
     "Your items are hidden while you are at the castle so that they do not distract you. They stay in your inventory and are back in your hand when you travel home.",
     "You can also buy, upgrade and sell while a wave is running. While a menu is open, the countdown to the next wave stops.",

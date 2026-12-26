@@ -1,0 +1,11 @@
+{
+  "Name": "server.hb.td.element.frostgift",
+  "Duration": 3,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#2f9a5c",
+    "EntityTopTint": "#c8f6ff",
+    "HorizontalSpeedMultiplier": 0.3
+  }
+}

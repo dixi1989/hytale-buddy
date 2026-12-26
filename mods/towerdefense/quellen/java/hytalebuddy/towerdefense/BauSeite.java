@@ -41,12 +41,7 @@ class BauSeite extends InteractiveCustomUIPage<BauSeite.Eingabe> {
             ui.set("#Kaufen" + i + ".TextSpans", Spiel.text("kaufen").param("preis", f.preis(1)));
             klick(ereignisse, "#Kaufen" + i, "kaufen", i);
         }
-        for (Element e : Element.values()) {
-            int i = e.ordinal();
-            ui.set("#Wirkung" + i + ".TextSpans", Spiel.text("element." + e.kennung.toLowerCase(Locale.ROOT) + ".text"));
-            klick(ereignisse, "#Element" + i, "element", i);
-        }
-        ui.set("#Kraft.TextSpans", Spiel.text("element.titel"));
+        for (Element e : Element.values()) klick(ereignisse, "#Element" + e.ordinal(), "element", e.ordinal());
         klick(ereignisse, "#VonSelbst", "vonselbst", 0);
         ui.set("#Starten.TextSpans", Spiel.text("starten"));
         klick(ereignisse, "#Starten", "starten", 0);
@@ -127,11 +122,22 @@ class BauSeite extends InteractiveCustomUIPage<BauSeite.Eingabe> {
         ui.set("#Ausbauen.Visible", !hoechste);
         if (!hoechste) ui.set("#Ausbauen.TextSpans", Spiel.text("ausbauen").param("preis", f.preis(turm.stufe + 1)));
         ui.set("#Verkaufen.TextSpans", Spiel.text("verkaufen").param("preis", spiel.verkaufspreis(turm)));
+        Kombi jetzt = turm.kombi();
+        ui.set("#Kraft.TextSpans", jetzt != null ? Spiel.text("element.fertig").param("name", kraftname(jetzt.kennung))
+                : Spiel.text(turm.element == null ? "element.titel" : "element.kombinieren"));
+        int preis = Spiel.kraftpreis(turm);
         for (Element e : Element.values()) {
-            Message name = Spiel.text("element." + e.kennung.toLowerCase(Locale.ROOT));
-            ui.set("#Element" + e.ordinal() + ".TextSpans", turm.element == e
-                    ? Spiel.text("element.aktiv").param("name", name) : Spiel.text("element.kaufen").param("name", name).param("preis", Element.PREIS));
+            // Hat die Figur schon eine Kraft, steht auf den anderen Knöpfen, was zusammen dabei herauskommt.
+            Kombi dann = Kombi.aus(turm.element, e);
+            String zeigen = turm.hat(e) || dann == null ? e.kennung : dann.kennung;
+            ui.set("#Element" + e.ordinal() + ".TextSpans", turm.hat(e)
+                    ? Spiel.text("element.aktiv").param("name", kraftname(zeigen)) : Spiel.text("element.kaufen").param("name", kraftname(zeigen)).param("preis", preis));
+            ui.set("#Wirkung" + e.ordinal() + ".TextSpans", Spiel.text("element." + zeigen.toLowerCase(Locale.ROOT) + ".text"));
         }
+    }
+
+    private static Message kraftname(String kennung) {
+        return Spiel.text("element." + kennung.toLowerCase(Locale.ROOT));
     }
 
     private static Message name(Figur f) {

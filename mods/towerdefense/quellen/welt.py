@@ -7,37 +7,16 @@ Die Maße in Feld.java und Spiel.java (EINGANG, BURGTOR, ZIEL) passen zu dieser 
 """
 import math
 import sys
-from collections import deque
 from pathlib import Path
 
 import numpy as np
 
+from weltbasis import A, B, G, H, N, NAMEN, O, X, Z, box, erreichbar, glatt, nr, rauschen, setz, speichern
+
 ZIEL = Path(sys.argv[1]); ZIEL.mkdir(parents=True, exist_ok=True)
-FELD = (Path(__file__).resolve().parent / "java/hytalebuddy/towerdefense/feld.txt").read_text().split()
-N, H, O, G = 256, 160, 128, 80       # Breite, Höhe, Verschiebung, Höhe des Bodenblocks
-B = np.zeros((H, N, N), np.uint16); NAMEN = ["Empty"]
-Z, X = np.mgrid[-O:O, -O:O].astype(np.float32); A = "HB_TD_"; rng = np.random.default_rng(11)
-
-
-def nr(name):
-    if name not in NAMEN:
-        NAMEN.append(name)
-    return NAMEN.index(name)
-
-
-def box(x1, x2, y1, y2, z1, z2, name):
-    B[y1:y2 + 1, z1 + O:z2 + O + 1, x1 + O:x2 + O + 1] = nr(name) if name else 0
-
-
-def rauschen(groesse, saat):
-    r = np.random.default_rng(saat); n = int(N / groesse) + 3; w = r.uniform(0, 2 * np.pi, (n, n)); gx, gz = np.cos(w), np.sin(w)
-    u, v = (X + O) / groesse, (Z + O) / groesse; i, j = u.astype(int), v.astype(int); a, b = u - i, v - j
-    s, t = a * a * (3 - 2 * a), b * b * (3 - 2 * b); e = lambda p, q: gx[j + q, i + p] * (a - p) + gz[j + q, i + p] * (b - q)
-    return (e(0, 0) * (1 - s) + e(1, 0) * s) * (1 - t) + (e(0, 1) * (1 - s) + e(1, 1) * s) * t
-
+FELD = (Path(__file__).resolve().parent / "java/hytalebuddy/towerdefense/feld.txt").read_text().split(); rng = np.random.default_rng(11)
 
 # ---------------------------------------------------------------- Hügel, im Norden ein Berg
-glatt = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1))
 rand = np.minimum(glatt(127, 108, np.abs(X)), glatt(127, 108, np.abs(Z)))                 # am Rand der Welt wieder flach
 weg = np.maximum(np.maximum(np.abs(X) - 24, 0), np.maximum(np.abs(Z - 10) - 36, 0))       # Abstand zur Burg und zum Feld
 huegel = np.maximum(0, rauschen(34, 3) * 16 + rauschen(13, 4) * 3 + 3) * glatt(4, 34, weg) * rand
@@ -110,7 +89,6 @@ def stand(x, z, stoff):
     box(x, x + 4, G + 1, G + 1, z + 1, z + 1, A + "Holz"); [box(a, a, G + 1, G + 3, b, b, A + "Stamm") for a in (x, x + 4) for b in (z, z + 2)]
     for a in range(5): box(x + a, x + a, G + 4, G + 4, z - 1, z + 3, A + (stoff if a % 2 == 0 else "Putz"))
     setz(x + 1, G + 2, z + 1, "Kiste"); setz(x + 3, G + 2, z + 1, "Fass")
-setz = lambda x, y, z, name: box(x, x, y, y, z, z, A + name)
 stand(-20, 28, "Stoff_Rot"); stand(-20, 35, "Stoff_Gelb")
 box(-10, -4, G + 1, G + 1, 32, 38, A + "Mauer"); box(-9, -5, G + 1, G + 1, 33, 37, A + "Wasser"); box(-7, -7, G + 1, G + 4, 35, 35, A + "Mauer_Dunkel"); box(-7, -7, G + 5, G + 5, 35, 35, A + "Kristall")
 box(-8, -6, G + 3, G + 3, 34, 36, A + "Wasser"); box(-7, -7, G + 3, G + 3, 35, 35, A + "Mauer_Dunkel")
@@ -190,14 +168,7 @@ for i in r3.permutation(len(wiese[0]))[:3400]:
 PFLANZEN = [nr(A + n) for n in ("Blumen_Rot", "Blumen_Blau", "Blumen_Weiss", "Gras", "Leuchtpilze", "Fackel", "Kristalle", "Schaedel")]
 fest = (B > 0) & ~np.isin(B, PFLANZEN)
 frei = ~fest[G + 1:G + 4].any(0) & fest[G]
-def erreichbar(x, z, klettern=0):
-    start = (z + O, x + O); assert frei[start], ("Start ist zugebaut", x, z); da = {start}; q = deque([start])
-    while q:
-        a, b = q.popleft()
-        for p in ((a, b + 1), (a + 1, b), (a, b - 1), (a - 1, b)):
-            if p not in da and 0 <= p[0] < N and 0 <= p[1] < N and frei[p]: da.add(p); q.append(p)
-    return da
-da = erreichbar(0, 32)
+da = erreichbar(frei, 0, 32)
 for z, x in np.argwhere((B[G + 1:G + 4] > 0).any(0) & np.isin(B[G + 1:G + 4], PFLANZEN).any(0)): assert not (-13 <= x - O <= 12 and -22 <= z - O <= 20), ("Pflanze auf dem Weg der Gegner", x - O, z - O)
 for name, (x, z) in {"Höhle": (0, -23), "Feld": (0, -6), "Burgtor": (0, 19), "Startknopf": (3, 26), "Heimtor": (0, 41)}.items():
     print("ok   " if (z + O, x + O) in da else "FEHLT", name); assert (z + O, x + O) in da
@@ -208,6 +179,5 @@ for z, zeile in enumerate(FELD):
         assert teil.all() if c == "#" else not teil.any(), ("Feld passt nicht zu feld.txt", x, z)
 hoehe = lambda x, z: int(np.nonzero(fest[:G + 16, z + O, x + O])[0].max()); stufen = [hoehe(x, 22) for x in range(9, 20)] + [hoehe(18, z) for z in (21, 20, 19)] + [hoehe(x, 19) for x in range(17, -20, -1)]
 assert all(b - a <= 1 for a, b in zip(stufen, stufen[1:])), ("Treppe auf die Mauer", stufen)
-B.tofile(ZIEL / "blocks.bin"); np.zeros(B.shape, np.uint8).tofile(ZIEL / "fluid.bin"); np.zeros(B.shape, np.uint8).tofile(ZIEL / "rot.bin")
-np.full((N, N), 0xFF5B9E28, np.uint32).tofile(ZIEL / "tint.bin"); (ZIEL / "namen.txt").write_text("\n".join(NAMEN) + "\n")
+speichern(ZIEL, 0xFF5B9E28)
 print(len(NAMEN), "Blockarten,", len(baeume), "Bäume,", zahl, "Pflanzen, Mauergang auf Höhe", stufen[-1], "höchster Block", int(np.nonzero(B.any((1, 2)))[0].max()))
