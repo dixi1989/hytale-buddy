@@ -39,7 +39,9 @@ public class DrohnenProbe extends JavaPlugin {
   void gleich(String was,Object ist,Object soll){ boolean gut=String.valueOf(ist).equals(String.valueOf(soll)); if(!gut) fehler++; p((gut?"gut    ":"FEHLER ")+was+": "+ist+(gut?"":"   erwartet: "+soll)); }
   void setze(java.util.function.Consumer<MovementStates> f)throws Exception{ on(()->{f.accept(lage());return 0;}); Thread.sleep(200); }
   void hoehe(double y)throws Exception{ on(()->{ s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(8.5,y,8.5)); return 0;}); Thread.sleep(200); }
-  void taste(InputActionTrigger t)throws Exception{ griff.handle(new com.hypixel.hytale.protocol.packets.player.ClientInputAction("HytaleBuddy_Drone_Down",t)); Thread.sleep(200); }
+  void taste(InputActionTrigger t)throws Exception{ taste("Drone",t); }
+  void taste(String mod,InputActionTrigger t)throws Exception{ griff.handle(new com.hypixel.hytale.protocol.packets.player.ClientInputAction("HytaleBuddy_"+mod+"_Down",t)); Thread.sleep(200); }
+  void slot(int n)throws Exception{ on(()->{ s().getComponent(spieler,InventoryComponent.Hotbar.getComponentType()).setActiveSlot((byte)n,spieler,s()); return 0;}); Thread.sleep(300); angekommen(); }
   void ruestung(String id)throws Exception{ on(()->{ var i=s().getComponent(spieler,InventoryComponent.Armor.getComponentType()).getInventory(); short f=(short)ItemArmorSlot.Chest.ordinal(); if(id==null) i.removeItemStackFromSlot(f); else i.setItemStackForSlot(f,new ItemStack(id,1)); return 0;}); Thread.sleep(250); }
   void inHand(String id)throws Exception{ on(()->{ var h=s().getComponent(spieler,InventoryComponent.Hotbar.getComponentType()); h.getInventory().setItemStackForSlot((short)0,new ItemStack(id,1)); h.setActiveSlot((byte)0,spieler,s()); return 0;}); Thread.sleep(200); }
   float leben()throws Exception{ return on(()->s().getComponent(spieler,EntityStatMap.getComponentType()).get(com.hypixel.hytale.server.core.modules.entitystats.asset.EntityStatType.getAssetMap().getIndex("Health")).get()); }
@@ -52,7 +54,8 @@ public class DrohnenProbe extends JavaPlugin {
   static final org.joml.Vector3d START=new org.joml.Vector3d(8.5,10,8.5);
   /** Ein echter Druck auf den Knopf des Gegenstands, über die Interaktionen des Spiels. */
   void knopf(InteractionType t,String wurzel)throws Exception{ on(()->{ var m=s().getComponent(spieler,InteractionModule.get().getInteractionManagerComponent()); m.queueExecuteChain(m.initChain(t,InteractionContext.forInteraction(m,spieler,t,s()),RootInteraction.getRootInteractionOrUnknown(wurzel),false)); return 0;}); Thread.sleep(500); angekommen(); }
-  void rechts()throws Exception{ Thread.sleep(700); knopf(InteractionType.Secondary,"Root_HB_Drone_Knopf"); }
+  void rechts()throws Exception{ Thread.sleep(1200); rechtsSofort(); }
+  void rechtsSofort()throws Exception{ knopf(InteractionType.Secondary,"Root_HB_Drone_Knopf"); }
   /** Das Spiel bestätigt jedes Versetzen, die Attrappe kann das nicht selbst. */
   void angekommen()throws Exception{ on(()->{ s().tryRemoveComponent(spieler,com.hypixel.hytale.server.core.modules.entity.teleport.PendingTeleport.getComponentType()); return 0;}); }
   org.joml.Vector3d ort()throws Exception{ return on(()->new org.joml.Vector3d(s().getComponent(spieler,TransformComponent.getComponentType()).getPosition())); }
@@ -64,7 +67,7 @@ public class DrohnenProbe extends JavaPlugin {
   com.hypixel.hytale.component.query.Query<EntityStore> Query(){ var t=com.hypixel.hytale.component.query.Query.<EntityStore>and(InventoryComponent.Hotbar.getComponentType(),InventoryComponent.Armor.getComponentType(),ModelComponent.getComponentType(),TransformComponent.getComponentType(),com.hypixel.hytale.component.query.Query.not(PlayerRef.getComponentType()),com.hypixel.hytale.component.query.Query.not(com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType())); return t; }
   void effekt(String id,boolean an)throws Exception{ on(()->{ var k=EntityEffect.getAssetMap(); if(an) effekte().addEffect(spieler,k.getAsset(id),s()); else effekte().removeEffect(spieler,k.getIndex(id),s()); return 0;}); Thread.sleep(300); angekommen(); }
   void ohneEffekte()throws Exception{ on(()->{effekte().clearEffects(spieler,s());return 0;}); Thread.sleep(200); }
-  /** Zwei Testwelten laufen gleichzeitig, jede prüft einen Teil. */
+  /** Drei Testwelten laufen gleichzeitig, jede prüft einen Teil. */
   final int teil=Integer.getInteger("teil");
   final UUID id=UUID.randomUUID(); ChannelConnection leitung;
   PlayerRef verbinde()throws Exception{ var fertig=Universe.get().addPlayer(leitung,"de-DE",new ProtocolVersion(0),new PlayerAuthentication(id,"Test"),4); Thread.sleep(1500); griff.handle(new com.hypixel.hytale.protocol.packets.player.ClientReady(true,false));
@@ -92,10 +95,19 @@ public class DrohnenProbe extends JavaPlugin {
     on(()->{ s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(20.5,30,-9.5)); return 0;}); rechts(); soll("Rechtsklick bringt zurück",da); gleich("steht wieder am Start",wo(),"8.5 10.0 8.5"); gleich("sieht aus wie",modell(),"Warp"); gleich("Figur weg",figuren(),"[]"); gleich("Bewegung wie vorher",werte().equals(zuFuss),true); gleich("Meldung",nachrichten,"[server.drone.back]"); ohneEffekte();
     gleich("Schaden zu Fuß",schaden("Physical",5),5f);
     // Landen und weiter halten
-    rechts(); hoehe(10); Thread.sleep(1300); soll("am Boden ohne Taste",FLIEGT); taste(InputActionTrigger.Started); Thread.sleep(400); gleich("kurz gehalten, noch Drohne",modell(),"HB_Drone"); Thread.sleep(900); angekommen(); soll("lange gehalten",da); gleich("Ort",wo(),"8.5 10.0 8.5"); taste(InputActionTrigger.Completed); ohneEffekte();
+    rechts(); hoehe(10.2); Thread.sleep(600); soll("gerade gelandet",FLIEGT); for(int i=0;i<10;i++){ double x=8.5+i*.5; on(()->{ s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(x,10,8.5)); return 0;}); Thread.sleep(200); } soll("fliegt dicht über dem Boden weiter",FLIEGT);
+    Thread.sleep(1700); angekommen(); soll("gelandet, ohne Taste",da); gleich("Ort und Figur",wo()+figuren(),"8.5 10.0 8.5[]"); ohneEffekte();
+    rechts(); hoehe(10.4); Thread.sleep(2000); soll("schwebt knapp darüber",FLIEGT); on(()->{ for(int y=10;y<=14;y++) setze(9,y,8,"Teststein"); s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(8.61,12,8.5)); return 0;}); Thread.sleep(2000); soll("streift in der Luft eine Wand",FLIEGT); on(()->{ for(int y=10;y<=14;y++) setze(9,y,8,"Empty"); return 0;}); Thread.sleep(200);
+    slot(1); soll("anderer Gegenstand in der Hand",da); gleich("Ort und Figur",wo()+figuren(),"8.5 10.0 8.5[]"); slot(0); ohneEffekte();
+    rechts(); knopf(InteractionType.Ability1,"Root_HB_Drone_Heim"); soll("Taste für Fähigkeiten",da); ohneEffekte(); knopf(InteractionType.Ability1,"Root_HB_Drone_Heim"); soll("am Boden startet sie nichts",ohne);
+    rechts(); effekt("HB_Drone_Knopf",true); effekt("HB_Drone_Knopf",true); soll("doppelt gedrückt, startet nicht neu",da); ohneEffekte();
+    rechts(); hoehe(40); taste("Mech",InputActionTrigger.Started); soll("Knopf kommt als Mech-Aktion an","Disabled 12 gebremst [Drin]"); taste("Mech",InputActionTrigger.Completed); soll("losgelassen",FLIEGT);
+    hoehe(10); taste(InputActionTrigger.Started); Thread.sleep(300); gleich("kurz gehalten, noch Drohne",modell(),"HB_Drone"); Thread.sleep(700); angekommen(); soll("lange gehalten",da); gleich("Ort",wo(),"8.5 10.0 8.5"); taste(InputActionTrigger.Completed); ohneEffekte();
     rechts(); hoehe(10); setze(l->l.crouching=true); Thread.sleep(1300); angekommen(); soll("mit Ducken",da); setze(l->l.crouching=false); ohneEffekte();
     // Effekt von außen entfernt oder gegeben
     rechts(); ohneEffekte(); Thread.sleep(200); angekommen(); soll("Befehl effect clear",da); gleich("Ort und Figur",wo()+figuren(),"8.5 10.0 8.5[]"); ohneEffekte(); effekt("HB_Drone_Drin",true); soll("Effekt ohne Start",ohne); gleich("sieht aus wie",modell(),"Warp");
+    }
+    if(teil==3){ int einst;
     // Rüstung und Jetpack: Figur trägt sie, Jetpack ruht und geht danach wieder
     ruestung("HB_Jetpack"); String jet=ist(); p("Jetpack: "+jet); rechts(); soll("Drohne mit Jetpack",FLIEGT); gleich("Figur mit Jetpack",figuren(),FIGUR.replace("-","HB_Jetpack")); einst=pakete.getOrDefault("UpdateMovementSettings",0); Thread.sleep(800); gleich("kein Streit um die Bewegungswerte",pakete.getOrDefault("UpdateMovementSettings",0)-einst,0);
     rechts(); soll("danach geht das Jetpack",jet.replace("[]","[Fallschutz]")); hoehe(14); setze(l->l.extraJumpsUsed=1); soll("hebt wieder ab","Allowed 13 fliegt [Fallschutz, HB_Jetpack_Flammen]".replace("[Fallschutz, HB_Jetpack_Flammen]",ist().substring(ist().indexOf('[')))); setze(l->l.extraJumpsUsed=0); nachrichten.clear(); rechts(); gleich("Start aus dem Jetpackflug",nachrichten+modell(),"[server.drone.ground]Warp"); ruestung(null); ohneEffekte(); setze(l->l.flying=false); hoehe(10);

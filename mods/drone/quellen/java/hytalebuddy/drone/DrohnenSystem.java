@@ -45,17 +45,20 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 import org.joml.Vector3d;
 
 /**
  * Steuert jeden Flug mit der Drohne, vom Start bis zur Rückkehr.
  * Der Rechtsklick mit der Fernbedienung gibt dem Spieler kurz den Effekt KNOPF. Am Boden startet dann die Drohne: Der Spieler sieht aus wie eine
- * Drohne und fliegt, seine Figur bleibt stehen. In der Luft bringt derselbe Knopf ihn zu seiner Figur zurück, ebenso langes "runter" am Boden.
+ * Drohne und fliegt, seine Figur bleibt stehen. Zurück führen mehrere Wege, damit einer davon immer klappt, auch mit dem Controller: derselbe Knopf,
+ * die Taste für Fähigkeiten, landen und kurz warten oder einen anderen Gegenstand in die Hand nehmen.
  */
 final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
     private static final String GEGENSTAND = "HB_Drone";
     private static final String MODELL = "HB_Drone";
     private static final String KNOPF = "HB_Drone_Knopf";
+    private static final String HEIM = "HB_Drone_Heim";
     private static final String FALLSCHUTZ = "HB_Drone_Fallschutz";
     /** So enden die Effekte, die einen Spieler in etwas anderes verwandeln, zum Beispiel in einen Mech. Das Jetpack ruht dann. */
     private static final String VERWANDELT = "_Drin";
@@ -66,6 +69,14 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
     private static final float BREMSE = 16f;
     /** So viele Sekunden muss man am Boden weiter "runter" drücken, um zurückzukehren. */
     private static final float RUECKKEHR = 1f;
+    /** So viele Sekunden muss die gelandete Drohne ohne Taste stillstehen, bis es zurückgeht. */
+    private static final float RUHE = 1.5f;
+    /** So weit darf sie dabei verrutschen. */
+    private static final double RUHE_WEG = .3;
+    /** So nah über dem Boden gilt die Drohne als gelandet. Das Spiel meldet die Höhe nicht genau. */
+    private static final double BODENNAH = .25;
+    /** So lange nach der Rückkehr startet der Knopf nicht neu, sonst fliegt gleich wieder los, wer ihn zu lange hält oder doppelt drückt. */
+    private static final long PAUSE = TimeUnit.MILLISECONDS.toNanos(1500);
     /** Plätze für den Start, gemessen von den Füßen des Spielers: nach vorne und nach oben. Der erste freie wird genommen. */
     private static final double[][] STARTPLAETZE = {{1.5, 1.6}, {1.5, .6}, {0, 2.2}, {0, 1}};
 
@@ -78,6 +89,10 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
         /** Setzt die Taste. Alles andere ändert nur der Takt der Welt. */
         volatile boolean taste;
         float gelandet;
+        /** Ob die Drohne seit dem Start schon einmal in der Luft war. */
+        boolean abgehoben;
+        float ruht;
+        Vector3d ruheplatz = new Vector3d();
 
         Flug(Ref<EntityStore> spieler, Startplatz start, Model aussehen) {
             this.spieler = spieler;
@@ -87,6 +102,8 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
     }
 
     private final Map<UUID, Flug> fluege = new ConcurrentHashMap<>();
+    /** Wann ein Spieler zurückgekehrt ist oder danach zu früh wieder gedrückt hat. */
+    private final Map<UUID, Long> zurueck = new ConcurrentHashMap<>();
     private final ComponentType<EntityStore, Startplatz> startplatz;
     private final ComponentType<EntityStore, Pilot> pilot;
 
@@ -135,6 +152,7 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
 
         var welt = store.getExternalData().getWorld();
         boolean knopf = nimm(ref, effekte, KNOPF, buffer);
+        boolean heim = nimm(ref, effekte, HEIM, buffer);
         boolean faehrt = spieler.getMountEntityId() != 0 || chunk.getComponent(index, MountedComponent.getComponentType()) != null;
         boolean tot = chunk.getComponent(index, DeathComponent.getComponentType()) != null;
         var flug = fluege.get(verbindung.getUuid());
@@ -149,7 +167,7 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
                 beende(ref, spieler, verbindung, bewegung, effekte, !tot && gespeichert.welt().equals(welt.getName()) ? gespeichert : null, buffer);
             } else if (nimm(ref, effekte, DRIN, buffer)) {
                 bewegung.resetDefaultsAndUpdate(ref, buffer);
-            } else if (knopf && !tot) {
+            } else if (knopf && !tot && darfStarten(verbindung.getUuid())) {
                 starte(index, chunk, store, buffer, faehrt);
             }
             return;
@@ -167,9 +185,20 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
         }
         var ort = chunk.getComponent(index, TransformComponent.getComponentType()).getPosition();
         boolean runter = flug.taste || chunk.getComponent(index, MovementStatesComponent.getComponentType()).getMovementStates().crouching;
-        flug.gelandet = runter && lage(store, chunk.getComponent(index, BoundingBox.getComponentType()).getBoundingBox(), ort) == Lage.BODEN ? flug.gelandet + dt : 0;
-        if (knopf || flug.gelandet >= RUECKKEHR || !effekte.hasEffect(EntityEffect.getAssetMap().getIndex(DRIN))) {
+        boolean amBoden = bodennah(store, chunk.getComponent(index, BoundingBox.getComponentType()).getBoundingBox(), ort);
+        flug.abgehoben |= !amBoden;
+        flug.gelandet = runter && amBoden ? flug.gelandet + dt : 0;
+        if (flug.abgehoben && amBoden && ort.distance(flug.ruheplatz) <= RUHE_WEG) {
+            flug.ruht += dt;
+        } else {
+            flug.ruht = 0;
+            flug.ruheplatz = new Vector3d(ort);
+        }
+        var hand = InventoryComponent.getItemInHand(store, ref);
+        boolean weggelegt = hand == null || !GEGENSTAND.equals(hand.getItemId());
+        if (knopf || heim || weggelegt || flug.gelandet >= RUECKKEHR || flug.ruht >= RUHE || !effekte.hasEffect(EntityEffect.getAssetMap().getIndex(DRIN))) {
             beende(ref, spieler, verbindung, bewegung, effekte, flug.start, buffer);
+            zurueck.put(verbindung.getUuid(), System.nanoTime());
             verbindung.sendMessage(Message.translation("server.drone.back"));
             return;
         }
@@ -177,6 +206,17 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
         if (!flug.figur.isValid() && geladen(welt, flug.start.ort())) { // War weit weg vom Startplatz, dort wurde inzwischen aufgeräumt.
             flug.figur = stelleFigur(ref, verbindung.getUuid(), flug, store, buffer);
         }
+    }
+
+    private boolean darfStarten(UUID spieler) {
+        var zuletzt = zurueck.get(spieler);
+        long jetzt = System.nanoTime();
+        if (zuletzt != null && jetzt - zuletzt < PAUSE) {
+            zurueck.put(spieler, jetzt);
+            return false;
+        }
+        zurueck.remove(spieler);
+        return true;
     }
 
     private void starte(int index, ArchetypeChunk<EntityStore> chunk, Store<EntityStore> store, CommandBuffer<EntityStore> buffer, boolean faehrt) {
@@ -268,6 +308,12 @@ final class DrohnenSystem extends EntityTickingSystem<EntityStore> {
     private static boolean geladen(World welt, Vector3d ort) {
         var stueck = welt.getChunkStore().getChunkSectionReference(ChunkUtil.chunkCoordinate(ort.x), ChunkUtil.chunkCoordinate(ort.y), ChunkUtil.chunkCoordinate(ort.z));
         return stueck != null && stueck.isValid();
+    }
+
+    /** Prüft eine dünne Platte unter dem Körper. Sie ist etwas schmaler als er, damit eine Wand daneben nicht als Boden zählt. */
+    private static boolean bodennah(Store<EntityStore> store, Box koerper, Vector3d ort) {
+        var platte = new Box(koerper.min.x + .05, koerper.min.y - BODENNAH, koerper.min.z + .05, koerper.max.x - .05, koerper.min.y, koerper.max.z - .05);
+        return lage(store, platte, ort) == Lage.BLOCKIERT;
     }
 
     private enum Lage { FREI, BODEN, BLOCKIERT }
