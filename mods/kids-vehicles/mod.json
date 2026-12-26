@@ -2,25 +2,29 @@
   "name": "Kids-Vehicles",
   "kategorie": "fahrzeuge",
   "reihenfolge": 1,
-  "kurz": "Four vehicles to drive around the world: a sports car, a tractor, a motorcycle and an e-scooter.",
+  "kurz": "Five vehicles to drive around the world: a sports car, a rocket car that fires rockets, a tractor, a motorcycle and an e-scooter.",
   "status": "New, not yet tested in the game",
   "farbe": "#ffc629",
-  "bildtext": "All four vehicles side by side: the green Tractor, the red Sports Car, the blue Motorcycle with golden forks, and the black and turquoise E-Scooter",
+  "bildtext": "All five vehicles side by side: the dark blue Rocket Car with its two rocket launchers in front, and around it the green Tractor, the red Sports Car, the blue Motorcycle and the turquoise E-Scooter",
   "befehl": "/give Vehicle_Sportwagen",
   "gegenstaende": [
     {"name": "Sports Car", "text": "Red, open and fast.", "befehl": "/give Vehicle_Sportwagen"},
+    {"name": "Rocket Car", "text": "Fires rockets from two launchers while you drive.", "befehl": "/give Vehicle_RocketCar"},
     {"name": "Tractor", "text": "Slow and strong, with huge rear wheels.", "befehl": "/give Vehicle_Traktor"},
     {"name": "Motorcycle", "text": "The fastest of them all, and narrow enough for small paths.", "befehl": "/give Vehicle_Motorcycle"},
     {"name": "E-Scooter", "text": "Small and quiet. You ride it standing up.", "befehl": "/give Vehicle_EScooter"}
   ],
-  "kreativ": "Search the inventory for “Sports Car”, “Tractor”, “Motorcycle” or “E-Scooter”.",
-  "bauen": "At the workbench, in the Survival section, for 20 iron bars (Sports Car), 15 (Tractor), 18 (Motorcycle) or 8 (E-Scooter).",
+  "kreativ": "Search the inventory for “Sports Car”, “Rocket Car”, “Tractor”, “Motorcycle” or “E-Scooter”.",
+  "bauen": "At the workbench, in the Survival section, for 20 iron bars (Sports Car), 30 (Rocket Car), 15 (Tractor), 18 (Motorcycle) or 8 (E-Scooter).",
   "bedienung": [
     ["Right click", "Puts the vehicle on the ground. Best on a clear, flat spot."],
     ["F", "Get on and off."],
-    ["Movement keys and mouse", "Drive and steer. Hold the sprint key for full speed."]
+    ["Movement keys and mouse", "Drive and steer. Hold the sprint key for full speed."],
+    ["R, or the right shoulder button on a controller", "In the Rocket Car: fire a rocket. Hold it to keep firing. You can change the button under Controls in the game settings."]
   ],
   "hinweise": [
+    "The rockets fly where the Rocket Car points. Look up and they climb. They do not break blocks, and they never hurt the driver or the car that fired them.",
+    "Rockets do destroy other parked vehicles, so mind where you aim.",
     "Each vehicle carries one person. The small one in your hand is not used up, so you can park several.",
     "If a vehicle is in the way, hit it a few times and it disappears.",
     "Did you have the separate Sports Car or Tractor mod? Both are part of this mod now, with all their items and parked vehicles. The mod manager removes the old files by itself. Without the mod manager, delete the old Sportwagen and Traktor ZIP files from the Mods folder.",
