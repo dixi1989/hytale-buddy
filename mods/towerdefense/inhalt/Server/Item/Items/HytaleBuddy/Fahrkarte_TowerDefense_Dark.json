@@ -1,0 +1,38 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Fahrkarte_TowerDefense_Dark.name",
+    "Description": "server.items.Fahrkarte_TowerDefense_Dark.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 10,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/HytaleBuddy/Fahrkarte_TowerDefense_Dark.blockymodel",
+  "Texture": "Items/HytaleBuddy/Fahrkarte_TowerDefense_Dark.png",
+  "Icon": "Icons/ItemsGenerated/Fahrkarte_TowerDefense_Dark.png",
+  "Interactions": {
+    "Secondary": "Root_HB_TD_Reise_Dark"
+  },
+  "Recipe": {
+    "TimeSeconds": 2,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

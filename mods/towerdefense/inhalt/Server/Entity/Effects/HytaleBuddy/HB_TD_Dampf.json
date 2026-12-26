@@ -1,0 +1,11 @@
+{
+  "Name": "server.hb.td.element.dampf",
+  "Duration": 3,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#ff7a3a",
+    "EntityTopTint": "#d8f6ff",
+    "HorizontalSpeedMultiplier": 0.5
+  }
+}

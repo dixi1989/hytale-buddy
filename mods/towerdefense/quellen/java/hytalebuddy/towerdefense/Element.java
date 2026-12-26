@@ -7,7 +7,7 @@ enum Element {
     FEUER("Feuer"),
     GIFT("Gift");
 
-    /** Preis für eine Figur, auch beim Wechseln. */
+    /** Preis für die erste Kraft einer Figur. Was die zweite kostet, steht in Kombi. */
     static final int PREIS = 60;
 
     /** So lange läuft ein Gegner nach einem Eistreffer langsamer. Wie viel langsamer, steht in gen.py. */
@@ -33,10 +33,6 @@ enum Element {
 
     Element(String kennung) {
         this.kennung = kennung;
-    }
-
-    String effekt() {
-        return "HB_TD_" + kennung;
     }
 
     String teilchen() {
