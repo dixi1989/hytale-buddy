@@ -20,14 +20,15 @@ import java.lang.reflect.*; import java.nio.file.*; import java.util.*; import j
  *  -Dfahrzeuge=RocketCar prüft nur dieses. -Dmodus=alt legt mit den alten Mods eine Welt mit geparkten Fahrzeugen an, -Dmodus=neu öffnet sie mit der neuen Mod. */
 public class FahrzeugProbe extends JavaPlugin {
   static final String[] ALLE=System.getProperty("fahrzeuge","Sportwagen,Traktor,Motorcycle,EScooter,RocketCar").split(","); static final String MODUS=System.getProperty("modus","");
-  World w; Ref<EntityStore> spieler; com.hypixel.hytale.server.core.io.handlers.game.GamePacketHandler griff; final List<String> pakete=Collections.synchronizedList(new ArrayList<>());
+  World w; Ref<EntityStore> spieler; com.hypixel.hytale.server.core.io.handlers.game.GamePacketHandler griff; final List<String> hinweise=Collections.synchronizedList(new ArrayList<>()); final List<String> pakete=Collections.synchronizedList(new ArrayList<>());
   public FahrzeugProbe(JavaPluginInit i){super(i);}
   @Override protected void setup(){ getEventRegistry().registerGlobal(com.hypixel.hytale.server.core.event.events.player.PlayerConnectEvent.class,e->e.setWorld(w)); Thread t=new Thread(()->{try{Thread.sleep(5000);}catch(Exception e){} run();}); t.setDaemon(true); t.start(); }
   void p(String s){System.out.println("PROBE "+s);}
   <T> T on(Callable<T> c)throws Exception{ CompletableFuture<T> f=new CompletableFuture<>(); w.execute(()->{try{f.complete(c.call());}catch(Throwable t){t.printStackTrace();f.complete(null);}}); return f.get(20,TimeUnit.SECONDS); }
   Store<EntityStore> s(){return w.getEntityStore().getStore();}
   Object kanal(Object self,Method m,Object[] a){
-    if(m.getName().startsWith("write")) for(Object o:a[0] instanceof Object[] x?x:new Object[]{a[0]}){ if(o instanceof PlayAnimation q) pakete.add(q.slot+":"+q.itemAnimationsId+"/"+q.animationId); if(o instanceof CachedPacket<?> q&&(q.getPacketType()==PlayAnimation.class||q.getPacketType()==MountNPC.class)) pakete.add(q.getPacketType()==MountNPC.class?"AUFSTEIGEN":"HALTUNG ENDE"); }
+    if(m.getName().startsWith("write")) for(Object o:a[0] instanceof Object[] x?x:new Object[]{a[0]}){ if(o instanceof EntityUpdates q&&q.updates!=null) for(var u:q.updates) if(u.updates!=null) for(var k:u.updates){ if(k instanceof InteractableUpdate i) hinweise.add(u.networkId+" F-Hinweis "+i.interactionHint); if(k instanceof InteractionsUpdate i) hinweise.add(u.networkId+" F "+(i.interactions==null?null:i.interactions.get(InteractionType.Use))+" "+i.interactionHint); }
+      if(o instanceof PlayAnimation q) pakete.add(q.slot+":"+q.itemAnimationsId+"/"+q.animationId); if(o instanceof CachedPacket<?> q&&(q.getPacketType()==PlayAnimation.class||q.getPacketType()==MountNPC.class)) pakete.add(q.getPacketType()==MountNPC.class?"AUFSTEIGEN":"HALTUNG ENDE"); }
     if(m.getName().equals("setupAuxiliaryChannels")) { for(NetworkChannel n:NetworkChannel.values()) ((java.util.function.BiConsumer<NetworkChannel,ChannelConnection>)a[1]).accept(n,(ChannelConnection)self); return CompletableFuture.completedFuture(null); }
     if(m.getName().equals("setChannelHandler")) griff=(com.hypixel.hytale.server.core.io.handlers.game.GamePacketHandler)a[0];
     if(m.getName().equals("execute")) { ((Runnable)a[0]).run(); return null; }
@@ -64,6 +65,12 @@ public class FahrzeugProbe extends JavaPlugin {
       on(()->{ for(int x=5;x<13;x++)for(int y=10;y<14;y++) block(x,y,(int)Math.floor(weit),"Empty"); return 0;}); }
     p("Fahrer heil: "+vorher+" -> "+on(()->leben(spieler))+", Auto "+autoVorher+" -> "+on(()->leben(auto))); on(()->{ if(ziel.isValid()) s().removeEntity(ziel,RemoveReason.REMOVE); return 0;}); }
   static String PhysicsRichtung(float yaw){ var v=com.hypixel.hytale.server.core.modules.physics.util.PhysicsMath.vectorFromAngles(yaw,0,new org.joml.Vector3d()); return String.format("vorne ist (%.0f %.0f)",v.x,v.z); }
+  /** Drueckt F auf dem ersten Fahrzeug, so wie es das Spiel macht: mit der Aktion, die das Fahrzeug fuer "Use" meldet. Meldet es keine Benutzbarkeit, passiert nichts. */
+  void einsteigen()throws Exception{ on(()->{ var l=new ArrayList<Ref<EntityStore>>(); s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) l.add(k.getReferenceTo(i));}); var r=l.get(0);
+      if(s().getComponent(r,Interactable.getComponentType())==null){ p("FEHLER, kein Hinweis zum Einsteigen"); return 0; }
+      var m=s().getComponent(spieler,InteractionModule.get().getInteractionManagerComponent()); var c=InteractionContext.forInteraction(m,spieler,InteractionType.Use,s()); c.getMetaStore().putMetaObject(Interaction.TARGET_ENTITY,r);
+      m.queueExecuteChain(m.initChain(InteractionType.Use,c,RootInteraction.getRootInteractionOrUnknown(s().getComponent(r,com.hypixel.hytale.server.core.modules.interaction.Interactions.getComponentType()).getInteractionId(InteractionType.Use)),false)); return 0;}); Thread.sleep(1200); }
+  void modus(GameMode g)throws Exception{ on(()->{ Player.setGameMode(spieler,g,s()); return 0;}); Thread.sleep(400); }
   void bewege(int nr,double z,boolean lauf,boolean sprint)throws Exception{ var m=new MovementStates(); m.running=lauf; m.sprinting=sprint; m.onGround=true; m.idle=!lauf&&!sprint;
     on(()->{ s().tryRemoveComponent(spieler,com.hypixel.hytale.server.core.modules.entity.teleport.PendingTeleport.getComponentType()); griff.handleMountMovement(new MountMovement(new Position(12.5,10,z),new Direction(0,0,0),m),s().getComponent(spieler,PlayerRef.getComponentType()),spieler,w,s()); return 0;}); Thread.sleep(250); }
   List<String> neu(){ synchronized(pakete){ var l=List.copyOf(pakete); pakete.clear(); return l; } }
@@ -84,16 +91,16 @@ public class FahrzeugProbe extends JavaPlugin {
       s().putComponent(spieler,InteractionModule.get().getInteractionManagerComponent(),new InteractionManager(null,new NPCInteractionSimulationHandler()));
       s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(8.5,10,8.5)); return 0;});
     p("zu Fuss: Tempo "+on(this::tempo));
-    for(String n:ALLE){ p("---- "+n); neu();
+    for(var g:new GameMode[]{GameMode.Adventure,GameMode.Creative}) for(String n:ALLE){ modus(g); p("---- "+n+" "+g); neu(); hinweise.clear();
       on(()->{ var m=s().getComponent(spieler,InteractionModule.get().getInteractionManagerComponent()); var c=InteractionContext.forInteraction(m,spieler,InteractionType.Secondary,s()); var b=new BlockPosition(12,9,8);
         c.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK,b); c.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK_RAW,b); m.queueExecuteChain(m.initChain(InteractionType.Secondary,c,RootInteraction.getRootInteractionOrUnknown("Root_"+n+"_Hinstellen"),false)); return 0;});
       Thread.sleep(1500); p("hingestellt: "+on(this::npcs));
-      on(()->{ s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) StateSupport.get(k.getReferenceTo(i),s()).addInteraction(spieler);}); return 0;}); Thread.sleep(1200);
+      p("Hinweise "+hinweise); hinweise.clear(); einsteigen();
       int nr=on(this::sitz); p("aufgestiegen: "+(nr!=0)+", Tempo "+on(this::tempo)+", gesendet "+neu());
       bewege(nr,9,true,false); p("faehrt: "+on(this::npcs)+" gesendet "+neu()); bewege(nr,10,true,false); p("faehrt weiter: gesendet "+neu()); bewege(nr,11,false,true); p("Vollgas: gesendet "+neu()); bewege(nr,11,false,false); p("haelt an: gesendet "+neu());
-      if(n.equals("RocketCar")) raketentest(); else { taste(InputActionTrigger.Started); String r=raketen(300); taste(InputActionTrigger.Completed); if(!r.startsWith("0")) p("FEHLER, feuert auch: "+r); }
+      if(n.equals("RocketCar")){ if(g==GameMode.Adventure) raketentest(); } else { taste(InputActionTrigger.Started); String r=raketen(300); taste(InputActionTrigger.Completed); if(!r.startsWith("0")) p("FEHLER, feuert auch: "+r); }
       griff.handle(new Dismount(nr)); Thread.sleep(900); p("abgestiegen: "+(on(this::sitz)==0)+", Tempo "+on(this::tempo)+", "+on(this::npcs)+" gesendet "+neu());
-      on(()->{ s().forEachChunk(NPCComponent.getComponentType(),(k,b)->{for(int i=0;i<k.size();i++) StateSupport.get(k.getReferenceTo(i),s()).addInteraction(spieler);}); return 0;}); Thread.sleep(900); p("wieder aufgestiegen: "+(on(this::sitz)!=0)+" gesendet "+neu());
+      einsteigen(); p("wieder aufgestiegen: "+(on(this::sitz)!=0)+" gesendet "+neu());
       weg(); Thread.sleep(500); p("Fahrzeug unter dem Fahrer kaputt: sitzt "+(on(this::sitz)!=0)+", Tempo "+on(this::tempo)+" gesendet "+neu()); }
   }catch(Throwable t){t.printStackTrace();} finally{ if(!MODUS.equals("alt")){ p("ENDE"); Runtime.getRuntime().halt(0);} } }
 }

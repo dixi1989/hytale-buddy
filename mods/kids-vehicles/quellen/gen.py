@@ -5,13 +5,16 @@ Die Kennungen Vehicle_Sportwagen und Vehicle_Traktor bleiben, damit alte Welten 
 import json,os,shutil,subprocess
 from PIL import Image
 import baukasten as b
-VER='2.1.0'; HIER=os.path.dirname(os.path.abspath(__file__)); shutil.rmtree(b.R,ignore_errors=True)
+VER='2.1.1'; HIER=os.path.dirname(os.path.abspath(__file__)); shutil.rmtree(b.R,ignore_errors=True)
 import sportwagen; auto=(sportwagen.car,b.atlas)
 import traktor; trak=(traktor.car,b.atlas)
 import motorrad; rad=(motorrad.bike,b.atlas); proben=[(m,p,b.atlas) for m,p in motorrad.PROBEN]
 import escooter; roller=(escooter.scooter,b.atlas); proben+=[(m,p,b.atlas) for m,p in escooter.PROBEN]
 import raketenauto; rakauto=(raketenauto.car,b.atlas)
 import fahrer; fahrer.fertig()
+# Benutzen-Taste an einem geparkten Fahrzeug (Einsteigen.java)
+b.out('Server/Item/Interactions/HytaleBuddy/Fahrzeug_Einsteigen.json',{'Type':'HB_VehicleMount'})
+b.out('Server/Item/RootInteractions/HytaleBuddy/Root_Fahrzeug_Einsteigen.json',{'RequireNewClick':True,'Cooldown':{'Id':'Fahrzeug_Einsteigen','Cooldown':.3},'Interactions':['Fahrzeug_Einsteigen']})
 # Die Texte sind in jeder Sprache Englisch, damit die Kinder es lernen.
 for l in('en-US','de-DE'): b.out(f'Server/Languages/{l}/server.lang',''.join(f'{k} = {t}\n' for k,t in b.TEXTE.items()))
 b.out('manifest.json',{'Group':'HytaleBuddy','Name':'Kids-Vehicles','Version':VER,'Description':'Vehicles you can drive: sports car, tractor, motorcycle, e-scooter and a rocket car that fires rockets.','Authors':[{'Name':'Hytale-Buddy'}],
