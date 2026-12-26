@@ -2,10 +2,10 @@
 Der Effekt HB_Dragon_Drin gibt dem Spieler das Aussehen des Drachen. Solange er wirkt, lässt das Programm in java/ ihn fliegen.
 Effekte, die auf "_Drin" enden, bringen auch das Jetpack zum Ruhen."""
 import math
-import baukasten as b
+import baukasten as b, fahrer
 from baukasten import out, P
 N = 'HB_Dragon'; D = f'NPC/HytaleBuddy/{N}'; KLANG = f'SFX_{N}_'; E = 'Server/Entity/Effects/HytaleBuddy/'; I = f'Server/Item/Interactions/HytaleBuddy/{N}/'; G = f'Items/Projectiles/HytaleBuddy_{N}'
-AUGEN = 2.1; MAUL = (0, -.5, -2.15) # Augenhöhe und Maul von den Augen aus: x rechts, y oben, z nach hinten (vorne ist minus)
+AUGEN = 2.75; MAUL = (0, -1.1, -2.15) # Augenhöhe (über dem Kopf des Reiters, damit er in der Ich-Ansicht nicht im Weg ist) und Maul von den Augen aus: x rechts, y oben, z nach hinten (vorne ist minus)
 HALTEN = .6 # so lange rechts drücken zum Absteigen
 
 for n, laut in (('Fluegel', -12), ('Feuer', -9), ('Feuerball', -4), ('Explosion', -2), ('Bruellen', -3), ('Schnauben', -6)):
@@ -17,13 +17,13 @@ SETS = {'Schweben': 'Idle Alerted Hurt Spawn SwimIdle SwimFloat SwimSink FluidId
 S = {z: A(n, None if n == 'Segeln' else 'Fluegel') for n, zs in SETS.items() for z in zs.split()} | {'Death': A('Hinlegen', Looping=False)}
 w = {'AngleRange': {'Max': 35, 'Min': -35}, 'TargetNodes': ['Head']}
 modell = lambda datei, sets, breit, hoch, **k: {'Model': f'{D}/{datei}.blockymodel', 'Texture': f'{D}/Texture.png', 'EyeHeight': AUGEN, 'CrouchOffset': 0, 'MinScale': 1, 'MaxScale': 1, 'HitBox': {'Min': P(-breit, 0, -breit), 'Max': P(breit, hoch, breit)}, 'Camera': {'Pitch': w, 'Yaw': w}, 'AnimationSets': sets, **k}
-out(f'Server/Models/HytaleBuddy/{N}.json', modell('Mit_Reiter', S, .75, 2.2, Light={'Radius': 5, 'Color': '#ff9a40'}))
+out(f'Server/Models/HytaleBuddy/{N}.json', modell('Model', S, .75, 2.2, Light={'Radius': 5, 'Color': '#ff9a40'}))
 out(f'Server/Models/HytaleBuddy/{N}_Wild.json', modell('Model', {z: A('Stand') for z in S} | {'Hurt': A('Treffer', 'Schnauben', Looping=False), 'Death': A('Hinlegen', Looping=False)}, .75, 1.6))
 def gmodell(n, datei, h, **k): out(f'Server/Models/Projectiles/HytaleBuddy/{N}_{n}.json', {'Model': f'{G}/{datei}.blockymodel', 'Texture': f'{G}/Textur.png', 'HitBox': {'Min': P(-h, -h, -h), 'Max': P(h, h, h)}, 'MinScale': 1, 'MaxScale': 1, **k})
 gmodell('Funke', 'Funke', .15); gmodell('Feuerball', 'Feuerball', .2, Light={'Radius': 7, 'Color': '#ff9628'})
 # Feuerstrahl des offiziellen Flammenwerfers. Er zeigt von sich aus nach hinten, deshalb die halbe Drehung.
 gmodell('Strahl', 'Funke', .05, Light={'Radius': 7, 'Color': '#ff9628'}, Particles=[{'SystemId': 'Flamethrower', 'TargetEntityPart': 'Entity', 'TargetNodeName': 'Handle', 'RotationOffset': {'Yaw': 180, 'Pitch': 0, 'Roll': 0}, 'Scale': 1.7}])
-out(f'Server/Item/Animations/HytaleBuddy_{N}.json', {'Parent': 'Item', 'Animations': {n: {**dict.fromkeys(('ThirdPerson', 'ThirdPersonMoving'), f'Characters/Animations/HytaleBuddy/{N}/{n}.blockyanim'), 'Speed': 1, 'BlendingDuration': .08, 'Looping': False, 'KeepPreviousFirstPersonAnimation': True} for n in ('Feuer', 'Feuerball')}})
+out(f'Server/Item/Animations/HytaleBuddy_{N}.json', {'Parent': 'Item', 'Animations': {n: {**dict.fromkeys(('ThirdPerson', 'ThirdPersonMoving'), f'Characters/Animations/HytaleBuddy/{N}/{n}.blockyanim'), 'Speed': 1, 'BlendingDuration': .08, 'Looping': False, 'KeepPreviousFirstPersonAnimation': True} for n in ('Feuer', 'Feuerball')} | {'Reiten': fahrer.LISTE['Reiten']}})
 # ---------------------------------------------------------------- Effekte
 schutz = lambda a: [{'CalculationType': 'Percent', 'Amount': a}]
 toene = lambda n: {'LocalSoundEventId': KLANG + n, 'WorldSoundEventId': KLANG + n}
@@ -34,18 +34,19 @@ out(f'{E}{N}_Fallschutz.json', {'Name': f'server.{N}.fallschutz', 'Duration': 15
 out(f'{E}{N}_Brand.json', {'Name': f'server.{N}.brand', 'Duration': 3, 'OverlapBehavior': 'Overwrite', 'Debuff': True, 'DamageCalculatorCooldown': 1, 'DamageCalculator': {'BaseDamage': {'Fire': 6}}, 'ApplicationEffects': {'EntityBottomTint': '#8a1800', 'EntityTopTint': '#ff8a20'}})
 # ---------------------------------------------------------------- Feuer
 out(f'{I}{N}_Weg.json', {'Type': 'RemoveEntity', 'Entity': 'User'})
-ZIEL = 24 # so viele Blöcke vor dem Drachen trifft das Feuer genau die Blicklinie
-hoch = round(-math.degrees(math.atan(MAUL[1] / ZIEL)), 2)
-def geschoss(n, art, tempo, treffer, daneben, kugel, yaw=0, pitch=0, klang=''):
+hoch = lambda ziel: -math.degrees(math.atan(MAUL[1] / ziel)) # so viele Blöcke vor dem Drachen trifft das Feuer genau die Blicklinie
+def maul(grad): # Das Spiel dreht den Startpunkt um dieselbe Neigung mit. Zurückgedreht liegt er wieder am Maul.
+    w = math.radians(grad); return P(MAUL[0], round(MAUL[1] * math.cos(w) + MAUL[2] * math.sin(w), 3), round(MAUL[2] * math.cos(w) - MAUL[1] * math.sin(w), 3))
+def geschoss(n, art, tempo, treffer, daneben, kugel, yaw=0, pitch=0, klang='', ziel=9):
     out(f'Server/ProjectileConfigs/HytaleBuddy/{N}_{n}.json', {'Model': f'{N}_{art}', 'Physics': {'Type': 'Standard', 'Gravity': 0, 'TerminalVelocityAir': 150, 'TerminalVelocityWater': 150, 'RotationMode': 'Velocity', 'Bounciness': 0.0, 'SticksVertically': False, 'ComputeYaw': True, 'ComputePitch': True},
-        'LaunchForce': tempo, 'HitSphere': {'Radius': kugel}, 'SpawnOffset': P(*MAUL), 'SpawnRotationOffset': {'Yaw': yaw, 'Pitch': round(hoch + pitch, 2), 'Roll': 0}, **({'LaunchLocalSoundEventId': klang, 'LaunchWorldSoundEventId': klang} if klang else {}),
+        'LaunchForce': tempo, 'HitSphere': {'Radius': kugel}, 'SpawnOffset': maul(hoch(ziel) + pitch), 'SpawnRotationOffset': {'Yaw': yaw, 'Pitch': round(hoch(ziel) + pitch, 2), 'Roll': 0}, **({'LaunchLocalSoundEventId': klang, 'LaunchWorldSoundEventId': klang} if klang else {}),
         'Interactions': {'ProjectileHit': {'Interactions': [*treffer, f'{N}_Weg']}, 'ProjectileMiss': {'Interactions': [*daneben, f'{N}_Weg']}}})
 # Die unsichtbaren Funken machen den Schaden. Sie sind viel schneller als der Drache, damit das Feuer auch im Flug nach vorne reicht.
 for i, (y, p) in enumerate(((0, 0), (4, 2), (-4, 1), (2, -3))): geschoss(f'Funke_{i + 1}', 'Funke', 42, [f'{N}_Schaden', f'{N}_Anzuenden'], [], .8, y, p, KLANG + 'Feuer' if i % 2 == 0 else '')
 # Der sichtbare Strahl hängt an einem kurzlebigen Geschoss, das so schnell ist wie der Drache. So bleibt er beim Fliegen am Maul.
 STRAHL = {'Strahl': 2, 'Strahl_Flug': 15, 'Strahl_Turbo': 30}
 for n, tempo in STRAHL.items(): geschoss(n, 'Strahl', tempo, [], [], .05)
-geschoss('Feuerball', 'Feuerball', 60, [f'{N}_Explosion'], [f'{N}_Explosion'], .5, klang=KLANG + 'Feuerball')
+geschoss('Feuerball', 'Feuerball', 60, [f'{N}_Explosion'], [f'{N}_Explosion'], .5, klang=KLANG + 'Feuerball', ziel=24)
 out(f'{I}{N}_Schaden.json', {'Type': 'DamageEntity', 'DamageCalculator': {'BaseDamage': {'Fire': 9}}})
 out(f'{I}{N}_Anzuenden.json', {'Type': 'ApplyEffect', 'EffectId': f'{N}_Brand', 'Entity': 'Target'})
 out(f'{I}{N}_Explosion.json', {'Type': 'Explode', 'Config': {'DamageEntities': True, 'DamageBlocks': False, 'DetonateExplosiveBlocks': False, 'EntityDamageRadius': 4.5, 'EntityDamage': 70, 'EntityDamageFalloff': .5, 'Knockback': {'Type': 'Point', 'Force': 9, 'VelocityY': 5}, 'Particles': [{'SystemId': 'Explosion_Medium', 'Scale': 1}], 'SoundEventId': KLANG + 'Explosion'}})

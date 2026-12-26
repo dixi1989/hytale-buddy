@@ -1,0 +1,16 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_RustyChopper.name",
+    "Description": "server.items.HB_RustyChopper.description"
+  },
+  "Quality": "Epic",
+  "ItemLevel": 60,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/HytaleBuddy/HB_RustyChopper.blockymodel",
+  "Texture": "Items/HytaleBuddy/HB_RustyChopper.png",
+  "Icon": "Icons/ItemsGenerated/HB_RustyChopper.png",
+  "Interactions": {
+    "Secondary": "Root_HB_GangBike_Boss_Hinstellen"
+  }
+}

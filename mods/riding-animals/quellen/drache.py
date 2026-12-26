@@ -1,16 +1,16 @@
-"""Der Feuerdrache mit Reiter: Modell, Schuppen, Bewegungen und Geräusche. Aufgerufen von gen.py, die Spieldaten stehen in drachendaten.py.
-Beim Fliegen verwandelt sich der Spieler in den Drachen (wie beim Flug-Mech). Der Reiter auf dem Rücken gehört dann zum Modell.
-Ohne Spieler steht der Drache mit leerem Sattel da, das ist dasselbe Modell ohne die Figur.
+"""Der Feuerdrache: Modell, Schuppen, Bewegungen und Geräusche. Aufgerufen von gen.py, die Spieldaten stehen in drachendaten.py.
+Beim Fliegen verwandelt sich der Spieler in den Drachen (wie beim Flug-Mech). Auf dem Rücken sitzt dann
+eine Figur, die aussieht wie der Spieler. ReiterSystem.java befestigt sie am Knoten "Mount-Attachment" auf dem Sattel.
 Modellraum wie in baukasten.py: Y oben, vorne = +Z, links = +X, 64 Einheiten = 1 Block."""
 import copy, math
 import numpy as np
 import baukasten as b
 from baukasten import node, box, both, rotx, spur, V
-from fahrer import puppe, haltung as sitzhaltung, spiegel, dreh, mal, inv
+import fahrer
+from fahrer import haltung as sitzhaltung, spiegel, dreh, mal, inv
 
 ROT = (190, 40, 36); DUNKEL = (122, 24, 30); BAUCH = (246, 184, 92); HAUT = (238, 122, 44); HORN = (246, 232, 200); STACHEL = (252, 196, 70)
-KRALLE = (48, 38, 42); AUGE = (190, 255, 90); SCHWARZ = (20, 16, 20); RACHEN = (120, 26, 34); GLUT = (255, 176, 60); LEDER = (112, 68, 40); LEDER2 = (80, 48, 32); GOLD = (236, 184, 62)
-HELM = (86, 104, 134); HELM2 = (60, 74, 100); SCHAL = (60, 170, 190)
+KRALLE = (48, 38, 42); AUGE = (190, 255, 90); SCHWARZ = (20, 16, 20); RACHEN = (120, 26, 34); GLUT = (255, 176, 60); LEDER = (112, 68, 40); LEDER2 = (80, 48, 32); GOLD = (236, 184, 62); SCHAL = (60, 170, 190)
 
 # ---------------------------------------------------------------- Schuppen
 _paint = b.paint
@@ -64,19 +64,14 @@ def halsglied(i, kind): # Kette vom Rumpf zum Kopf, jedes Glied entlang +Z
 hals = halsglied(0, halsglied(1, halsglied(2, kopf)))
 sattel = [box('Decke', -22, 22, 17, 19, -4, 30, SCHAL), *both('DeckeSeite', 20, 22, 0, 17, -4, 30, SCHAL), *both('Borte', 22, 23, 0, 3, -4, 30, GOLD), box('Sitz', -10, 10, 18, 20, 0, 26, LEDER), box('Lehne', -9, 9, 19, 29, -5, -1, LEDER), box('Knauf', -6, 6, 19, 28, 26, 30, LEDER), box('KnaufGold', -3, 3, 28, 31, 26, 30, GOLD),
     *both('Gurt', 20, 22, -21, 0, 10, 15, LEDER2), box('GurtUnten', -20, 20, -22, -20, 10, 15, LEDER2), *both('Buegel', 22, 34, -17, -15, 18, 27, GOLD), *both('BuegelRiemen', 22, 24, -15, 0, 21, 24, LEDER2)]
-def baue(reiter=None):
+def baue():
     kids = [box('Rumpf', -18, 18, -18, 17, -30, 30, ROT, 'schuppen'), box('Brust', -20, 20, -16, 15, 14, 44, ROT, 'schuppen'), box('Hinterteil', -17, 17, -13, 15, -52, -28, ROT, 'schuppen'),
         box('BauchV', -14, 14, -20, -16, -26, 40, BAUCH, 'platten'), box('BauchH', -11, 11, -15, -12, -48, -26, BAUCH, 'platten'), box('Brustplatte', -13, 13, -14, 10, 44, 46, BAUCH, 'platten'),
         *[box(f'Stachel{i}', -2, 2, 15, 25 - i, -20 - i * 13, -11 - i * 13, STACHEL) for i in range(3)], hals, schweif(0), fluegel(1), fluegel(-1), *sattel,
-        *[bein(f'Bein-{v}{n}', s, z, v == 'V') for v, z in (('V', 30), ('H', -34)) for n, s in (('L', 1), ('R', -1))], node('R-Attachment', (0, 0, -14)), *([reiter] if reiter else [])]
+        *[bein(f'Bein-{v}{n}', s, z, v == 'V') for v, z in (('V', 30), ('H', -34)) for n, s in (('L', 1), ('R', -1))], node('R-Attachment', (0, 0, -14)), node('Mount-Attachment', (0, SITZ, SITZ_Z))]
     return node('Drache', (0, 0, 0), kids=[node('Koerper', (0, HOEHE, 0), kids=kids)])
-def baue_reiter(): # Figur mit Helm, damit sie zu jedem Kind passt
-    h = sitzhaltung((0, 6, 0), 10, spiegel((27, -33, 8, 12, 0)), spiegel((8, 12, 25)), knie=(1, .4, .8), kopf=4)
-    p = puppe((0, SITZ, SITZ_Z), h, ((196, 148, 114), (70, 108, 84), (92, 70, 52), LEDER2)); finde = lambda n, name: next(x for x in n['children'] if x['name'] == name); brust = finde(finde(p, 'Bauch'), 'Brust')
-    finde(brust, 'Kopf')['children'] += [box('HelmOben', -17, 17, 22, 32, -15, 17, HELM), *both('HelmSeite', 15, 17, 4, 22, -15, 9, HELM), box('HelmHinten', -17, 17, 4, 22, -16, -13, HELM), box('HelmRand', -18, 18, 20, 23, -16, 18, HELM2), box('HelmKamm', -2, 2, 32, 38, -14, 12, SCHAL), *both('HelmHorn', 17, 23, 24, 29, -2, 3, HORN), *both('HelmHornS', 20, 23, 29, 36, -2, 3, HORN)]
-    brust['children'] += [box('Schal', -12, 12, 13, 18, -9, 10, SCHAL), node('Umhang', (0, 15, -9), rot=rotx(24), kids=[box('UmhangK', -11, 11, -30, 0, -2, 0, SCHAL)])]
-    return p
-wild = baue(); drache = baue(baue_reiter())
+modell = baue()
+HALTUNG = sitzhaltung((0, 6, 0), 10, spiegel((27, -33, 8, 12, 0)), spiegel((8, 12, 25)), knie=(1, .4, .8), kopf=4) # so sitzt der Reiter, vom Sattel aus gemessen
 
 # ---------------------------------------------------------------- Bewegungen. Drehung um X: beim Bein heißt minus nach vorne, bei Hals und Kopf nach oben.
 def q_aus(u, m): # Drehung, die einen linken Flügelteil entlang u legt; die Flughaut zeigt nach m
@@ -110,11 +105,11 @@ def flug(neigung, hoch, schlag, mitte, pfeil, halsx, bv, bh, schweifx, hub):
         a = mitte + schlag * C(p); hand = -6 + schlag * .62 * C(p, -.17) - (schlag * .3 * max(0, -S(p)))
         return {'ort': (0, hoch - hub * C(p, -.1), 0), 'Koerper': (neigung + 1.5 * S(p), 0, 0), **fluegelpaar(dreh(0, pfeil, a), dreh(0, pfeil * .5, hand)),
             'Hals0': (halsx[0] - neigung * .5, 0, 0), 'Hals1': (halsx[1] + 2 * S(p, .1), 0, 0), 'Hals2': (halsx[2] - 2 * S(p, .1), 0, 0), 'Head': (halsx[3] - neigung * .5 - 1.5 * S(p), 0, 0),
-            **beine(bv, bh, 3 * S(p)), **schwanz(p, schweifx, 5), 'Umhang': (30 + 10 * S(p, .2), 0, 0)}
+            **beine(bv, bh, 3 * S(p)), **schwanz(p, schweifx, 5)}
     return f
 TUCK = (62, 40, 40), (74, 34, 60)
 def segeln(p): # Sinkflug: Flügel ruhig ausgebreitet, Beine zur Landung nach unten
-    w = S(p); return {'ort': (0, 8 + w, 0), 'Koerper': (-8, 0, 2 * w), **fluegelpaar(dreh(0, 4, 20 + 2 * w), dreh(0, 4, -12 + 3 * S(p, .15))), 'Hals0': (12, 0, 0), 'Hals1': (2, 0, 0), 'Hals2': (4, 0, 0), 'Head': (0, 0, 0), **beine((-14, 24, -6), (12, 20, -20), 2 * w), **schwanz(p, (6, 6, 2, 0, 0, 0), 7), 'Umhang': (40 + 6 * w, 0, 0)}
+    w = S(p); return {'ort': (0, 8 + w, 0), 'Koerper': (-8, 0, 2 * w), **fluegelpaar(dreh(0, 4, 20 + 2 * w), dreh(0, 4, -12 + 3 * S(p, .15))), 'Hals0': (12, 0, 0), 'Hals1': (2, 0, 0), 'Hals2': (4, 0, 0), 'Head': (0, 0, 0), **beine((-14, 24, -6), (12, 20, -20), 2 * w), **schwanz(p, (6, 6, 2, 0, 0, 0), 7)}
 def stand(p): # vier Sekunden: atmen, Schweif schwingen, kurzer Blick zur Seite, Flügel rücken
     atem = S(p * 2); blick = 16 * (math.sin(math.pi * min(1, max(0, (p - .4) / .45))) ** 2); ruck = .06 * max(0, S(p * 2, .1)) * (p < .5)
     return {'ort': (0, .5 * atem, 0), 'Koerper': (0, 0, 0), **fluegelpaar(misch(ZU1, np.array([0, 0, 0, 1.]), ruck), ZU2), 'Hals0': (atem, blick * .4, 0), 'Hals1': (0, blick * .4, 0), 'Hals2': (-atem, blick * .3, 0), 'Head': (0, blick * .3, 0), 'Kiefer': (2 + 2 * atem, 0, 0), **beine((0, 0, 0), (0, 0, 0)), **schwanz(p, (0,) * 6, 11)}
@@ -131,6 +126,11 @@ schreibe(D + 'Segeln', 120, segeln)
 schreibe(F + 'Feuer', 24, lambda p: {'Kiefer': (30 * min(1, (1 - p) * 4), 0, 0)}, 8, False)
 schreibe(F + 'Feuerball', 24, lambda p: {'Kiefer': (36 * math.sin(math.pi * min(1, .25 + p * .75)), 0, 0)}, 8, False)
 
+# Der Reiter sitzt still im Sattel und atmet.
+def atme(p):
+    glieder, ort = HALTUNG; t = .5 - .5 * C(p); return {**glieder, 'Head': mal(glieder['Head'], dreh(x=2 * t))}, {'Pelvis': ort['Pelvis'] + np.array([0, .4 * t, 0])}
+fahrer.ORDNER = F.rstrip('/'); fahrer.schreibe('Reiten', 240, [atme(i / 8) for i in range(8)])
+
 def pose(root, p, haltung): # das Modell in einer Bewegung, für Bilder und das Spielzeug
     H = haltung(p); m = copy.deepcopy(root)
     def w(n):
@@ -144,10 +144,9 @@ def pose(root, p, haltung): # das Modell in einer Bewegung, für Bilder und das 
 def ohne(n, *namen): n = copy.deepcopy(n); n['children'] = [ohne(c, *namen) for c in n['children'] if c['name'] not in namen]; return n
 ball = node('Handle', (0, 0, 0), kids=[node('Ball', (0, 0, 0), (22, 22, 22), (255, 120, 30), 'glow'), node('BallX', (0, 0, -2), (28, 14, 20), GLUT, 'glow'), node('BallY', (0, 0, -2), (14, 28, 20), GLUT, 'glow'), node('BallKern', (0, 0, 6), (14, 14, 14), (255, 240, 170), 'glow'), node('BallSchweif', (0, 0, -22), (12, 12, 26), (255, 150, 40), 'glow')])
 funke = node('Handle', (0, 0, 0), kids=[node('Funke', (0, 0, 0), (2, 2, 2), GLUT, 'glow')])
-b.modell(wild, .2) # auch Textur
-klein = b.shrink(ohne(pose(wild, 0, stand), 'R-Attachment'), .15); klein['position']['y'] = -4 # das Spielzeug mit angelegten Flügeln, versteckt sich beim Fliegen im Rumpf
+b.modell(modell, .2) # auch Textur
+klein = b.shrink(ohne(pose(modell, 0, stand), 'R-Attachment', 'Mount-Attachment'), .15); klein['position']['y'] = -4 # das Spielzeug mit angelegten Flügeln, versteckt sich beim Fliegen im Rumpf
 b.out(f'Common/{b.I_}/{NAME}_Item.blockymodel', {'nodes': [node('R-Attachment', (0, 0, 0), kids=[node('Handle', (0, 0, 0), kids=[klein])])], 'format': 'prop', 'lod': 'auto'})
-b.out(f'Common/NPC/HytaleBuddy/{NAME}/Mit_Reiter.blockymodel', {'nodes': [drache], 'format': 'character', 'lod': 'auto'})
 b.geschoss('Feuerball', ball); b.geschoss('Funke', funke)
 
 # ---------------------------------------------------------------- Geräusche

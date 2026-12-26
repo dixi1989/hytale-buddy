@@ -16,6 +16,14 @@
       "BlendingDuration": 0.08,
       "Looping": false,
       "KeepPreviousFirstPersonAnimation": true
+    },
+    "Reiten": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/HB_Dragon/Reiten.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/HB_Dragon/Reiten.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
     }
   }
 }
