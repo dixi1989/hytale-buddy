@@ -1,6 +1,5 @@
 package hytalebuddy.fahrzeuge;
 
-import com.hypixel.hytale.builtin.mounts.NPCMountComponent;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Store;
@@ -20,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Schaut in jedem Takt, worauf ein Spieler sitzt, und spielt die passende Haltung ab, zum Beispiel "Motorcycle_Fahren".
- * Gesendet wird nur, wenn sich die Haltung ändert. Auf Sportwagen und Traktor passt die normale Reithaltung des Spiels.
+ * Gesendet wird nur, wenn sich die Haltung ändert. Auf Sportwagen, Traktor und Raketenauto passt die normale Reithaltung des Spiels.
  */
 final class HaltungSystem extends EntityTickingSystem<EntityStore> {
     /** Datei Server/Item/Animations/HytaleBuddy_Fahrer.json */
@@ -52,7 +51,7 @@ final class HaltungSystem extends EntityTickingSystem<EntityStore> {
     public void tick(float dt, int index, ArchetypeChunk<EntityStore> chunk, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
         var ref = chunk.getReferenceTo(index);
         var id = chunk.getComponent(index, PlayerRef.getComponentType()).getUuid();
-        String haltung = haltung(chunk.getComponent(index, Player.getComponentType()).getMountEntityId(), store);
+        String haltung = haltung(chunk.getComponent(index, Player.getComponentType()), store);
         if (haltung == null) {
             if (fahrten.remove(id) != null) AnimationUtils.stopAnimation(ref, AnimationSlot.Action, true, buffer);
             return;
@@ -67,16 +66,12 @@ final class HaltungSystem extends EntityTickingSystem<EntityStore> {
     }
 
     /** Name der Haltung, oder null, wenn der Spieler auf keinem Fahrzeug mit eigener Haltung sitzt. */
-    private static String haltung(int fahrzeugNr, Store<EntityStore> store) {
-        if (fahrzeugNr == 0) return null;
-        var fahrzeug = store.getExternalData().getRefFromNetworkId(fahrzeugNr);
-        if (fahrzeug == null || !fahrzeug.isValid()) return null;
-        // Solange jemand fährt, hat das Fahrzeug eine leere Rolle. Welches es ist, steht in dieser Komponente.
-        var sitz = store.getComponent(fahrzeug, NPCMountComponent.getComponentType());
-        if (sitz == null || sitz.getOriginalRoleName() == null || !MIT_HALTUNG.contains(sitz.getOriginalRoleName())) return null;
-        var bewegung = store.getComponent(fahrzeug, MovementStatesComponent.getComponentType());
+    private static String haltung(Player spieler, Store<EntityStore> store) {
+        var sitz = Sitz.von(spieler, store);
+        if (sitz == null || !MIT_HALTUNG.contains(sitz.name())) return null;
+        var bewegung = store.getComponent(sitz.fahrzeug(), MovementStatesComponent.getComponentType());
         var zustand = bewegung == null ? null : bewegung.getMovementStates();
         String art = zustand == null ? "Stand" : zustand.sprinting ? "Vollgas" : zustand.running || zustand.walking ? "Fahren" : "Stand";
-        return sitz.getOriginalRoleName() + "_" + art;
+        return sitz.name() + "_" + art;
     }
 }

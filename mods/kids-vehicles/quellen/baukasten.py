@@ -14,6 +14,7 @@ def png(p,im):
     p=f'{R}/{p}'; os.makedirs(os.path.dirname(p),exist_ok=True); im.save(p)
 V=lambda x,y,z:{'x':round(x,4),'y':round(y,4),'z':round(z,4)}
 def rotx(deg): a=math.radians(deg)/2; return {'x':round(math.sin(a),5),'y':0,'z':0,'w':round(math.cos(a),5)}
+def rotz(deg): q=rotx(deg); return {**q,'x':0,'z':q['x']}
 Q=rotx(0)
 # ---------------------------------------------------------------- Textur-Atlas
 AW,AH=1024,1024
@@ -90,6 +91,9 @@ def modell(root,klein): # klein: Massstab des Spielzeugs in der Hand
     toy=shrink(root,klein); toy['position']['y']=-2
     hold=node('R-Attachment',(0,0,0),kids=[node('Handle',(0,0,0),kids=[toy])])
     out(f'Common/{I_}/{NAME}_Item.blockymodel',{'nodes':[hold],'format':'prop','lod':'auto'}); png(f'Common/{I_}/{NAME}_Item_Texture.png',T)
+def geschoss(name,root): # eigenes Modell fuer Geschosse, mit der Textur des Fahrzeugs
+    d=f'Common/Items/Projectiles/HytaleBuddy_{NAME}'; out(f'{d}/{name}.blockymodel',{'nodes':[root],'format':'prop','lod':'off'})
+    png(f'{d}/Textur.png',Image.fromarray(atlas[:next(h for h in(256,512,1024) if h>=shelf[1]+shelf[2])]))
 def spur(**k): return {'position':[],'orientation':[],'shapeStretch':[],'shapeVisible':[],'shapeUvOffset':[],**k}
 def anim(name,dur,N): out(f'Common/NPC/HytaleBuddy/{NAME}/Animations/{name}.blockyanim',{'formatVersion':1,'duration':dur,'holdLastKeyframe':False,'nodeAnimations':N})
 def dreh(dur,rev,back=False): # rev: Bilder je Umdrehung; ab der zweiten Umdrehung mit umgekehrtem Vorzeichen, damit nichts zurueckspringt
