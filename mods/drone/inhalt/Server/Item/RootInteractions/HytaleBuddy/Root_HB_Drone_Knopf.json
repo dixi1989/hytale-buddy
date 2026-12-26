@@ -1,0 +1,14 @@
+{
+  "RequireNewClick": true,
+  "Cooldown": {
+    "Id": "HB_Drone_Knopf",
+    "Cooldown": 1
+  },
+  "Interactions": [
+    {
+      "Type": "ApplyEffect",
+      "EffectId": "HB_Drone_Knopf",
+      "Entity": "User"
+    }
+  ]
+}
