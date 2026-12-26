@@ -1,0 +1,38 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_Tiger.name",
+    "Description": "server.items.HB_Tiger.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 50,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Animals/HytaleBuddy/HB_Tiger_Item.blockymodel",
+  "Texture": "Items/Animals/HytaleBuddy/HB_Tiger_Item_Texture.png",
+  "Icon": "Icons/ItemsGenerated/HB_Tiger.png",
+  "Interactions": {
+    "Secondary": "Root_HB_Tiger_Rufen"
+  },
+  "Recipe": {
+    "TimeSeconds": 5,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 15
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

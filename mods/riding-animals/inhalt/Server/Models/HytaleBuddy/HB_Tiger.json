@@ -1,0 +1,323 @@
+{
+  "Model": "NPC/HytaleBuddy/HB_Tiger/Model.blockymodel",
+  "Texture": "NPC/HytaleBuddy/HB_Tiger/Texture.png",
+  "EyeHeight": 1.35,
+  "MinScale": 1,
+  "MaxScale": 1,
+  "HitBox": {
+    "Min": {
+      "X": -0.55,
+      "Y": 0,
+      "Z": -0.55
+    },
+    "Max": {
+      "X": 0.55,
+      "Y": 1.4,
+      "Z": 0.55
+    }
+  },
+  "Camera": {
+    "Pitch": {
+      "AngleRange": {
+        "Max": 40,
+        "Min": -40
+      },
+      "TargetNodes": [
+        "Head"
+      ]
+    },
+    "Yaw": {
+      "AngleRange": {
+        "Max": 40,
+        "Min": -40
+      },
+      "TargetNodes": [
+        "Head"
+      ]
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimFloat": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimSink": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FlyIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Fly": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Gehen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Zurueck.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Zurueck.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Zurueck.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Zurueck.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Zurueck.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FlyBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Zurueck.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Laufen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_Tiger_Sabertooth_Run"
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Rennen.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_Tiger_Sabertooth_Run"
+        }
+      ]
+    },
+    "FlyFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Laufen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Sprung.blockyanim",
+          "BlendingDuration": 0.15,
+          "Looping": false
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Sprung.blockyanim",
+          "BlendingDuration": 0.15,
+          "Looping": false
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Sprung.blockyanim",
+          "BlendingDuration": 0.15,
+          "Looping": false
+        }
+      ]
+    },
+    "JumpFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Sprung.blockyanim",
+          "BlendingDuration": 0.15,
+          "Looping": false
+        }
+      ]
+    },
+    "SwimJump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Sprung.blockyanim",
+          "BlendingDuration": 0.15,
+          "Looping": false
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Fallen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "FallFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Fallen.blockyanim",
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Treffer.blockyanim",
+          "BlendingDuration": 0.15,
+          "SoundEventId": "SFX_Tiger_Sabertooth_Hurt",
+          "Looping": false
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Tiger/Animations/Hinlegen.blockyanim",
+          "BlendingDuration": 0.15,
+          "Looping": false
+        }
+      ]
+    }
+  }
+}
