@@ -1,0 +1,50 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_HeroSword.name",
+    "Description": "server.items.HB_HeroSword.description"
+  },
+  "Quality": "Epic",
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Sword",
+  "Model": "Items/HytaleBuddy/HB_HeroSword.blockymodel",
+  "Texture": "Items/HytaleBuddy/HB_HeroSword.png",
+  "Icon": "Icons/ItemsGenerated/HB_HeroSword.png",
+  "Categories": [
+    "Items.Weapons"
+  ],
+  "ItemLevel": 30,
+  "Light": {
+    "Radius": 2,
+    "Color": "#6cf"
+  },
+  "Recipe": {
+    "TimeSeconds": 2,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 5
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Weapon_Bench",
+        "Categories": [
+          "Weapon_Sword"
+        ]
+      }
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Weapon"
+    ]
+  },
+  "Weapon": {},
+  "ItemSoundSetId": "ISS_Weapons_Wood",
+  "Interactions": {
+    "Primary": "Root_HB_HeroSword_Hieb",
+    "Secondary": "Root_HB_HeroSword_Wirbel"
+  }
+}

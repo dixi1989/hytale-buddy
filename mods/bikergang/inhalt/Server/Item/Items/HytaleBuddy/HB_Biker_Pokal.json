@@ -1,0 +1,17 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_Biker_Pokal.name",
+    "Description": "server.items.HB_Biker_Pokal.description"
+  },
+  "Quality": "Epic",
+  "MaxStack": 100,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/HytaleBuddy/HB_Biker_Pokal.blockymodel",
+  "Texture": "Items/HytaleBuddy/HB_Biker_Pokal.png",
+  "Icon": "Icons/ItemsGenerated/HB_Biker_Pokal.png",
+  "ItemLevel": 50,
+  "Light": {
+    "Radius": 3,
+    "Color": "#fc6"
+  }
+}

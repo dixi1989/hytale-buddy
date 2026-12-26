@@ -1,0 +1,14 @@
+{
+  "Group": "HytaleBuddy",
+  "Name": "BikerGang",
+  "Version": "1.0.0",
+  "Description": "A canyon world with a biker gang and their camp. Beat them with your sword and win the treasure.",
+  "Authors": [
+    {
+      "Name": "Hytale-Buddy"
+    }
+  ],
+  "Main": "hytalebuddy.bikergang.BikerGang",
+  "ServerVersion": "^0.8.0",
+  "IncludesAssetPack": true
+}

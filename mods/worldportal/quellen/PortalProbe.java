@@ -84,13 +84,13 @@ public class PortalProbe extends JavaPlugin {
     pruefe("Anzahl der Welten stimmt", n == Integer.getInteger("anzahl"));
     for (String x : new String[]{"99", "-1", "abc", ""}) klick(x); Thread.sleep(300); pruefe("falsche Eingaben ändern nichts", welt() == heim && on(heim, () -> seitenVerwalter().getCustomPage() != null)); ereignis(CustomPageEventType.Dismiss, null);
     if ("reise".equals(System.getProperty("fall"))) {
-      String[][] alle = {{"Race Track", "HytaleBuddy_Rennstrecke"}, {"Mech Arena", "HytaleBuddy_Mecharena"}, {"Castle Defense", "HytaleBuddy_TowerDefense"}};
+      String[][] alle = {{"Race Track", "HytaleBuddy_Rennstrecke"}, {"Mech Arena", "HytaleBuddy_Mecharena"}, {"Castle Defense", "HytaleBuddy_TowerDefense"}, {"Biker Gang Camp", "HytaleBuddy_BikerGang"}};
       for (var w : alle) { hin(w[0], w[1]); heimwaerts(); }
       hin("Race Track", "HytaleBuddy_Rennstrecke"); s = oeffnen(); int hier = nummer(s, "Race Track"); pruefe("Menü zeigt: You are here", wert(s, "#Welten[" + hier + "] #Hier.Visible").contains("true") && !wert(s, "#Welten[" + (hier == 0 ? 1 : 0) + "] #Hier.Visible").contains("true"));
       klick("" + hier); var m = empfangen(); pruefe("Klick auf die eigene Welt: " + (m == null ? "keine Antwort" : wert(m, "#Meldung.TextSpans")), m != null && welt().getName().equals("HytaleBuddy_Rennstrecke")); ereignis(CustomPageEventType.Dismiss, null);
       hin("Castle Defense", "HytaleBuddy_TowerDefense"); heimwaerts();
       s = oeffnen(); int z = nummer(s, "Mech Arena"); on(heim, () -> { for (int i = 0; i < 2; i++) seitenVerwalter().handleLegacyCustomPageEvent(ich(), ich().getStore(), new CustomPageEvent(CustomPageEventType.Data, "{\"Welt\":\"" + z + "\"}")); return 0; }); pruefe("Doppelklick", warteAuf("HytaleBuddy_Mecharena")); heimwaerts();
-      pruefe("jede Welt gibt es nur einmal: " + new TreeSet<>(Universe.get().getWorlds().keySet()), Universe.get().getWorlds().keySet().stream().filter(x -> x.toLowerCase().contains("hytalebuddy")).count() == 3);
+      pruefe("jede Welt gibt es nur einmal: " + new TreeSet<>(Universe.get().getWorlds().keySet()), Universe.get().getWorlds().keySet().stream().filter(x -> x.toLowerCase().contains("hytalebuddy")).count() == 4);
     }
     Files.write(Path.of("befehle.txt"), befehle);
   } catch (Throwable t) { fehler++; t.printStackTrace(); } finally { p("ENDE, Fehler: " + fehler); try { Thread.sleep(800); } catch (Exception e) { } Runtime.getRuntime().halt(0); } }

@@ -1,0 +1,12 @@
+// Aufgabe und Zahl der übrigen Biker, oben in der Mitte. Texte setzt Anzeige.java ein.
+$C = "../Common.ui";
+Group #BikerAnzeige { LayoutMode: Top; Anchor: (Top: 20);
+ Group { LayoutMode: Left;
+  Group { FlexWeight: 1; }
+  Group { LayoutMode: Top; Anchor: (Width: 520); Padding: (Horizontal: 16, Vertical: 8); Background: #2b1a14(0.85);
+   Label #Ziel { Text: ""; Anchor: (Height: 28); Style: (...$C.@DefaultLabelStyle, FontSize: 20, TextColor: #ffd257, RenderBold: true, HorizontalAlignment: Center); }
+   Label #Rest { Text: ""; Anchor: (Top: 2); Style: (...$C.@DefaultLabelStyle, FontSize: 15, TextColor: #ffffff, HorizontalAlignment: Center); }
+  }
+  Group { FlexWeight: 1; }
+ }
+}

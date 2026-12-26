@@ -1,0 +1,37 @@
+{
+  "Parent": "Item",
+  "Animations": {
+    "Scout_Schlag": {
+      "ThirdPerson": "NPC/HytaleBuddy/HB_Biker_Scout/Animations/Schlag.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/HB_Biker_Scout/Animations/Schlag.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Rider_Schlag": {
+      "ThirdPerson": "NPC/HytaleBuddy/HB_Biker_Rider/Animations/Schlag.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/HB_Biker_Rider/Animations/Schlag.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Bruiser_Schlag": {
+      "ThirdPerson": "NPC/HytaleBuddy/HB_Biker_Bruiser/Animations/Schlag.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/HB_Biker_Bruiser/Animations/Schlag.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Boss_Schlag": {
+      "ThirdPerson": "NPC/HytaleBuddy/HB_Biker_Boss/Animations/Schlag.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/HB_Biker_Boss/Animations/Schlag.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    }
+  }
+}

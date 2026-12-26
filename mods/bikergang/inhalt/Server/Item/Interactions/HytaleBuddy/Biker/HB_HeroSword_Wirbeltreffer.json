@@ -1,0 +1,23 @@
+{
+  "Type": "DamageEntity",
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Physical": 30
+    }
+  },
+  "DamageEffects": {
+    "Knockback": {
+      "Type": "Point",
+      "Force": 9,
+      "VelocityY": 5
+    },
+    "WorldParticles": [
+      {
+        "SystemId": "HB_Biker_Funken",
+        "Scale": 1
+      }
+    ],
+    "WorldSoundEventId": "SFX_HB_Biker_Treffer",
+    "LocalSoundEventId": "SFX_HB_Biker_Treffer"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Biker Gang",
+  "kategorie": "welten",
+  "reihenfolge": 4,
+  "kurz": "A canyon world where a biker gang guards its camp. Take your Hero Sword, fight past scouts, bikers and bruisers, beat Big Rusty the boss and open his treasure.",
+  "status": "New, not yet tested in the game",
+  "farbe": "#b3372b",
+  "bildtext": "A camp in a red rock canyon with a big skull flag, watchtowers and striped tents. In front, five bikers with swords ride choppers. The boss in the middle wears a golden crown and holds a flaming sword",
+  "befehl": "/give Fahrkarte_BikerGang",
+  "kreativ": "Search the inventory for “Ticket”.",
+  "bauen": "At the workbench, in the Survival section, for 1 iron bar.",
+  "bedienung": [
+    ["Right click", "With the ticket in your hand, you travel to the canyon. You arrive at a safe outpost and get a Hero Sword."],
+    ["Left click", "Swing the sword."],
+    ["Right click with the sword", "Whirl attack that hits everyone around you."],
+    ["F", "Take a new sword from the rack, honk the horn, open the treasure or travel home through the blue gate in the cabin."]
+  ],
+  "gegenstaende": [
+    {"name": "Biker Gang Ticket", "text": "Takes you to the canyon.", "befehl": "/give Fahrkarte_BikerGang"},
+    {"name": "Hero Sword", "text": "You get it for free at the outpost. You can also craft it at the weapon bench for 5 iron bars.", "befehl": "/give HB_HeroSword"},
+    {"name": "Big Rusty's Flame Sword", "text": "The treasure of the gang. You win it by beating the boss.", "befehl": "/give HB_FlameSword"}
+  ],
+  "hinweise": [
+    "First stop the scouts on the road. Then the gate opens. In the camp you meet the bikers, then the bruisers and finally Big Rusty.",
+    "Beaten bikers wave a white flag and give up.",
+    "You cannot die here. If you run out of health, you are healed and back at the outpost. The bikers you beat stay beaten.",
+    "At most two bikers attack you at the same time, plus the boss. The others keep riding their rounds.",
+    "Once you have won, the horn at the outpost calls the gang back, so you can play again.",
+    "You can play together. Then more bikers come, and everyone may open the treasure.",
+    "Your other weapons work here too, for example the Laser Blaster.",
+    "If you close the game in the middle of a fight, the gang starts from the beginning next time.",
+    "If you cannot find the gate, the command /instances exit also takes you home."
+  ],
+  "vor_entfernen": "First travel home through the blue gate in the game. The swords and trophies you won stop working after that.",
+  "entfernen": "First travel home through the blue gate. Then untick the mod in your world and delete the JAR file from the Mods folder. The swords and trophies you won stop working after that."
+}

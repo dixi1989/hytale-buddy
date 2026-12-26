@@ -1,0 +1,50 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_Biker_Rider",
+  "MaxHealth": 110,
+  "KnockbackScale": 0.4,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Ignore",
+  "DefaultNPCAttitude": "Ignore",
+  "ApplySeparation": true,
+  "SeparationDistance": 2.5,
+  "SpawnLockTime": 0.2,
+  "DeathAnimationTime": 2.2,
+  "DeathParticles": "HB_Biker_Staub",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 8.5,
+      "Acceleration": 9,
+      "Gravity": 20,
+      "MaxFallSpeed": 20,
+      "MaxRotationSpeed": 200,
+      "MaxClimbHeight": 1.1
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "ReadPosition",
+        "Slot": "Ziel",
+        "Range": 200
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 0.8,
+        "SlowDownDistance": 1,
+        "UsePathfinder": true,
+        "RecomputeDistance": 1.5,
+        "MaxPathLength": 200,
+        "MaxOpenNodes": 900,
+        "MaxTotalNodes": 5000
+      }
+    },
+    {
+      "BodyMotion": {
+        "Type": "Nothing"
+      }
+    }
+  ],
+  "NameTranslationKey": "server.npcRoles.HB_Biker_Rider.name"
+}
