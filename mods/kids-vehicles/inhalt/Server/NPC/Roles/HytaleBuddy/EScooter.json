@@ -23,38 +23,5 @@
       }
     }
   ],
-  "InteractionInstruction": {
-    "Instructions": [
-      {
-        "Continue": true,
-        "Sensor": {
-          "Type": "Any"
-        },
-        "Actions": [
-          {
-            "Type": "SetInteractable",
-            "Interactable": true,
-            "Hint": "server.interactionHints.escooter"
-          }
-        ]
-      },
-      {
-        "Sensor": {
-          "Type": "HasInteracted"
-        },
-        "Actions": [
-          {
-            "Type": "PlaySound",
-            "SoundEventId": "SFX_EScooter_Start"
-          },
-          {
-            "Type": "Mount",
-            "AnchorNodeName": "Mount-Attachment",
-            "MovementConfig": "EScooter_Fahren"
-          }
-        ]
-      }
-    ]
-  },
   "NameTranslationKey": "server.npcRoles.EScooter.name"
 }

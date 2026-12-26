@@ -123,9 +123,7 @@ def spieldaten(titel,artikel,eisen,leben,tempo,sprint,augen,box,laut): # laut: L
     out(f'Server/NPC/Roles/HytaleBuddy/{N}.json',{'Type':'Generic','Appearance':N,'MaxHealth':leben,'KnockbackScale':0,'BreathesInWater':True,
       'DefaultPlayerAttitude':'Neutral','DefaultNPCAttitude':'Ignore','StartState':'Idle','MotionControllerList':[{'Type':'Walk'}],
       'Instructions':[{'Sensor':{'Type':'State','State':'Idle'},'BodyMotion':{'Type':'Nothing'}}],
-      'InteractionInstruction':{'Instructions':[
-        {'Continue':True,'Sensor':{'Type':'Any'},'Actions':[{'Type':'SetInteractable','Interactable':True,'Hint':f'server.interactionHints.{k}'}]},
-        {'Sensor':{'Type':'HasInteracted'},'Actions':[{'Type':'PlaySound','SoundEventId':f'SFX_{N}_Start'},{'Type':'Mount','AnchorNodeName':'Mount-Attachment','MovementConfig':f'{N}_Fahren'}]}]},
+      # Einsteigen: ParkSystem.java und Einsteigen.java. Die NPC-Aktion "Mount" bemerkt im Kreativmodus keinen Spieler.
       'NameTranslationKey':f'server.npcRoles.{N}.name'})
     out(f'Server/Item/Interactions/HytaleBuddy/{N}_Hinstellen.json',{'Type':'SpawnNPC','EntityId':N,'SpawnOffset':P(0,.5,0),'AlternateSpawnMaxSearchDistance':4,'RequireFullCubeClearance':False,'RunTime':.3,'Effects':{'WorldSoundEventId':f'SFX_{N}_Start'}})
     out(f'Server/Item/RootInteractions/HytaleBuddy/Root_{N}_Hinstellen.json',{'RequireNewClick':True,'Cooldown':{'Id':f'{N}_Hinstellen','Cooldown':2},'Interactions':[f'{N}_Hinstellen']})
