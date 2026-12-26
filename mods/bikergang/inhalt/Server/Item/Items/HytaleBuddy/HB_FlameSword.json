@@ -1,0 +1,28 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_FlameSword.name",
+    "Description": "server.items.HB_FlameSword.description"
+  },
+  "Quality": "Epic",
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Sword",
+  "Model": "Items/HytaleBuddy/HB_FlameSword.blockymodel",
+  "Texture": "Items/HytaleBuddy/HB_FlameSword.png",
+  "Icon": "Icons/ItemsGenerated/HB_FlameSword.png",
+  "ItemLevel": 60,
+  "Light": {
+    "Radius": 6,
+    "Color": "#f94"
+  },
+  "Tags": {
+    "Type": [
+      "Weapon"
+    ]
+  },
+  "Weapon": {},
+  "ItemSoundSetId": "ISS_Weapons_Wood",
+  "Interactions": {
+    "Primary": "Root_HB_FlameSword_Hieb",
+    "Secondary": "Root_HB_FlameSword_Wirbel"
+  }
+}

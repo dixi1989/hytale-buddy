@@ -1,0 +1,30 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_Biker_Rost.name"
+  },
+  "MaxStack": 100,
+  "Icon": "Icons/ItemsGenerated/HB_Biker_Rost.png",
+  "Categories": [
+    "Blocks.Rocks"
+  ],
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Cube",
+    "Opacity": "Solid",
+    "Textures": [
+      {
+        "All": "BlockTextures/HytaleBuddy/HB_Biker_Rost.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#894d31",
+    "BlockSoundSetId": "Metal",
+    "BlockParticleSetId": "Stone",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Rocks"
+      }
+    }
+  }
+}

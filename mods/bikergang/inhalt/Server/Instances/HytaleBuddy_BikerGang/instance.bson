@@ -1,0 +1,68 @@
+{
+  "Version": 5,
+  "DisplayName": "Biker Gang Camp",
+  "Seed": 1,
+  "SpawnProvider": {
+    "Id": "Global",
+    "SpawnPoint": {
+      "X": 0.5,
+      "Y": 81.1,
+      "Z": 92.5,
+      "Pitch": 0,
+      "Yaw": 0,
+      "Roll": 0
+    }
+  },
+  "WorldGen": {
+    "Type": "Flat",
+    "Tint": "#c8a05a",
+    "Layers": [
+      {
+        "From": 0,
+        "To": 1,
+        "BlockType": "Rock_Bedrock",
+        "Environment": "Env_Zone1_Plains"
+      },
+      {
+        "From": 1,
+        "To": 77,
+        "BlockType": "Rock_Stone",
+        "Environment": "Env_Zone1_Plains"
+      },
+      {
+        "From": 77,
+        "To": 81,
+        "BlockType": "Soil_Sand",
+        "Environment": "Env_Zone1_Plains"
+      },
+      {
+        "From": 81,
+        "To": 320,
+        "Environment": "Env_Zone1_Plains"
+      }
+    ]
+  },
+  "ChunkStorage": {
+    "Type": "Hytale"
+  },
+  "IsSpawningNPC": false,
+  "ForcedWeather": "Zone1_Sunny",
+  "GameTime": "0001-01-01T09:30:00Z",
+  "IsGameTimePaused": true,
+  "DeleteOnUniverseStart": false,
+  "DeleteOnRemove": false,
+  "Plugin": {
+    "Instance": {
+      "RemovalConditions": [],
+      "InheritWorldSettings": true,
+      "InstanceKey": "HytaleBuddy_BikerGang",
+      "Discovery": {
+        "TitleKey": "server.hb.biker.titel",
+        "SubtitleKey": "server.hb.biker.untertitel",
+        "Display": true,
+        "AlwaysDisplay": true,
+        "Duration": 4
+      }
+    }
+  }
+}

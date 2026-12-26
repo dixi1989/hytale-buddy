@@ -18,7 +18,7 @@ javac -nowarn -cp "$J" -d "$P/k" "$HIER/PortalProbe.java" 2>&1 | grep -A3 error 
 echo '{"Group":"HytaleBuddy","Name":"PortalProbe","Version":"1.0.0","Main":"PortalProbe","ServerVersion":"^0.8.0"}' > "$P/k/manifest.json"
 OPT="--assets $SRV/stub --bare --disable-sentry --disable-file-watcher --auth-mode offline"; port=5560
 (cd "$P/laden"; r=0; timeout 110 java -Xmx2g -jar "$J" $OPT --validate-assets --shutdown-after-validate > out.log 2>&1 || r=$?; echo "Ergebnis $r (0 = gut)" > erg.txt) &
-for f in reise:3 eine:2 keine:0; do n=${f%:*}; port=$((port + 1)); (cd "$P/k"; zip -qr "$P/$n/mods/PortalProbe.jar" .); echo '{"users":{},"groups":{}}' > "$P/$n/permissions.json"
+for f in reise:5 eine:2 keine:0; do n=${f%:*}; port=$((port + 1)); (cd "$P/k"; zip -qr "$P/$n/mods/PortalProbe.jar" .); echo '{"users":{},"groups":{}}' > "$P/$n/permissions.json"
   (cd "$P/$n"; timeout 110 java -Xmx3g -Dfall=$n -Danzahl=${f#*:} -jar "$J" $OPT --bind 127.0.0.1:$port > out.log 2>&1 || true) & done; wait
 for f in laden reise eine keine; do echo "== $f"; cat "$P/$f/erg.txt" 2>/dev/null || true; sed 's/\x1b\[[0-9;]*m//g' "$P/$f/out.log" | grep -E "PROBE|SEVERE|WARN|Exception|Caused" | grep -vE "NoSuchFile.*Cosmetics|SERR\]\s+at |system terminal|asset watcher|UpdateModule|Listeners is empty|Failed to create HytaleServer|\.\.\. [0-9]+ more|Exception in thread: Thread..3,main|wrapInCompletion|Task took|Took too long|Duplicated Asset|Knockback is deprecated|Failed to validate asset!|CosmeticsModule|bound must be positive|ClientReady|cannot inherit world settings" | sed 's/^.*\[SOUT\] PROBE//' | cut -c1-420 || true
   [ $f = laden ] || python3 "$HIER/pruefe_menue.py" "$P/$f/befehle.txt" || true; done
