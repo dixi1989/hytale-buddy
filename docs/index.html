@@ -38,7 +38,7 @@
     <h2>Mods</h2>
     <fieldset class="filter">
       <legend class="unsichtbar">Show category</legend>
-      <div class="wahl"><label><input type="radio" name="kategorie" id="category-all" checked>All <span>7</span></label><label><input type="radio" name="kategorie" id="category-mechs">Mechs <span>2</span></label><label><input type="radio" name="kategorie" id="category-fahrzeuge">Vehicles <span>1</span></label><label><input type="radio" name="kategorie" id="category-waffen">Weapons <span>1</span></label><label><input type="radio" name="kategorie" id="category-welten">Worlds and landscapes <span>2</span></label><label><input type="radio" name="kategorie" id="category-geraete">Devices for your base <span>1</span></label></div>
+      <div class="wahl"><label><input type="radio" name="kategorie" id="category-all" checked>All <span>8</span></label><label><input type="radio" name="kategorie" id="category-mechs">Mechs <span>2</span></label><label><input type="radio" name="kategorie" id="category-fahrzeuge">Vehicles <span>1</span></label><label><input type="radio" name="kategorie" id="category-waffen">Weapons <span>1</span></label><label><input type="radio" name="kategorie" id="category-welten">Worlds and landscapes <span>2</span></label><label><input type="radio" name="kategorie" id="category-geraete">Devices for your base <span>2</span></label></div>
     </fieldset>
     <ul class="karten">
 <li class="karte" id="mech" data-k="mechs">
@@ -96,6 +96,14 @@
     <p>A device for your base that gives you items from all your mods, no Creative Mode needed.</p>
     <div class="fuss"><span class="klein">Devices for your base</span><a class="laden" href="downloads/ModSpawner-1.1.2.jar" download aria-label="Download Mod Spawner"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
   </div>
+</li>
+<li class="karte" id="worldportal" data-k="geraete">
+  <div class="bild frei" style="--f:#8f7ae8"><img src="bilder/worldportal.webp" width="1200" height="900" alt=""></div>
+  <div class="text">
+    <h3><a href="mods/worldportal/">World Portal</a></h3>
+    <p>A portal for your base that lists the worlds of all your mods and takes you there with one click, no ticket needed.</p>
+    <div class="fuss"><span class="klein">Devices for your base</span><a class="laden" href="downloads/World-Portal-1.0.0.jar" download aria-label="Download World Portal"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
+  </div>
 </li></ul>
   </div>
 </section>
@@ -119,7 +127,7 @@
 <script>
 {
   // Links to the old single page (#modspawner, #waffen, #hilfe) lead to the right place.
-  const mods = {"flugmech": "mech", "sportwagen": "kids-vehicles", "traktor": "kids-vehicles", "mech": "mech", "mecharena": "mecharena", "kids-vehicles": "kids-vehicles", "laserblaster": "laserblaster", "rennstrecke": "rennstrecke", "towerdefense": "towerdefense", "modspawner": "modspawner"}, seiten = ["installation", "hilfe", "big-picture"];
+  const mods = {"flugmech": "mech", "sportwagen": "kids-vehicles", "traktor": "kids-vehicles", "mech": "mech", "mecharena": "mecharena", "kids-vehicles": "kids-vehicles", "laserblaster": "laserblaster", "rennstrecke": "rennstrecke", "towerdefense": "towerdefense", "modspawner": "modspawner", "worldportal": "worldportal"}, seiten = ["installation", "hilfe", "big-picture"];
   const oeffnen = () => {
     const ziel = decodeURIComponent(location.hash.slice(1));
     if (Object.hasOwn(mods, ziel)) location.replace("mods/" + mods[ziel] + "/");

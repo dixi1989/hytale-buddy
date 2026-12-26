@@ -1,0 +1,14 @@
+{
+  "Group": "HytaleBuddy",
+  "Name": "World-Portal",
+  "Version": "1.0.0",
+  "Description": "A portal for your base that takes you to the worlds of all installed mods.",
+  "Authors": [
+    {
+      "Name": "Hytale-Buddy"
+    }
+  ],
+  "Main": "hytalebuddy.worldportal.WorldPortal",
+  "ServerVersion": "^0.8.0",
+  "IncludesAssetPack": true
+}

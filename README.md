@@ -12,6 +12,7 @@ Homemade mods for Hytale 0.8, each with a ready-to-use file to download and its 
 | Worlds and landscapes | [Race Track](mods/rennstrecke) | A world of its own with a race track, high mountains, waterfalls, fields and a big villa with a pool and palm trees. | New, not yet tested in the game | [Rennstrecke-1.1.0.jar](docs/downloads/Rennstrecke-1.1.0.jar) |
 | Worlds and landscapes | [Castle Defense](mods/towerdefense) | A tower defense world: ten waves of enemies march and fly towards your castle. Place six kinds of units anywhere on the field, block the way and give your units ice, lightning, fire or poison. | Version 1.0 works in the game. The new parts of 1.1 are not yet tested there | [TowerDefense-1.1.0.jar](docs/downloads/TowerDefense-1.1.0.jar) |
 | Devices for your base | [Mod Spawner](mods/modspawner) | A device for your base that gives you items from all your mods, no Creative Mode needed. | Tested in the game | [ModSpawner-1.1.2.jar](docs/downloads/ModSpawner-1.1.2.jar) |
+| Devices for your base | [World Portal](mods/worldportal) | A portal for your base that lists the worlds of all your mods and takes you there with one click, no ticket needed. | New, not yet tested in the game | [World-Portal-1.0.0.jar](docs/downloads/World-Portal-1.0.0.jar) |
 <!-- /MODS -->
 
 **The easiest way:** use the [download page](https://dixi1989.github.io/hytale-buddy/). On Steam Deck and Linux PCs, this command shows all mods so you can install, update and remove them:
