@@ -1,0 +1,38 @@
+{
+  "name": "Riding Animals",
+  "kategorie": "tiere",
+  "reihenfolge": 1,
+  "kurz": "Ride a big sabertooth tiger with a saddle. It runs fast and jumps far.",
+  "status": "New, not yet tested in the game",
+  "farbe": "#a3d98c",
+  "bildtext": "A player riding the Sabertooth Tiger: orange fur with black stripes, two long white teeth, a red blanket with golden edges and a brown leather saddle",
+  "befehl": "/give HB_Tiger",
+  "kreativ": "Search the inventory for “Sabertooth Tiger”.",
+  "bauen": "At the workbench, in the Survival section, for 15 iron bars.",
+  "bedienung": [
+    [
+      "Right click",
+      "Calls a tiger to the spot you point at. Best on a clear, flat spot."
+    ],
+    [
+      "F",
+      "Get on and off."
+    ],
+    [
+      "Movement keys and mouse",
+      "Ride and steer. Hold the sprint key to run at full speed."
+    ],
+    [
+      "Jump",
+      "The tiger jumps much higher and farther than you can on foot."
+    ]
+  ],
+  "hinweise": [
+    "With a controller, use the same buttons as for getting on a horse, running and jumping.",
+    "Your tiger stays where you leave it and watches you when you come close. It never attacks anyone.",
+    "Each tiger carries one person. The small one in your hand is not used up, so everybody can have a tiger.",
+    "If a tiger is in the way, hit it a few times. It lies down and disappears, and you can call a new one."
+  ],
+  "vor_entfernen": "First send all tigers away in the game by hitting them a few times.",
+  "entfernen": "First send all tigers away by hitting them a few times. Then untick the mod in your world and delete the ZIP file from the Mods folder."
+}
