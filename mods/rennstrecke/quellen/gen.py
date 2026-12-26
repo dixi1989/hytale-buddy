@@ -1,17 +1,27 @@
 """Baut alle Spieldateien der Rennstrecken-Mod ausser den Weltdateien (die kommen von Weltbau.java).
 
 Aufruf: python3 gen.py ZIELORDNER      (zum Beispiel ../inhalt)
+Braucht numpy, Pillow, ffmpeg, Java 25 und den Hytale-Server (SRV zeigt auf den Ordner mit Server-0.8.3.jar, sonst ~/srv).
 """
 import json
 import math
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
+import wave
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
+HIER = Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER.parents[2] / "werkzeuge"))
+from vorschau import zeichne  # noqa: E402
+
 ZIEL = Path(sys.argv[1])
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 WELT = "HytaleBuddy_Rennstrecke"
 G = 80
 rng = np.random.default_rng(3)
@@ -163,12 +173,77 @@ texte["de-DE"] += ["items.Fahrkarte_Rennstrecke.name = Fahrkarte zur Rennstrecke
 texte["en-US"] += ["items.Fahrkarte_Rennstrecke.name = Race Track Ticket",
                    "items.Fahrkarte_Rennstrecke.description = Right click to travel to the race track. The blue gate next to the pits takes you back.",
                    "interactionHints.hb_heimreise = Press [{key}] to travel home", "hb.rennstrecke.titel = Race Track", "hb.rennstrecke.untertitel = Mountains, waterfalls and your villa"]
+# ---------------------------------------------------------------- Fahrzeug-Automat (Block, Menue, Klang)
+# Aufsteller.java stellt ihn neben den Ankunftspunkt. Modellraum bei Bloecken: 32 Einheiten = 1 Block, Ursprung unten in der Mitte.
+ROT, HELL, DUNKEL, GELB = (204, 38, 34), (238, 238, 236), (40, 44, 52), (255, 206, 60)
+atlas = Image.new("RGBA", (256, 256)); platz = [0, 0, 0]
+
+
+def seitenbild(w, h, farbe, art):
+    """Malt eine Flaeche in den Atlas. Jede bekommt ihren eigenen Platz."""
+    if platz[0] + w > 256:
+        platz[:] = [0, platz[1] + platz[2], 0]
+    x, y = platz[0], platz[1]; platz[0] += w; platz[2] = max(platz[2], h)
+    assert y + h <= 256, "Atlas voll"
+    im = Image.new("RGBA", (w, h), (*farbe, 255)); d = ImageDraw.Draw(im)
+    if art == "karo":
+        for a in range(0, w, 3):
+            for b in range(0, h, 3):
+                d.rectangle((a, b, a + 2, b + 2), fill=(26, 26, 28, 255) if (a + b) // 3 % 2 else (246, 246, 246, 255))
+    elif art == "schirm" and min(w, h) > 10:       # Bildschirm mit einem kleinen roten Auto auf der Strasse
+        d.rectangle((0, 0, w, h), fill=(28, 74, 120, 255)); d.rectangle((0, h - 4, w, h), fill=(70, 74, 82, 255))
+        d.rectangle((3, h - 7, w - 4, h - 4), fill=(238, 60, 50, 255)); d.rectangle((6, h - 10, w - 8, h - 8), fill=(190, 232, 250, 255))
+        for a in (5, w - 8):
+            d.rectangle((a, h - 4, a + 2, h - 2), fill=(14, 14, 16, 255))
+    elif min(w, h) > 5:
+        d.rectangle((0, 0, w - 1, h - 1), outline=(*(int(c * .78) for c in farbe), 255))
+    atlas.paste(im, (x, y)); return l(x, y)
+
+
+def kasten(nr, name, x0, x1, y0, y1, z0, z1, farbe, art=""):
+    w, h, t = x1 - x0, y1 - y0, z1 - z0
+    k = knoten(nr, name, groesse={"x": w, "y": h, "z": t}, pos={"x": (x0 + x1) / 2, "y": (y0 + y1) / 2, "z": (z0 + z1) / 2},
+               layout={s: seitenbild(*g, farbe, art) for s, g in {"top": (w, t), "bottom": (w, t), "front": (w, h), "back": (w, h), "left": (t, h), "right": (t, h)}.items()})
+    if art in ("licht", "schirm"):
+        k["shape"]["shadingMode"] = "fullbright"
+    return k
+
+
+teile = [("Sockel", -16, 16, 0, 3, -16, 16, DUNKEL), ("Koerper", -12, 12, 3, 27, -12, 12, ROT), ("Streifen", -13, 13, 4, 10, -13, 13, HELL, "karo"),
+         ("Dach", -15, 15, 27, 30, -15, 15, HELL), ("Leuchte", -6, 6, 30, 33, -6, 6, GELB, "licht")]
+teile += [(f"Pfosten{i}", *sorted((x * 11, x * 14)), 3, 27, *sorted((z * 11, z * 14)), HELL) for i, (x, z) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1)))]
+teile += [(f"Schirm{i}", *b, DUNKEL, "schirm") for i, b in enumerate(((-9, 9, 12, 25, 11, 13), (-9, 9, 12, 25, -13, -11), (11, 13, 12, 25, -9, 9), (-13, -11, 12, 25, -9, 9)))]
+modell = "Blocks/HytaleBuddy/VehicleStation"      # alle vier Seiten sind gleich, darum ist egal, wo man ankommt
+schreibe(f"Common/{modell}.blockymodel", {"nodes": [kasten(i + 1, *te) for i, te in enumerate(teile)], "format": "prop", "lod": "auto"})
+bild(f"{modell}.png", atlas)
+s = zeichne(str(ZIEL / f"Common/{modell}.blockymodel"), str(ZIEL / f"Common/{modell}.png"), 35, 24, 240); s.thumbnail((60, 60), Image.LANCZOS)
+symbol = Image.new("RGBA", (64, 64)); symbol.paste(s, ((64 - s.width) // 2, (64 - s.height) // 2)); bild("Icons/ItemsGenerated/HB_VehicleStation.png", symbol)
+# Ohne Kategorie und ohne Gathering: Der Automat gehoert fest zur Rennwelt und laesst sich nicht abbauen.
+schreibe("Server/Item/Items/HytaleBuddy/HB_VehicleStation.json", {
+    "TranslationProperties": {"Name": "server.items.HB_VehicleStation.name"}, "MaxStack": 1, "Icon": "Icons/ItemsGenerated/HB_VehicleStation.png", "PlayerAnimationsId": "Block",
+    "BlockType": {"Material": "Solid", "DrawType": "Model", "Opacity": "Transparent", "CustomModel": f"{modell}.blockymodel", "CustomModelTexture": [{"Texture": f"{modell}.png", "Weight": 1}],
+                  "ParticleColor": "#cc2622", "BlockSoundSetId": "Metal", "BlockParticleSetId": "Stone", "Light": {"Color": "#fd8", "Radius": 8},
+                  "InteractionHint": "server.interactionHints.hb_vehiclestation", "Interactions": {"Use": {"Interactions": [{"Type": "OpenCustomUI", "Page": {"Id": "HB_VehicleStation"}}]}}}})
+shutil.rmtree(ZIEL / "Common/UI", ignore_errors=True); shutil.copytree(HIER / "ui", ZIEL / "Common/UI/Custom/HytaleBuddy")
+z = np.arange(int(.5 * 44100)) / 44100; ton = np.zeros_like(z)      # zwei helle Hupentoene
+for ab, hz in ((0, 440), (.2, 587)):
+    u = np.clip(z - ab, 0, None); ton += (z >= ab) * (z < ab + (.16 if not ab else .3)) * np.minimum(1, u / .008) * np.exp(-u * 7) * sum(np.sin(2 * np.pi * hz * k * u) / k for k in (1, 2, 3, 5))
+klang = ZIEL / "Common/Sounds/HytaleBuddy/VehicleStation/Hupe.ogg"; klang.parent.mkdir(parents=True, exist_ok=True)
+with tempfile.TemporaryDirectory() as tmp:
+    with wave.open(f"{tmp}/t.wav", "wb") as w:
+        w.setparams((1, 2, 44100, 0, "NONE", "")); w.writeframes((ton / np.abs(ton).max() * .7 * 32767).astype("<i2").tobytes())
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{tmp}/t.wav", "-ac", "1", "-c:a", "libvorbis", "-q:a", "5", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", str(klang)], check=True)
+schreibe("Server/Audio/SoundEvents/SFX/HytaleBuddy/SFX_HB_VehicleStation.json", {"Parent": "SFX_Attn_Moderate", "Layers": [{"Files": ["Sounds/HytaleBuddy/VehicleStation/Hupe.ogg"]}], "Volume": -6})
+texte["en-US"] += ["items.HB_VehicleStation.name = Vehicle Station", "interactionHints.hb_vehiclestation = Press [{key}] to get a vehicle", "hb.vehiclestation.titel = Vehicle Station",
+                   "hb.vehiclestation.hinweis = Click a vehicle to get it.", "hb.vehiclestation.ausgegeben = Here you go: {name}. Hold it in your hand and right click the ground to park it.",
+                   "hb.vehiclestation.leer = No vehicles here yet. Install the mod Kids-Vehicles and tick it for your world."]
+
 texte["de-DE"] = texte["en-US"]  # English even if the game is set to German
 for sprache, zeilen in texte.items():
     schreibe(f"Server/Languages/{sprache}/server.lang", "\n".join(zeilen) + "\n")
 
 schreibe("manifest.json", {"Group": "HytaleBuddy", "Name": "Rennstrecke", "Version": VERSION, "Description": "A world of its own with a race track, mountains, waterfalls, fields and a villa.",
-                           "Authors": [{"Name": "Hytale-Buddy"}], "ServerVersion": "^0.8.0", "IncludesAssetPack": True})
+                           "Authors": [{"Name": "Hytale-Buddy"}], "Main": "hytalebuddy.rennstrecke.Rennstrecke", "ServerVersion": "^0.8.0", "IncludesAssetPack": True})
 U = "Env_Zone1_Plains"
 schreibe(f"Server/Instances/{WELT}/instance.bson", {
     "Version": 5, "DisplayName": "Race Track", "Seed": 1,
@@ -182,4 +257,8 @@ schreibe(f"Server/Instances/{WELT}/instance.bson", {
     "DeleteOnUniverseStart": False, "DeleteOnRemove": False,
     "Plugin": {"Instance": {"RemovalConditions": [], "InheritWorldSettings": True, "InstanceKey": WELT,
                             "Discovery": {"TitleKey": "server.hb.rennstrecke.titel", "SubtitleKey": "server.hb.rennstrecke.untertitel", "Display": True, "AlwaysDisplay": True, "Duration": 4}}}})
+# ---------------------------------------------------------------- Programm
+shutil.rmtree(ZIEL / "hytalebuddy", ignore_errors=True)
+subprocess.run(["/usr/lib/jvm/java-25-openjdk-amd64/bin/javac", "--release", "25", "-Xlint:deprecation", "-cp", str(Path(os.environ.get("SRV", Path.home() / "srv")) / "Server-0.8.3.jar"),
+                "-d", str(ZIEL), *map(str, sorted((HIER / "java").rglob("*.java")))], check=True)
 print("Spieldateien fertig:", ZIEL)

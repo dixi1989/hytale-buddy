@@ -1,13 +1,14 @@
 {
   "Group": "HytaleBuddy",
   "Name": "Rennstrecke",
-  "Version": "1.0.1",
+  "Version": "1.1.0",
   "Description": "A world of its own with a race track, mountains, waterfalls, fields and a villa.",
   "Authors": [
     {
       "Name": "Hytale-Buddy"
     }
   ],
+  "Main": "hytalebuddy.rennstrecke.Rennstrecke",
   "ServerVersion": "^0.8.0",
   "IncludesAssetPack": true
 }
