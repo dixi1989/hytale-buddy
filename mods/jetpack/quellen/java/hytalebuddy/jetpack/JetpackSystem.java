@@ -1,5 +1,6 @@
 package hytalebuddy.jetpack;
 
+import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
@@ -25,6 +26,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import org.joml.Vector3d;
@@ -56,7 +58,10 @@ final class JetpackSystem extends EntityTickingSystem<EntityStore> {
         float klang;
     }
 
+    /** Spieler, deren Jetpack gerade arbeitet. Im Mech und beim Fahren oder Reiten ruht es. */
     private final Map<UUID, Zustand> traeger = new ConcurrentHashMap<>();
+    /** Wer den Hinweis schon bekommen hat. Er kommt nur beim Anziehen, nicht nach jedem Absteigen. */
+    private final Set<UUID> begruesst = ConcurrentHashMap.newKeySet();
 
     /** Die Taste zum Sinken wurde gedrückt oder losgelassen. Wer kein Jetpack trägt, merkt davon nichts. */
     void taste(PlayerRef spieler, boolean an) {
@@ -87,8 +92,20 @@ final class JetpackSystem extends EntityTickingSystem<EntityStore> {
         var id = verbindung.getUuid();
         if (bewegung.getSettings() == null) return;
 
+        boolean traegt = traegt(chunk.getComponent(index, InventoryComponent.Armor.getComponentType()));
+        if (!traegt) begruesst.remove(id);
+        if (spieler.getMountEntityId() != 0 || chunk.getComponent(index, MountedComponent.getComponentType()) != null) {
+            // Auf einem Fahrzeug, Reittier oder Sitz gelten dessen Bewegungswerte. Beim Absteigen stellt das Spiel sie selbst zurück.
+            // Zwischen den Werten des Fahrzeugs und dem Aufsitzen liegt ein Moment, in dem das Jetpack sie noch überschreibt. Darum hier noch einmal.
+            if (traeger.remove(id) != null) {
+                bewegung.applyDefaultSettings();
+                bewegung.update(verbindung.getPacketHandler());
+            }
+            zeigeFlammen(ref, effekte, false, buffer);
+            return;
+        }
         boolean verwandelt = verwandelt(effekte);
-        if (verwandelt || !traegt(chunk.getComponent(index, InventoryComponent.Armor.getComponentType()))) {
+        if (verwandelt || !traegt) {
             var zustand = traeger.remove(id);
             zeigeFlammen(ref, effekte, false, buffer); // Auch nach dem Neuladen einer Welt, wenn der Effekt noch gespeichert war.
             if (zustand == null) return;
@@ -106,7 +123,7 @@ final class JetpackSystem extends EntityTickingSystem<EntityStore> {
             zustand = new Zustand();
             zustand.spruenge = lage.extraJumpsUsed;
             traeger.put(id, zustand);
-            verbindung.sendMessage(Message.translation("server.jetpack.start"));
+            if (begruesst.add(id)) verbindung.sendMessage(Message.translation("server.jetpack.start"));
         }
         boolean amBoden = amBoden(store, chunk.getComponent(index, BoundingBox.getComponentType()), chunk.getComponent(index, TransformComponent.getComponentType()).getPosition());
         boolean nochmalGesprungen = lage.extraJumpsUsed > zustand.spruenge;
