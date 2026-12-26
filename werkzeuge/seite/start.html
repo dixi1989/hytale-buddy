@@ -1,0 +1,38 @@
+<section class="start">
+  <div class="innen">
+    <div>
+      <h1>Our mods for Hytale</h1>
+      <p>Homemade for Hytale 0.8. You always get the latest version here, for Steam Deck and Linux PC.</p>
+      <a class="knopf" href="installation/">Install mods</a>
+    </div>
+    <div class="bilder"><img src="bilder/start-auto.webp" width="1000" height="726" alt=""><img src="bilder/start-laser.webp" width="1000" height="422" alt=""></div>
+  </div>
+</section>
+<section class="band" id="mods">
+  <div class="innen">
+    <h2>Mods</h2>
+    <fieldset class="filter">
+      <legend class="unsichtbar">Show category</legend>
+      <div class="wahl">{{FILTER}}</div>
+    </fieldset>
+    <ul class="karten">{{KARTEN}}</ul>
+  </div>
+</section>
+<style>{{FILTERREGELN}}</style>
+<script>
+{
+  // Links to the old single page (#modspawner, #waffen, #hilfe) lead to the right place.
+  const mods = {{ALTE_MODS}}, seiten = ["installation", "hilfe", "big-picture"];
+  const oeffnen = () => {
+    const ziel = decodeURIComponent(location.hash.slice(1));
+    if (Object.hasOwn(mods, ziel)) location.replace("mods/" + mods[ziel] + "/");
+    else if (seiten.includes(ziel)) location.replace("installation/#" + ziel);
+    else {
+      const wahl = document.getElementById("category-" + ziel.replace(/^category-/, ""));
+      if (wahl) { wahl.checked = true; document.getElementById("mods").scrollIntoView(); }
+    }
+  };
+  oeffnen();
+  addEventListener("hashchange", oeffnen);
+}
+</script>

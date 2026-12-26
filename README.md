@@ -36,17 +36,17 @@ Folder and file names are German. The installed mod manager relies on some of th
 | `mods/<mod>/inhalt/` | The mod itself, exactly as Hytale reads it |
 | `mods/<mod>/mod.json` | Texts and colors for the download page |
 | `mods/<mod>/quellen/` | Scripts that generate and check models, textures, sounds and game data |
-| `docs/` | The download page with the finished files |
+| `docs/` | The download pages with the finished files. `bauen.py` generates `index.html`, `installation/` and `mods/`; `stil.css` and `seite.js` are edited by hand |
 | `docs/installieren.sh` | The mod manager for Steam Deck and Linux PC, reads `docs/downloads/katalog.txt` |
 | `docs/grossbild.py` | Its large view for Big Picture Mode, with controller support |
 | `docs/steam/` | Artwork for the Steam library entry, drawn by `werkzeuge/steambilder.py` |
-| `werkzeuge/` | Tools that build the mod files, preview images and the download page |
+| `werkzeuge/` | Tools that build the mod files, preview images and the download pages (templates in `werkzeuge/seite/`) |
 
 The scripts in `quellen/` are working scripts with German comments, mostly with fixed paths (`/home/user/build`). You do not need them to build the finished files or the page.
 
 ## Add a new mod
 
-1. Create the folder `mods/<name>/`, put the mod into `inhalt/` and write a `mod.json` modeled on the other mods. All texts in it are English. `"vor_entfernen"` (optional) is a hint the mod manager shows before the mod is removed. `"kategorie"` is `fahrzeuge` (vehicles), `waffen` (weapons), `welten` (worlds) or `geraete` (devices). Add more categories to `KATEGORIEN` at the top of `werkzeuge/bauen.py`.
+1. Create the folder `mods/<name>/`, put the mod into `inhalt/` and write a `mod.json` modeled on the other mods. All texts in it are English. `"vor_entfernen"` (optional) is a hint the mod manager shows before the mod is removed. `"kategorie"` is `fahrzeuge` (vehicles), `waffen` (weapons), `welten` (worlds), `geraete` (devices) or `mechs`. `"gegenstaende"` (optional) lists the items of a mod that has several. Add more categories to `KATEGORIEN` at the top of `werkzeuge/bauen.py`.
 2. Create the preview image: `python3 werkzeuge/vorschau.py MODEL TEXTURE mods/<name>/vorschau.png`
 3. Build everything: `python3 werkzeuge/bauen.py`
 

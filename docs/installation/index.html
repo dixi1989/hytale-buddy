@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Installation and help – Hytale Mods</title>
+<meta name="description" content="How to install, update and remove our Hytale mods on Steam Deck and Linux PC.">
+<meta property="og:title" content="Installation and help – Hytale Mods">
+<meta property="og:description" content="How to install, update and remove our Hytale mods on Steam Deck and Linux PC.">
+<meta property="og:image" content="https://dixi1989.github.io/hytale-buddy/bilder/start-auto.webp">
+<link rel="icon" href="../bilder/start-auto.webp">
+<link rel="preload" href="../schrift/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../stil.css?ee8a0e95">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header class="leiste">
+  <div class="innen">
+    <a class="marke" href="../">Hytale Mods</a>
+    <nav aria-label="Main menu"><ul class="menue"><li><a href="../#mods">Mods</a></li><li><a href="../installation/">Installation</a></li><li><a href="../installation/#hilfe">Help</a></li></ul></nav>
+  </div>
+</header>
+<main id="inhalt">
+<section class="band" id="installation">
+  <div class="innen">
+    <h1>Installation</h1>
+    <p class="einleitung">You only need the installer once. After that, “Hytale-Mods” is on your desktop and always shows you every mod, so you can install new ones, update the ones you have or remove them.</p>
+    <fieldset>
+      <legend>What do you play on?</legend>
+      <div class="wahl">
+        <label><input type="radio" name="geraet" id="g-deck" checked>Steam Deck</label>
+        <label><input type="radio" name="geraet" id="g-pc">Linux PC</label>
+      </div>
+    </fieldset>
+    <div class="schritte">
+      <div class="nur-deck">
+        <h2>1. Get the mods onto your Steam Deck</h2>
+        <ol>
+          <li>Hold the power button, choose “Switch to Desktop” and open this page there.</li>
+          <li>Download the installer and drag the file from “Downloads” onto the desktop.</li>
+          <li>Double-tap it and allow it to run if the Steam Deck asks.</li>
+          <li>Tick the mods you want and tap “Next”.</li>
+        </ol>
+        <p><a class="knopf" href="../Hytale-Mods-installieren.desktop" download><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download installer</a></p>
+        <p class="klein">Firefox may add “.download” to the end of the file name. If so, rename the file and delete that ending.</p>
+      </div>
+      <div class="nur-pc">
+        <h2>1. Get the mods onto your Linux PC</h2>
+        <p>Copy this line, paste it into a terminal and press Enter:</p>
+        <code class="befehl" id="befehl">curl -fsSL https://raw.githubusercontent.com/dixi1989/hytale-buddy/main/docs/installieren.sh | bash</code>
+        <p><button class="knopf" type="button" id="kopieren">Copy line</button><span class="unsichtbar" role="status" id="meldung"></span></p>
+        <p>Then tick the mods you want and click “Next”.</p>
+        <p class="klein">Prefer not to use a terminal? <a href="../Hytale-Mods-installieren.desktop" download>Download the installer you can double-click</a>.</p>
+      </div>
+      <div>
+        <h2>2. Turn on the mod in your world</h2>
+        <p><b>Existing world:</b> right-click the world, tick the mod, then choose “Save World Settings”.</p>
+        <p><b>New world:</b> choose “Worlds”, then “Create World”. Click the gear, tick the mod, choose “Apply Settings”, then “Create World”.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band grau" id="hilfe">
+  <div class="innen">
+    <h2>Help</h2>
+    <div class="fragen">
+      <div><h3>Install a mod by hand</h3>
+        <p>Open the settings in the Hytale launcher, click “Open directory”, then open “UserData” and “Mods” and put the .zip or .jar file in there. Do not unpack it. If there is no “Mods” folder, create it. Delete any older version of the same mod.</p>
+        <p>If the launcher is installed as a Flatpak, the folder is here:</p>
+        <code class="befehl">~/.var/app/com.hypixel.HytaleLauncher/data/Hytale/UserData/Mods</code></div>
+      <div><h3>Update or remove mods</h3>
+        <p>Open “Hytale-Mods” on the desktop or in the start menu. It offers you any new versions. To remove a mod, untick it.</p></div>
+      <div id="big-picture"><h3>Install mods in Big Picture Mode or Gaming Mode</h3>
+        <p>Open “Hytale-Mods” once on the desktop while Steam is running, and choose “Add” when it asks about your Steam library. After that, “Hytale-Mods” is in your Steam library under “Non-Steam”, and you can use it with a controller or by touch.</p>
+        <p>While Hytale is running: press the Steam button, open “Library” and start “Hytale-Mods”. Then restart Hytale and turn on the mod in your world.</p>
+        <p class="klein">Said no to the Steam question? Right-click “Hytale-Mods” in the start menu, then choose “Add to Steam library”.</p></div>
+      <div><h3>What exactly does the installer do?</h3>
+        <p>It finds Hytale’s Mods folder, downloads the mods you chose from our GitHub project, checks them and copies them in. It leaves other mods alone. It also creates the “Hytale-Mods” launcher, which fetches its latest version from the internet every time, and adds it to your Steam library if you want. It does not need a password. Here is <a href="https://github.com/dixi1989/hytale-buddy/blob/main/docs/installieren.sh">the full script</a>.</p></div>
+      <div><h3>The installer cannot find Hytale</h3><p>Start Hytale once, close it and run the installer again. If that does not help, copy the files by hand.</p></div>
+      <div><h3>The mod is not in the list</h3><p>The file has to be directly in “Mods”, not in a subfolder. Then restart Hytale.</p></div>
+      <div><h3>The world does not start</h3><p>Untick the mod and start the world again.</p></div>
+    </div>
+  </div>
+</section>
+<script src="../seite.js"></script>
+</main>
+<footer>
+  <div class="innen">
+    <p>Unofficial fan project. Not affiliated with or endorsed by Hypixel Studios.</p>
+    <nav aria-label="Footer"><ul class="menue"><li><a href="#inhalt">Back to top</a></li><li><a href="https://github.com/dixi1989/hytale-buddy">Code on GitHub</a></li></ul></nav>
+  </div>
+</footer>
+</body>
+</html>
