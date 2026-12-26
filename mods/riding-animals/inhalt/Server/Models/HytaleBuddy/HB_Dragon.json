@@ -1,0 +1,355 @@
+{
+  "Model": "NPC/HytaleBuddy/HB_Dragon/Mit_Reiter.blockymodel",
+  "Texture": "NPC/HytaleBuddy/HB_Dragon/Texture.png",
+  "EyeHeight": 2.1,
+  "CrouchOffset": 0,
+  "MinScale": 1,
+  "MaxScale": 1,
+  "HitBox": {
+    "Min": {
+      "X": -0.75,
+      "Y": 0,
+      "Z": -0.75
+    },
+    "Max": {
+      "X": 0.75,
+      "Y": 2.2,
+      "Z": 0.75
+    }
+  },
+  "Camera": {
+    "Pitch": {
+      "AngleRange": {
+        "Max": 35,
+        "Min": -35
+      },
+      "TargetNodes": [
+        "Head"
+      ]
+    },
+    "Yaw": {
+      "AngleRange": {
+        "Max": 35,
+        "Min": -35
+      },
+      "TargetNodes": [
+        "Head"
+      ]
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "SwimFloat": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "SwimSink": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "FlyIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "JumpFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "SwimJump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schweben.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "Fly": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Fliegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schnellflug.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schnellflug.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "FlyFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Schnellflug.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "FlyBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Rueckwaerts.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Fluegel"
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Segeln.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FallFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Segeln.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Segeln.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "CrouchSlide": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Segeln.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Segeln.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Segeln.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Hinlegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "Looping": false
+        }
+      ]
+    }
+  },
+  "Light": {
+    "Radius": 5,
+    "Color": "#ff9a40"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "Name": "server.HB_Dragon.brand",
+  "Duration": 3,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "DamageCalculatorCooldown": 1,
+  "DamageCalculator": {
+    "BaseDamage": {
+      "Fire": 6
+    }
+  },
+  "ApplicationEffects": {
+    "EntityBottomTint": "#8a1800",
+    "EntityTopTint": "#ff8a20"
+  }
+}

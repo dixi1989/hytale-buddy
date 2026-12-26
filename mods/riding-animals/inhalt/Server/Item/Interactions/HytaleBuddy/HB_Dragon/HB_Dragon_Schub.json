@@ -1,0 +1,22 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "HB_Dragon_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "Serial",
+    "Interactions": [
+      {
+        "Type": "ApplyEffect",
+        "EffectId": "HB_Dragon_Turbo",
+        "Entity": "User"
+      },
+      {
+        "Type": "Simple",
+        "RunTime": 0.2
+      }
+    ]
+  }
+}

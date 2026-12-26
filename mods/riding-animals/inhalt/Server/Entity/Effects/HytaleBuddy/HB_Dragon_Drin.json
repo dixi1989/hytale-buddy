@@ -1,0 +1,43 @@
+{
+  "Name": "server.items.HB_Dragon.name",
+  "Infinite": true,
+  "ModelChange": "HB_Dragon",
+  "StatusEffectIcon": "Icons/ItemsGenerated/HB_Dragon.png",
+  "DamageResistance": {
+    "Physical": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.5
+      }
+    ],
+    "Projectile": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.5
+      }
+    ],
+    "Fire": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 1.0
+      }
+    ],
+    "Environment": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.75
+      }
+    ],
+    "Fall": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 1.0
+      }
+    ]
+  },
+  "ApplicationEffects": {
+    "KnockbackMultiplier": 0.3,
+    "LocalSoundEventId": "SFX_HB_Dragon_Bruellen",
+    "WorldSoundEventId": "SFX_HB_Dragon_Bruellen"
+  }
+}

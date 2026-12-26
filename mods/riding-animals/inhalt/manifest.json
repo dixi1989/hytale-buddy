@@ -1,13 +1,14 @@
 {
   "Group": "HytaleBuddy",
   "Name": "Riding-Animals",
-  "Version": "1.0.0",
-  "Description": "Animals you can ride: a sabertooth tiger with a saddle.",
+  "Version": "1.1.0",
+  "Description": "Animals you can ride: a sabertooth tiger and a fire dragon that flies.",
   "Authors": [
     {
       "Name": "Hytale-Buddy"
     }
   ],
+  "Main": "hytalebuddy.ridinganimals.RidingAnimals",
   "ServerVersion": "^0.8.0",
   "IncludesAssetPack": true
 }

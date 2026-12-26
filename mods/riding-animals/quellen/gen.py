@@ -1,17 +1,25 @@
-"""Erzeugt die Mod "Riding Animals" mit dem Säbelzahntiger in mods/riding-animals/inhalt und das Vorschaubild.
-Aufruf: python3 mods/riding-animals/quellen/gen.py [ORDNER für Prüfbilder], danach pruefen.sh und werkzeuge/bauen.py. Braucht numpy, Pillow und ffmpeg.
-Ein weiteres Tier ist eine eigene Datei wie tiger.py und ein weiterer Aufruf von spieldaten()."""
-import shutil, sys
+"""Erzeugt die Mod "Riding Animals" mit Säbelzahntiger und Feuerdrache in mods/riding-animals/inhalt und das Vorschaubild.
+Aufruf: python3 mods/riding-animals/quellen/gen.py [ORDNER für Prüfbilder], danach pruefen.sh und werkzeuge/bauen.py.
+Braucht numpy, Pillow, ffmpeg, Java 25 und ~/srv/Server-0.8.3.jar.
+Ein weiteres Reittier am Boden ist eine eigene Datei wie tiger.py und ein weiterer Aufruf von spieldaten(). Der Drache ist anders gebaut, siehe drachendaten.py."""
+import os, shutil, subprocess, sys
 from pathlib import Path
 from PIL import Image
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; VER = '1.0.0'
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; VER = '1.1.0'
 sys.path.insert(0, str(MOD.parent / 'kids-vehicles/quellen'))
 import baukasten as b
 b.R = str(MOD / 'inhalt'); b.I_ = 'Items/Animals/HytaleBuddy'; shutil.rmtree(b.R, ignore_errors=True)
 import tiger as t
 from fahrer import puppe, haltung, spiegel
 out, P = b.out, b.P
+
+def attrappe(): # sitzt in der Reithaltung des Spiels auf dem Tiger, nur für die Bilder
+    h = haltung((0, 6, 0), 6, spiegel((27, -34, 8, 12, 0)), spiegel((9, 14, 26)), knie=(1, .4, .8))
+    p = puppe((0, t.SITZ - t.RUMPF_Y, t.SITZ_Z), h); finde = lambda n, name: next(x for x in n['children'] if x['name'] == name); HAAR = (92, 56, 34)
+    finde(finde(finde(p, 'Bauch'), 'Brust'), 'Kopf')['children'] += [b.box('HaarOben', -16, 16, 24, 31, -15, 16, HAAR), b.box('HaarHinten', -16, 16, 8, 24, -16, -8, HAAR), *b.both('HaarSeite', 15, 16, 14, 24, -8, 6, HAAR)]
+    return p
+def reiter(m): m['children'][0]['children'].append(REITER); return m # bewegt sich mit dem Körper des Tigers
 
 # Geräusche des Tigers aus dem Spiel. Nur das Schnurren ist eigenes.
 SPIEL = 'SFX_Tiger_Sabertooth_'
@@ -45,25 +53,39 @@ def spieldaten(titel, tempo, sprint, sprung, leben, augen, breite, hoehe, eisen)
         'Icon': f'Icons/ItemsGenerated/{N}.png', 'Interactions': {'Secondary': f'Root_{N}_Rufen'},
         'Recipe': {'TimeSeconds': 5, 'KnowledgeRequired': False, 'Input': [{'ItemId': 'Ingredient_Bar_Iron', 'Quantity': eisen}], 'BenchRequirement': [{'Type': 'Crafting', 'Id': 'Workbench', 'Categories': ['Workbench_Survival']}]}})
     b.TEXTE.update({f'items.{N}.name': titel, f'items.{N}.description': f'Right click the ground to call a {titel.lower()} you can ride. You can use this again and again.', f'npcRoles.{N}.name': titel, f'interactionHints.{N}': 'Press [{key}] to ride'})
-spieldaten('Sabertooth Tiger', 10, 1.75, 18, 60, 1.35, .55, 1.4, 15)
+spieldaten('Sabertooth Tiger', 10, 1.75, 18, 60, 1.35, .55, 1.4, 15); TIGER, TA, REITER = b.NAME, b.atlas, attrappe()
+import drache as d, drachendaten; DA = b.atlas # ab hier gehört das Texturblatt dem Drachen
 # Die Texte sind in jeder Sprache Englisch, damit die Kinder es lernen.
 for l in ('en-US', 'de-DE'): out(f'Server/Languages/{l}/server.lang', ''.join(f'{k} = {v}\n' for k, v in b.TEXTE.items()))
-out('manifest.json', {'Group': 'HytaleBuddy', 'Name': 'Riding-Animals', 'Version': VER, 'Description': 'Animals you can ride: a sabertooth tiger with a saddle.', 'Authors': [{'Name': 'Hytale-Buddy'}], 'ServerVersion': '^0.8.0', 'IncludesAssetPack': True})
+out('manifest.json', {'Group': 'HytaleBuddy', 'Name': 'Riding-Animals', 'Version': VER, 'Description': 'Animals you can ride: a sabertooth tiger and a fire dragon that flies.', 'Authors': [{'Name': 'Hytale-Buddy'}], 'Main': 'hytalebuddy.ridinganimals.RidingAnimals', 'ServerVersion': '^0.8.0', 'IncludesAssetPack': True})
+
+subprocess.run(['/usr/lib/jvm/java-25-openjdk-amd64/bin/javac', '--release', '25', '-Xlint:deprecation', '-cp', os.path.expanduser('~/srv/Server-0.8.3.jar'), '-d', b.R, *map(str, sorted(HIER.glob('java/**/*.java')))],
+    check=True, env={k: v for k, v in os.environ.items() if k != 'JAVA_TOOL_OPTIONS'})
 
 # ---------------------------------------------------------------- Bilder
-ic = b.render([(t.tiger, b.atlas)], 900, 900, 4, 35, 14, 0, 50); ic = ic.crop(ic.getbbox()); s = max(ic.size)
-symbol = Image.new('RGBA', (s, s)); symbol.paste(ic, ((s - ic.width) // 2, (s - ic.height) // 2)); symbol = symbol.resize((60, 60), Image.LANCZOS).crop((-2, -2, 62, 62)); b.png(f'Common/Icons/ItemsGenerated/{b.NAME}.png', symbol)
-def reiter(m): # Attrappe in der Reithaltung des Spiels, sitzt am Knoten im Körper und bewegt sich mit
-    k = m['children'][0]; h = haltung((0, 6, 0), 6, spiegel((27, -34, 8, 12, 0)), spiegel((9, 14, 26)), knie=(1, .4, .8))
-    p = puppe((0, t.SITZ - t.RUMPF_Y, t.SITZ_Z), h); finde = lambda n, name: next(x for x in n['children'] if x['name'] == name); HAAR = (92, 56, 34)
-    finde(finde(finde(p, 'Bauch'), 'Brust'), 'Kopf')['children'] += [b.box('HaarOben', -16, 16, 24, 31, -15, 16, HAAR), b.box('HaarHinten', -16, 16, 8, 24, -16, -8, HAAR), *b.both('HaarSeite', 15, 16, 14, 24, -8, 6, HAAR)]
-    k['children'].append(p); return m
-bild = b.render([(reiter(t.pose(.62, t.FILME['Laufen'])), b.atlas)], 2400, 2400, 9, 42, 12, 0, 75); bild = bild.crop(bild.getbbox()); bild.thumbnail((1080, 840), Image.LANCZOS)
-v = Image.new('RGBA', (1200, 900)); v.paste(bild, ((1200 - bild.width) // 2, (900 - bild.height) // 2)); v.save(MOD / 'vorschau.png')
-if len(sys.argv) > 1:
-    z = Path(sys.argv[1]); tafel = Image.new('RGB', (2000, 1000))
-    for i, (yaw, pit) in enumerate(((35, 14), (90, 4), (0, 6), (180, 12), (215, 30), (0, 80))): tafel.paste(b.bild([(t.tiger, b.atlas)], 660, 500, 3.6, yaw, pit, 0, 55 if pit < 50 else 0), (i % 3 * 667, i // 3 * 500))
-    tafel.save(z / 'modell.png'); film = Image.new('RGB', (6 * 330, 8 * 250))
-    for y, n in enumerate(('Gehen', 'Laufen', 'Rennen', 'Sprung', 'Fallen', 'Treffer', 'Hinlegen', 'Stand')):
-        for x in range(6): film.paste(b.bild([(reiter(t.pose(x / (6 if n in ('Gehen', 'Laufen', 'Rennen') else 5), t.FILME[n])), b.atlas)], 328, 248, 1.35, 90, 3, 0, 72), (x * 330, y * 250))
-    film.save(z / 'film.png'); symbol.resize((256, 256)).save(z / 'symbol.png')
+def symbol(name, szene, mass, mitte):
+    ic = b.render(szene, 900, 900, mass, 35, 14, 0, mitte); ic = ic.crop(ic.getbbox()); s = max(ic.size)
+    im = Image.new('RGBA', (s, s)); im.paste(ic, ((s - ic.width) // 2, (s - ic.height) // 2)); im = im.resize((60, 60), Image.LANCZOS).crop((-2, -2, 62, 62)); b.png(f'Common/Icons/ItemsGenerated/{name}.png', im); return im
+symbole = [symbol(TIGER, [(t.tiger, TA)], 4, 50), symbol(d.NAME, [(d.pose(d.wild, .95, d.FILME['Schweben']), DA)], 3, 70)]
+def ausschnitt(szene, mass, yaw, neig, mitte, gross): im = b.render(szene, 2400, 2000, mass, yaw, neig, 0, mitte); im = im.crop(im.getbbox()); im.thumbnail(gross, Image.LANCZOS); return im
+v = Image.new('RGBA', (1200, 900)); maul = lambda p: d.FILME['Fliegen'](p) | {'Kiefer': (30, 0, 0), 'Hals0': (14, 0, 0)}; feuer = d.pose(d.drache, .02, maul)
+def flammen(n): # gemalte Flammen vor dem Maul; im Spiel kommen dort die Flammen des Flammenwerfers
+    if n['name'] == 'Head':
+        for i in range(70):
+            z = i / 70; x, y = ((i * p % 101 / 50 - 1) * (2 + 17 * z) for p in (37, 61)); n['children'].append(b.node(f'Fl{i}', (x, y - 5, 40 + 84 * z), (3 + i % 5 + round(5 * z),) * 3, ((255, 240, 160), (255, 196, 80), (255, 140, 40), (236, 84, 30))[min(3, int(z * 2.6) + i % 2)], 'glow', b.rotz(i * 40)))
+    for k in n['children']: flammen(k)
+flammen(feuer); gross = ausschnitt([(feuer, DA)], 5, 42, 14, 75, (1180, 780)); klein = ausschnitt([(reiter(t.pose(.62, t.FILME['Laufen'])), TA)], 6, 42, 12, 75, (400, 390))
+v.alpha_composite(gross, (10, 10)); v.alpha_composite(klein, (1170 - klein.width, 890 - klein.height)); v.save(MOD / 'vorschau.png')
+if len(sys.argv) > 1: # Prüfbilder: Modell von allen Seiten, und jede Bewegung als Reihe von Bildern
+    z = Path(sys.argv[1])
+    def film(name, szene, filme, mass, mitte, yaw):
+        im = Image.new('RGB', (6 * 330, len(filme) * 250))
+        for y, n in enumerate(filme):
+            for x in range(6): im.paste(b.bild([szene(n, x / 6)], 328, 248, mass, yaw, 8, 0, mitte), (x * 330, y * 250))
+        im.save(z / f'{name}.png')
+    film('tiger', lambda n, p: (reiter(t.pose(p, t.FILME[n])), TA), ('Gehen', 'Laufen', 'Rennen', 'Sprung', 'Fallen', 'Treffer', 'Hinlegen', 'Stand'), 1.35, 72, 90)
+    film('drache', lambda n, p: (d.pose(d.drache, p, d.FILME[n]), DA), ('Schweben', 'Fliegen', 'Schnellflug', 'Rueckwaerts', 'Segeln', 'Stand', 'Hinlegen'), .95, 80, 60)
+    tafel = Image.new('RGB', (2000, 1500))
+    for i, (n, yaw, pit) in enumerate((('Stand', 35, 14), ('Stand', 90, 4), ('Stand', 0, 6), ('Stand', 215, 25), ('Schweben', 35, 10), ('Fliegen', 90, 4), ('Fliegen', 180, 20), ('Fliegen', 0, 85), ('Schnellflug', 40, 12))):
+        tafel.paste(b.bild([(d.pose(d.wild if n == 'Stand' else d.drache, .15 if n != 'Stand' else 0, d.FILME[n]), DA)], 660, 495, 2.1, yaw, pit, 0, 75 if pit < 50 else 0), (i % 3 * 667, i // 3 * 500))
+    tafel.save(z / 'modell.png'); tafel = Image.new('RGBA', (512, 256)); [tafel.paste(s.resize((256, 256)), (i * 256, 0)) for i, s in enumerate(symbole)]; tafel.save(z / 'symbol.png')

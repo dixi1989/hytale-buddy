@@ -1,0 +1,19 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "HB_Dragon_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "Charging",
+    "AllowIndefiniteHold": false,
+    "DisplayProgress": true,
+    "FailOnDamage": false,
+    "Next": {
+      "0": "HB_Dragon_Feuerball",
+      "0.6": "HB_Dragon_Absteigen"
+    }
+  },
+  "Failed": "HB_Dragon_Rufen"
+}

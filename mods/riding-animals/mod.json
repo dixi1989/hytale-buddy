@@ -2,37 +2,72 @@
   "name": "Riding Animals",
   "kategorie": "tiere",
   "reihenfolge": 1,
-  "kurz": "Ride a big sabertooth tiger with a saddle. It runs fast and jumps far.",
+  "kurz": "Ride a sabertooth tiger that runs fast and jumps far, or fly on a dragon that breathes fire.",
   "status": "New, not yet tested in the game",
   "farbe": "#a3d98c",
-  "bildtext": "A player riding the Sabertooth Tiger: orange fur with black stripes, two long white teeth, a red blanket with golden edges and a brown leather saddle",
-  "befehl": "/give HB_Tiger",
-  "kreativ": "Search the inventory for “Sabertooth Tiger”.",
-  "bauen": "At the workbench, in the Survival section, for 15 iron bars.",
+  "bildtext": "Two riders. On top the red Fire Dragon with wide orange wings, breathing fire, with a rider in a blue helmet on its back. Below, a player on the Sabertooth Tiger with orange fur and black stripes",
+  "befehl": "/give HB_Dragon",
+  "gegenstaende": [
+    {
+      "name": "Fire Dragon",
+      "text": "Flies, breathes fire and shoots fireballs.",
+      "befehl": "/give HB_Dragon"
+    },
+    {
+      "name": "Sabertooth Tiger",
+      "text": "Runs fast and jumps far.",
+      "befehl": "/give HB_Tiger"
+    }
+  ],
+  "kreativ": "Search the inventory for “Fire Dragon” or “Sabertooth Tiger”.",
+  "bauen": "At the workbench, in the Survival section, for 30 iron bars (Fire Dragon) or 15 iron bars (Sabertooth Tiger).",
   "bedienung": [
     [
       "Right click",
-      "Calls a tiger to the spot you point at. Best on a clear, flat spot."
+      "Calls the animal to the spot you point at. Best on a clear, flat spot."
     ],
     [
       "F",
-      "Get on and off."
+      "Get on. The dragon takes off right away. On the tiger, F also gets you off."
     ],
     [
-      "Movement keys and mouse",
-      "Ride and steer. Hold the sprint key to run at full speed."
+      "Tiger",
+      "Ride with the movement keys and mouse. Hold the sprint key to run at full speed. It jumps much higher and farther than you can on foot."
     ],
     [
-      "Jump",
-      "The tiger jumps much higher and farther than you can on foot."
+      "Dragon: fly up and down",
+      "Jump to go up. To go down, hold crouch, or B on a controller."
+    ],
+    [
+      "Dragon: left click",
+      "Breathes fire. Hold it to keep going. Enemies burn for a few seconds."
+    ],
+    [
+      "Dragon: short right click",
+      "Shoots a fireball that explodes."
+    ],
+    [
+      "Dragon: Q",
+      "Twice as fast for two and a half seconds."
+    ],
+    [
+      "Dragon: get off",
+      "Land and keep holding down for one second. The dragon then waits next to you. In the air, hold right click instead."
     ]
   ],
   "hinweise": [
-    "With a controller, use the same buttons as for getting on a horse, running and jumping.",
-    "Your tiger stays where you leave it and watches you when you come close. It never attacks anyone.",
-    "Each tiger carries one person. The small one in your hand is not used up, so everybody can have a tiger.",
-    "If a tiger is in the way, hit it a few times. It lies down and disappears, and you can call a new one."
+    "While you fly, you turn into the dragon with a rider on its back. The rider always wears a blue helmet and does not look like your own character.",
+    "To breathe fire, shoot fireballs and fly faster, you need to hold the small dragon in your hand. If you do not have one, you are given one when you get on.",
+    "The fire does not burn or break blocks, but it can hit other players.",
+    "On the dragon you take less damage, and none from fire or falling. If you get off high up in the air, you take no fall damage for 15 seconds.",
+    "With a controller, use the same buttons as on foot. You can change the button for going down in the game settings under Controls. It is called “Fire Dragon: go down”.",
+    "Your animals stay where you leave them and watch you when you come close. They never attack anyone.",
+    "Each animal carries one person. The small one in your hand is not used up, so everybody can have one.",
+    "If an animal is in the way, hit it a few times. It lies down and disappears, and you can call a new one.",
+    "The Jetpack pauses while you ride. It works again as soon as you get off.",
+    "Emergency exit if you ever get stuck as a dragon: type /player effect clear in the chat. It removes all effects and needs permission to use commands.",
+    "This mod is a .jar file. Your browser may ask whether you want to keep it."
   ],
-  "vor_entfernen": "First send all tigers away in the game by hitting them a few times.",
-  "entfernen": "First send all tigers away by hitting them a few times. Then untick the mod in your world and delete the ZIP file from the Mods folder."
+  "vor_entfernen": "First get off in the game, and send all animals away by hitting them a few times.",
+  "entfernen": "First get off, and send all animals away by hitting them a few times. Then untick the mod in your world and delete the JAR file from the Mods folder."
 }

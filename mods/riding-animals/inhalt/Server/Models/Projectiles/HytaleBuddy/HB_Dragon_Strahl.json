@@ -1,0 +1,35 @@
+{
+  "Model": "Items/Projectiles/HytaleBuddy_HB_Dragon/Funke.blockymodel",
+  "Texture": "Items/Projectiles/HytaleBuddy_HB_Dragon/Textur.png",
+  "HitBox": {
+    "Min": {
+      "X": -0.05,
+      "Y": -0.05,
+      "Z": -0.05
+    },
+    "Max": {
+      "X": 0.05,
+      "Y": 0.05,
+      "Z": 0.05
+    }
+  },
+  "MinScale": 1,
+  "MaxScale": 1,
+  "Light": {
+    "Radius": 7,
+    "Color": "#ff9628"
+  },
+  "Particles": [
+    {
+      "SystemId": "Flamethrower",
+      "TargetEntityPart": "Entity",
+      "TargetNodeName": "Handle",
+      "RotationOffset": {
+        "Yaw": 180,
+        "Pitch": 0,
+        "Roll": 0
+      },
+      "Scale": 1.7
+    }
+  ]
+}

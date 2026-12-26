@@ -1,0 +1,21 @@
+{
+  "Parent": "Item",
+  "Animations": {
+    "Feuer": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/HB_Dragon/Feuer.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/HB_Dragon/Feuer.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.08,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Feuerball": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/HB_Dragon/Feuerball.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/HB_Dragon/Feuerball.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.08,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    }
+  }
+}

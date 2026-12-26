@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_Dragon.name",
+    "Description": "server.items.HB_Dragon.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 60,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "HytaleBuddy_HB_Dragon",
+  "Model": "Items/Animals/HytaleBuddy/HB_Dragon_Item.blockymodel",
+  "Texture": "Items/Animals/HytaleBuddy/HB_Dragon_Item_Texture.png",
+  "Icon": "Icons/ItemsGenerated/HB_Dragon.png",
+  "Tags": {
+    "Type": [
+      "Weapon"
+    ]
+  },
+  "Weapon": {},
+  "Interactions": {
+    "Primary": "Root_HB_Dragon_Primaer",
+    "Secondary": "Root_HB_Dragon_Sekundaer",
+    "Ability1": "Root_HB_Dragon_Schub"
+  },
+  "Recipe": {
+    "TimeSeconds": 8,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 30
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

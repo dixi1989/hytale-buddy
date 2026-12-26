@@ -1,0 +1,44 @@
+{
+  "Model": "HB_Dragon_Funke",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 150,
+    "TerminalVelocityWater": 150,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 42,
+  "HitSphere": {
+    "Radius": 0.8
+  },
+  "SpawnOffset": {
+    "X": 0,
+    "Y": -0.5,
+    "Z": -2.15
+  },
+  "SpawnRotationOffset": {
+    "Yaw": 0,
+    "Pitch": 1.19,
+    "Roll": 0
+  },
+  "LaunchLocalSoundEventId": "SFX_HB_Dragon_Feuer",
+  "LaunchWorldSoundEventId": "SFX_HB_Dragon_Feuer",
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "HB_Dragon_Schaden",
+        "HB_Dragon_Anzuenden",
+        "HB_Dragon_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "HB_Dragon_Weg"
+      ]
+    }
+  }
+}
