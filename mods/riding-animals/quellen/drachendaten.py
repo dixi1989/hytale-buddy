@@ -2,6 +2,7 @@
 Der Effekt HB_Dragon_Drin gibt dem Spieler das Aussehen des Drachen. Solange er wirkt, lässt das Programm in java/ ihn fliegen.
 Effekte, die auf "_Drin" enden, bringen auch das Jetpack zum Ruhen."""
 import math
+from PIL import Image, ImageDraw
 import baukasten as b, fahrer
 from baukasten import out, P
 N = 'HB_Dragon'; D = f'NPC/HytaleBuddy/{N}'; KLANG = f'SFX_{N}_'; E = 'Server/Entity/Effects/HytaleBuddy/'; I = f'Server/Item/Interactions/HytaleBuddy/{N}/'; G = f'Items/Projectiles/HytaleBuddy_{N}'
@@ -29,6 +30,17 @@ schutz = lambda a: [{'CalculationType': 'Percent', 'Amount': a}]
 toene = lambda n: {'LocalSoundEventId': KLANG + n, 'WorldSoundEventId': KLANG + n}
 symbol = {'StatusEffectIcon': f'Icons/ItemsGenerated/{N}.png'}
 out(f'{E}{N}_Drin.json', {'Name': f'server.items.{N}.name', 'Infinite': True, 'ModelChange': N, **symbol, 'DamageResistance': {'Physical': schutz(.5), 'Projectile': schutz(.5), 'Fire': schutz(1.0), 'Environment': schutz(.75), 'Fall': schutz(1.0)}, 'ApplicationEffects': {'KnockbackMultiplier': .3, **toene('Bruellen')}})
+# Womit der linke Knopf angreift. Das Symbol dazu ist in der Anzeige zu sehen.
+def zeichen(n):
+    im = Image.new('RGBA', (256, 256)); d = ImageDraw.Draw(im); d.rounded_rectangle((8, 8, 247, 247), 44, fill='#3a1810', outline='#ff9628', width=12)
+    if n == 'Feuer': d.polygon([(128, 36), (176, 96), (196, 152), (172, 204), (128, 220), (84, 204), (60, 152), (90, 118), (100, 134)], fill='#ff6a1a'); d.polygon([(130, 112), (160, 160), (148, 198), (128, 206), (106, 196), (98, 164)], fill='#ffd84a')
+    else:
+        d.polygon([(40, 60), (150, 80), (90, 150)], fill='#c8321a'); d.ellipse((76, 76, 212, 212), fill='#ff6a1a'); d.ellipse((104, 104, 188, 188), fill='#ffd84a'); d.ellipse((126, 126, 166, 166), fill='#fff6d8')
+    return im.resize((64, 64), Image.LANCZOS)
+WAFFEN = ('Feuer', 'Feuerball')
+for n in WAFFEN:
+    b.png(f'Common/Icons/ItemsGenerated/{N}_{n}.png', zeichen(n)); out(f'{E}{N}_Waffe_{n}.json', {'Name': f'server.{N}.waffe.{n}', 'Infinite': True, 'StatusEffectIcon': f'Icons/ItemsGenerated/{N}_{n}.png'})
+out(f'{E}{N}_Raus.json', {'Name': f'server.items.{N}.name', 'Duration': .5, 'OverlapBehavior': 'Overwrite'})
 out(f'{E}{N}_Turbo.json', {'Name': f'server.{N}.turbo', 'Duration': 2.5, 'OverlapBehavior': 'Overwrite', 'ApplicationEffects': toene('Bruellen')})
 out(f'{E}{N}_Fallschutz.json', {'Name': f'server.{N}.fallschutz', 'Duration': 15, 'OverlapBehavior': 'Overwrite', 'DamageResistance': {'Fall': schutz(1.0)}})
 out(f'{E}{N}_Brand.json', {'Name': f'server.{N}.brand', 'Duration': 3, 'OverlapBehavior': 'Overwrite', 'Debuff': True, 'DamageCalculatorCooldown': 1, 'DamageCalculator': {'BaseDamage': {'Fire': 6}}, 'ApplicationEffects': {'EntityBottomTint': '#8a1800', 'EntityTopTint': '#ff8a20'}})
@@ -63,18 +75,21 @@ schuss = lambda n, leben, pause, a=None: {'Type': 'Projectile', 'Config': f'{N}_
 strahl = lambda n: {'Type': 'Projectile', 'Config': f'{N}_{n}', 'Lifetime': .2}
 out(f'{I}{N}_Strahl.json', hat('Turbo', strahl('Strahl_Turbo'), {'Type': 'MovementCondition', **{r: strahl('Strahl_Flug') for r in ('Forward', 'ForwardLeft', 'ForwardRight')}, 'Failed': strahl('Strahl')}))
 out(f'{I}{N}_Feuer.json', reihe(f'{N}_Strahl', schuss('Funke_1', .26, .07, 'Feuer'), schuss('Funke_2', .26, .07), f'{N}_Strahl', schuss('Funke_3', .26, .07), schuss('Funke_4', .26, .07)))
-out(f'{I}{N}_Primaer.json', hat('Drin', f'{N}_Feuer', sag('hinweis')))
+out(f'{I}{N}_Primaer.json', hat('Drin', hat('Waffe_Feuerball', f'{N}_Feuerball', f'{N}_Feuer'), sag('hinweis')))
+out(f'{I}{N}_Wechseln.json', reihe(klang('Schnauben'), hat('Waffe_Feuerball', reihe(nimm('Waffe_Feuerball'), gib('Waffe_Feuer')), reihe(nimm('Waffe_Feuer'), gib('Waffe_Feuerball')))))
 stell = lambda **k: {'Type': 'SpawnNPC', 'EntityId': N, 'SpawnOffset': P(0, .5, 0), 'AlternateSpawnMaxSearchDistance': 4, 'RequireFullCubeClearance': False, **k}
 # Absteigen klappt immer: zuerst zurückverwandeln, danach den Drachen auf den angeschauten Block stellen. Geht das nicht, bleibt er als Gegenstand in der Hand.
-out(f'{I}{N}_Absteigen.json', reihe(klang('Schnauben'), gib('Fallschutz'), nimm('Turbo'), nimm('Drin'), stell(Failed=sag('eingepackt'))))
+out(f'{I}{N}_Absteigen.json', reihe(klang('Schnauben'), gib('Fallschutz'), nimm('Turbo'), *[nimm(f'Waffe_{n}') for n in WAFFEN], nimm('Drin'), stell(Failed=sag('eingepackt'))))
 out(f'{I}{N}_Rufen.json', stell(RunTime=.3, Effects=toene_welt('Schnauben')))
-out(f'{I}{N}_Feuerball.json', schuss('Feuerball', 4, .5, 'Feuerball'))
-out(f'{I}{N}_Sekundaer.json', hat('Drin', {'Type': 'Charging', 'AllowIndefiniteHold': False, 'DisplayProgress': True, 'FailOnDamage': False, 'Next': {'0': f'{N}_Feuerball', str(HALTEN): f'{N}_Absteigen'}}, f'{N}_Rufen'))
+out(f'{I}{N}_Feuerball.json', schuss('Feuerball', 4, .9, 'Feuerball'))
+out(f'{I}{N}_Sekundaer.json', hat('Drin', {'Type': 'Charging', 'AllowIndefiniteHold': False, 'DisplayProgress': True, 'FailOnDamage': False, 'Next': {'0': f'{N}_Wechseln', str(HALTEN): f'{N}_Absteigen'}}, f'{N}_Rufen'))
 out(f'{I}{N}_Schub.json', hat('Drin', reihe(gib('Turbo'), warte(.2))))
 R = f'Server/Item/RootInteractions/HytaleBuddy/{N}/Root_{N}_'
 out(R + 'Primaer.json', {'RequireNewClick': False, 'Cooldown': {'Id': f'{N}_Primaer', 'Cooldown': .05}, 'Interactions': [f'{N}_Primaer']})
 out(R + 'Sekundaer.json', {'RequireNewClick': True, 'Cooldown': {'Id': f'{N}_Sekundaer', 'Cooldown': .8}, 'Interactions': [f'{N}_Sekundaer']})
 out(R + 'Schub.json', {'RequireNewClick': True, 'Cooldown': {'Id': f'{N}_Schub', 'Cooldown': 6}, 'Interactions': [f'{N}_Schub']})
+# Benutzen-Taste mit dem Drachen in der Hand: wie im Spiel zuerst Block, dann Lebewesen benutzen. Ist da nichts, steigt man ab (DrachenSystem.java). Wer nicht auf dem Drachen sitzt, erntet damit wie sonst auch.
+out(R + 'Benutzen.json', {'RequireNewClick': True, 'Interactions': [{'Type': 'UseBlock', 'Failed': {'Type': 'UseEntity', 'Failed': hat('Drin', gib('Raus'), {'Type': 'BreakBlock', 'Harvest': True})}}]})
 # Taste zum Sinken: B am Controller, denn dort lässt sich das Ducken im Flug nicht benutzen. An der Tastatur sinkt man mit Ducken.
 out('Server/InputActions/HytaleBuddy_Dragon_Down.json', {'Name': f'server.{N}.taste.name', 'Description': f'server.{N}.taste.text', 'GamepadButton': 'East'})
 # ---------------------------------------------------------------- wartender Drache und Gegenstand
@@ -86,10 +101,11 @@ out(f'Server/NPC/Roles/HytaleBuddy/{N}.json', {'Type': 'Generic', 'Appearance': 
     'NameTranslationKey': f'server.npcRoles.{N}.name'})
 out(f'Server/Item/Items/HytaleBuddy/{N}.json', {'TranslationProperties': {'Name': f'server.items.{N}.name', 'Description': f'server.items.{N}.description'},
     'Categories': ['Items.Tools'], 'Quality': 'Epic', 'ItemLevel': 60, 'MaxStack': 1, 'PlayerAnimationsId': f'HytaleBuddy_{N}', 'Model': f'{b.I_}/{N}_Item.blockymodel', 'Texture': f'{b.I_}/{N}_Item_Texture.png',
-    'Icon': f'Icons/ItemsGenerated/{N}.png', 'Tags': {'Type': ['Weapon']}, 'Weapon': {}, 'Interactions': {'Primary': f'Root_{N}_Primaer', 'Secondary': f'Root_{N}_Sekundaer', 'Ability1': f'Root_{N}_Schub'},
+    'Icon': f'Icons/ItemsGenerated/{N}.png', 'Tags': {'Type': ['Weapon']}, 'Weapon': {}, 'Interactions': {'Primary': f'Root_{N}_Primaer', 'Secondary': f'Root_{N}_Sekundaer', 'Ability1': f'Root_{N}_Schub', 'Use': f'Root_{N}_Benutzen'},
     'Recipe': {'TimeSeconds': 8, 'KnowledgeRequired': False, 'Input': [{'ItemId': 'Ingredient_Bar_Iron', 'Quantity': 30}], 'BenchRequirement': [{'Type': 'Crafting', 'Id': 'Workbench', 'Categories': ['Workbench_Survival']}]}})
-b.TEXTE.update({f'items.{N}.name': 'Fire Dragon', f'items.{N}.description': 'Right click the ground to call the dragon, then get on. While you fly: jump to go up, crouch (controller: B) to go down, left click breathes fire, right click shoots a fireball, Q makes it faster. To get off, land and keep holding down, hold right click, or hold another item.',
-    f'npcRoles.{N}.name': 'Fire Dragon', f'interactionHints.{N}': 'Press [{key}] to get on', f'{N}.start': 'Go up: jump. Go down: hold crouch, or B on a controller. Left click: fire. To get off: land and keep holding down, or take another item in your hand.',
+b.TEXTE.update({f'items.{N}.name': 'Fire Dragon', f'items.{N}.description': 'Right click the ground to call the dragon, then get on. While you fly: jump to go up, crouch (controller: B) to go down, left click fires, right click switches between fire breath and fireballs, Q makes it faster. To get off: press the use button again, hold right click, or take another item in your hand.',
+    f'{N}.waffe.Feuer': 'Fire Breath', f'{N}.waffe.Feuerball': 'Fireballs', f'{N}.landet': 'The dragon is landing to let you off. To keep flying, press the use button again.', f'{N}.weiter': 'You keep flying.',
+    f'npcRoles.{N}.name': 'Fire Dragon', f'interactionHints.{N}': 'Press [{key}] to get on, and again to land and get off', f'{N}.start': 'Go up: jump. Go down: hold crouch, or B on a controller. Left click: fire. Right click: switch weapons. To land and get off: press the use button again.',
     f'{N}.weggelegt': 'The dragon is landing to let you off. To keep flying, take it in your hand again.', f'{N}.voll': 'Make room in your inventory first, then get on.',
     f'{N}.hinweis': 'Right click the ground to call the dragon, then get on.', f'{N}.eingepackt': 'The dragon is back in your hand. Right click the ground to call it again.',
     f'{N}.turbo': 'Fast Flight', f'{N}.fallschutz': 'Safe Landing', f'{N}.brand': 'Burning', f'{N}.taste.name': 'Fire Dragon: go down', f'{N}.taste.text': 'Hold to go down. Keep holding on the ground to get off.'})

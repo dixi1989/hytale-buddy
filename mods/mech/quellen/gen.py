@@ -11,7 +11,7 @@ Modellraum: Y oben, vorne = +Z, links = +X, 64 Einheiten = 1 Block, Ursprung am 
 import json,os,math,subprocess,shutil,sys,wave,random,tempfile,glob
 import numpy as np
 from PIL import Image,ImageDraw
-HIER=os.path.dirname(os.path.abspath(__file__)); MOD=os.path.dirname(HIER); R=f'{MOD}/inhalt'; VER='2.0.1'
+HIER=os.path.dirname(os.path.abspath(__file__)); MOD=os.path.dirname(HIER); R=f'{MOD}/inhalt'; VER='2.1.0'
 B=tempfile.mkdtemp(prefix='mech-'); shutil.rmtree(R,ignore_errors=True)
 def out(p,o):
     p=f'{R}/{p}'; os.makedirs(os.path.dirname(p),exist_ok=True)
@@ -320,10 +320,13 @@ stell=lambda **k:{'Type':'SpawnNPC','EntityId':'Mech','SpawnOffset':P(0,.5,0),'A
 # Aussteigen klappt immer: zuerst zurueckverwandeln, danach den Mech auf den angeschauten Block stellen. Geht das nicht, bleibt er als Gegenstand in der Hand.
 out(I+'Mech_Aussteigen.json',reihe(klang('Aussteigen'),*[nimm(f'Mech_Waffe_{w}') for w in WAFFEN],nimm('Mech_Drin'),stell(Failed=sag('eingepackt'))))
 out(I+'Mech_Hinstellen.json',stell(RunTime=.3,Effects={'WorldSoundEventId':S_+'Aussteigen','LocalSoundEventId':S_+'Aussteigen'}))
-# Im Mech: kurz druecken wechselt die Waffe, HALTEN Sekunden gedrueckt halten steigt aus. Ducken und Rechtsklick steigt sofort aus.
+# Im Mech: kurz druecken wechselt die Waffe, HALTEN Sekunden gedrueckt halten steigt aus.
 HALTEN=.6
-out(I+'Mech_Rechtsklick.json',hat('Mech_Drin',{'Type':'Condition','Crouching':True,'Next':'Mech_Aussteigen','Failed':
-    {'Type':'Charging','AllowIndefiniteHold':False,'DisplayProgress':True,'FailOnDamage':False,'Next':{'0':'Mech_Wechseln',str(HALTEN):'Mech_Aussteigen'}}},'Mech_Hinstellen'))
+out(I+'Mech_Rechtsklick.json',hat('Mech_Drin',{'Type':'Charging','AllowIndefiniteHold':False,'DisplayProgress':True,'FailOnDamage':False,'Next':{'0':'Mech_Wechseln',str(HALTEN):'Mech_Aussteigen'}},'Mech_Hinstellen'))
+# Benutzen-Taste mit einem der beiden Mechs in der Hand: wie im Spiel zuerst Block, dann Lebewesen benutzen. Ist da nichts, steigt man aus (MechSystem.java). Wer in keinem Mech sitzt, erntet damit wie sonst auch.
+out('Server/Entity/Effects/HytaleBuddy/Mech_Raus.json',{'Name':'server.npcRoles.Mech.name','Duration':.5,'OverlapBehavior':'Overwrite'})
+raus=lambda nein:hat('Mech_Drin',gib('Mech_Raus'),hat('Flugmech_Drin',gib('Mech_Raus'),nein))
+out(RI+'Root_Mech_Benutzen.json',{'RequireNewClick':True,'Interactions':[{'Type':'UseBlock','Failed':{'Type':'UseEntity','Failed':raus({'Type':'BreakBlock','Harvest':True})}}]})
 out(I+'Mech_Duesensprung.json',hat('Mech_Drin',{'Type':'ApplyForce','Direction':P(0,1,0),'Force':17,'ChangeVelocityType':'Set','Effects':{'WorldSoundEventId':S_+'Duesen','LocalSoundEventId':S_+'Duesen'},'Next':warte(.2)}))
 out(RI+'Root_Mech_Feuern.json',{'RequireNewClick':False,'Cooldown':{'Id':'Mech_Feuern','Cooldown':.05},'Interactions':['Mech_Feuern']})
 out(RI+'Root_Mech_Rechtsklick.json',{'RequireNewClick':True,'Cooldown':{'Id':'Mech_Rechtsklick','Cooldown':.6},'Interactions':['Mech_Rechtsklick']})
@@ -336,17 +339,17 @@ out('Server/NPC/Roles/HytaleBuddy/Mech.json',{'Type':'Generic','Appearance':'Mec
   'NameTranslationKey':'server.npcRoles.Mech.name'})
 out('Server/Item/Items/HytaleBuddy/Vehicle_Mech.json',{'TranslationProperties':{'Name':'server.items.Vehicle_Mech.name','Description':'server.items.Vehicle_Mech.description'},
   'Categories':['Items.Weapons'],'Quality':'Epic','ItemLevel':60,'MaxStack':1,'PlayerAnimationsId':'HytaleBuddy_Mech','Model':f'{I_}/Mech_Item.blockymodel','Texture':f'{I_}/Mech_Item_Textur.png',
-  'Icon':'Icons/ItemsGenerated/Vehicle_Mech.png','Tags':{'Type':['Weapon']},'Weapon':{},'Interactions':{'Primary':'Root_Mech_Feuern','Secondary':'Root_Mech_Rechtsklick','Ability1':'Root_Mech_Duesensprung'},
+  'Icon':'Icons/ItemsGenerated/Vehicle_Mech.png','Tags':{'Type':['Weapon']},'Weapon':{},'Interactions':{'Primary':'Root_Mech_Feuern','Secondary':'Root_Mech_Rechtsklick','Ability1':'Root_Mech_Duesensprung','Use':'Root_Mech_Benutzen'},
   'Recipe':{'TimeSeconds':8,'KnowledgeRequired':False,'Input':[{'ItemId':'Ingredient_Bar_Iron','Quantity':25}],'BenchRequirement':[{'Type':'Crafting','Id':'Workbench','Categories':['Workbench_Survival']}]}})
 # Die Texte sind in jeder Sprache Englisch, damit die Kinder es lernen. Ohne die deutsche Datei waeren sie bei deutscher Spieleinstellung vielleicht leer.
-TEXTE={'items.Vehicle_Mech.name':'Mech','items.Vehicle_Mech.description':'Right click the ground to park it, then get in. Inside: left click fires, right click switches weapons, hold right click to get out. Holding another item also gets you out.',
- 'mech.weggelegt':'You are getting out. To stay in, take the mech in your hand again.','mech.voll':'Make room in your inventory first, then get in.','flugmech.weggelegt':'Going down to let you out. To keep flying, take the mech in your hand again.',
- 'npcRoles.Mech.name':'Mech','interactionHints.mech':'Press [{key}] to get in. To get out, hold right click.','mech.waffe.Laser':'Twin Laser','mech.waffe.Raketen':'Rockets','mech.waffe.Flammen':'Flamethrower','mech.waffe.Schockwelle':'Shockwave','mech.brand':'Burning',
+TEXTE={'items.Vehicle_Mech.name':'Mech','items.Vehicle_Mech.description':'Right click the ground to park it, then get in. Inside: left click fires, right click switches weapons, Q jumps with the jets. To get out: press the use button again, hold right click, or take another item in your hand.',
+ 'mech.weggelegt':'You are getting out. To stay in, take the mech in your hand again.','flugmech.landet':'Landing to let you out. To keep flying, press the use button again.','flugmech.weiter':'You keep flying.','mech.voll':'Make room in your inventory first, then get in.','flugmech.weggelegt':'Going down to let you out. To keep flying, take the mech in your hand again.',
+ 'npcRoles.Mech.name':'Mech','interactionHints.mech':'Press [{key}] to get in, and again to get out.','mech.waffe.Laser':'Twin Laser','mech.waffe.Raketen':'Rockets','mech.waffe.Flammen':'Flamethrower','mech.waffe.Schockwelle':'Shockwave','mech.brand':'Burning',
  'mech.hinweis':'Right click the ground to park the mech, then get in.','mech.eingepackt':'The mech is back in your hand. Right click the ground to park it again.',
- 'items.Vehicle_Flugmech.name':'Flying Mech','items.Vehicle_Flugmech.description':'Right click the ground to park it, then get in. Inside: jump to go up, crouch (controller: B) to go down, left click fires, right click switches weapons. To get out, land and keep holding down, hold right click, or hold another item.',
- 'npcRoles.Flugmech.name':'Flying Mech','interactionHints.flugmech':'Press [{key}] to get in. To get out, land and keep holding down.','flugmech.waffe.Laser':'Twin Laser','flugmech.waffe.Raketen':'Rockets','flugmech.waffe.Bomben':'Bombs',
+ 'items.Vehicle_Flugmech.name':'Flying Mech','items.Vehicle_Flugmech.description':'Right click the ground to park it, then get in. Inside: jump to go up, crouch (controller: B) to go down, left click fires, right click switches weapons, Q makes it faster. To get out: press the use button again, hold right click, or take another item in your hand.',
+ 'npcRoles.Flugmech.name':'Flying Mech','interactionHints.flugmech':'Press [{key}] to get in, and again to land and get out.','flugmech.waffe.Laser':'Twin Laser','flugmech.waffe.Raketen':'Rockets','flugmech.waffe.Bomben':'Bombs',
  'flugmech.turbo':'Turbo','flugmech.fallschutz':'Safe Landing','flugmech.hinweis':'Right click the ground to park the flying mech, then get in.','flugmech.eingepackt':'The flying mech is back in your hand. Right click the ground to park it again.',
- 'flugmech.start':'Go up: jump. Go down: hold crouch, or B on a controller. To get out: land and keep holding down, or take another item in your hand.','flugmech.taste.name':'Flying Mech: go down','flugmech.taste.text':'Hold to go down. Keep holding on the ground to get out.'}
+ 'flugmech.start':'Go up: jump. Go down: hold crouch, or B on a controller. To land and get out: press the use button again.','flugmech.taste.name':'Flying Mech: go down','flugmech.taste.text':'Hold to go down. Keep holding on the ground to get out.'}
 for l in('en-US','de-DE'): out(f'Server/Languages/{l}/server.lang',''.join(f'{k} = {v}\n' for k,v in TEXTE.items()))
 # Benutzen-Taste an einem geparkten Mech (Einsteigen.java)
 out('Server/Item/Interactions/HytaleBuddy/Mech_Einsteigen.json',{'Type':'HB_MechMount'})

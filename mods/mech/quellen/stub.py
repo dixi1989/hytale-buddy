@@ -21,6 +21,8 @@ o('Server/Environments/Env_Zone1_Plains.json',{'WeatherForecasts':{str(h):[{'Wea
 for c in('BlockTextures/Unknown.png','Items/Unknown.png'):
     os.makedirs(os.path.dirname(f'{S}/Common/{c}'),exist_ok=True); shutil.copy(BILD,f'{S}/Common/{c}')
 o('Server/Item/Items/Teststein.json',{'MaxStack':100,'BlockType':{'Material':'Solid','DrawType':'Cube','Textures':[{'All':'BlockTextures/Unknown.png'}]}})
+# Ein Block, der auf die Benutzen-Taste mit einer Nachricht antwortet
+o('Server/Item/Items/Testknopf.json',{'MaxStack':100,'BlockType':{'Material':'Solid','DrawType':'Cube','Textures':[{'All':'BlockTextures/Unknown.png'}],'Interactions':{'Use':{'Interactions':[{'Type':'SendMessage','Key':'test.knopf'}]}}}})
 for c in 'Command Drowning Environment Fall Fire OutOfWorld Physical Projectile Suffocation'.split(): o(f'Server/Entity/Damage/{c}.json',{})
 for c in 'Ammo Health Mana Oxygen SignatureEnergy Stamina'.split(): o(f'Server/Entity/Stats/{c}.json',{'InitialValue':0 if c!='Health' else 100,'Min':0,'Max':100})
 for m in 'NPC_Spawn_Marker Objective_Location_Marker Warp NPC_Path_Marker'.split(): o(f'Server/Models/{m}.json',{'Model':'NPC/HytaleBuddy/Mech/Model.blockymodel','Texture':'NPC/HytaleBuddy/Mech/Texture.png','HitBox':{'Min':{'X':0,'Y':0,'Z':0},'Max':{'X':1,'Y':1,'Z':1}}})

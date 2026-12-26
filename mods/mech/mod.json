@@ -3,7 +3,7 @@
   "kategorie": "mechs",
   "reihenfolge": 1,
   "kurz": "Two mechs you can climb into: one that walks, with four weapons and a jet jump, and one that flies, with lasers, rockets and bombs.",
-  "status": "Tested in the game, except going down with a controller, landing to get out, and the new ways to get in and out in 2.0.1",
+  "status": "Tested in the game, except going down with a controller and the ways to get in and out added in 2.0.1 and 2.1.0",
   "farbe": "#f58420",
   "bildtext": "Two mechs side by side. On the left the big blue and white Mech with orange edges and rocket launchers on its shoulders, on the right the green Flying Mech with wide wings",
   "befehl": "/give Vehicle_Mech",
@@ -28,35 +28,31 @@
     ],
     [
       "F, or the use button on a controller",
-      "Get in. Works in Creative Mode too. You then look like the mech yourself. The Flying Mech starts hovering right away."
+      "Get in, and press it again to get out. Works in Creative Mode too. In the air, the Flying Mech lands first and then lets you out. Press it once more to keep flying."
     ],
     [
-      "Left click in the mech",
+      "Left click",
       "Fire. Hold for continuous fire."
     ],
     [
-      "Short right click in the mech",
+      "Short right click",
       "Switch weapons. Mech: twin laser, rockets, flamethrower, shockwave. Flying Mech: twin laser, rockets, bombs. The icon on screen shows which one is active."
     ],
     [
-      "Q in the mech",
+      "Hold right click",
+      "Get out right away, after a little over half a second. If you are looking at the ground, the mech is parked there. Otherwise it goes back into your hand."
+    ],
+    [
+      "Q",
       "Mech: jet jump. Flying Mech: turbo, twice as fast for two and a half seconds."
     ],
     [
       "Fly up and down",
-      "Jump to go up. To go down, hold crouch, or B on a controller."
+      "Jump to go up. To go down, hold crouch, or B on a controller. If you keep holding it on the ground for one second, you get out."
     ],
     [
-      "Get out of the Flying Mech",
-      "Land and keep holding down for one second. The mech is then parked next to you. In the air, hold right click instead."
-    ],
-    [
-      "Get out without a special button",
-      "Take another item in your hand and wait. The Flying Mech goes down and lets you out when it lands, the Mech lets you out after three seconds. If you change your mind, take the mech in your hand again."
-    ],
-    [
-      "Get out of the Mech",
-      "Hold right click for a little over half a second. If you are looking at the ground, the Mech stays parked there. Otherwise it goes back into your hand."
+      "Take another item in your hand",
+      "Also gets you out. The Flying Mech goes down and lets you out when it lands, the Mech lets you out after three seconds. If you change your mind, take the mech in your hand again."
     ]
   ],
   "hinweise": [

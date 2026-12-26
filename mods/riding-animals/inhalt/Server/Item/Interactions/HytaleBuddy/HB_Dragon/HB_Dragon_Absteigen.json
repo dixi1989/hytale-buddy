@@ -20,6 +20,16 @@
     },
     {
       "Type": "ClearEntityEffect",
+      "EntityEffectId": "HB_Dragon_Waffe_Feuer",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "HB_Dragon_Waffe_Feuerball",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
       "EntityEffectId": "HB_Dragon_Drin",
       "Entity": "User"
     },

@@ -1,0 +1,41 @@
+{
+  "RequireNewClick": true,
+  "Interactions": [
+    {
+      "Type": "UseBlock",
+      "Failed": {
+        "Type": "UseEntity",
+        "Failed": {
+          "Type": "EffectCondition",
+          "EntityEffectIds": [
+            "Mech_Drin"
+          ],
+          "Match": "All",
+          "Entity": "User",
+          "Next": {
+            "Type": "ApplyEffect",
+            "EffectId": "Mech_Raus",
+            "Entity": "User"
+          },
+          "Failed": {
+            "Type": "EffectCondition",
+            "EntityEffectIds": [
+              "Flugmech_Drin"
+            ],
+            "Match": "All",
+            "Entity": "User",
+            "Next": {
+              "Type": "ApplyEffect",
+              "EffectId": "Mech_Raus",
+              "Entity": "User"
+            },
+            "Failed": {
+              "Type": "BreakBlock",
+              "Harvest": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -6,9 +6,34 @@
   },
   "Interactions": [
     {
-      "Type": "ApplyEffect",
-      "EffectId": "HB_Drone_Knopf",
-      "Entity": "User"
+      "Type": "EffectCondition",
+      "EntityEffectIds": [
+        "HB_Drone_Drin"
+      ],
+      "Match": "All",
+      "Entity": "User",
+      "Next": {
+        "Type": "Charging",
+        "AllowIndefiniteHold": false,
+        "DisplayProgress": true,
+        "FailOnDamage": false,
+        "Next": {
+          "0": {
+            "Type": "SendMessage",
+            "Key": "server.drone.hold"
+          },
+          "0.6": {
+            "Type": "ApplyEffect",
+            "EffectId": "HB_Drone_Heim",
+            "Entity": "User"
+          }
+        }
+      },
+      "Failed": {
+        "Type": "ApplyEffect",
+        "EffectId": "HB_Drone_Knopf",
+        "Entity": "User"
+      }
     }
   ]
 }

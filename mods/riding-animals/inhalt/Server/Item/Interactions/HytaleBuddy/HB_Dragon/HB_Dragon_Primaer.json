@@ -5,7 +5,16 @@
   ],
   "Match": "All",
   "Entity": "User",
-  "Next": "HB_Dragon_Feuer",
+  "Next": {
+    "Type": "EffectCondition",
+    "EntityEffectIds": [
+      "HB_Dragon_Waffe_Feuerball"
+    ],
+    "Match": "All",
+    "Entity": "User",
+    "Next": "HB_Dragon_Feuerball",
+    "Failed": "HB_Dragon_Feuer"
+  },
   "Failed": {
     "Type": "SendMessage",
     "Key": "server.HB_Dragon.hinweis"

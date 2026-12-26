@@ -36,7 +36,8 @@ import org.joml.Vector3d;
 
 /**
  * Schaut in jedem Takt, ob ein Spieler den Effekt "HB_Dragon_Drin" hat, und schaltet das Fliegen passend ein oder aus.
- * Absteigen geht auch ohne besondere Taste: einen anderen Gegenstand in die Hand nehmen, dann landet der Drache von selbst (Ablage.java).
+ * Absteigen geht mit derselben Taste wie Aufsteigen (Effekt RAUS, den gibt der Gegenstand in der Hand), in der Luft landet der Drache dann erst.
+ * Es geht auch ohne besondere Taste: einen anderen Gegenstand in die Hand nehmen, dann landet der Drache von selbst (Ablage.java).
  * So stimmt es auch nach dem Tod, nach "/player effect clear", nach einem Weltwechsel und nach dem Neuladen.
  */
 final class DrachenSystem extends EntityTickingSystem<EntityStore> {
@@ -45,6 +46,10 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
     /** So enden die Effekte, die einen Spieler in etwas verwandeln, auch in anderen Mods, zum Beispiel in einen Mech. */
     static final String DRIN = "_Drin";
     private static final String FALLSCHUTZ = DRACHE + "_Fallschutz";
+    /** Diesen Effekt gibt die Benutzen-Taste kurz, wenn man auf dem Drachen nichts anderes damit benutzt. */
+    private static final String RAUS = DRACHE + "_Raus";
+    /** Die Waffe am Anfang. Der andere Effekt heißt "_Waffe_Feuerball", gewechselt wird in den Spieldaten. */
+    static final String WAFFE = DRACHE + "_Waffe_Feuer";
     private static final String TURBO = DRACHE + "_Turbo";
     private static final float TEMPO = 15f;
     private static final float TEMPO_TURBO = 30f;
@@ -102,6 +107,7 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
         var effekte = chunk.getComponent(index, EffectControllerComponent.getComponentType());
         var id = verbindung.getUuid();
 
+        boolean raus = nimm(ref, effekte, RAUS, buffer);
         boolean aufDrache = istDrache(effekte);
         if (aufDrache && (spieler.getMountEntityId() != 0 || chunk.getComponent(index, MountedComponent.getComponentType()) != null)) {
             // Ein Drache fährt nicht Auto: gleich wieder absteigen. Beim Zurückverwandeln gingen sonst die Werte des Fahrzeugs verloren.
@@ -123,7 +129,13 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
             if (ablage.zaehle(haelt(store, ref, DRACHE), ort.y, dt)) {
                 verbindung.sendMessage(Message.translation("server." + DRACHE + ".weggelegt"));
             }
-            if (ablage.unten()) {
+            raus &= ablage.darfRaus();
+            boolean unten = (raus || ablage.landet()) && amBoden(store, chunk.getComponent(index, BoundingBox.getComponentType()), ort);
+            boolean landen = raus && !unten;
+            if (landen) {
+                verbindung.sendMessage(Message.translation("server." + DRACHE + (ablage.wendeLandung() ? ".landet" : ".weiter")));
+            }
+            if (unten || raus && !landen || ablage.unten()) {
                 ablagen.remove(id);
                 steigeAb(ref, effekte, ort, buffer);
                 effekte.addEffect(ref, EntityEffect.getAssetMap().getAsset(FALLSCHUTZ), buffer); // Falls der Drache doch noch in der Luft war.
@@ -233,6 +245,13 @@ final class DrachenSystem extends EntityTickingSystem<EntityStore> {
             if (daten != null && daten.getId().endsWith(DRIN) && !daten.getId().equals(DRACHE + DRIN)) return true;
         }
         return false;
+    }
+
+    /** Ob dieser Effekt da war. Er ist danach weg. */
+    private static boolean nimm(Ref<EntityStore> ref, EffectControllerComponent effekte, String id, CommandBuffer<EntityStore> buffer) {
+        if (!hat(effekte, id)) return false;
+        effekte.removeEffect(ref, EntityEffect.getAssetMap().getIndex(id), buffer);
+        return true;
     }
 
     private static boolean hat(EffectControllerComponent effekte, String id) {

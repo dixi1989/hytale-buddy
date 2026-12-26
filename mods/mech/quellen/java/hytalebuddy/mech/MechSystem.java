@@ -34,7 +34,8 @@ import org.joml.Vector3d;
 
 /**
  * Schaut in jedem Takt, ob ein Spieler den Effekt "Flugmech_Drin" hat, und schaltet das Fliegen passend ein oder aus.
- * Heraus kommt man aus beiden Mechs auch ohne besondere Taste: einen anderen Gegenstand in die Hand nehmen und kurz warten (Ablage.java).
+ * Heraus kommt man mit derselben Taste wie hinein (Effekt RAUS, den gibt der Gegenstand in der Hand), in der Luft landet der Mech dann erst.
+ * Aus beiden Mechs geht es auch ohne besondere Taste: einen anderen Gegenstand in die Hand nehmen und kurz warten (Ablage.java).
  * So stimmt es auch nach dem Tod, nach "/player effect clear", nach einem Weltwechsel und nach dem Neuladen.
  */
 final class MechSystem extends EntityTickingSystem<EntityStore> {
@@ -47,6 +48,8 @@ final class MechSystem extends EntityTickingSystem<EntityStore> {
     private static final String FALLSCHUTZ = "Flugmech_Fallschutz";
     /** So heißt der Gegenstand zum Mech, mit dem Namen des Mechs dahinter. */
     static final String GEGENSTAND = "Vehicle_";
+    /** Diesen Effekt gibt die Benutzen-Taste kurz, wenn man in einem Mech nichts anderes damit benutzt. */
+    private static final String RAUS = "Mech_Raus";
     private static final String TURBO = "Flugmech_Turbo";
     private static final float TEMPO = 15f;
     private static final float TEMPO_TURBO = 30f;
@@ -99,6 +102,7 @@ final class MechSystem extends EntityTickingSystem<EntityStore> {
         var aussehen = chunk.getComponent(index, ModelComponent.getComponentType());
         var id = verbindung.getUuid();
 
+        boolean raus = nimm(ref, effekte, RAUS, buffer);
         boolean imLaufmech = hat(effekte, LAUFMECH + DRIN);
         if (imLaufmech && hat(effekte, FLUGMECH + DRIN)) { // Beide gleichzeitig geht nicht.
             verlasse(ref, effekte, FLUGMECH, buffer);
@@ -112,7 +116,13 @@ final class MechSystem extends EntityTickingSystem<EntityStore> {
             if (ablage.zaehle(haelt(store, ref, GEGENSTAND + (imFlugmech ? FLUGMECH : LAUFMECH)), ort.y, dt)) {
                 verbindung.sendMessage(Message.translation(imFlugmech ? "server.flugmech.weggelegt" : "server.mech.weggelegt"));
             }
-            if (imFlugmech ? ablage.unten() : ablage.abgelaufen()) {
+            raus &= ablage.darfRaus();
+            boolean unten = imFlugmech && (raus || ablage.landet()) && amBoden(store, chunk.getComponent(index, BoundingBox.getComponentType()), ort);
+            boolean landen = raus && imFlugmech && !unten;
+            if (landen) {
+                verbindung.sendMessage(Message.translation(ablage.wendeLandung() ? "server.flugmech.landet" : "server.flugmech.weiter"));
+            }
+            if (unten || raus && !landen || (imFlugmech ? ablage.unten() : ablage.abgelaufen())) {
                 ablagen.remove(id);
                 steigeAus(ref, effekte, imFlugmech ? FLUGMECH : LAUFMECH, ort, buffer);
                 effekte.addEffect(ref, EntityEffect.getAssetMap().getAsset(FALLSCHUTZ), buffer); // Falls der Mech doch noch in der Luft war.
@@ -209,6 +219,13 @@ final class MechSystem extends EntityTickingSystem<EntityStore> {
                 effekte.removeEffect(ref, effekt, buffer);
             }
         }
+    }
+
+    /** Ob dieser Effekt da war. Er ist danach weg. */
+    private static boolean nimm(Ref<EntityStore> ref, EffectControllerComponent effekte, String id, CommandBuffer<EntityStore> buffer) {
+        if (!hat(effekte, id)) return false;
+        effekte.removeEffect(ref, EntityEffect.getAssetMap().getIndex(id), buffer);
+        return true;
     }
 
     static boolean hat(EffectControllerComponent effekte, String id) {

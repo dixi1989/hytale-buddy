@@ -3,20 +3,21 @@
   "kategorie": "fahrzeuge",
   "reihenfolge": 3,
   "kurz": "Fly a small drone, look around from above and come back to where you started. It works with a controller too.",
-  "status": "Starting works in the game, the new ways to come back are not yet tested there",
+  "status": "Starting works in the game, the ways to come back are not yet tested there",
   "farbe": "#96c6e2",
   "bildtext": "A small white and blue drone with four rotors in the air, next to a player who holds the remote control with both hands",
   "befehl": "/give HB_Drone",
   "kreativ": "Search the inventory for “Drone”.",
   "bauen": "At the workbench, in the Survival section, for 15 iron bars.",
   "bedienung": [
-    ["Start", "Stand on the ground, hold the remote control in your hand and right click. You turn into the drone, and your figure stays where it is."],
+    ["Right click", "Start. Stand on the ground and hold the remote control in your hand. You turn into the drone, and your figure stays where it is."],
     ["Fly", "Look where you want to go and walk as usual."],
-    ["Fly up", "Hold jump."],
-    ["Fly down", "Hold crouch, or B on a controller."],
-    ["Beep", "Left click."],
-    ["Come back by landing", "Land the drone and do not move for a moment. You are back with your figure at once, no matter how far away you are."],
-    ["Come back from the air", "Take another item in your hand. Right click with the remote control or the ability key (Q) works too."]
+    ["Fly up and down", "Jump to go up. To go down, hold crouch, or B on a controller."],
+    ["Left click", "Beep."],
+    ["Q", "Twice as fast for two and a half seconds."],
+    ["F, or the use button on a controller", "Come back. You are with your figure at once, no matter how far away you are."],
+    ["Hold right click", "Also brings you back, after a little over half a second."],
+    ["Come back without a special button", "Land the drone and do not move for a moment, or take another item in your hand for a second."]
   ],
   "hinweise": [
     "The drone is small. It fits through windows and gaps that are one block wide.",

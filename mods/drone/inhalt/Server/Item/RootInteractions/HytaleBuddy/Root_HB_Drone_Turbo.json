@@ -1,0 +1,22 @@
+{
+  "RequireNewClick": true,
+  "Cooldown": {
+    "Id": "HB_Drone_Turbo",
+    "Cooldown": 6
+  },
+  "Interactions": [
+    {
+      "Type": "EffectCondition",
+      "EntityEffectIds": [
+        "HB_Drone_Drin"
+      ],
+      "Match": "All",
+      "Entity": "User",
+      "Next": {
+        "Type": "ApplyEffect",
+        "EffectId": "HB_Drone_Turbo",
+        "Entity": "User"
+      }
+    }
+  ]
+}
