@@ -4,11 +4,8 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Int
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 
-/** Meldet Bauen, Startknopf, Spielablauf und den Schutz der Welt an. Alles gilt nur in der Welt der Burg. */
+/** Meldet Bauen, Startknopf, Spielablauf und den Schutz der Welt an. Alles gilt nur in den Welten aus Karte. */
 public class TowerDefense extends JavaPlugin {
-    /** So heißt die Welt, zu der die Fahrkarte führt (InstanceKey in gen.py). */
-    static final String WELT = "HytaleBuddy_TowerDefense";
-
     public TowerDefense(JavaPluginInit init) {
         super(init);
     }
