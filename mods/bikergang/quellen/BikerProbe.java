@@ -90,7 +90,7 @@ public class BikerProbe extends JavaPlugin {
     SelectInteraction.SNAPSHOT_SOURCE = SelectInteraction.SnapshotSource.SERVER;
     p("angekommen: " + on(this::zustand)); post();
     if (!fall.equals("ankunft")) { feld("pause", 999f); Thread.sleep(2600); p("Begrüßung: " + post() + " // " + on(this::zustand)); }
-    switch (fall) { case "ankunft" -> ankunft(); case "e1" -> kampf(1); case "e2" -> kampf(2); case "e3" -> kampf(3); case "e4" -> kampf(4); case "flamme" -> flamme(); case "opfer" -> opfer(); case "knoepfe" -> knoepfe(); case "heim" -> heim(); }
+    switch (fall) { case "ankunft" -> ankunft(); case "e1" -> kampf(1); case "e2" -> kampf(2); case "e3" -> kampf(3); case "e4" -> kampf(4); case "flamme" -> flamme(); case "opfer" -> opfer(); case "knoepfe" -> knoepfe(); case "heim" -> heim(); case "rad" -> rad(); }
   } catch (Throwable t) { t.printStackTrace(); } finally { p("ENDE"); Runtime.getRuntime().halt(0); } }
 
   /** Von selbst: Begrüßung, Schwert, erste Etappe. Fahren die Späher nur auf der Straße, und lassen sie den Außenposten in Ruhe? */
@@ -141,5 +141,44 @@ public class BikerProbe extends JavaPlugin {
     on(() -> { var l = bots(); s().getComponent(l.get(0), TransformComponent.getComponentType()).setPosition(new Vector3d(120, 100, 0)); s().removeEntity(l.get(1), RemoveReason.REMOVE); return 0; }); Thread.sleep(3500); p("wieder da " + on(this::botliste));
     on(() -> { DamageSystems.executeDamage(spieler, s(), new Damage(new Damage.EntitySource(spieler), DamageCause.getAssetMap().getAsset("Physical"), 30)); return 0; }); p("Schwert eines Mitspielers: Leben " + on(() -> leben(spieler)));
 on(() -> { w.drainPlayersTo(heim, List.of(pr), com.hypixel.hytale.server.core.Message.raw("weg"), false); return 0; }); Thread.sleep(3000); p("Heimreise: Spieler in der Welt " + w.getPlayerCount() + ", Etappe bleibt " + feld("etappe"));
+  }
+
+  // ---------------------------------------------------------------- Motorräder der besiegten Biker
+  int fehler; void pruefe(String was, boolean gut) { if (!gut) fehler++; p((gut ? "ok     " : "FEHLER ") + was); }
+  com.hypixel.hytale.server.core.entity.entities.Player figur() { return s().getComponent(spieler, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType()); }
+  boolean sitzt() { return figur().getMountEntityId() != 0; }
+  List<Ref<EntityStore>> raeder() { var l = new ArrayList<Ref<EntityStore>>(); s().forEachChunk(NPCComponent.getComponentType(), (c, b) -> { for (int i = 0; i < c.size(); i++) if (c.getComponent(i, NPCComponent.getComponentType()).getRoleName().startsWith("HB_GangBike_")) l.add(c.getReferenceTo(i)); }); return l; }
+  String radliste() { var l = new ArrayList<String>(); for (var r : raeder()) l.add(s().getComponent(r, NPCComponent.getComponentType()).getRoleName().substring(12) + ort(r)); return l.toString(); }
+  void schaden(Ref<EntityStore> von, Ref<EntityStore> an, float n) { DamageSystems.executeDamage(an, s(), new Damage(new Damage.EntitySource(von), DamageCause.getAssetMap().getAsset("Physical"), n)); }
+  void stirb() throws Exception { on(() -> { for (var r : bots()) schaden(spieler, r, 5000); return 0; }); }
+  /** Drückt wirklich die Benutzen-Taste am Motorrad, so wie es das Spiel vom NPC liest. */
+  void druecke(Ref<EntityStore> rad) throws Exception { on(() -> { var v = pos(rad); s().getComponent(spieler, TransformComponent.getComponentType()).setPosition(new Vector3d(v.x + 1.2, v.y, v.z)); return 0; }); Thread.sleep(300);
+    String wurzel = on(() -> { var a = s().getComponent(rad, com.hypixel.hytale.server.core.modules.interaction.Interactions.getComponentType()); return s().getComponent(rad, Interactable.getComponentType()) == null || a == null ? null : a.getInteractionId(InteractionType.Use); }); pruefe("Motorrad ist benutzbar: " + wurzel, wurzel != null); if (wurzel == null) return;
+    on(() -> { var m = s().getComponent(spieler, InteractionModule.get().getInteractionManagerComponent()); var c = InteractionContext.forInteraction(m, spieler, InteractionType.Use, s()); c.getMetaStore().putMetaObject(Interaction.TARGET_ENTITY, rad); m.queueExecuteChain(m.initChain(InteractionType.Use, c, RootInteraction.getRootInteractionOrUnknown(wurzel), false)); return 0; }); Thread.sleep(900); }
+  /** Nur das Fahrzeug bewegen, wie das Spiel beim Fahren. */
+  void fahre(double x, double z) throws Exception { var m = new com.hypixel.hytale.protocol.MovementStates(); m.onGround = true; m.running = true; on(() -> { s().tryRemoveComponent(spieler, PendingTeleport.getComponentType()); griff.handleMountMovement(new com.hypixel.hytale.protocol.packets.entities.MountMovement(new com.hypixel.hytale.protocol.Position(x, 81, z), new com.hypixel.hytale.protocol.Direction(0, 0, 0), m), pr, spieler, w, s()); return 0; }); }
+  void vorbei(Ref<EntityStore> biker, double schritt) throws Exception { for (double weg = 6; weg > -6; weg -= schritt) { on(() -> { s().getComponent(biker, TransformComponent.getComponentType()).setPosition(new Vector3d(.5, 81, 10)); return 0; }); fahre(1.5, 10 + weg); Thread.sleep(45); } }
+  void absteigen() throws Exception { int nr = on(() -> figur().getMountEntityId()); griff.handle(new com.hypixel.hytale.protocol.packets.interaction.Dismount(nr)); Thread.sleep(900); }
+
+  void rad() throws Exception {
+    hin(.5, 81, 60); etappe(1); Thread.sleep(3500); int n = on(() -> bots().size()); stirb(); Thread.sleep(900); pruefe("Biker winken noch, kein Motorrad: " + on(this::radliste), on(() -> raeder().size()) == 0);
+    feld("pause", 999f); Thread.sleep(2800); pruefe(n + " Späher besiegt, Motorräder: " + on(this::radliste) + " " + post(), on(() -> raeder().size()) == n);
+    for (var modus : new GameMode[]{GameMode.Adventure, GameMode.Creative}) { on(() -> { figur().setGameMode(spieler, modus, s()); return 0; }); var r = on(() -> raeder().get(0)); druecke(r); pruefe("aufgestiegen in " + modus + ", Tempo " + on(() -> s().getComponent(spieler, com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager.getComponentType()).getSettings().baseSpeed) + " " + post(), on(this::sitzt)); absteigen(); pruefe("abgestiegen, Motorrad steht wieder da", !on(this::sitzt) && on(() -> raeder().size()) == n); }
+    on(() -> { figur().setGameMode(spieler, GameMode.Adventure, s()); for (var r : raeder()) schaden(spieler, r, 500); return 0; }); Thread.sleep(400); pruefe("Schwert macht Motorräder nicht kaputt", on(() -> raeder().size()) == n);
+    // Rammen: schnell trifft, langsam nicht
+    druecke(on(() -> raeder().get(0))); hin(.5, 81, 60); fahre(.5, 20); feld("etappe", 1); feld("pause", .3f); Thread.sleep(4000); fahre(1.5, 16); var opfer = on(() -> { var l = bots(); l.sort(Comparator.comparingDouble(r -> pos(r).distance(new Vector3d(.5, 81, 0)))); return l.get(0); });
+    // Der Biker wird dabei festgehalten, sonst fährt er weg
+    float vor = on(() -> leben(opfer)); vorbei(opfer, .12); float langsam = on(() -> leben(opfer)); pruefe("langsam gefahren: Leben " + vor + " -> " + langsam, vor == langsam);
+    Thread.sleep(500); vorbei(opfer, .7); float schnell = on(() -> leben(opfer)); pruefe("schnell gerammt: Leben " + langsam + " -> " + schnell, schnell == langsam - 40);
+    // Angriff auf den Fahrer und letzter Treffer im Sattel
+    fahre(.5, 5); float l0 = on(() -> leben(spieler)); long t = System.currentTimeMillis(); boolean getroffen = false; while (System.currentTimeMillis() - t < 12000 && !getroffen) { Thread.sleep(200); fahre(.5, 5); getroffen = on(() -> leben(spieler)) < l0; } pruefe("Biker finden und treffen den Fahrer", getroffen);
+    on(() -> { var b = bots().get(0); schaden(b, spieler, 500); return 0; }); Thread.sleep(1500); pruefe("letzter Treffer im Sattel: " + on(this::zustand), !on(this::sitzt) && on(() -> pos(spieler).z) > 90 && on(() -> leben(spieler)) == 100); pruefe("sein Motorrad steht noch im Lager: " + on(this::radliste), on(() -> raeder().size()) == n);
+    // Alle übrigen besiegen: höchstens acht Motorräder bleiben stehen
+    for (int i = 0; i < 6; i++) { stirb(); Thread.sleep(1200); } feld("pause", 999f); Thread.sleep(3500); pruefe("höchstens acht Motorräder: " + on(this::radliste), on(() -> raeder().size()) == 8);
+    // Schatz: Rustys Motorrad als Gegenstand, abstellen und fahren
+    feld("etappe", 5); hin(.5, 83, -38); Thread.sleep(1500); block("HB_Biker_Truhe_Offen", 0, 83, -42); pruefe("Truhe: " + on(this::tasche), on(this::tasche).contains("HB_RustyChopper=1"));
+    on(() -> { for (var r : raeder()) s().removeEntity(r, RemoveReason.REMOVE); return 0; }); hin(.5, 81, 60); knopf(InteractionType.Secondary, "Root_HB_GangBike_Boss_Hinstellen", new BlockPosition(0, 80, 57)); Thread.sleep(1500); pruefe("Rustys Motorrad abgestellt: " + on(this::radliste), on(() -> raeder().size()) == 1);
+    if (on(() -> raeder().size()) == 1) { druecke(on(() -> raeder().get(0))); pruefe("fährt mit Rustys Motorrad", on(this::sitzt)); }
+    on(() -> { w.drainPlayersTo(heim, List.of(pr), com.hypixel.hytale.server.core.Message.raw("weg"), false); return 0; }); Thread.sleep(3000); pruefe("Heimreise aus dem Sattel, Motorrad bleibt da: " + on(this::radliste), w.getPlayerCount() == 0 && on(() -> raeder().size()) == 1); p("Fehler: " + fehler);
   }
 }

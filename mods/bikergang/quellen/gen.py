@@ -9,14 +9,14 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / "inhalt"; VER = "1.0.0"
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / "inhalt"; VER = "1.1.0"
 WELT = "HytaleBuddy_BikerGang"; G = 80
 sys.path[:0] = [str(MOD.parent / "kids-vehicles/quellen"), str(MOD.parent.parent / "werkzeuge"), str(HIER)]
 import baukasten as b
 b.R = str(R)
-for teil in ("Common", "hytalebuddy", "Server/Item", "Server/NPC", "Server/Models", "Server/Audio", "Server/Languages", "Server/Particles"):
+for teil in ("Common", "hytalebuddy", "Server/Item", "Server/NPC", "Server/Models", "Server/Audio", "Server/Languages", "Server/Particles", "Server/Entity"):
     shutil.rmtree(R / teil, ignore_errors=True)      # die Weltdateien unter Server/Instances bleiben stehen
-import figuren as f
+import figuren as f, gangrad
 from baukasten import node, box, both, rotx, rotz, P
 from vorschau import zeichne
 
@@ -45,6 +45,9 @@ for typ, d in f.BIKER.items():
 bew = lambda t: {**dict.fromkeys(("ThirdPerson", "ThirdPersonMoving"), f"NPC/HytaleBuddy/HB_Biker_{t}/Animations/Schlag.blockyanim"), "Speed": 1, "BlendingDuration": .06, "Looping": False, "KeepPreviousFirstPersonAnimation": True}
 out("Server/Item/Animations/HB_Biker_Figuren.json", {"Parent": "Item", "Animations": {f"{t}_Schlag": bew(t) for t in f.BIKER}})
 for t, n in (("Scout", "Biker Scout"), ("Rider", "Biker"), ("Bruiser", "Biker Bruiser"), ("Boss", "Big Rusty")): TEXTE[f"npcRoles.HB_Biker_{t}.name"] = n
+
+# ---------------------------------------------------------------- Motorräder ohne Fahrer, auf denen Spieler fahren können
+TEXTE |= gangrad.bauen()
 
 # ---------------------------------------------------------------- Teilchen: Staubwolke, Funken, Konfetti
 spanne = lambda a, c: {"Min": a, "Max": c}
@@ -202,7 +205,8 @@ TEXTE |= {"interactionHints.hb_biker_heim": "Press [{key}] to travel home", "int
     "rest": "Bikers left: {anzahl}", "rest.boss": "Big Rusty: {prozent} %", "fertig": "Honk the horn at the outpost to play again",
     "etappe.1": "Biker scouts!", "etappe.1.unter": "Follow the road and stop them", "etappe.2": "The gate is open!", "etappe.2.unter": "The gang is waiting in the camp", "etappe.3": "The bruisers are coming!", "etappe.3.unter": "They are slow but strong", "etappe.4": "Big Rusty is here!", "etappe.4.unter": "Beat the boss of the gang",
     "sieg": "You beat the biker gang!", "sieg.unter": "The camp is yours. Open the treasure on the stage.", "besiegt": "Take a breath", "besiegt.unter": "You are healed. The bikers you beat stay beaten.", "schwert": "Here is a Hero Sword. Left click: swing. Right click: whirl attack.", "schwert.da": "You already have a Hero Sword.",
-    "voll": "Your inventory is full.", "truhe.zu": "The treasure is locked. Beat the whole gang first.", "truhe.leer": "You already took your treasure.", "truhe": "You found treasure!", "hupe.laeuft": "The gang heard you! They are still in the canyon.", "neu": "The gang is back!", "neu.unter": "Can you beat them again?", "hilfe": "Big Rusty calls for help!"}.items()}}
+    "voll": "Your inventory is full.", "truhe.zu": "The treasure is locked. Beat the whole gang first.", "truhe.leer": "You already took your treasure.", "truhe": "You found treasure!", "hupe.laeuft": "The gang heard you! They are still in the canyon.", "neu": "The gang is back!", "neu.unter": "Can you beat them again?", "hilfe": "Big Rusty calls for help!",
+    "rad": "His motorcycle is yours now! Get on and ride it.", "rad.fahren": "Drive into the bikers at full speed to knock them down!"}.items()}}
 for l in ("en-US", "de-DE"): out(f"Server/Languages/{l}/server.lang", "".join(f"{k} = {v}\n" for k, v in TEXTE.items()))
 shutil.copytree(HIER / "ui", R / "Common/UI/Custom/HytaleBuddy")
 out("manifest.json", {"Group": "HytaleBuddy", "Name": "BikerGang", "Version": VER, "Description": "A canyon world with a biker gang and their camp. Beat them with your sword and win the treasure.", "Authors": [{"Name": "Hytale-Buddy"}], "Main": "hytalebuddy.bikergang.BikerGang", "ServerVersion": "^0.8.0", "IncludesAssetPack": True})

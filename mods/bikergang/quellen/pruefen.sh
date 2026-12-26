@@ -3,7 +3,7 @@
 # 1. alle Dateien laden, 2. Testspiele mit einer Spieler-Attrappe (BikerProbe.java). Beliebige Auswahl: pruefen.sh laden e2
 set -e
 HIER=$(cd "$(dirname "$0")" && pwd); MODS=$HIER/../..; SRV=~/srv; J=$SRV/Server-0.8.3.jar; P=$SRV/bikerp; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
-export PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH; FAELLE=${*:-laden ankunft e1 e2 e3 e4 flamme opfer knoepfe heim}
+export PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH; FAELLE=${*:-laden ankunft e1 e2 e3 e4 flamme opfer knoepfe heim rad}
 rm -rf "$P"; mkdir -p "$P/k" "$P/mods"; python3 "$MODS/mech/quellen/stub.py"; python3 "$MODS/modspawner/quellen/stub_zusatz.py" $SRV/stub "$P/fremd"
 packe() { if grep -q '"Main"' "$1/inhalt/manifest.json"; then (cd "$1/inhalt"; zip -qr "$P/mods/$(basename "$1").jar" .); else cp -r "$1/inhalt" "$P/mods/$(basename "$1")"; fi; }
 for m in "$MODS"/*/ $ZUSATZ; do packe "${m%/}"; done

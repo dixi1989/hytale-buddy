@@ -1,5 +1,6 @@
 package hytalebuddy.bikergang;
 
+import com.hypixel.hytale.builtin.mounts.MountPlugin;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
@@ -13,9 +14,13 @@ import com.hypixel.hytale.protocol.packets.inventory.SetActiveSlot;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent;
+import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
+import com.hypixel.hytale.server.core.modules.entity.damage.DamageCause;
+import com.hypixel.hytale.server.core.modules.entity.damage.DamageSystems;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
@@ -52,6 +57,9 @@ final class Spiel {
     /** Ein Biker, der noch kommt. Leben ist der Anteil, mit dem er startet. */
     private record Wartend(Art art, float leben) {}
 
+    /** Das Motorrad eines besiegten Bikers. Es steht da, sobald er mit seiner weißen Fahne verschwunden ist. */
+    private record Beute(Art art, Vector3d ort, float blick, float wann) {}
+
     private static final int SIEG = Art.ANZAHL + 1;
     private static final Vector3d AUSSENPOSTEN = new Vector3d(0.5, Lager.BODEN + 0.1, 92.5);
     private static final int[] TRUHE = {0, 83, -42};
@@ -60,9 +68,18 @@ final class Spiel {
     /** Jeder besiegte Biker gibt dem ganzen Team etwas Leben zurück. */
     private static final float HEILUNG = 20;
 
+    /** So lange winkt ein besiegter Biker, siehe DeathAnimationTime in gen.py. */
+    private static final float WINKEN = 2.3f;
+    /** Mehr Motorräder bleiben nicht stehen, damit im Lager noch Platz ist. */
+    private static final int RAEDER = 8;
+    /** Wer schneller fährt als so viele Blöcke in der Sekunde, fährt Biker um. Zu Fuß rennt man etwa 9. */
+    private static final double RAMMTEMPO = 9;
+    private static final float RAMMSCHADEN = 40;
+
     private static final String TEXT = "server.hb.biker.";
     private static final String HELDENSCHWERT = "HB_HeroSword";
     private static final String FLAMMENSCHWERT = "HB_FlameSword";
+    private static final String RUSTYS_RAD = "HB_RustyChopper";
     private static final String POKAL = "HB_Biker_Pokal";
 
     private static final Map<World, Spiel> SPIELE = Collections.synchronizedMap(new WeakHashMap<>());
@@ -70,6 +87,13 @@ final class Spiel {
     private final java.lang.ref.WeakReference<World> welt;
     private final List<Biker> gang = new ArrayList<>();
     private final ArrayDeque<Wartend> warten = new ArrayDeque<>();
+    private final List<Beute> beute = new ArrayList<>();
+    /** Wo jeder fahrende Spieler im letzten Takt war. */
+    private final Map<UUID, Vector3d> gefahren = new HashMap<>();
+    /** Wer schon weiß, dass man die Motorräder fahren und damit rammen kann. */
+    private final Set<UUID> kenntBeute = new HashSet<>();
+    private final Set<UUID> kenntRammen = new HashSet<>();
+    private float uhr;
     /** Wie lange jeder Spieler schon hier ist, in Sekunden. */
     private final Map<UUID, Float> da = new HashMap<>();
     private final Set<UUID> schatzGeholt = new HashSet<>();
@@ -114,7 +138,11 @@ final class Spiel {
             aufbau = 1;
             weltAnpassen(spieler, store);
             fremdeEntfernen(store);
+            raederAufraeumen(spieler, store);
         }
+        uhr += dt;
+        beuteAbstellen(spieler, store);
+        rammen(spieler, store, dt);
         if (etappe == SIEG) feiern(spieler, store, dt);
         else if (pause > 0) {
             pause -= dt;
@@ -164,6 +192,8 @@ final class Spiel {
                 warten.add(new Wartend(b.art, b.leben));
             } else if (store.getComponent(b.ref, DeathComponent.getComponentType()) != null) {
                 gang.remove(b);
+                var lage = store.getComponent(b.ref, TransformComponent.getComponentType());
+                beute.add(new Beute(b.art, new Vector3d(lage.getPosition()), lage.getRotation().yaw(), uhr + WINKEN));
                 for (PlayerRef p : spieler) heilen(p, store, HEILUNG);
             } else {
                 b.leben = lebensanteil(b.ref, store);
@@ -189,6 +219,57 @@ final class Spiel {
             if (holen(warten.peek(), store)) warten.remove();
         }
         if (gang.isEmpty() && warten.isEmpty()) etappeGeschafft(spieler, store);
+    }
+
+    // ------------------------------------------------------------ Motorräder der besiegten Biker
+
+    private void beuteAbstellen(List<PlayerRef> spieler, Store<EntityStore> store) {
+        for (Beute b : List.copyOf(beute)) {
+            if (uhr < b.wann) continue;
+            beute.remove(b);
+            var rad = NPCPlugin.get().spawnNPC(store, Rad.ROLLE + b.art.name, null, b.ort, new Rotation3f(0, b.blick, 0));
+            if (rad == null) continue;
+            ParticleUtil.spawnParticleEffect("HB_Biker_Staub", new Vector3d(b.ort).add(0, 0.5, 0), store);
+            for (PlayerRef p : spieler) if (kenntBeute.add(p.getUuid())) melde(p, "rad", NotificationStyle.Success);
+        }
+    }
+
+    /** Stehen zu viele herum, verschwinden die, die am weitesten von allen Spielern weg sind. */
+    private void raederAufraeumen(List<PlayerRef> spieler, Store<EntityStore> store) {
+        var raeder = new ArrayList<Ref<EntityStore>>();
+        store.forEachChunk(NPCComponent.getComponentType(), (chunk, puffer) -> {
+            for (int i = 0; i < chunk.size(); i++) if (Rad.istRad(chunk.getComponent(i, NPCComponent.getComponentType()).getRoleName())) raeder.add(chunk.getReferenceTo(i));
+        });
+        if (raeder.size() <= RAEDER) return;
+        var weit = new HashMap<Ref<EntityStore>, Double>();
+        for (var ref : raeder) {
+            var ort = store.getComponent(ref, TransformComponent.getComponentType()).getPosition();
+            weit.put(ref, spieler.stream().mapToDouble(p -> ort(p, store).distance(ort)).min().orElse(0));
+        }
+        raeder.sort((a, b) -> Double.compare(weit.get(b), weit.get(a)));
+        for (var ref : raeder.subList(0, raeder.size() - RAEDER)) store.removeEntity(ref, RemoveReason.REMOVE);
+    }
+
+    /** Im Sattel kann man kein Schwert benutzen. Dafür wirft schnelles Fahren die Biker um. */
+    private void rammen(List<PlayerRef> spieler, Store<EntityStore> store, float dt) {
+        for (PlayerRef p : spieler) {
+            if (Rad.von(store.getComponent(p.getReference(), Player.getComponentType()), store) == null) {
+                gefahren.remove(p.getUuid());
+                continue;
+            }
+            if (kenntRammen.add(p.getUuid())) melde(p, "rad.fahren", NotificationStyle.Default);
+            var ort = new Vector3d(ort(p, store));
+            var vorher = gefahren.put(p.getUuid(), ort);
+            // Ein sehr weiter Sprung ist keine Fahrt, sondern eine Reise.
+            if (vorher == null || dt <= 0 || ort.distance(vorher) < RAMMTEMPO * dt || ort.distance(vorher) > 6) continue;
+            for (Biker b : gang) {
+                if (b.schonzeit > 0 || !b.ref.isValid() || b.ort().distance(ort) > (b.art == Art.BOSS ? 2.8 : 2.2)) continue;
+                b.schonzeit = 1.5f;
+                DamageSystems.executeDamage(b.ref, store, new Damage(new Damage.EntitySource(p.getReference()), DamageCause.getAssetMap().getAsset("Physical"), RAMMSCHADEN));
+                SoundUtil.playSoundEvent3d(SoundEvent.getAssetMap().getIndex("SFX_HB_Biker_Treffer"), SoundCategory.SFX, ort.x, ort.y + 1, ort.z, store);
+                ParticleUtil.spawnParticleEffect("HB_Biker_Funken", new Vector3d(b.ort()).add(0, 1, 0), store);
+            }
+        }
     }
 
     private void etappeGeschafft(List<PlayerRef> spieler, Store<EntityStore> store) {
@@ -273,6 +354,7 @@ final class Spiel {
         var ref = spieler.getReference();
         if (ref == null || !ref.isValid() || ref.getStore() != store) return;
         heilen(spieler, store, Float.MAX_VALUE);
+        MountPlugin.checkDismountNpc(store, ref, store.getComponent(ref, Player.getComponentType()));
         store.putComponent(ref, Teleport.getComponentType(), Teleport.createForPlayer(new Vector3d(AUSSENPOSTEN), new Rotation3f(0, 0, 0)));
         for (Biker b : gang) if (b.opfer() == spieler) b.vergessen();
         EventTitleUtil.showEventTitleToPlayer(spieler, text("besiegt"), text("besiegt.unter"), EventTitleStyle.Major, null, 4, 0.4f, 0.6f);
@@ -332,6 +414,7 @@ final class Spiel {
             return;
         }
         if (anzahl(p, FLAMMENSCHWERT, store) == 0) geben(p, FLAMMENSCHWERT, store);
+        if (anzahl(p, RUSTYS_RAD, store) == 0) geben(p, RUSTYS_RAD, store);
         geben(p, POKAL, store);
         klang("Etappe", store);
         ParticleUtil.spawnParticleEffect("HB_Biker_Konfetti", new Vector3d(TRUHE[0] + 0.5, TRUHE[1] + 1.5, TRUHE[2] + 0.5), store);
@@ -421,7 +504,10 @@ final class Spiel {
     private static Vector3d ort(PlayerRef p, Store<EntityStore> store) {
         var ref = p.getReference();
         if (ref == null || !ref.isValid() || ref.getStore() != store) return null;
-        var lage = store.getComponent(ref, TransformComponent.getComponentType());
+        // Beim Fahren meldet das Spiel nur, wo das Fahrzeug ist.
+        var figur = store.getComponent(ref, Player.getComponentType());
+        var fahrzeug = figur == null || figur.getMountEntityId() == 0 ? null : store.getExternalData().getRefFromNetworkId(figur.getMountEntityId());
+        var lage = store.getComponent(fahrzeug != null && fahrzeug.isValid() ? fahrzeug : ref, TransformComponent.getComponentType());
         return lage == null ? null : lage.getPosition();
     }
 
