@@ -52,8 +52,8 @@ def main():
     ZIEL.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as ordner:
         ordner = Path(ordner)
-        for name, mod, modell, blick in (("mech", "mech", "Mech", (-28, 12)), ("traktor", "sportwagen", "Traktor", (-35, 16)),
-                                         ("auto", "sportwagen", "Sportwagen", (35, 18))):
+        for name, mod, modell, blick in (("mech", "mech", "Mech", (-28, 12)), ("traktor", "kids-vehicles", "Traktor", (-35, 16)),
+                                         ("auto", "kids-vehicles", "Sportwagen", (35, 18))):
             quelle = HAUPT / f"mods/{mod}/inhalt/Common/NPC/HytaleBuddy/{modell}"
             zeichne(quelle / "Model.blockymodel", quelle / "Texture.png", *blick, 900).save(ordner / f"{name}.png")
         for name, (breite, hoehe, inhalt) in BILDER.items():
