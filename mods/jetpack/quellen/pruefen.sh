@@ -1,13 +1,13 @@
 #!/bin/bash
 # Prüft das Jetpack ohne Spiel mit dem echten Hytale-Server, beides gleichzeitig (etwa 40 Sekunden):
-# 1. alle Dateien laden, 2. Testwelt zusammen mit den Mechs (JetpackProbe.java).
+# 1. alle Dateien laden, 2. Testwelt zusammen mit den Mechs und den Fahrzeugen (JetpackProbe.java).
 # Braucht Java 25 und ~/srv/Server-0.8.3.jar (von maven.hytale.com).
 set -e
 HIER=$(cd "$(dirname "$0")" && pwd); MODS=$HIER/../..; SRV=~/srv; J=$SRV/Server-0.8.3.jar; P=$SRV/jetpack; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
 export PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH
 python3 "$MODS/mech/quellen/stub.py"; rm -rf "$P"; mkdir -p "$P"/{laden,probe}/mods "$P/k"
 echo '{"MaxStack":1,"Armor":{"ArmorSlot":"Chest"}}' > $SRV/stub/Server/Item/Items/Testpanzer.json
-(cd "$MODS/mech/inhalt"; zip -qr "$P/laden/mods/Mech.jar" .); (cd "$HIER/../inhalt"; zip -qr "$P/laden/mods/Jetpack.jar" .); cp "$P"/laden/mods/* "$P/probe/mods/"
+(cd "$MODS/mech/inhalt"; zip -qr "$P/laden/mods/Mech.jar" .); (cd "$MODS/kids-vehicles/inhalt"; zip -qr "$P/laden/mods/Vehicles.jar" .); (cd "$HIER/../inhalt"; zip -qr "$P/laden/mods/Jetpack.jar" .); cp "$P"/laden/mods/* "$P/probe/mods/"
 javac -nowarn -cp "$J" -d "$P/k" "$HIER/JetpackProbe.java" 2>&1 | grep -A3 error && exit 1 || true
 echo '{"Group":"HytaleBuddy","Name":"JetpackProbe","Version":"1.0.0","Main":"JetpackProbe","ServerVersion":"^0.8.0"}' > "$P/k/manifest.json"; (cd "$P/k"; zip -qr "$P/probe/mods/JetpackProbe.jar" .)
 echo '{"users":{},"groups":{}}' > "$P/probe/permissions.json"; OPT="--assets $SRV/stub --bare --disable-sentry --disable-file-watcher --auth-mode offline"

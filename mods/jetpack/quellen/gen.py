@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / 'inhalt'; VER = '1.0.0'
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / 'inhalt'; VER = '1.0.1'
 sys.path.insert(0, str(MOD.parent / 'kids-vehicles/quellen'))
 import baukasten as b
 from fahrer import puppe, haltung, spiegel
