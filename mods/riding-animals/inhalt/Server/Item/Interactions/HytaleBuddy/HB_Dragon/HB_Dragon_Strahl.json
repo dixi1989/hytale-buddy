@@ -1,0 +1,36 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "HB_Dragon_Turbo"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "Projectile",
+    "Config": "HB_Dragon_Strahl_Turbo",
+    "Lifetime": 0.2
+  },
+  "Failed": {
+    "Type": "MovementCondition",
+    "Forward": {
+      "Type": "Projectile",
+      "Config": "HB_Dragon_Strahl_Flug",
+      "Lifetime": 0.2
+    },
+    "ForwardLeft": {
+      "Type": "Projectile",
+      "Config": "HB_Dragon_Strahl_Flug",
+      "Lifetime": 0.2
+    },
+    "ForwardRight": {
+      "Type": "Projectile",
+      "Config": "HB_Dragon_Strahl_Flug",
+      "Lifetime": 0.2
+    },
+    "Failed": {
+      "Type": "Projectile",
+      "Config": "HB_Dragon_Strahl",
+      "Lifetime": 0.2
+    }
+  }
+}

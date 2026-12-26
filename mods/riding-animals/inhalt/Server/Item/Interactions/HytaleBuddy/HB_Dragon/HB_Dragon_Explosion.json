@@ -1,0 +1,23 @@
+{
+  "Type": "Explode",
+  "Config": {
+    "DamageEntities": true,
+    "DamageBlocks": false,
+    "DetonateExplosiveBlocks": false,
+    "EntityDamageRadius": 4.5,
+    "EntityDamage": 70,
+    "EntityDamageFalloff": 0.5,
+    "Knockback": {
+      "Type": "Point",
+      "Force": 9,
+      "VelocityY": 5
+    },
+    "Particles": [
+      {
+        "SystemId": "Explosion_Medium",
+        "Scale": 1
+      }
+    ],
+    "SoundEventId": "SFX_HB_Dragon_Explosion"
+  }
+}

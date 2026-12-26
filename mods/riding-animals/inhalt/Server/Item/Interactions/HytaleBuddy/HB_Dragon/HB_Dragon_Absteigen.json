@@ -1,0 +1,42 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "Effects": {
+        "WorldSoundEventId": "SFX_HB_Dragon_Schnauben",
+        "LocalSoundEventId": "SFX_HB_Dragon_Schnauben"
+      }
+    },
+    {
+      "Type": "ApplyEffect",
+      "EffectId": "HB_Dragon_Fallschutz",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "HB_Dragon_Turbo",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "HB_Dragon_Drin",
+      "Entity": "User"
+    },
+    {
+      "Type": "SpawnNPC",
+      "EntityId": "HB_Dragon",
+      "SpawnOffset": {
+        "X": 0,
+        "Y": 0.5,
+        "Z": 0
+      },
+      "AlternateSpawnMaxSearchDistance": 4,
+      "RequireFullCubeClearance": false,
+      "Failed": {
+        "Type": "SendMessage",
+        "Key": "server.HB_Dragon.eingepackt"
+      }
+    }
+  ]
+}

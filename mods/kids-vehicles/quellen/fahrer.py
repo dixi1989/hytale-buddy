@@ -59,9 +59,10 @@ def fertig():
     out('Server/Item/Animations/HytaleBuddy_Fahrer.json',{'Animations':LISTE,'Camera':{'Pitch':w(),'Yaw':w()},
         'WiggleWeights':{**{k:g for k,g in(('X',3),('Y',.1),('Z',.1),('Pitch',2),('Roll',.1))},**{k+'Deceleration':.1 for k in('X','Y','Z','Pitch','Roll')}}})
 
-def puppe(sitz,bild): # Attrappe nur für die Prüfbilder, mit denselben Gelenken und Drehungen wie im Spiel
+PUPPE=((186,140,108),(150,90,170),(60,66,90),(240,240,240)) # Haut, Hemd, Hose, Schuhe
+def puppe(sitz,bild,farben=PUPPE): # Figur mit denselben Gelenken und Drehungen wie im Spiel: Attrappe für die Prüfbilder und Reiter auf dem Drachen
     D,pos=bild;q=lambda n,ruhe=v(0,0,0,1):dict(zip('xyzw',mal(ruhe,D.get(n,v(0,0,0,1)))))
-    HAUT=(186,140,108);HEMD=(150,90,170);HOSE=(60,66,90);SCHUH=(240,240,240)
+    HAUT,HEMD,HOSE,SCHUH=farben
     def glied(name,ort,vek,dick,farbe,rot,kids=()): # Kasten entlang vek; das nächste Gelenk sitzt an dessen Ende
         k=node(name+'-K',tuple(vek/2),(dick,round(float(np.linalg.norm(vek))),dick),farbe,'',dict(zip('xyzw',von_nach(v(0,1,0),vek))))
         return node(name,tuple(ort),rot=rot,kids=[k,*kids])

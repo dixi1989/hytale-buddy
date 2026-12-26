@@ -1,0 +1,12 @@
+{
+  "Type": "Projectile",
+  "Config": "HB_Dragon_Feuerball",
+  "Lifetime": 4,
+  "Effects": {
+    "ItemAnimationId": "Feuerball"
+  },
+  "Next": {
+    "Type": "Simple",
+    "RunTime": 0.5
+  }
+}

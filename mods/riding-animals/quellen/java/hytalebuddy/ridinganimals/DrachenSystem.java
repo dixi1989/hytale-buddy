@@ -1,0 +1,195 @@
+package hytalebuddy.ridinganimals;
+
+import com.hypixel.hytale.builtin.mounts.MountPlugin;
+import com.hypixel.hytale.builtin.mounts.MountedComponent;
+import com.hypixel.hytale.component.ArchetypeChunk;
+import com.hypixel.hytale.component.CommandBuffer;
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.component.query.Query;
+import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
+import com.hypixel.hytale.math.vector.Rotation3f;
+import com.hypixel.hytale.protocol.FlyMode;
+import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
+import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
+import com.hypixel.hytale.server.core.entity.entities.Player;
+import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager;
+import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
+import com.hypixel.hytale.server.core.modules.collision.CollisionModule;
+import com.hypixel.hytale.server.core.modules.collision.CollisionResult;
+import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
+import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
+import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.hypixel.hytale.server.npc.NPCPlugin;
+import com.hypixel.hytale.server.spawning.SpawnTestResult;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import org.joml.Vector3d;
+
+/**
+ * Schaut in jedem Takt, ob ein Spieler den Effekt "HB_Dragon_Drin" hat, und schaltet das Fliegen passend ein oder aus.
+ * So stimmt es auch nach dem Tod, nach "/player effect clear", nach einem Weltwechsel und nach dem Neuladen.
+ */
+final class DrachenSystem extends EntityTickingSystem<EntityStore> {
+    /** So heißen Drache, Aussehen und Gegenstand. Die Effekte beginnen auch so. */
+    private static final String DRACHE = "HB_Dragon";
+    /** So enden die Effekte, die einen Spieler in etwas verwandeln, auch in anderen Mods, zum Beispiel in einen Mech. */
+    private static final String DRIN = "_Drin";
+    private static final String TURBO = DRACHE + "_Turbo";
+    private static final float TEMPO = 15f;
+    private static final float TEMPO_TURBO = 30f;
+    private static final float TEMPO_HOCH = 10f;
+    /** Beim Sinken fällt der Drache. Mehr Luftwiderstand bremst ihn dabei, die Endgeschwindigkeit sinkt mit der Wurzel dieses Werts. */
+    private static final float BREMSE = 16f;
+    /** So viele Sekunden muss man am Boden weiter "runter" drücken, um abzusteigen. */
+    private static final float ABSTIEG = 1f;
+    /** So weit neben dem Spieler steht der Drache nach dem Absteigen. */
+    private static final double ABSTAND = 2.5;
+
+    /** Spieler, denen diese Mod gerade das Fliegen erlaubt. */
+    private final Set<UUID> fliegende = ConcurrentHashMap.newKeySet();
+    /** Spieler, die gerade die Taste zum Sinken halten. */
+    private final Set<UUID> sinkende = ConcurrentHashMap.newKeySet();
+    /** Seit wie vielen Sekunden jemand am Boden weiter "runter" drückt. */
+    private final Map<UUID, Float> gelandet = new ConcurrentHashMap<>();
+
+    /** Die Taste zum Sinken wurde gedrückt oder losgelassen. Wer nicht auf dem Drachen sitzt, merkt davon nichts. */
+    void sinke(PlayerRef spieler, boolean an) {
+        if (!an) {
+            sinkende.remove(spieler.getUuid());
+        } else if (fliegende.contains(spieler.getUuid())) {
+            sinkende.add(spieler.getUuid());
+        }
+    }
+
+    @Override
+    public Query<EntityStore> getQuery() {
+        return Query.and(Player.getComponentType(), PlayerRef.getComponentType(), MovementManager.getComponentType(), MovementStatesComponent.getComponentType(),
+                EffectControllerComponent.getComponentType(), ModelComponent.getComponentType(), TransformComponent.getComponentType(), BoundingBox.getComponentType());
+    }
+
+    @Override
+    public boolean isParallel(int archetypeChunkSize, int taskCount) {
+        return false;
+    }
+
+    @Override
+    public void tick(float dt, int index, ArchetypeChunk<EntityStore> chunk, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
+        var ref = chunk.getReferenceTo(index);
+        var spieler = chunk.getComponent(index, Player.getComponentType());
+        var verbindung = chunk.getComponent(index, PlayerRef.getComponentType());
+        var bewegung = chunk.getComponent(index, MovementManager.getComponentType());
+        var effekte = chunk.getComponent(index, EffectControllerComponent.getComponentType());
+        var id = verbindung.getUuid();
+
+        boolean aufDrache = hat(effekte, DRACHE + DRIN);
+        if (aufDrache && (spieler.getMountEntityId() != 0 || chunk.getComponent(index, MountedComponent.getComponentType()) != null)) {
+            // Ein Drache fährt nicht Auto: gleich wieder absteigen. Beim Zurückverwandeln gingen sonst die Werte des Fahrzeugs verloren.
+            buffer.run(welt -> {
+                MountPlugin.checkDismountNpc(welt, ref, spieler);
+                welt.tryRemoveComponent(ref, MountedComponent.getComponentType());
+            });
+            return;
+        }
+        if (aufDrache && andersVerwandelt(effekte)) { // In einem Mech geht der Drache nicht weiter. Er wartet dann daneben.
+            steigeAb(ref, effekte, chunk.getComponent(index, TransformComponent.getComponentType()).getPosition(), buffer);
+            aufDrache = false;
+        }
+        if (aufDrache) {
+            stelleAussehenHer(ref, effekte, chunk.getComponent(index, ModelComponent.getComponentType()), buffer);
+            if (fliegende.add(id)) {
+                verbindung.sendMessage(Message.translation("server." + DRACHE + ".start"));
+            }
+            boolean sinkt = sinkende.contains(id);
+            fliege(ref, spieler, verbindung, bewegung, hat(effekte, TURBO) ? TEMPO_TURBO : TEMPO, sinkt, buffer);
+            boolean runter = sinkt || chunk.getComponent(index, MovementStatesComponent.getComponentType()).getMovementStates().crouching;
+            var ort = chunk.getComponent(index, TransformComponent.getComponentType()).getPosition();
+            if (!runter || !amBoden(store, chunk.getComponent(index, BoundingBox.getComponentType()), ort)) {
+                gelandet.remove(id);
+            } else if (gelandet.merge(id, dt, Float::sum) >= ABSTIEG) {
+                steigeAb(ref, effekte, ort, buffer);
+            }
+        } else if (fliegende.remove(id)) {
+            sinkende.remove(id);
+            gelandet.remove(id);
+            bewegung.resetDefaultsAndUpdate(ref, buffer);
+            spieler.setFlying(ref, false, buffer);
+        }
+    }
+
+    private static void fliege(Ref<EntityStore> ref, Player spieler, PlayerRef verbindung, MovementManager bewegung, float tempo, boolean sinkt, CommandBuffer<EntityStore> buffer) {
+        var werte = bewegung.getSettings();
+        var art = sinkt ? FlyMode.Disabled : FlyMode.Forced;
+        if (werte == null || werte.fly == art && werte.horizontalFlySpeed == tempo) {
+            return;
+        }
+        boolean wechselt = werte.fly != art;
+        werte.fly = art;
+        werte.horizontalFlySpeed = tempo;
+        werte.verticalFlySpeed = TEMPO_HOCH;
+        werte.dragCoefficient = bewegung.getDefaultSettings().dragCoefficient * (sinkt ? BREMSE : 1);
+        bewegung.update(verbindung.getPacketHandler());
+        if (wechselt) {
+            spieler.setFlying(ref, !sinkt, buffer);
+        }
+    }
+
+    private static boolean amBoden(Store<EntityStore> store, BoundingBox koerper, Vector3d ort) {
+        int lage = CollisionModule.get().validatePosition(store.getExternalData().getWorld(), koerper.getBoundingBox(), ort, new CollisionResult());
+        return lage != CollisionModule.VALIDATE_INVALID && (lage & CollisionModule.VALIDATE_ON_GROUND) != 0;
+    }
+
+    private static void steigeAb(Ref<EntityStore> ref, EffectControllerComponent effekte, Vector3d ort, CommandBuffer<EntityStore> buffer) {
+        verlasse(ref, effekte, buffer);
+        var hier = new Vector3d(ort);
+        buffer.run(welt -> stelleHin(welt, hier));
+    }
+
+    /** Stellt den Drachen neben den Spieler, wo Platz ist. Ist es überall zu eng, hat der Spieler ihn weiter als Gegenstand. */
+    private static void stelleHin(Store<EntityStore> store, Vector3d ort) {
+        for (int i = 0; i < 8; i++) {
+            double winkel = i * Math.PI / 4;
+            var platz = new Vector3d(ort).add(Math.sin(winkel) * ABSTAND, 0.1, Math.cos(winkel) * ABSTAND);
+            if (NPCPlugin.get().spawnNPCWithSpaceValidation(store, DRACHE, null, platz, new Rotation3f()) == SpawnTestResult.TEST_OK) {
+                return;
+            }
+        }
+    }
+
+    /** Nach dem Neuladen einer Welt ist der Effekt noch da, das Aussehen aber nicht. */
+    private static void stelleAussehenHer(Ref<EntityStore> ref, EffectControllerComponent effekte, ModelComponent aussehen, CommandBuffer<EntityStore> buffer) {
+        if (!DRACHE.equals(aussehen.getModel().getModelAssetId())) {
+            var karte = EntityEffect.getAssetMap();
+            effekte.setModelChange(ref, karte.getAsset(DRACHE + DRIN), karte.getIndex(DRACHE + DRIN), buffer);
+        }
+    }
+
+    /** Nimmt dem Spieler alle Effekte des Drachen. */
+    private static void verlasse(Ref<EntityStore> ref, EffectControllerComponent effekte, CommandBuffer<EntityStore> buffer) {
+        var karte = EntityEffect.getAssetMap();
+        for (int effekt : effekte.getActiveEffects().keySet().toIntArray()) {
+            var daten = karte.getAsset(effekt);
+            if (daten != null && daten.getId().startsWith(DRACHE + "_")) {
+                effekte.removeEffect(ref, effekt, buffer);
+            }
+        }
+    }
+
+    private static boolean andersVerwandelt(EffectControllerComponent effekte) {
+        for (int effekt : effekte.getActiveEffects().keySet().toIntArray()) {
+            var daten = EntityEffect.getAssetMap().getAsset(effekt);
+            if (daten != null && daten.getId().endsWith(DRIN) && !daten.getId().equals(DRACHE + DRIN)) return true;
+        }
+        return false;
+    }
+
+    private static boolean hat(EffectControllerComponent effekte, String id) {
+        int index = EntityEffect.getAssetMap().getIndex(id);
+        return index != Integer.MIN_VALUE && effekte.hasEffect(index);
+    }
+}

@@ -1,0 +1,141 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_Dragon_Wild",
+  "MaxHealth": 100,
+  "KnockbackScale": 0,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Neutral",
+  "DefaultNPCAttitude": "Ignore",
+  "StartState": "Idle",
+  "MotionControllerList": [
+    {
+      "Type": "Walk"
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "State",
+        "State": "Idle"
+      },
+      "Instructions": [
+        {
+          "Sensor": {
+            "Type": "Player",
+            "Range": 8
+          },
+          "HeadMotion": {
+            "Type": "Watch"
+          },
+          "BodyMotion": {
+            "Type": "Nothing"
+          }
+        },
+        {
+          "Sensor": {
+            "Type": "Any"
+          },
+          "BodyMotion": {
+            "Type": "Nothing"
+          }
+        }
+      ]
+    }
+  ],
+  "InteractionInstruction": {
+    "Instructions": [
+      {
+        "Continue": true,
+        "Sensor": {
+          "Type": "Any"
+        },
+        "Actions": [
+          {
+            "Type": "SetInteractable",
+            "Interactable": true,
+            "Hint": "server.interactionHints.HB_Dragon"
+          }
+        ]
+      },
+      {
+        "Sensor": {
+          "Type": "HasInteracted"
+        },
+        "Instructions": [
+          {
+            "Continue": true,
+            "Actions": [
+              {
+                "Type": "LockOnInteractionTarget",
+                "TargetSlot": "Reiter"
+              }
+            ]
+          },
+          {
+            "Continue": true,
+            "Sensor": {
+              "Type": "Target",
+              "TargetSlot": "Reiter",
+              "Range": 12,
+              "Filters": [
+                {
+                  "Type": "Not",
+                  "Filter": {
+                    "Type": "EntityEffect",
+                    "EffectId": "HB_Dragon_Drin"
+                  }
+                },
+                {
+                  "Type": "Inventory",
+                  "Items": [
+                    "HB_Dragon"
+                  ],
+                  "CountRange": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Type": "Inventory",
+                "Operation": "Add",
+                "Item": "HB_Dragon",
+                "Count": 1,
+                "UseTarget": true
+              }
+            ]
+          },
+          {
+            "Sensor": {
+              "Type": "Target",
+              "TargetSlot": "Reiter",
+              "Range": 12,
+              "Filters": [
+                {
+                  "Type": "Not",
+                  "Filter": {
+                    "Type": "EntityEffect",
+                    "EffectId": "HB_Dragon_Drin"
+                  }
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Type": "ApplyEntityEffect",
+                "EntityEffect": "HB_Dragon_Drin",
+                "UseTarget": true
+              },
+              {
+                "Type": "Despawn"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "NameTranslationKey": "server.npcRoles.HB_Dragon.name"
+}

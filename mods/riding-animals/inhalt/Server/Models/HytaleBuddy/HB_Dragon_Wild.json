@@ -1,0 +1,325 @@
+{
+  "Model": "NPC/HytaleBuddy/HB_Dragon/Model.blockymodel",
+  "Texture": "NPC/HytaleBuddy/HB_Dragon/Texture.png",
+  "EyeHeight": 2.1,
+  "CrouchOffset": 0,
+  "MinScale": 1,
+  "MaxScale": 1,
+  "HitBox": {
+    "Min": {
+      "X": -0.75,
+      "Y": 0,
+      "Z": -0.75
+    },
+    "Max": {
+      "X": 0.75,
+      "Y": 1.6,
+      "Z": 0.75
+    }
+  },
+  "Camera": {
+    "Pitch": {
+      "AngleRange": {
+        "Max": 35,
+        "Min": -35
+      },
+      "TargetNodes": [
+        "Head"
+      ]
+    },
+    "Yaw": {
+      "AngleRange": {
+        "Max": 35,
+        "Min": -35
+      },
+      "TargetNodes": [
+        "Head"
+      ]
+    }
+  },
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Alerted": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Hurt": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Treffer.blockyanim",
+          "BlendingDuration": 0.25,
+          "SoundEventId": "SFX_HB_Dragon_Schnauben",
+          "Looping": false
+        }
+      ]
+    },
+    "Spawn": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "SwimIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "SwimFloat": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "SwimSink": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FluidIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FlyIdle": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Jump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "JumpWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "JumpRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "JumpFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "SwimJump": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Walk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Swim": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FluidWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Run": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FluidRun": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Fly": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Sprint": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "SwimFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FlyFast": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "WalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "RunBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "SwimBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FluidWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FlyBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Fall": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "FallFar": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Crouch": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "CrouchSlide": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "CrouchWalk": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "CrouchWalkBackward": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Stand.blockyanim",
+          "BlendingDuration": 0.25
+        }
+      ]
+    },
+    "Death": {
+      "Animations": [
+        {
+          "Animation": "NPC/HytaleBuddy/HB_Dragon/Animations/Hinlegen.blockyanim",
+          "BlendingDuration": 0.25,
+          "Looping": false
+        }
+      ]
+    }
+  }
+}

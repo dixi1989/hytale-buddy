@@ -1,0 +1,40 @@
+{
+  "Model": "HB_Dragon_Strahl",
+  "Physics": {
+    "Type": "Standard",
+    "Gravity": 0,
+    "TerminalVelocityAir": 150,
+    "TerminalVelocityWater": 150,
+    "RotationMode": "Velocity",
+    "Bounciness": 0.0,
+    "SticksVertically": false,
+    "ComputeYaw": true,
+    "ComputePitch": true
+  },
+  "LaunchForce": 2,
+  "HitSphere": {
+    "Radius": 0.05
+  },
+  "SpawnOffset": {
+    "X": 0,
+    "Y": -0.5,
+    "Z": -2.15
+  },
+  "SpawnRotationOffset": {
+    "Yaw": 0,
+    "Pitch": 1.19,
+    "Roll": 0
+  },
+  "Interactions": {
+    "ProjectileHit": {
+      "Interactions": [
+        "HB_Dragon_Weg"
+      ]
+    },
+    "ProjectileMiss": {
+      "Interactions": [
+        "HB_Dragon_Weg"
+      ]
+    }
+  }
+}

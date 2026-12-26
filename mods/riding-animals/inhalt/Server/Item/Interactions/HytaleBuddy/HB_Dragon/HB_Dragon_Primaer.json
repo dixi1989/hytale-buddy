@@ -1,0 +1,13 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "HB_Dragon_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": "HB_Dragon_Feuer",
+  "Failed": {
+    "Type": "SendMessage",
+    "Key": "server.HB_Dragon.hinweis"
+  }
+}

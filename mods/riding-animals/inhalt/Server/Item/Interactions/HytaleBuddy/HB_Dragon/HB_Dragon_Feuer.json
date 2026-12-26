@@ -1,0 +1,46 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    "HB_Dragon_Strahl",
+    {
+      "Type": "Projectile",
+      "Config": "HB_Dragon_Funke_1",
+      "Lifetime": 0.26,
+      "Effects": {
+        "ItemAnimationId": "Feuer"
+      },
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.07
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "HB_Dragon_Funke_2",
+      "Lifetime": 0.26,
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.07
+      }
+    },
+    "HB_Dragon_Strahl",
+    {
+      "Type": "Projectile",
+      "Config": "HB_Dragon_Funke_3",
+      "Lifetime": 0.26,
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.07
+      }
+    },
+    {
+      "Type": "Projectile",
+      "Config": "HB_Dragon_Funke_4",
+      "Lifetime": 0.26,
+      "Next": {
+        "Type": "Simple",
+        "RunTime": 0.07
+      }
+    }
+  ]
+}
