@@ -39,6 +39,7 @@ e = html.escape
 KATEGORIEN = {
     "mechs": "Mechs",
     "fahrzeuge": "Vehicles and flying",
+    "tiere": "Animals to ride",
     "waffen": "Weapons",
     "welten": "Worlds and landscapes",
     "geraete": "Devices for your base",

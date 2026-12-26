@@ -38,7 +38,7 @@
     <h2>Mods</h2>
     <fieldset class="filter">
       <legend class="unsichtbar">Show category</legend>
-      <div class="wahl"><label><input type="radio" name="kategorie" id="category-all" checked>All <span>9</span></label><label><input type="radio" name="kategorie" id="category-mechs">Mechs <span>2</span></label><label><input type="radio" name="kategorie" id="category-fahrzeuge">Vehicles and flying <span>2</span></label><label><input type="radio" name="kategorie" id="category-waffen">Weapons <span>1</span></label><label><input type="radio" name="kategorie" id="category-welten">Worlds and landscapes <span>2</span></label><label><input type="radio" name="kategorie" id="category-geraete">Devices for your base <span>2</span></label></div>
+      <div class="wahl"><label><input type="radio" name="kategorie" id="category-all" checked>All <span>10</span></label><label><input type="radio" name="kategorie" id="category-mechs">Mechs <span>2</span></label><label><input type="radio" name="kategorie" id="category-fahrzeuge">Vehicles and flying <span>2</span></label><label><input type="radio" name="kategorie" id="category-tiere">Animals to ride <span>1</span></label><label><input type="radio" name="kategorie" id="category-waffen">Weapons <span>1</span></label><label><input type="radio" name="kategorie" id="category-welten">Worlds and landscapes <span>2</span></label><label><input type="radio" name="kategorie" id="category-geraete">Devices for your base <span>2</span></label></div>
     </fieldset>
     <ul class="karten">
 <li class="karte" id="mech" data-k="mechs">
@@ -71,6 +71,14 @@
     <h3><a href="mods/jetpack/">Jetpack</a></h3>
     <p>Wear it on your back, take off and fly wherever you like. No fuel needed, and it works with a controller too.</p>
     <div class="fuss"><span class="klein">Vehicles and flying</span><a class="laden" href="downloads/Jetpack-1.0.1.jar" download aria-label="Download Jetpack"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
+  </div>
+</li>
+<li class="karte" id="riding-animals" data-k="tiere">
+  <div class="bild frei" style="--f:#a3d98c"><img src="bilder/riding-animals.webp" width="1200" height="900" alt=""></div>
+  <div class="text">
+    <h3><a href="mods/riding-animals/">Riding Animals</a></h3>
+    <p>Ride a big sabertooth tiger with a saddle. It runs fast and jumps far.</p>
+    <div class="fuss"><span class="klein">Animals to ride</span><a class="laden" href="downloads/Riding-Animals-1.0.0.zip" download aria-label="Download Riding Animals"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
   </div>
 </li>
 <li class="karte" id="laserblaster" data-k="waffen">
@@ -119,7 +127,7 @@
   <div class="innen">
     <h2>What we may build next</h2>
     <p class="einleitung">These are ideas, so you cannot download them yet. Some may change while we build them.</p>
-    <div class="ideenliste"><div><h3>Animals to ride</h3><ul><li><b>Sabertooth Tiger</b> A big cat with a saddle. It runs fast and jumps far.</li><li><b>Fire Dragon</b> Take off, fly over the mountains and breathe fire.</li></ul></div><div><h3>Vehicles and flying</h3><ul><li><b>Drone</b> Fly a small drone, look around from above and return to where you started.</li></ul></div><div><h3>Weapons</h3><ul><li><b>Water Cannon</b> Shoots big waves that sweep enemies away without flooding your world.</li></ul></div><div><h3>Worlds and adventures</h3><ul><li><b>Biker Gang Camp</b> A camp full of bikers with swords. Can you defeat the whole gang?</li><li><b>Football Stadium</b> Dribble past your opponents and shoot the ball into their goal.</li></ul></div></div>
+    <div class="ideenliste"><div><h3>Animals to ride</h3><ul><li><b>Fire Dragon</b> Take off, fly over the mountains and breathe fire.</li></ul></div><div><h3>Vehicles and flying</h3><ul><li><b>Drone</b> Fly a small drone, look around from above and return to where you started.</li></ul></div><div><h3>Weapons</h3><ul><li><b>Water Cannon</b> Shoots big waves that sweep enemies away without flooding your world.</li></ul></div><div><h3>Worlds and adventures</h3><ul><li><b>Biker Gang Camp</b> A camp full of bikers with swords. Can you defeat the whole gang?</li><li><b>Football Stadium</b> Dribble past your opponents and shoot the ball into their goal.</li></ul></div></div>
   </div>
 </section>
 <section class="band grau" id="hytale-mods">
@@ -138,11 +146,11 @@
     </div>
   </div>
 </section>
-<style>:root:has(#category-mechs:checked) .karte:not([data-k="mechs"]){display:none}:root:has(#category-fahrzeuge:checked) .karte:not([data-k="fahrzeuge"]){display:none}:root:has(#category-waffen:checked) .karte:not([data-k="waffen"]){display:none}:root:has(#category-welten:checked) .karte:not([data-k="welten"]){display:none}:root:has(#category-geraete:checked) .karte:not([data-k="geraete"]){display:none}</style>
+<style>:root:has(#category-mechs:checked) .karte:not([data-k="mechs"]){display:none}:root:has(#category-fahrzeuge:checked) .karte:not([data-k="fahrzeuge"]){display:none}:root:has(#category-tiere:checked) .karte:not([data-k="tiere"]){display:none}:root:has(#category-waffen:checked) .karte:not([data-k="waffen"]){display:none}:root:has(#category-welten:checked) .karte:not([data-k="welten"]){display:none}:root:has(#category-geraete:checked) .karte:not([data-k="geraete"]){display:none}</style>
 <script>
 {
   // Links to the old single page (#modspawner, #waffen, #hilfe) lead to the right place.
-  const mods = {"flugmech": "mech", "sportwagen": "kids-vehicles", "traktor": "kids-vehicles", "mech": "mech", "mecharena": "mecharena", "kids-vehicles": "kids-vehicles", "jetpack": "jetpack", "laserblaster": "laserblaster", "rennstrecke": "rennstrecke", "towerdefense": "towerdefense", "modspawner": "modspawner", "worldportal": "worldportal"}, seiten = ["installation", "hilfe", "big-picture"];
+  const mods = {"flugmech": "mech", "sportwagen": "kids-vehicles", "traktor": "kids-vehicles", "mech": "mech", "mecharena": "mecharena", "kids-vehicles": "kids-vehicles", "jetpack": "jetpack", "riding-animals": "riding-animals", "laserblaster": "laserblaster", "rennstrecke": "rennstrecke", "towerdefense": "towerdefense", "modspawner": "modspawner", "worldportal": "worldportal"}, seiten = ["installation", "hilfe", "big-picture"];
   const oeffnen = () => {
     const ziel = decodeURIComponent(location.hash.slice(1));
     if (Object.hasOwn(mods, ziel)) location.replace("mods/" + mods[ziel] + "/");
