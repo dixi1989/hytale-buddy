@@ -18,10 +18,12 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / "inhalt"; VER = "1.1.0"
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / "inhalt"; VER = "1.2.0"
 sys.path.insert(0, str(MOD.parent.parent / "werkzeuge"))
 from vorschau import zeichne
-WELT = "HytaleBuddy_TowerDefense"; G = 80
+WELT = "HytaleBuddy_TowerDefense"; DUNKEL_WELT = WELT + "_Dark"; G = 80
+# Eine schon besuchte Welt bekommt nie neue Blöcke. Ändert sich eine Welt, braucht sie hier einen neuen Schlüssel, der mit dem Ordnernamen anfängt.
+SCHLUESSEL = {WELT: WELT + "_V2", DUNKEL_WELT: DUNKEL_WELT}
 for teil in ("Common", "hytalebuddy", "Server/Item", "Server/NPC", "Server/Models", "Server/Audio", "Server/Languages", "Server/ProjectileConfigs", "Server/Entity", "Server/Particles"):
     shutil.rmtree(R / teil, ignore_errors=True)      # die Weltdateien unter Server/Instances bleiben stehen
 
@@ -250,9 +252,8 @@ def schaf():
     return tier(1.0, 14, (28, 24, 38), w, [("Kopf", (0, 4, 6), (14, 16, 16), d), ("Schopf", (0, 13, 4), (16, 7, 14), w, "flecken"), ("OhrL", (10, 7, 3), (8, 4, 4), d), ("OhrR", (-10, 7, 3), (8, 4, 4), d), ("AugeL", (4, 6, 14.3), (3, 4, 1), WEISS), ("AugeR", (-4, 6, 14.3), (3, 4, 1), WEISS)], (0, 17, 19), [("Stummel", (0, 0, -2), (6, 8, 6), w)], fuss=d, art="flecken")
 
 
-def vogel():
-    f = (240, 246, 252)
-    return tier(.8, 0, (10, 9, 24), f, [("Kopf", (0, 3, 3), (9, 9, 10), f), ("Schnabel", (0, 2, 11), (4, 4, 8), GOLD)], (0, 6, 12), [("Federn", (0, 0, -6), (9, 2, 14), (150, 170, 200))], fluegel=((200, 214, 232), f, 34, 14, (4, 7, 0)))
+def vogel(f=(240, 246, 252), feder=(150, 170, 200), schwinge=(200, 214, 232)):
+    return tier(.8, 0, (10, 9, 24), f, [("Kopf", (0, 3, 3), (9, 9, 10), f), ("Schnabel", (0, 2, 11), (4, 4, 8), GOLD)], (0, 6, 12), [("Federn", (0, 0, -6), (9, 2, 14), feder)], fluegel=(schwinge, f, 34, 14, (4, 7, 0)))
 
 
 def anim(pfad, dauer, knoten, halten=False):
@@ -328,7 +329,8 @@ for n, f in FIGUREN.items():
     atlas_wahl("Textur" if n in ("Ritter", "Schuetze", "Magier") else "Textur2")
     MODELLE |= {f"{n}_{st}": (f(st), n.lower(), 1.1, .5, 2.1, "Textur" if n in ("Ritter", "Schuetze", "Magier") else "Textur2") for st in (1, 2, 3)}
 atlas_wahl("Bewohner")      # nur zur Zierde: Modell, Art der Bewegung, Größe, Höhe, Tempo, Umkreis
-BEWOHNER = {**{f"Deko_Dorf_{i}": (dorf(i), "gegner", 1.05, 1.9, 1.4, 4) for i in (1, 2, 3)}, "Deko_Wache": (wache(), "gegner", 1.15, 2, 0, 0), "Deko_Schaf": (schaf(), "tier", 1, 1, 1.0, 3), "Deko_Vogel": (vogel(), "flug", .8, .5, 5, 22)}
+BEWOHNER = {**{f"Deko_Dorf_{i}": (dorf(i), "gegner", 1.05, 1.9, 1.4, 4) for i in (1, 2, 3)}, "Deko_Wache": (wache(), "gegner", 1.15, 2, 0, 0), "Deko_Schaf": (schaf(), "tier", 1, 1, 1.0, 3), "Deko_Vogel": (vogel(), "flug", .8, .5, 5, 22),
+            "Deko_Rabe": (vogel((44, 42, 56), (30, 28, 40), (58, 54, 74)), "flug", .9, .5, 5, 22)}
 MODELLE |= {n: (m, art, k, .35, hoch, "Bewohner") for n, (m, art, k, hoch, _, _) in BEWOHNER.items()}
 atlas_wahl("Textur")
 pfeil = node("Handle", (0, 0, 0), kids=[node("Schaft", (0, 0, 0), (3, 3, 44), HOLZ), node("Spitze", (0, 0, 24), (6, 6, 7), WEISS), node("Feder1", (0, 0, -18), (12, 2, 10), ROT), node("Feder2", (0, 0, -18), (2, 12, 10), ROT)])
@@ -377,6 +379,7 @@ for n, (_, _, _, tempo, klang) in GESCHOSSE.items():      # nur fürs Auge, den 
 
 # ---------------------------------------------------------------- Zauberkräfte: Teilchen, Farbe des Gegners, bei Eis auch das Tempo
 KRAFT = {"Eis": ("#9fe8ff", "#ffffff"), "Blitz": ("#fff27a", "#b9a6ff"), "Feuer": ("#ffb53a", "#ff4a1c"), "Gift": ("#9cf04a", "#3f8f2a")}
+KOMBI = {"Eissturm": ("Eis", "Blitz"), "Dampf": ("Eis", "Feuer"), "Frostgift": ("Eis", "Gift"), "Plasma": ("Blitz", "Feuer"), "Giftsturm": ("Blitz", "Gift"), "Drachenfeuer": ("Feuer", "Gift")}   # wie in Kombi.java
 spanne = lambda a, b: {"Min": a, "Max": b}
 def teilchen(name, hell, dunkel, zahl, gross, tempo, weit):
     w = {a: spanne(-weit, weit) for a in "XYZ"}; g = lambda a, b: {"X": spanne(a, b)}
@@ -386,9 +389,12 @@ def teilchen(name, hell, dunkel, zahl, gross, tempo, weit):
         "InitialVelocity": {"Speed": spanne(tempo * .5, tempo), "Yaw": spanne(-180, 180), "Pitch": spanne(-20, 90)}, "SpawnBurst": True, "TotalParticles": spanne(zahl * 2 // 3, zahl)})
     out(f"Server/Particles/HytaleBuddy/{name}.particlesystem", {"Spawners": [{"SpawnerId": name, "PositionOffset": P(0, 0, 0)}], "LifeSpan": 1.5, "CullDistance": 64, "BoundingRadius": 6, "IsImportant": True})
 for n, (hell, dunkel) in KRAFT.items(): teilchen(f"HB_TD_{n}", hell, dunkel, 14, .35, 2.2, .35)
+for n, (a, b) in KOMBI.items(): teilchen(f"HB_TD_{n}", KRAFT[a][0], KRAFT[b][0 if n != "Dampf" else 1], 24, .45, 3, .5)
 teilchen("HB_TD_Funke", *KRAFT["Blitz"], 5, .3, .3, .08)
-for n, unten, oben in (("Eis", "#3aa8ff", "#d8f6ff"), ("Feuer", "#ff5a00", "#ffb040"), ("Gift", "#2f7a1c", "#a8f060")):
-    out(f"Server/Entity/Effects/HytaleBuddy/HB_TD_{n}.json", {"Name": f"server.hb.td.element.{n.lower()}", "Duration": 3, "OverlapBehavior": "Overwrite", "Debuff": True, "ApplicationEffects": {"EntityBottomTint": unten, "EntityTopTint": oben, **({"HorizontalSpeedMultiplier": .5} if n == "Eis" else {})}})
+TEMPO = {"Eis": .5, "Eissturm": .5, "Dampf": .5, "Frostgift": .3}       # wie in Element.java und Kombi.java
+for n, unten, oben in (("Eis", "#3aa8ff", "#d8f6ff"), ("Feuer", "#ff5a00", "#ffb040"), ("Gift", "#2f7a1c", "#a8f060"),
+        ("Eissturm", "#3aa8ff", "#fff27a"), ("Dampf", "#ff7a3a", "#d8f6ff"), ("Frostgift", "#2f9a5c", "#c8f6ff"), ("Plasma", "#ff4aa0", "#fff27a"), ("Giftsturm", "#4fae1c", "#fff27a"), ("Drachenfeuer", "#4fae1c", "#ff7a20")):
+    out(f"Server/Entity/Effects/HytaleBuddy/HB_TD_{n}.json", {"Name": f"server.hb.td.element.{n.lower()}", "Duration": 3, "OverlapBehavior": "Overwrite", "Debuff": True, "ApplicationEffects": {"EntityBottomTint": unten, "EntityTopTint": oben, **({"HorizontalSpeedMultiplier": TEMPO[n]} if n in TEMPO else {})}})
 
 # ---------------------------------------------------------------- Blöcke, Texturen mit 32 x 32 Pixeln
 rng = np.random.default_rng(5)
@@ -424,6 +430,19 @@ T["Kristall"] = flaeche((150, 90, 236), 14, 4); d = ImageDraw.Draw(T["Kristall"]
 T["Glut"] = flaeche((226, 90, 30), 20, 4); T["Fahne_Rot"] = flaeche((180, 44, 52), 3); ImageDraw.Draw(T["Fahne_Rot"]).polygon([(16, 7), (24, 16), (16, 25), (8, 16)], fill=(40, 26, 40))
 for n, f in (("Eis", (120, 210, 250)), ("Blitz", (250, 226, 90)), ("Feuer", (250, 120, 40)), ("Gift", (130, 214, 70))):
     s = flaeche((206, 202, 194), 4); d = rahmen(s, (150, 146, 138)); d.rectangle((0, 0, 31, 9), fill=f); d.rectangle((0, 27, 31, 31), fill=(168, 164, 156)); d.polygon([(16, 12), (22, 18), (16, 24), (10, 18)], fill=f); T[f"Sockel_{n}"] = s
+FARBE = {"Eis": (120, 210, 250), "Blitz": (250, 226, 90), "Feuer": (250, 120, 40), "Gift": (130, 214, 70)}
+for n, (a, b) in KOMBI.items():      # oben die eine Farbe, unten die andere, dazwischen ein Stern aus beiden
+    s = flaeche((92, 84, 112), 4); d = rahmen(s, (56, 50, 72)); d.rectangle((0, 0, 31, 8), fill=FARBE[a]); d.rectangle((0, 23, 31, 31), fill=FARBE[b])
+    d.polygon([(16, 10), (22, 16), (10, 16)], fill=FARBE[a]); d.polygon([(16, 22), (22, 16), (10, 16)], fill=FARBE[b]); T[f"Sockel_{n}"] = s
+def moos(im, farbe, zahl, saat):
+    r = np.random.default_rng(saat); d = ImageDraw.Draw(im)
+    for _ in range(zahl): x, y = r.integers(0, 28, 2); d.rectangle((x, y, x + r.integers(1, 6), y + r.integers(0, 3)), fill=farbe)
+    return im
+T |= {"Moor_Hell": flaeche((128, 116, 150), 6), "Moor_Dunkel": flaeche((104, 94, 128), 6), "Ruine": moos(ziegel((92, 88, 110), (58, 54, 74)), (70, 104, 82), 9, 1), "Burgstein": ziegel((104, 98, 128), (68, 62, 90)), "Burgstein_Dunkel": ziegel((70, 64, 92), (44, 40, 62)),
+      "Pfad": moos(ziegel((112, 104, 122), (76, 70, 88)), (84, 96, 86), 6, 2), "Totholz": flaeche((72, 62, 66), 7), "Laub_Lila": flaeche((92, 58, 116), 13), "Laub_Finster": flaeche((44, 74, 72), 11), "Fahne_Lila": flaeche((112, 52, 168), 3), "Grabstein": moos(flaeche((132, 130, 146), 6, 4), (86, 112, 90), 5, 3),
+      "Pilzhut_Blau": flaeche((52, 150, 196), 6), "Sumpf": flaeche((96, 220, 120), 16, 4), "Seelenlicht": flaeche((130, 246, 220), 5)}
+ImageDraw.Draw(T["Fahne_Lila"]).polygon([(16, 7), (24, 16), (16, 25), (8, 16)], fill=(150, 240, 220)); rahmen(T["Seelenlicht"], (40, 44, 62)).rectangle((1, 1, 30, 30), outline=(58, 64, 86))
+d = ImageDraw.Draw(T["Pilzhut_Blau"]); [d.ellipse((x, y, x + g, y + g), fill=(190, 246, 255)) for x, y, g in ((3, 4, 8), (18, 2, 6), (22, 17, 8), (8, 19, 9))]
 T["Fahne_Blau"] = flaeche((44, 92, 190), 3); ImageDraw.Draw(T["Fahne_Blau"]).polygon([(16, 7), (24, 16), (16, 25), (8, 16)], fill=(250, 200, 60))
 T["Start"] = flaeche((60, 64, 74), 2); d = rahmen(T["Start"], (240, 180, 40)); d.ellipse((5, 5, 26, 26), fill=(52, 160, 70), outline=(24, 90, 40)); d.polygon([(12, 9), (12, 22), (23, 15.5)], fill=(255, 255, 255))
 s = flaeche((40, 112, 220), 5, 4); d = ImageDraw.Draw(s); d.rectangle((0, 0, 31, 31), outline=(180, 220, 255), width=2); d.polygon([(16, 5), (5, 15), (8, 15), (8, 26), (24, 26), (24, 15), (27, 15)], fill=(255, 255, 255)); d.rectangle((14, 18, 18, 26), fill=(40, 112, 220)); T["Heimreise"] = s
@@ -435,6 +454,9 @@ BLOECKE = {   # Klang, Zusatz. Alle Blöcke gibt es nur in dieser Welt, darum oh
     "Heimreise": ("Stone", {"Light": {"Color": "#8cf", "Radius": 10}, "InteractionHint": "server.interactionHints.hb_td_heim", "Interactions": {"Use": "Root_HB_TD_Heim"}})}
 BLOECKE |= {n: ("Stone", {}) for n in "Holz Holz_Dunkel Dach_Rot Dach_Blau Dach_Lila Putz Heu Pilzhut Pilzstiel Weg Statue Stoff_Gelb Stoff_Rot Gerippe Fahne_Rot Wasser".split()}
 BLOECKE |= {"Fenster": ("Glass", {"Light": {"Color": "#fc8", "Radius": 7}}), "Kristall": ("Glass", {"Light": {"Color": "#a4f", "Radius": 9}}), "Glut": ("Stone", {"Light": {"Color": "#f62", "Radius": 9}})}
+BLOECKE |= {n: ("Stone", bauen("hb_td_feld")) for n in ("Moor_Hell", "Moor_Dunkel")} | {n: ("Stone", {}) for n in "Ruine Burgstein Burgstein_Dunkel Pfad Totholz Laub_Lila Laub_Finster Fahne_Lila Grabstein".split()}
+BLOECKE |= {"Pilzhut_Blau": ("Stone", {"Light": {"Color": "#4bf", "Radius": 8}}), "Sumpf": ("Stone", {"Light": {"Color": "#6f8", "Radius": 8}}), "Seelenlicht": ("Glass", {"Light": {"Color": "#9fe", "Radius": 13}})}
+BLOECKE |= {f"Sockel_{n}": ("Stone", {**bauen("hb_td_figur"), "Light": {"Color": KRAFT[b][0], "Radius": 7}}) for n, (a, b) in KOMBI.items()}
 BLOECKE |= {f"Sockel_{n}": ("Stone", {**bauen("hb_td_figur"), "Light": {"Color": f[0], "Radius": 5}}) for n, f in KRAFT.items()}
 texte = {"de-DE": {}, "en-US": {}}
 def text(k, de, en): texte["de-DE"][k] = texte["en-US"][k] = en  # Wunsch: im Spiel immer Englisch. Der deutsche Text bleibt nur hier stehen, als Übersetzungshilfe.
@@ -484,12 +506,17 @@ for n in FIGUREN:
         b = portrait(f"{n}_{st}", 220); b.thumbnail((62, 62), Image.LANCZOS); sym = Image.new("RGBA", (64, 64)); sym.paste(b, ((64 - b.width) // 2, (64 - b.height) // 2)); i = f"HB_TD_Bild_{n}_{st}"; png(f"Icons/ItemsGenerated/{i}.png", sym)
         klein = sym.resize((32, 32), Image.LANCZOS); a = np.asarray(klein).copy(); a[..., 3] = np.where(a[..., 3] > 110, 255, 0)
         out(f"Server/Item/Items/HytaleBuddy/{i}.json", {"TranslationProperties": {"Name": f"server.npcRoles.HB_TD_{n}.name"}, "MaxStack": 1, "PlayerAnimationsId": "Item", "Icon": f"Icons/ItemsGenerated/{i}.png", **ding(i, Image.fromarray(a), 32, 32)})
-k = Image.new("RGBA", (32, 20), (62, 128, 70)); d = ImageDraw.Draw(k); d.rectangle((0, 0, 31, 19), outline=(250, 200, 60)); d.rectangle((4, 8, 12, 16), fill=(206, 202, 194)); [d.rectangle((x, 5, x + 1, 8), fill=(206, 202, 194)) for x in (4, 7, 11)]; d.rectangle((7, 12, 9, 16), fill=(60, 50, 46)); d.line((16, 6, 28, 6), fill=(255, 255, 255)); d.line((16, 10, 26, 10), fill=(250, 200, 60)); d.line((16, 14, 23, 14), fill=(255, 255, 255))
-n = "Fahrkarte_TowerDefense"; s = Image.new("RGBA", (64, 64)); s.paste(k.resize((60, 38), Image.NEAREST), (2, 13)); png(f"Icons/ItemsGenerated/{n}.png", s.rotate(18, Image.BICUBIC))
-out(f"Server/Item/Items/HytaleBuddy/{n}.json", {"TranslationProperties": {"Name": f"server.items.{n}.name", "Description": f"server.items.{n}.description"}, "Categories": ["Items.Tools"], "Quality": "Epic", "ItemLevel": 10, "MaxStack": 1, "PlayerAnimationsId": "Item", **ding(n, k, 32, 20),
-    "Icon": f"Icons/ItemsGenerated/{n}.png", "Interactions": {"Secondary": "Root_HB_TD_Reise"}, "Recipe": {"TimeSeconds": 2, "KnowledgeRequired": False, "Input": [{"ItemId": "Ingredient_Bar_Iron", "Quantity": 1}], "BenchRequirement": [{"Type": "Crafting", "Id": "Workbench", "Categories": ["Workbench_Survival"]}]}})
+def fahrkarte(n, grund, rand, stein, tor, reise):
+    k = Image.new("RGBA", (32, 20), grund); d = ImageDraw.Draw(k); d.rectangle((0, 0, 31, 19), outline=rand); d.rectangle((4, 8, 12, 16), fill=stein); [d.rectangle((x, 5, x + 1, 8), fill=stein) for x in (4, 7, 11)]; d.rectangle((7, 12, 9, 16), fill=tor)
+    d.line((16, 6, 28, 6), fill=(255, 255, 255)); d.line((16, 10, 26, 10), fill=rand); d.line((16, 14, 23, 14), fill=(255, 255, 255))
+    s = Image.new("RGBA", (64, 64)); s.paste(k.resize((60, 38), Image.NEAREST), (2, 13)); png(f"Icons/ItemsGenerated/{n}.png", s.rotate(18, Image.BICUBIC))
+    out(f"Server/Item/Items/HytaleBuddy/{n}.json", {"TranslationProperties": {"Name": f"server.items.{n}.name", "Description": f"server.items.{n}.description"}, "Categories": ["Items.Tools"], "Quality": "Epic", "ItemLevel": 10, "MaxStack": 1, "PlayerAnimationsId": "Item", **ding(n, k, 32, 20),
+        "Icon": f"Icons/ItemsGenerated/{n}.png", "Interactions": {"Secondary": reise}, "Recipe": {"TimeSeconds": 2, "KnowledgeRequired": False, "Input": [{"ItemId": "Ingredient_Bar_Iron", "Quantity": 1}], "BenchRequirement": [{"Type": "Crafting", "Id": "Workbench", "Categories": ["Workbench_Survival"]}]}})
+n = "Fahrkarte_TowerDefense"; n2 = n + "_Dark"
+fahrkarte(n, (62, 128, 70), (250, 200, 60), (206, 202, 194), (60, 50, 46), "Root_HB_TD_Reise"); fahrkarte(n2, (58, 40, 88), (150, 240, 220), (150, 140, 180), (150, 240, 220), "Root_HB_TD_Reise_Dark")
 def einmal(name, inter, pause=3): out(I + f"{name}.json", inter); out(RI + f"Root_{name}.json", {"RequireNewClick": True, "Cooldown": {"Id": name, "Cooldown": pause}, "Interactions": [name]})
-einmal("HB_TD_Reise", {"Type": "TeleportInstance", "InstanceName": WELT, "InstanceKey": WELT, "PersonalReturnPoint": True, "PositionOffset": P(0, 0, 0)}); einmal("HB_TD_Heim", {"Type": "ExitInstance"})
+for name, welt in (("HB_TD_Reise", WELT), ("HB_TD_Reise_Dark", DUNKEL_WELT)): einmal(name, {"Type": "TeleportInstance", "InstanceName": welt, "InstanceKey": SCHLUESSEL[welt], "PersonalReturnPoint": True, "PositionOffset": P(0, 0, 0)})
+einmal("HB_TD_Heim", {"Type": "ExitInstance"})
 einmal("HB_TD_Bauen", {"Type": "HB_TdBauen"}, .3); einmal("HB_TD_Welle", {"Type": "HB_TdWelle"}, 1)
 
 # ---------------------------------------------------------------- Klänge
@@ -508,7 +535,7 @@ def melodie(noten, lang):
     return x * sanft(t)
 snd("Welle", melodie([(0, 294, .5), (.22, 294, .3), (.38, 392, .9), (.38, 294, .9)], 1.4), "Loud", -5); snd("Geschafft", melodie([(0, 523, .4), (.14, 659, .4), (.28, 784, .4), (.44, 1047, 1.2), (.44, 784, 1.2)], 1.8), "Loud", -4)
 snd("Sieg", melodie([(0, 392, .4), (.18, 523, .4), (.36, 659, .4), (.54, 784, .7), (.9, 659, .4), (1.08, 1047, 1.8), (1.08, 784, 1.8), (1.08, 523, 1.8)], 3.2), "Loud", -2); snd("Verloren", melodie([(0, 392, .5), (.3, 330, .5), (.6, 262, 1.2), (.6, 196, 1.2)], 1.8), "Loud", -4)
-snd("Muenze", melodie([(0, 1568, .15), (.06, 2093, .3)], .4), laut=-16); snd("Leben", melodie([(0, 220, .3), (.12, 165, .6)], .7), "Loud", -5); snd("Ausbau", melodie([(0, 523, .2), (.08, 784, .2), (.16, 1047, .5)], .8), laut=-8)
+snd("Muenze", melodie([(0, 1568, .15), (.06, 2093, .3)], .4), laut=-16); snd("Leben", melodie([(0, 220, .3), (.12, 165, .6)], .7), "Loud", -5); snd("Kombi", melodie([(0, 392, .3), (.07, 523, .3), (.14, 659, .3), (.21, 784, .4), (.3, 1175, .9), (.3, 880, .9)], 1.3), laut=-6); snd("Ausbau", melodie([(0, 523, .2), (.08, 784, .2), (.16, 1047, .5)], .8), laut=-8)
 t = zeit(.3); snd("Bauen", (rausch(t.size, 20) * np.exp(-t * 26) + 1.2 * ton(70 + 120 * np.exp(-t * 30)) * np.exp(-t * 12)) * sanft(t), laut=-6)
 t = zeit(.22); snd("Pfeil", (rausch(t.size, 5) * np.exp(-((t - .05) / .04) ** 2) + .7 * ton(320 - 500 * t) * np.exp(-t * 26)) * sanft(t), laut=-13)
 t = zeit(.5); snd("Zauber", (ton(500 + 900 * t) * (1 + .4 * ton(0 * t + 18)) * np.exp(-t * 6) + .3 * ton(1000 + 1800 * t) * np.exp(-t * 8)) * sanft(t), laut=-13)
@@ -521,9 +548,10 @@ t = zeit(.25); snd("Schwert", (rausch(t.size, 3) * np.exp(-((t - .06) / .03) ** 
 # ---------------------------------------------------------------- Texte, Welt und Programm
 for b, de, en in (("Ritter", "Ritter", "Knight"), ("Schuetze", "Elfenschütze", "Elf Archer"), ("Magier", "Magier", "Wizard"), ("Kobold", "Kobold", "Goblin"), ("Ork", "Ork", "Orc"), ("Troll", "Trollkönig", "Troll King"),
         ("Zwerg", "Zwergen-Bombardier", "Dwarf Bomber"), ("Drache", "Babydrache", "Baby Dragon"), ("Zentaur", "Zentaur", "Centaur"), ("Wolf", "Schattenwolf", "Shadow Wolf"), ("Golem", "Kristallgolem", "Crystal Golem"), ("Fledermaus", "Fledermaus", "Bat"), ("Gargoyle", "Gargoyle", "Gargoyle"), ("Schattendrache", "Schattendrache", "Shadow Dragon"), ("Deko", "Burgbewohner", "Castle Folk")): text(f"npcRoles.HB_TD_{b}.name", de, en)
+text(f"items.{n2}.name", "Fahrkarte zur Schattenburg", "Shadow Castle Ticket"); text(f"items.{n2}.description", "Rechtsklick bringt dich zur Schattenburg, der größeren und dunkleren Karte. Zurück geht es durch das blaue Tor im Burghof.", "Right click to travel to the Shadow Castle, the bigger and darker map. The blue gate in the courtyard takes you back.")
 text(f"items.{n}.name", "Fahrkarte zur Burgverteidigung", "Castle Defense Ticket"); text(f"items.{n}.description", "Rechtsklick bringt dich zur Burg. Zurück geht es durch das blaue Tor im Burghof.", "Right click to travel to the castle. The blue gate in the courtyard takes you back.")
 for k, de, en in (("feld", "[{key}] drücken, um hier eine Figur aufzustellen", "Press [{key}] to place a unit here"), ("figur", "[{key}] drücken, um die Figur auszubauen", "Press [{key}] to upgrade or enchant this unit"), ("start", "[{key}] drücken, um die nächste Welle zu starten", "Press [{key}] to start the next wave"), ("heim", "[{key}] drücken, um nach Hause zu reisen", "Press [{key}] to travel home")): text(f"interactionHints.hb_td_{k}", de, en)
-for k, de, en in (("titel", "Burgverteidigung", "Castle Defense"), ("untertitel", "Stellt Figuren auf und haltet die Gegner auf", "Place your units and stop the enemies"), ("muenzen", "Münzen: {anzahl}", "Coins: {anzahl}"), ("leben", "Leben: {anzahl}", "Lives: {anzahl}"),
+for k, de, en in (("titel", "Burgverteidigung", "Castle Defense"), ("titel.dunkel", "Schattenburg", "Shadow Castle"), ("untertitel.dunkel", "Verteidigt den großen Irrgarten in der Dämmerung", "Defend the big maze at dusk"), ("untertitel", "Stellt Figuren auf und haltet die Gegner auf", "Place your units and stop the enemies"), ("muenzen", "Münzen: {anzahl}", "Coins: {anzahl}"), ("leben", "Leben: {anzahl}", "Lives: {anzahl}"),
         ("welle", "Welle {nr} von {alle}", "Wave {nr} of {alle}"), ("bauzeit", "Figuren aufstellen, dann den grünen Knopf drücken", "Place units, then start the wave with any green button"), ("bauzeit.flieger", "Fliegende Gegner kommen! Nur Bögen treffen sie.", "Flying enemies are next! Only bows can hit them."), ("countdown", "Nächste Welle in {sekunden} s. Jetzt starten bringt +{anzahl} Münzen", "Next wave in {sekunden} s. Start now for +{anzahl} coins"), ("flieger", "Sie fliegen! Nur Bögen treffen sie.", "Some of them fly! Only bows can hit them."), ("boss.drache", "Der Schattendrache kommt!", "The Shadow Dragon is coming!"), ("gegner", "Noch {anzahl} Gegner", "{anzahl} enemies left"), ("ende", "Der grüne Knopf startet ein neues Spiel", "The green button starts a new game"),
         ("welle.unter", "{anzahl} Gegner kommen", "{anzahl} enemies are coming"), ("boss", "Der Trollkönig kommt!", "The Troll King is coming!"), ("geschafft", "Welle {nr} geschafft!", "Wave {nr} cleared!"), ("geschafft.unter", "Ihr bekommt {anzahl} Münzen", "You get {anzahl} coins"),
         ("sieg", "Die Burg ist gerettet!", "The castle is saved!"), ("sieg.unter", "Alle Wellen geschafft, noch {anzahl} Leben übrig", "All waves cleared, {anzahl} lives left"), ("verloren", "Die Burg ist gefallen", "The castle has fallen"), ("verloren.unter", "Der grüne Knopf startet ein neues Spiel", "The green button starts a new game"),
@@ -535,18 +563,23 @@ for k, de, en in (("titel", "Burgverteidigung", "Castle Defense"), ("untertitel"
         ("kaufen", "Kaufen: {preis}", "Buy: {preis}"), ("ausbauen", "Ausbauen: {preis}", "Upgrade: {preis}"), ("verkaufen", "Verkaufen: +{preis}", "Sell: +{preis}"), ("starten", "Welle starten", "Start wave"),
         ("zwerg", "Bomben. Langsam, aber mit großem Knall.", "Bombs. Slow, but with a big blast."), ("drache", "Speit Feuer auf alle, die nah beieinander sind.", "Breathes fire on enemies close together."), ("zentaur", "Langbogen. Sehr weit und sehr stark.", "Longbow. Very far and very strong."), ("luft", "Trifft auch fliegende Gegner", "Also hits flying enemies"),
         ("vonselbst.an", "Wellen von selbst: an", "Automatic waves: on"), ("vonselbst.aus", "Wellen von selbst: aus", "Automatic waves: off"), ("element.titel", "Zauberkraft dazu", "Add a magic power"), ("element.schon", "Diese Kraft hat die Figur schon.", "This unit already has that power."), ("element.kaufen", "{name}: {preis}", "{name}: {preis}"), ("element.aktiv", "{name} (aktiv)", "{name} (active)"),
+        ("element.kombinieren", "Mit einer zweiten Kraft kombinieren", "Combine it with a second power"), ("element.fertig", "Kombiniert: {name}", "Combined: {name}"),
+        ("element.eissturm", "Eissturm", "Ice Storm"), ("element.dampf", "Dampfstoß", "Steam Blast"), ("element.frostgift", "Frostgift", "Frostbite"), ("element.plasma", "Plasma", "Plasma"), ("element.giftsturm", "Giftsturm", "Toxic Storm"), ("element.drachenfeuer", "Drachenfeuer", "Dragonfire"),
+        ("element.eissturm.text", "Eis und Blitz: springt auf vier über, alle werden langsam", "Ice + Lightning: jumps to four and slows them all"), ("element.dampf.text", "Eis und Feuer: platzt und trifft alle ringsum", "Ice + Fire: bursts and hits everyone nearby"), ("element.frostgift.text", "Eis und Gift: fast eingefroren, stärkeres Gift", "Ice + Poison: almost frozen, stronger poison"),
+        ("element.plasma.text", "Blitz und Feuer: springt mit voller Kraft, alle brennen", "Lightning + Fire: strong jumps that burn"), ("element.giftsturm.text", "Blitz und Gift: Gift springt weiter, wenn einer fällt", "Lightning + Poison: jumps on when an enemy falls"), ("element.drachenfeuer.text", "Feuer und Gift: Gegner explodieren, wenn sie fallen", "Fire + Poison: enemies explode when they fall"),
         ("element.eis", "Eis", "Ice"), ("element.blitz", "Blitz", "Lightning"), ("element.feuer", "Feuer", "Fire"), ("element.gift", "Gift", "Poison"),
         ("element.eis.text", "Macht Gegner langsam", "Slows enemies down"), ("element.blitz.text", "Springt auf zwei weitere über", "Jumps to two more enemies"), ("element.feuer.text", "Brennt kurz und stark weiter", "Burns hard for a short time"), ("element.gift.text", "Wirkt lange, jeder Treffer stärker", "Lasts long, grows with every hit")): text(f"hb.td.{k}", de, en)
 for sprache, x in texte.items(): out(f"Server/Languages/{sprache}/server.lang", "".join(f"{a} = {b}\n" for a, b in x.items()))
 shutil.copytree(HIER / "ui", R / "Common/UI/Custom/HytaleBuddy")
 out("manifest.json", {"Group": "HytaleBuddy", "Name": "TowerDefense", "Version": VER, "Description": "A tower defense world: place units, upgrade them and stop the waves of enemies.", "Authors": [{"Name": "Hytale-Buddy"}], "Main": "hytalebuddy.towerdefense.TowerDefense", "ServerVersion": "^0.8.0", "IncludesAssetPack": True})
 U = "Env_Zone1_Plains"; lage = lambda a, b, n=None: {"From": a, "To": b, **({"BlockType": n} if n else {}), "Environment": U}
-out(f"Server/Instances/{WELT}/instance.bson", {"Version": 5, "DisplayName": "Castle Defense", "Seed": 1, "SpawnProvider": {"Id": "Global", "SpawnPoint": {"X": .5, "Y": G + 1.1, "Z": 31.5, "Pitch": 0, "Yaw": 0, "Roll": 0}},
-    "WorldGen": {"Type": "Flat", "Tint": "#5b9e28", "Layers": [lage(0, 1, "Rock_Bedrock"), lage(1, G - 3, "Rock_Stone"), lage(G - 3, G, "Soil_Dirt"), lage(G, G + 1, "Soil_Grass"), lage(G + 1, 320)]}, "ChunkStorage": {"Type": "Hytale"}, "IsSpawningNPC": False, "ForcedWeather": "Zone1_Sunny",
-    "GameTime": "0001-01-01T10:00:00Z", "IsGameTimePaused": True, "DeleteOnUniverseStart": False, "DeleteOnRemove": False, "Plugin": {"Instance": {"RemovalConditions": [], "InheritWorldSettings": True, "InstanceKey": WELT,
-    "Discovery": {"TitleKey": "server.hb.td.titel", "SubtitleKey": "server.hb.td.untertitel", "Display": True, "AlwaysDisplay": True, "Duration": 4}}}})
+for welt, name, uhr, gras, zusatz in ((WELT, "Castle Defense", "10:00", "#5b9e28", ""), (DUNKEL_WELT, "Shadow Castle", "19:30", "#3f5a4c", ".dunkel")):     # um 19:12 geht die Sonne unter
+    out(f"Server/Instances/{welt}/instance.bson", {"Version": 5, "DisplayName": name, "Seed": 1, "SpawnProvider": {"Id": "Global", "SpawnPoint": {"X": .5, "Y": G + 1.1, "Z": 31.5, "Pitch": 0, "Yaw": 0, "Roll": 0}},
+        "WorldGen": {"Type": "Flat", "Tint": gras, "Layers": [lage(0, 1, "Rock_Bedrock"), lage(1, G - 3, "Rock_Stone"), lage(G - 3, G, "Soil_Dirt"), lage(G, G + 1, "Soil_Grass"), lage(G + 1, 320)]}, "ChunkStorage": {"Type": "Hytale"}, "IsSpawningNPC": False, "ForcedWeather": "Zone1_Sunny",
+        "GameTime": f"0001-01-01T{uhr}:00Z", "IsGameTimePaused": True, "DeleteOnUniverseStart": False, "DeleteOnRemove": False, "Plugin": {"Instance": {"RemovalConditions": [], "InheritWorldSettings": True, "InstanceKey": SCHLUESSEL[welt],
+        "Discovery": {"TitleKey": "server.hb.td.titel" + zusatz, "SubtitleKey": "server.hb.td.untertitel" + zusatz, "Display": True, "AlwaysDisplay": True, "Duration": 4}}}})
 subprocess.run(["/usr/lib/jvm/java-25-openjdk-amd64/bin/javac", "--release", "25", "-Xlint:deprecation", "-cp", os.path.expanduser("~/srv/Server-0.8.3.jar"), "-d", str(R), *map(str, sorted((HIER / "java").rglob("*.java")))], check=True)
-shutil.copy(HIER / "java/hytalebuddy/towerdefense/feld.txt", R / "hytalebuddy/towerdefense/feld.txt")
+for f in ("feld.txt", "feld_dunkel.txt"): shutil.copy(HIER / "java/hytalebuddy/towerdefense" / f, R / "hytalebuddy/towerdefense" / f)
 
 if os.environ.get("BILDER"):       # Bilder für die Prüfung und die Vorschau
     ziel = Path(os.environ["BILDER"]); ziel.mkdir(parents=True, exist_ok=True)

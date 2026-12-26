@@ -1,0 +1,11 @@
+{
+  "Name": "server.hb.td.element.eissturm",
+  "Duration": 3,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": true,
+  "ApplicationEffects": {
+    "EntityBottomTint": "#3aa8ff",
+    "EntityTopTint": "#fff27a",
+    "HorizontalSpeedMultiplier": 0.5
+  }
+}

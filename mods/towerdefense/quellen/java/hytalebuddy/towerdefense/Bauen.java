@@ -20,18 +20,19 @@ public class Bauen extends SimpleInstantInteraction {
         PlayerRef spieler = puffer.getComponent(context.getEntity(), PlayerRef.getComponentType());
         var welt = puffer.getExternalData().getWorld();
         if (spieler == null || !Spiel.istBurg(welt)) return;
+        var feld = Spiel.von(welt).feld();
         int zelle = -1;
         var figur = context.getTargetEntity();
         var block = context.getTargetBlock();
         if (figur != null && figur.isValid()) {
             var ort = puffer.getComponent(figur, TransformComponent.getComponentType());
-            if (ort != null) zelle = Feld.zelle(ort.getPosition().x, ort.getPosition().z);
+            if (ort != null) zelle = feld.zelle(ort.getPosition().x, ort.getPosition().z);
         } else if (block != null) {
-            zelle = Feld.zelle(block.x, block.z);
+            zelle = feld.zelle(block.x, block.z);
         }
         if (zelle < 0) return;
-        int feld = zelle;
-        welt.execute(() -> Spiel.von(welt).menueOeffnen(spieler, feld));
+        int nummer = zelle;
+        welt.execute(() -> Spiel.von(welt).menueOeffnen(spieler, nummer));
     }
 
     @Override
