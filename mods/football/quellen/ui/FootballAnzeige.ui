@@ -1,0 +1,16 @@
+// Spielstand, Uhr und Hinweis oben in der Mitte. Texte setzt Anzeige.java ein.
+$C = "../Common.ui";
+Group #FootballAnzeige { LayoutMode: Top; Anchor: (Top: 20);
+ Group { LayoutMode: Left;
+  Group { FlexWeight: 1; }
+  Group { LayoutMode: Top; Anchor: (Width: 560); Padding: (Horizontal: 16, Vertical: 8); Background: #14202b(0.85);
+   Group { LayoutMode: Left; Anchor: (Height: 34);
+    Label #Blau { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 24, TextColor: #8fc0ff, RenderBold: true, HorizontalAlignment: Center); }
+    Label #Uhr { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 22, TextColor: #ffffff, RenderBold: true, HorizontalAlignment: Center); }
+    Label #Rot { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 24, TextColor: #ff8a80, RenderBold: true, HorizontalAlignment: Center); }
+   }
+   Label #Hinweis { Text: ""; Anchor: (Top: 2); Style: (...$C.@DefaultLabelStyle, FontSize: 15, TextColor: #ffffff, HorizontalAlignment: Center); }
+  }
+  Group { FlexWeight: 1; }
+ }
+}

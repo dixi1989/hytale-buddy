@@ -1,0 +1,14 @@
+{
+  "Group": "HytaleBuddy",
+  "Name": "Football",
+  "Version": "1.0.0",
+  "Description": "A football stadium with a real ball, two goals and a team to play against.",
+  "Authors": [
+    {
+      "Name": "Hytale-Buddy"
+    }
+  ],
+  "Main": "hytalebuddy.football.Football",
+  "ServerVersion": "^0.8.0",
+  "IncludesAssetPack": true
+}

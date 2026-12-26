@@ -1,0 +1,23 @@
+{
+  "MaxStack": 100,
+  "Icon": "Icons/ItemsGenerated/HB_Football_Ziffer_Rot.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Cube",
+    "Opacity": "Solid",
+    "Textures": [
+      {
+        "All": "BlockTextures/HytaleBuddy/HB_Football_Ziffer_Rot.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#fe6d5e",
+    "BlockSoundSetId": "Stone",
+    "BlockParticleSetId": "Stone",
+    "Light": {
+      "Color": "#f54",
+      "Radius": 5
+    }
+  }
+}
