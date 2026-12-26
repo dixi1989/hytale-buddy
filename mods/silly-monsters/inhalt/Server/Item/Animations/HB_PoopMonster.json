@@ -1,0 +1,29 @@
+{
+  "Parent": "Item",
+  "Animations": {
+    "Werfen": {
+      "ThirdPerson": "NPC/HytaleBuddy/HB_PoopMonster/Animations/Werfen.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/HB_PoopMonster/Animations/Werfen.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Salve": {
+      "ThirdPerson": "NPC/HytaleBuddy/HB_PoopMonster/Animations/Salve.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/HB_PoopMonster/Animations/Salve.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "Plumps": {
+      "ThirdPerson": "NPC/HytaleBuddy/HB_PoopMonster/Animations/Plumps.blockyanim",
+      "ThirdPersonMoving": "NPC/HytaleBuddy/HB_PoopMonster/Animations/Plumps.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.06,
+      "Looping": false,
+      "KeepPreviousFirstPersonAnimation": true
+    }
+  }
+}

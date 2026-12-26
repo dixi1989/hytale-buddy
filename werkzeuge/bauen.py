@@ -41,6 +41,7 @@ KATEGORIEN = {
     "fahrzeuge": "Vehicles and flying",
     "tiere": "Animals to ride",
     "waffen": "Weapons",
+    "gegner": "Enemies",
     "welten": "Worlds and landscapes",
     "geraete": "Devices for your base",
 }
@@ -203,10 +204,11 @@ def gruppen(mods):
 
 
 def ideen():
-    """The list of mods that may come next, by category."""
+    """The section with mods that may come next, by category. Without ideas the page has no such section."""
     gruppen = json.loads((HAUPT / "werkzeuge/ideen.json").read_text(encoding="utf-8"))
-    return "".join(f"<div><h3>{e(g['titel'])}</h3><ul>" + "".join(f"<li><b>{e(i['name'])}</b> {e(i['text'])}</li>" for i in g["ideen"]) + "</ul></div>"
-                   for g in gruppen if g["ideen"])
+    liste = "".join(f"<div><h3>{e(g['titel'])}</h3><ul>" + "".join(f"<li><b>{e(i['name'])}</b> {e(i['text'])}</li>" for i in g["ideen"]) + "</ul></div>"
+                    for g in gruppen if g["ideen"])
+    return fuelle("ideen.html", LISTE=liste) if liste else ""
 
 
 def seiten_bauen(mods):

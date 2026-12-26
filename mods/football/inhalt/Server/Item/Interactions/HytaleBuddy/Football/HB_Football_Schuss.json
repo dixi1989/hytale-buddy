@@ -1,0 +1,10 @@
+{
+  "Type": "Charging",
+  "AllowIndefiniteHold": false,
+  "DisplayProgress": true,
+  "FailOnDamage": false,
+  "Next": {
+    "0": "HB_Football_Pass",
+    "0.35": "HB_Football_Hart"
+  }
+}

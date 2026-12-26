@@ -38,7 +38,7 @@
     <h2>Mods</h2>
     <fieldset class="filter">
       <legend class="unsichtbar">Show category</legend>
-      <div class="wahl"><label><input type="radio" name="kategorie" id="category-all" checked>All <span>12</span></label><label><input type="radio" name="kategorie" id="category-mechs">Mechs <span>2</span></label><label><input type="radio" name="kategorie" id="category-fahrzeuge">Vehicles and flying <span>3</span></label><label><input type="radio" name="kategorie" id="category-tiere">Animals to ride <span>1</span></label><label><input type="radio" name="kategorie" id="category-waffen">Weapons <span>1</span></label><label><input type="radio" name="kategorie" id="category-welten">Worlds and landscapes <span>3</span></label><label><input type="radio" name="kategorie" id="category-geraete">Devices for your base <span>2</span></label></div>
+      <div class="wahl"><label><input type="radio" name="kategorie" id="category-all" checked>All <span>14</span></label><label><input type="radio" name="kategorie" id="category-mechs">Mechs <span>2</span></label><label><input type="radio" name="kategorie" id="category-fahrzeuge">Vehicles and flying <span>3</span></label><label><input type="radio" name="kategorie" id="category-tiere">Animals to ride <span>1</span></label><label><input type="radio" name="kategorie" id="category-waffen">Weapons <span>1</span></label><label><input type="radio" name="kategorie" id="category-gegner">Enemies <span>1</span></label><label><input type="radio" name="kategorie" id="category-welten">Worlds and landscapes <span>4</span></label><label><input type="radio" name="kategorie" id="category-geraete">Devices for your base <span>2</span></label></div>
     </fieldset>
     <ul class="karten">
 <li class="karte" id="mech" data-k="mechs">
@@ -97,6 +97,14 @@
     <div class="fuss"><span class="klein">Weapons</span><a class="laden" href="downloads/Laserblaster-2.1.0.zip" download aria-label="Download Weapons"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
   </div>
 </li>
+<li class="karte" id="silly-monsters" data-k="gegner">
+  <div class="bild frei" style="--f:#b7dd7a"><img src="bilder/silly-monsters.webp" width="1200" height="900" alt=""></div>
+  <div class="text">
+    <h3><a href="mods/silly-monsters/">Silly Monsters</a></h3>
+    <p>Fight the giant Poop Monster. It wears a bicycle as glasses and throws small piles of poop at you.</p>
+    <div class="fuss"><span class="klein">Enemies</span><a class="laden" href="downloads/Silly-Monsters-1.0.0.zip" download aria-label="Download Silly Monsters"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
+  </div>
+</li>
 <li class="karte" id="rennstrecke" data-k="welten">
   <div class="bild voll" style="--f:#4db8e8"><img src="bilder/rennstrecke.webp" width="1200" height="685" alt=""></div>
   <div class="text">
@@ -111,6 +119,14 @@
     <h3><a href="mods/towerdefense/">Castle Defense</a></h3>
     <p>A tower defense world: ten waves of enemies march and fly towards your castle. Place six kinds of units anywhere on the field, block the way and give your units ice, lightning, fire or poison.</p>
     <div class="fuss"><span class="klein">Worlds and landscapes</span><a class="laden" href="downloads/TowerDefense-1.1.0.jar" download aria-label="Download Castle Defense"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
+  </div>
+</li>
+<li class="karte" id="football" data-k="welten">
+  <div class="bild voll" style="--f:#3f9b4a"><img src="bilder/football.webp" width="1200" height="900" alt=""></div>
+  <div class="text">
+    <h3><a href="mods/football/">Football Stadium</a></h3>
+    <p>A world of its own with a big football stadium: dribble past the red team and shoot the ball into their goal. Win a match and take the cup home.</p>
+    <div class="fuss"><span class="klein">Worlds and landscapes</span><a class="laden" href="downloads/Football-1.0.0.jar" download aria-label="Download Football Stadium"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 17h12"/></svg>Download</a></div>
   </div>
 </li>
 <li class="karte" id="bikergang" data-k="welten">
@@ -139,13 +155,6 @@
 </li></ul>
   </div>
 </section>
-<section class="band ideen" id="ideas">
-  <div class="innen">
-    <h2>What we may build next</h2>
-    <p class="einleitung">These are ideas, so you cannot download them yet. Some may change while we build them.</p>
-    <div class="ideenliste"><div><h3>Worlds and adventures</h3><ul><li><b>Football Stadium</b> Dribble past your opponents and shoot the ball into their goal.</li></ul></div></div>
-  </div>
-</section>
 <section class="band grau" id="hytale-mods">
   <div class="innen">
     <h2>Set it up once, then just pick</h2>
@@ -162,11 +171,11 @@
     </div>
   </div>
 </section>
-<style>:root:has(#category-mechs:checked) .karte:not([data-k="mechs"]){display:none}:root:has(#category-fahrzeuge:checked) .karte:not([data-k="fahrzeuge"]){display:none}:root:has(#category-tiere:checked) .karte:not([data-k="tiere"]){display:none}:root:has(#category-waffen:checked) .karte:not([data-k="waffen"]){display:none}:root:has(#category-welten:checked) .karte:not([data-k="welten"]){display:none}:root:has(#category-geraete:checked) .karte:not([data-k="geraete"]){display:none}</style>
+<style>:root:has(#category-mechs:checked) .karte:not([data-k="mechs"]){display:none}:root:has(#category-fahrzeuge:checked) .karte:not([data-k="fahrzeuge"]){display:none}:root:has(#category-tiere:checked) .karte:not([data-k="tiere"]){display:none}:root:has(#category-waffen:checked) .karte:not([data-k="waffen"]){display:none}:root:has(#category-gegner:checked) .karte:not([data-k="gegner"]){display:none}:root:has(#category-welten:checked) .karte:not([data-k="welten"]){display:none}:root:has(#category-geraete:checked) .karte:not([data-k="geraete"]){display:none}</style>
 <script>
 {
   // Links to the old single page (#modspawner, #waffen, #hilfe) lead to the right place.
-  const mods = {"flugmech": "mech", "sportwagen": "kids-vehicles", "traktor": "kids-vehicles", "mech": "mech", "mecharena": "mecharena", "kids-vehicles": "kids-vehicles", "jetpack": "jetpack", "drone": "drone", "riding-animals": "riding-animals", "laserblaster": "laserblaster", "rennstrecke": "rennstrecke", "towerdefense": "towerdefense", "bikergang": "bikergang", "modspawner": "modspawner", "worldportal": "worldportal"}, seiten = ["installation", "hilfe", "big-picture"];
+  const mods = {"flugmech": "mech", "sportwagen": "kids-vehicles", "traktor": "kids-vehicles", "mech": "mech", "mecharena": "mecharena", "kids-vehicles": "kids-vehicles", "jetpack": "jetpack", "drone": "drone", "riding-animals": "riding-animals", "laserblaster": "laserblaster", "silly-monsters": "silly-monsters", "rennstrecke": "rennstrecke", "towerdefense": "towerdefense", "football": "football", "bikergang": "bikergang", "modspawner": "modspawner", "worldportal": "worldportal"}, seiten = ["installation", "hilfe", "big-picture"];
   const oeffnen = () => {
     const ziel = decodeURIComponent(location.hash.slice(1));
     if (Object.hasOwn(mods, ziel)) location.replace("mods/" + mods[ziel] + "/");

@@ -1,0 +1,31 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_Football_Cup_2.name",
+    "Description": "server.items.HB_Football_Cup_2.description"
+  },
+  "Quality": "Epic",
+  "ItemLevel": 20,
+  "MaxStack": 100,
+  "Icon": "Icons/ItemsGenerated/HB_Football_Cup_2.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/HytaleBuddy_Football/Cup_2.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/HytaleBuddy_Football/Textur.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#c8a040",
+    "BlockSoundSetId": "Metal",
+    "BlockParticleSetId": "Stone",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Rocks"
+      }
+    }
+  }
+}

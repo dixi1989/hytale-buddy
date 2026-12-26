@@ -1,0 +1,155 @@
+{
+  "Type": "Generic",
+  "Appearance": "HB_PoopMonster",
+  "MaxHealth": 350,
+  "KnockbackScale": 0.1,
+  "BreathesInWater": true,
+  "DefaultPlayerAttitude": "Hostile",
+  "DefaultNPCAttitude": "Ignore",
+  "ApplySeparation": true,
+  "SeparationDistance": 2.0,
+  "SpawnLockTime": 1.0,
+  "SpawnParticles": "HB_PoopMonster_Splat",
+  "DeathAnimationTime": 2.2,
+  "DeathParticles": "HB_PoopMonster_Splat",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 3.2,
+      "Acceleration": 10,
+      "Gravity": 20,
+      "MaxFallSpeed": 20,
+      "MaxRotationSpeed": 160
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 3.8
+      },
+      "HeadMotion": {
+        "Type": "Aim"
+      },
+      "BodyMotion": {
+        "Type": "Nothing"
+      },
+      "Actions": [
+        {
+          "Type": "Attack",
+          "Attack": "Root_HB_PoopMonster_Plumps",
+          "AttackPauseRange": [
+            1.6,
+            2.6
+          ],
+          "AimingTimeRange": [
+            0.3,
+            0.7
+          ],
+          "MeleeConeAngle": 120
+        }
+      ]
+    },
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 9
+      },
+      "HeadMotion": {
+        "Type": "Aim",
+        "Spread": 1.2,
+        "HitProbability": 0.7
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 2.4,
+        "SlowDownDistance": 4,
+        "AbortDistance": 60,
+        "MaxPathLength": 100,
+        "MaxTotalNodes": 1500,
+        "MaxOpenNodes": 400
+      },
+      "Actions": [
+        {
+          "Type": "Attack",
+          "Attack": "Root_HB_PoopMonster_Salve",
+          "AttackPauseRange": [
+            2.2,
+            3.4
+          ],
+          "AimingTimeRange": [
+            0.3,
+            0.7
+          ],
+          "LineOfSight": true,
+          "MeleeConeAngle": 25
+        }
+      ]
+    },
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 24
+      },
+      "HeadMotion": {
+        "Type": "Aim",
+        "Spread": 1.2,
+        "HitProbability": 0.7
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 2.4,
+        "SlowDownDistance": 4,
+        "AbortDistance": 60,
+        "MaxPathLength": 100,
+        "MaxTotalNodes": 1500,
+        "MaxOpenNodes": 400
+      },
+      "Actions": [
+        {
+          "Type": "Attack",
+          "Attack": "Root_HB_PoopMonster_Werfen",
+          "AttackPauseRange": [
+            1.3,
+            2.4
+          ],
+          "AimingTimeRange": [
+            0.3,
+            0.7
+          ],
+          "LineOfSight": true,
+          "MeleeConeAngle": 20
+        }
+      ]
+    },
+    {
+      "Sensor": {
+        "Type": "Player",
+        "Range": 40
+      },
+      "HeadMotion": {
+        "Type": "Watch"
+      },
+      "BodyMotion": {
+        "Type": "Seek",
+        "StopDistance": 2.4,
+        "SlowDownDistance": 4,
+        "AbortDistance": 60,
+        "MaxPathLength": 100,
+        "MaxTotalNodes": 1500,
+        "MaxOpenNodes": 400
+      }
+    },
+    {
+      "Sensor": {
+        "Type": "Any"
+      },
+      "BodyMotion": {
+        "Type": "WanderInCircle",
+        "Radius": 8,
+        "RelativeSpeed": 0.4
+      }
+    }
+  ],
+  "NameTranslationKey": "server.npcRoles.HB_PoopMonster.name"
+}

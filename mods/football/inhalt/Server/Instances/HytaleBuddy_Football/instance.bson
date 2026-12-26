@@ -1,0 +1,68 @@
+{
+  "Version": 5,
+  "DisplayName": "Football Stadium",
+  "Seed": 1,
+  "SpawnProvider": {
+    "Id": "Global",
+    "SpawnPoint": {
+      "X": 14.5,
+      "Y": 81.1,
+      "Z": 49.5,
+      "Pitch": 0,
+      "Yaw": 0,
+      "Roll": 0
+    }
+  },
+  "WorldGen": {
+    "Type": "Flat",
+    "Tint": "#70a44a",
+    "Layers": [
+      {
+        "From": 0,
+        "To": 1,
+        "BlockType": "Rock_Bedrock",
+        "Environment": "Env_Zone1_Plains"
+      },
+      {
+        "From": 1,
+        "To": 80,
+        "BlockType": "Rock_Stone",
+        "Environment": "Env_Zone1_Plains"
+      },
+      {
+        "From": 80,
+        "To": 81,
+        "BlockType": "HB_Football_Wiese",
+        "Environment": "Env_Zone1_Plains"
+      },
+      {
+        "From": 81,
+        "To": 320,
+        "Environment": "Env_Zone1_Plains"
+      }
+    ]
+  },
+  "ChunkStorage": {
+    "Type": "Hytale"
+  },
+  "IsSpawningNPC": false,
+  "ForcedWeather": "Zone1_Sunny",
+  "GameTime": "0001-01-01T09:30:00Z",
+  "IsGameTimePaused": true,
+  "DeleteOnUniverseStart": false,
+  "DeleteOnRemove": false,
+  "Plugin": {
+    "Instance": {
+      "RemovalConditions": [],
+      "InheritWorldSettings": true,
+      "InstanceKey": "HytaleBuddy_Football",
+      "Discovery": {
+        "TitleKey": "server.hb.football.titel",
+        "SubtitleKey": "server.hb.football.untertitel",
+        "Display": true,
+        "AlwaysDisplay": true,
+        "Duration": 4
+      }
+    }
+  }
+}

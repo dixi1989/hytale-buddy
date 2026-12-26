@@ -1,0 +1,15 @@
+{
+  "Type": "SpawnNPC",
+  "EntityId": "HB_PoopMonster",
+  "SpawnOffset": {
+    "X": 0,
+    "Y": 0.5,
+    "Z": 0
+  },
+  "AlternateSpawnMaxSearchDistance": 6,
+  "RequireFullCubeClearance": false,
+  "RunTime": 0.3,
+  "Effects": {
+    "WorldSoundEventId": "SFX_HB_PoopMonster_Rufen"
+  }
+}
