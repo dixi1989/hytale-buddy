@@ -238,6 +238,9 @@ def main():
     katalog = [[summen[m["id"]], m["mod_name"], m["version"], m["zip"], m["name"], m.get("vor_entfernen", ""), " ".join(m.get("ersetzt", []))] for m in mods]
     if any(re.search(r"[|\n]", feld) for zeile in katalog for feld in zeile):
         raise SystemExit("name and vor_entfernen in mod.json must not contain | or a line break.")
+    # docs/installieren.sh refuses the whole catalog if a single name has other characters
+    if any(not re.fullmatch(r"[A-Za-z0-9_-]+", name) for zeile in katalog for name in [zeile[1], *zeile[6].split()]):
+        raise SystemExit("Mod names (manifest and ersetzt) may only contain letters, digits, _ and -.")
     (DOCS / "downloads/katalog.txt").write_text("".join("|".join(z) + "\n" for z in katalog), encoding="utf-8")
     # The same list for older saved copies of the installer, which only know ZIP files
     (DOCS / "downloads/liste.txt").write_text("".join(" ".join(z[:4]) + "\n" for z in katalog if z[3].endswith(".zip")), encoding="utf-8")
