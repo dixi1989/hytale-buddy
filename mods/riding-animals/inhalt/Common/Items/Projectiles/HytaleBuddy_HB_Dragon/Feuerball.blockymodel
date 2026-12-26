@@ -1,7 +1,7 @@
 {
   "nodes": [
     {
-      "id": "333",
+      "id": "184",
       "name": "Handle",
       "position": {
         "x": 0,
@@ -37,7 +37,7 @@
       },
       "children": [
         {
-          "id": "328",
+          "id": "179",
           "name": "Ball",
           "position": {
             "x": 0,
@@ -73,8 +73,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 542,
-                  "y": 297
+                  "x": 1001,
+                  "y": 214
                 },
                 "mirror": {
                   "x": false,
@@ -84,8 +84,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 564,
-                  "y": 297
+                  "x": 0,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -95,8 +95,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 586,
-                  "y": 297
+                  "x": 22,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -106,8 +106,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 608,
-                  "y": 297
+                  "x": 44,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -117,8 +117,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 630,
-                  "y": 297
+                  "x": 66,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -128,8 +128,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 630,
-                  "y": 297
+                  "x": 66,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -146,7 +146,7 @@
           "children": []
         },
         {
-          "id": "329",
+          "id": "180",
           "name": "BallX",
           "position": {
             "x": 0,
@@ -182,8 +182,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 652,
-                  "y": 297
+                  "x": 88,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -193,8 +193,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 680,
-                  "y": 297
+                  "x": 116,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -204,8 +204,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 708,
-                  "y": 297
+                  "x": 144,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -215,8 +215,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 736,
-                  "y": 297
+                  "x": 172,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -226,8 +226,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 764,
-                  "y": 297
+                  "x": 200,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -237,8 +237,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 764,
-                  "y": 297
+                  "x": 200,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -255,7 +255,7 @@
           "children": []
         },
         {
-          "id": "330",
+          "id": "181",
           "name": "BallY",
           "position": {
             "x": 0,
@@ -291,8 +291,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 784,
-                  "y": 297
+                  "x": 220,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -302,8 +302,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 798,
-                  "y": 297
+                  "x": 234,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -313,8 +313,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 812,
-                  "y": 297
+                  "x": 248,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -324,8 +324,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 826,
-                  "y": 297
+                  "x": 262,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -335,8 +335,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 840,
-                  "y": 297
+                  "x": 276,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -346,8 +346,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 840,
-                  "y": 297
+                  "x": 276,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -364,7 +364,7 @@
           "children": []
         },
         {
-          "id": "331",
+          "id": "182",
           "name": "BallKern",
           "position": {
             "x": 0,
@@ -400,8 +400,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 860,
-                  "y": 297
+                  "x": 296,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -411,8 +411,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 874,
-                  "y": 297
+                  "x": 310,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -422,8 +422,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 888,
-                  "y": 297
+                  "x": 324,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -433,8 +433,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 902,
-                  "y": 297
+                  "x": 338,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -444,8 +444,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 916,
-                  "y": 297
+                  "x": 352,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -455,8 +455,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 916,
-                  "y": 297
+                  "x": 352,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -473,7 +473,7 @@
           "children": []
         },
         {
-          "id": "332",
+          "id": "183",
           "name": "BallSchweif",
           "position": {
             "x": 0,
@@ -509,8 +509,8 @@
             "textureLayout": {
               "top": {
                 "offset": {
-                  "x": 930,
-                  "y": 297
+                  "x": 366,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -520,8 +520,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 942,
-                  "y": 297
+                  "x": 378,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -531,8 +531,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 954,
-                  "y": 297
+                  "x": 390,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -542,8 +542,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 966,
-                  "y": 297
+                  "x": 402,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -553,8 +553,8 @@
               },
               "left": {
                 "offset": {
-                  "x": 978,
-                  "y": 297
+                  "x": 414,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
@@ -564,8 +564,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 978,
-                  "y": 297
+                  "x": 414,
+                  "y": 265
                 },
                 "mirror": {
                   "x": false,
