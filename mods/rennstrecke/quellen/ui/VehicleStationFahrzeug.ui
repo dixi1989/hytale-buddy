@@ -1,0 +1,7 @@
+// Eine große Kachel für ein Fahrzeug
+Group { Anchor: (Width: 180, Height: 180);
+ Button #Knopf { Anchor: (Left: 0, Top: 0, Width: 170, Height: 170); Style: (Default: (Background: #24394a), Hovered: (Background: #34546c), Pressed: (Background: #1f86b5));
+  ItemIcon #Symbol { Anchor: (Left: 35, Top: 12, Width: 100, Height: 100); HitTestVisible: false; }
+  Label #Name { Text: ""; Anchor: (Left: 4, Right: 4, Top: 118, Height: 46); Style: (FontSize: 16, RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true); HitTestVisible: false; }
+ }
+}

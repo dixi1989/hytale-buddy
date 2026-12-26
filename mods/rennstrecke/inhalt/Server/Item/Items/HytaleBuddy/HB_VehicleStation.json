@@ -1,0 +1,40 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_VehicleStation.name"
+  },
+  "MaxStack": 1,
+  "Icon": "Icons/ItemsGenerated/HB_VehicleStation.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/HytaleBuddy/VehicleStation.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/HytaleBuddy/VehicleStation.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#cc2622",
+    "BlockSoundSetId": "Metal",
+    "BlockParticleSetId": "Stone",
+    "Light": {
+      "Color": "#fd8",
+      "Radius": 8
+    },
+    "InteractionHint": "server.interactionHints.hb_vehiclestation",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "OpenCustomUI",
+            "Page": {
+              "Id": "HB_VehicleStation"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
