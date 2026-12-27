@@ -28,7 +28,6 @@ import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -643,6 +642,7 @@ final class Spiel {
         }
     }
 
+    /** Ohne Konfetti: Viele Teilchen-Effekte auf einmal können Hytale 0.8.3 abstürzen lassen (siehe Notizen zu Update 9, "many burst emitters"). */
     private void tor(boolean fuerBlau, Store<EntityStore> store) {
         if (fuerBlau) blau++;
         else rot++;
@@ -659,12 +659,7 @@ final class Spiel {
         klang("Pfiff", null, store);
         verliert(store);
         ball.tempo.mul(0.4);
-        if (fuerBlau) konfetti(store);
         for (Figur c : computer) if (c.blau == fuerBlau) AnimationUtils.playAnimation(c.ref, AnimationSlot.Action, "HB_Football", "Jubel", store);
-    }
-
-    private void konfetti(Store<EntityStore> store) {
-        for (double x : new double[] {-5, 0, 5}) ParticleUtil.spawnParticleEffect("HB_Football_Konfetti", new Vector3d(Platz.MITTE + x, Platz.BODEN + 4, Platz.NORD + 1), store);
     }
 
     private void abpfiff(Store<EntityStore> store) {
@@ -675,10 +670,7 @@ final class Spiel {
         klang(sieg ? "Sieg" : blau == rot ? "Jubel" : "Verloren", null, store);
         if (sieg) {
             klang("Jubel", null, store);
-            for (Figur m : menschen.values()) {
-                ParticleUtil.spawnParticleEffect("HB_Football_Konfetti", new Vector3d(m.ort).add(0, 2.5, 0), store);
-                pokal(m, store);
-            }
+            for (Figur m : menschen.values()) pokal(m, store);
         }
         aufhoeren(store);
     }

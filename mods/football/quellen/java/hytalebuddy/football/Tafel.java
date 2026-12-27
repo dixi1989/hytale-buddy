@@ -1,6 +1,7 @@
 package hytalebuddy.football;
 
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
+import com.hypixel.hytale.server.core.universe.world.SetBlockSettings;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
@@ -15,6 +16,9 @@ final class Tafel {
     private static final int OBEN = 101;
     private static final int BLAU_X = -7;
     private static final int ROT_X = 5;
+
+    /** Sonst schickt jeder getauschte Block Bruchteilchen und Klänge, bei einem Tor also Dutzende auf einmal. */
+    private static final int STILL = SetBlockSettings.NO_SEND_PARTICLES | SetBlockSettings.NO_SEND_AUDIO;
 
     private Tafel() {}
 
@@ -38,6 +42,6 @@ final class Tafel {
         var arten = BlockType.getAssetMap();
         int neu = arten.getIndex("HB_Football_" + art);
         if (bloecke == null || bloecke.get(x & 31, y & 31, Z & 31) == neu) return;
-        BlockOperations.setBlock(speicher, teil, x, y, Z, neu, arten.getAsset(neu), 0, 0, 0);
+        BlockOperations.setBlock(speicher, teil, x, y, Z, neu, arten.getAsset(neu), 0, 0, STILL);
     }
 }

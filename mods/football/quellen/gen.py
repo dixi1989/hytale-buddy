@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / "inhalt"; VER = "1.0.0"
+HIER = Path(__file__).resolve().parent; MOD = HIER.parent; R = MOD / "inhalt"; VER = "1.0.1"
 sys.path.insert(0, str(MOD.parent.parent / "werkzeuge"))
 from vorschau import zeichne
 
@@ -188,17 +188,6 @@ for st in (1, 2, 3): wurzel(f"HB_Football_Start_{st}", {"Type": "HB_FootballStar
 wurzel("HB_Football_Reise", {"Type": "TeleportInstance", "InstanceName": WELT, "InstanceKey": WELT, "PersonalReturnPoint": True, "PositionOffset": P(0, 0, 0)}, 3); wurzel("HB_Football_Heim", {"Type": "ExitInstance"}, 3)
 wirkung = lambda name, dauer, tempo: out(f"Server/Entity/Effects/HytaleBuddy/{name}.json", {"Name": "server.hb.football.dribble", "Duration": dauer, "OverlapBehavior": "Overwrite", "StatusEffectIcon": "Icons/ItemsGenerated/HB_Football_Boots.png", "ApplicationEffects": {"HorizontalSpeedMultiplier": tempo}})
 wirkung("HB_Football_Trick", 1.3, 1.35); wirkung("HB_Football_Am_Ball", 1.5, .9)       # mit dem Ball am Fuß läuft man etwas langsamer
-
-# ---------------------------------------------------------------- Konfetti
-spanne = lambda a, b: {"Min": a, "Max": b}
-g = lambda a, b: {"X": spanne(a, b)}
-farben = ("#ff4d4d", "#4d8dff", "#ffd84d", "#5fe07a")
-for i, f in enumerate(farben):
-    out(f"Server/Particles/HytaleBuddy/HB_Football_Konfetti{i}.particlespawner", {"RenderMode": "BlendLinear", "ParticleRotationInfluence": "Billboard", "LinearFiltering": True, "LightInfluence": 0, "MaxConcurrentParticles": 26, "ParticleLifeSpan": spanne(1.6, 2.8), "SpawnRate": spanne(1, 1), "EmitOffset": {"X": spanne(-3, 3), "Y": spanne(0, 1), "Z": spanne(-1, 1)},
-        "Particle": {"Texture": "Particles/Textures/Basic/Glow.png", "FrameSize": {"Width": 32, "Height": 32}, "ScaleRatioConstraint": "OneToOne", "Animation": {"0": {"FrameIndex": spanne(0, 0), "Opacity": 1, "Color": f, "Scale": g(.3, .5)}, "100": {"Opacity": 0, "Color": f, "Scale": g(.2, .3)}},
-            "InitialAnimationFrame": {"FrameIndex": spanne(0, 0), "Opacity": 1, "Color": f, "Scale": g(.3, .5)}},
-        "InitialVelocity": {"Speed": spanne(3, 8), "Yaw": spanne(-180, 180), "Pitch": spanne(30, 90)}, "SpawnBurst": True, "TotalParticles": spanne(20, 26)})
-out("Server/Particles/HytaleBuddy/HB_Football_Konfetti.particlesystem", {"Spawners": [{"SpawnerId": f"HB_Football_Konfetti{i}", "PositionOffset": P(0, 0, 0)} for i in range(4)], "LifeSpan": 3, "CullDistance": 96, "BoundingRadius": 12, "IsImportant": True})
 
 # ---------------------------------------------------------------- Blöcke, Texturen mit 32 x 32 Pixeln
 rng = np.random.default_rng(5)
