@@ -1,0 +1,100 @@
+{
+  "RenderMode": "BlendAdd",
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": true,
+  "LightInfluence": 0,
+  "MaxConcurrentParticles": 22,
+  "ParticleLifeSpan": {
+    "Min": 0.48999999999999994,
+    "Max": 0.7
+  },
+  "SpawnRate": {
+    "Min": 1,
+    "Max": 1
+  },
+  "EmitOffset": {
+    "X": {
+      "Min": -0.5,
+      "Max": 0.5
+    },
+    "Y": {
+      "Min": 0,
+      "Max": 1.8
+    },
+    "Z": {
+      "Min": -0.5,
+      "Max": 0.5
+    }
+  },
+  "Particle": {
+    "Texture": "Particles/HytaleBuddy/HB_Bodyguard_Licht.png",
+    "FrameSize": {
+      "Width": 32,
+      "Height": 32
+    },
+    "ScaleRatioConstraint": "OneToOne",
+    "InitialAnimationFrame": {
+      "FrameIndex": {
+        "Min": 0,
+        "Max": 0
+      },
+      "Opacity": 1,
+      "Color": "#bfeaff",
+      "Scale": {
+        "X": {
+          "Min": 0.32000000000000006,
+          "Max": 0.4
+        }
+      }
+    },
+    "Animation": {
+      "0": {
+        "FrameIndex": {
+          "Min": 0,
+          "Max": 0
+        },
+        "Opacity": 1,
+        "Color": "#bfeaff",
+        "Scale": {
+          "X": {
+            "Min": 0.32000000000000006,
+            "Max": 0.4
+          }
+        }
+      },
+      "100": {
+        "FrameIndex": {
+          "Min": 0,
+          "Max": 0
+        },
+        "Opacity": 0,
+        "Color": "#3a90e0",
+        "Scale": {
+          "X": {
+            "Min": 0.12800000000000003,
+            "Max": 0.16000000000000003
+          }
+        }
+      }
+    }
+  },
+  "InitialVelocity": {
+    "Speed": {
+      "Min": 0.5599999999999999,
+      "Max": 1.4
+    },
+    "Yaw": {
+      "Min": -180,
+      "Max": 180
+    },
+    "Pitch": {
+      "Min": -30,
+      "Max": 90
+    }
+  },
+  "SpawnBurst": true,
+  "TotalParticles": {
+    "Min": 14,
+    "Max": 22
+  }
+}

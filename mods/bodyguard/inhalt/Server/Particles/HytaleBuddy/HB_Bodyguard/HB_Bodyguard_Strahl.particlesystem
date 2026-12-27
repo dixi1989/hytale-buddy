@@ -1,0 +1,16 @@
+{
+  "Spawners": [
+    {
+      "SpawnerId": "HB_Bodyguard_Strahl",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      }
+    }
+  ],
+  "LifeSpan": 0.32,
+  "CullDistance": 64,
+  "BoundingRadius": 3,
+  "IsImportant": true
+}

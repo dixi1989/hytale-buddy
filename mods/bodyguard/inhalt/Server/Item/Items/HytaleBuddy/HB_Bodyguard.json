@@ -1,0 +1,38 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.HB_Bodyguard.name",
+    "Description": "server.items.HB_Bodyguard.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 50,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Tools/HytaleBuddy/HB_Bodyguard.blockymodel",
+  "Texture": "Items/Tools/HytaleBuddy/HB_Bodyguard.png",
+  "Icon": "Icons/ItemsGenerated/HB_Bodyguard.png",
+  "Interactions": {
+    "Secondary": "Root_HB_Bodyguard_Funken"
+  },
+  "Recipe": {
+    "TimeSeconds": 5,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 10
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  }
+}

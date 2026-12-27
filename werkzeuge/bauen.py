@@ -41,6 +41,7 @@ KATEGORIEN = {
     "fahrzeuge": "Vehicles and flying",
     "tiere": "Animals to ride",
     "waffen": "Weapons",
+    "helfer": "Friends and helpers",
     "gegner": "Enemies",
     "welten": "Worlds and landscapes",
     "geraete": "Devices for your base",
