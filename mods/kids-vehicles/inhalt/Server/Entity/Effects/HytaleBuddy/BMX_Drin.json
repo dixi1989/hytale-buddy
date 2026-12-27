@@ -1,0 +1,19 @@
+{
+  "Name": "server.npcRoles.BMX.name",
+  "Infinite": true,
+  "ModelChange": "BMX_Fahrt",
+  "StatusEffectIcon": "Icons/ItemsGenerated/Vehicle_BMX.png",
+  "DamageResistance": {
+    "Fall": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 1.0
+      }
+    ]
+  },
+  "ApplicationEffects": {
+    "KnockbackMultiplier": 0,
+    "LocalSoundEventId": "SFX_BMX_Start",
+    "WorldSoundEventId": "SFX_BMX_Start"
+  }
+}

@@ -28,7 +28,7 @@ import org.joml.Vector3d;
 
 /**
  * Benutzen-Taste an einem geparkten Fahrzeug: einsteigen.
- * Das Raketenauto verwandelt den Spieler, siehe RaketenautoSystem. Auf alle anderen setzt er sich. Das macht dasselbe wie die NPC-Aktion "Mount" des Spiels. Die geht aber nicht im Kreativmodus, weil NPCs dort keinen Spieler bemerken.
+ * Raketenauto und BMX-Rad verwandeln den Spieler, siehe SelbstfahrSystem. Auf alle anderen setzt er sich. Das macht dasselbe wie die NPC-Aktion "Mount" des Spiels. Die geht aber nicht im Kreativmodus, weil NPCs dort keinen Spieler bemerken.
  */
 public class Einsteigen extends SimpleInstantInteraction {
     public static final BuilderCodec<Einsteigen> CODEC =
@@ -61,10 +61,11 @@ public class Einsteigen extends SimpleInstantInteraction {
         // Wer schon in diesem Fahrzeug sitzt, hat dort diese Komponente hinterlassen.
         if (!Fahrzeuge.NAMEN.contains(name) || store.getComponent(fahrzeug, NPCMountComponent.getComponentType()) != null) return;
         var effekte = store.getComponent(spieler, EffectControllerComponent.getComponentType());
-        if (effekte == null || RaketenautoSystem.faehrt(effekte)) return; // Wer gerade das Raketenauto ist, steigt erst dort aus.
+        if (effekte == null || SelbstfahrSystem.art(effekte) != null) return; // Wer gerade selbst ein Fahrzeug ist, steigt erst dort aus.
         if (store.getArchetype(spieler).contains(DeathComponent.getComponentType()) || store.getArchetype(fahrzeug).contains(DeathComponent.getComponentType())) return;
-        if (name.equals(RaketenautoSystem.AUTO)) {
-            RaketenautoSystem.steigeEin(spieler, verbindung, effekte, fahrzeug, store);
+        var art = Selbstfahrer.von(name);
+        if (art != null) {
+            SelbstfahrSystem.steigeEin(art, spieler, verbindung, effekte, fahrzeug, store);
             return;
         }
 

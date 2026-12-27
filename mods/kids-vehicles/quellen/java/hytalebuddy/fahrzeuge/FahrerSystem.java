@@ -40,44 +40,50 @@ import org.joml.Vector3d;
 import org.joml.Vector3f;
 
 /**
- * Setzt eine Figur ins Raketenauto, die aussieht wie der Spieler, mit Haut, Kleidung und Rüstung.
- * Der Spieler selbst ist beim Fahren ja das Auto. Die Figur ist als Mitfahrer am Sitz befestigt, so wie ein zweiter Spieler in einem Boot.
- * Das Spiel bewegt sie darum mit dem Auto mit. Sie lässt sich nicht treffen und hält nichts auf.
+ * Setzt eine Figur ins Raketenauto oder aufs BMX-Rad, die aussieht wie der Spieler, mit Haut, Kleidung und Rüstung.
+ * Der Spieler selbst ist beim Fahren ja das Fahrzeug. Die Figur ist als Mitfahrer am Sitz befestigt, so wie ein zweiter Spieler in einem Boot.
+ * Das Spiel bewegt sie darum mit dem Fahrzeug mit. Sie lässt sich nicht treffen und hält nichts auf.
  */
 final class FahrerSystem extends EntityTickingSystem<EntityStore> {
-    /** Knoten auf dem Sitz im Modell des Autos, siehe raketenauto.py. */
+    /** Knoten auf dem Sitz im Modell des Fahrzeugs, siehe raketenauto.py und bmx.py. */
     private static final String SITZ = "Mount-Attachment";
-    /** Lage des Sitzes in Blöcken von der Mitte des Autos aus: nach oben und nach vorne. */
-    private static final double SITZ_HOCH = 50 / 64.0;
-    private static final double SITZ_VOR = -8 / 64.0;
     /** So sieht die Figur eines Spielers im Spiel aus. Haut und Kleidung kommen dazu. */
     private static final String SPIELER = "Player";
-    /** Die Haltung am Lenkrad: Datei Server/Item/Animations/HytaleBuddy_Fahrer.json und die Bewegung darin. */
-    private static final String HALTUNGEN = "HytaleBuddy_Fahrer";
-    private static final String HALTUNG = RaketenautoSystem.AUTO + "_Fahren";
-    private static final String HALTUNG_DATEI = "Characters/Animations/HytaleBuddy/Fahrzeuge/" + HALTUNG + ".blockyanim";
+    /** Die Haltungen: Datei Server/Item/Animations/HytaleBuddy_Fahrer.json. Beim Fahren gilt zum Beispiel "BMX_Fahren", bei einem Trick "BMX_Backflip". */
+    static final String HALTUNGEN = "HytaleBuddy_Fahrer";
+    private static final String ORDNER = "Characters/Animations/HytaleBuddy/Fahrzeuge/";
     /** Die Haltung wird anfangs bald und danach ab und zu wiederholt, denn wer später dazukommt, hat sie noch nicht bekommen. */
     private static final float HALTUNG_ANFANG = .3f;
     private static final float HALTUNG_PAUSE = 4f;
 
     private final ComponentType<EntityStore, Fahrer> fahrer;
-    /** Die Figur zu jedem Spieler, der das Raketenauto fährt. */
+    /** Die Figur zu jedem Spieler, der gerade ein Fahrzeug ist. */
     private final Map<UUID, Ref<EntityStore>> figuren = new ConcurrentHashMap<>();
 
     FahrerSystem(ComponentType<EntityStore, Fahrer> fahrer) {
         this.fahrer = fahrer;
     }
 
-    /** Sorgt dafür, dass in diesem Auto jemand sitzt. Wird in jedem Takt aufgerufen. */
-    void sitze(UUID id, Ref<EntityStore> auto, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
+    /** Sorgt dafür, dass auf diesem Fahrzeug jemand sitzt. Wird in jedem Takt aufgerufen. */
+    void sitze(UUID id, Selbstfahrer art, Ref<EntityStore> auto, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
         var da = figuren.get(id);
         if (da == null || !da.isValid() || da.getStore() != store) {
-            var figur = stelleFigur(auto, store, buffer);
+            var figur = stelleFigur(art, auto, store, buffer);
             if (figur != null) figuren.put(id, figur);
         }
     }
 
-    /** Der Spieler ist nicht mehr das Auto. Die Figur räumt tick() weg. */
+    /** Die Figur macht bei einem Trick mit. Danach nimmt sie von selbst wieder die Haltung beim Fahren ein. */
+    void macheMit(UUID id, String haltung, float sekunden, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
+        var figur = figuren.get(id);
+        if (figur == null || !figur.isValid() || figur.getStore() != store) return;
+        var daten = store.getComponent(figur, fahrer);
+        if (daten == null) return;
+        daten.haltung = sekunden;
+        AnimationUtils.playAnimation(figur, AnimationSlot.Action, HALTUNGEN, haltung, true, buffer);
+    }
+
+    /** Der Spieler ist nicht mehr das Fahrzeug. Die Figur räumt tick() weg. */
     void steigeAus(UUID id) {
         figuren.remove(id);
     }
@@ -102,7 +108,7 @@ final class FahrerSystem extends EntityTickingSystem<EntityStore> {
         }
         var auto = store.getComponent(daten.auto, TransformComponent.getComponentType());
         var ort = chunk.getComponent(index, TransformComponent.getComponentType());
-        ort.setPosition(sitzplatz(auto));
+        ort.setPosition(sitzplatz(daten.art, auto));
         ort.setRotation(new Rotation3f(0, auto.getRotation().yaw(), 0));
         var blick = store.getComponent(daten.auto, HeadRotation.getComponentType());
         if (blick != null) chunk.getComponent(index, HeadRotation.getComponentType()).setRotation(new Rotation3f(blick.getRotation()));
@@ -110,34 +116,34 @@ final class FahrerSystem extends EntityTickingSystem<EntityStore> {
         daten.haltung -= dt;
         if (daten.haltung <= 0) {
             daten.haltung = HALTUNG_PAUSE;
-            AnimationUtils.playAnimation(ref, AnimationSlot.Action, HALTUNGEN, HALTUNG, true, buffer);
+            AnimationUtils.playAnimation(ref, AnimationSlot.Action, HALTUNGEN, daten.art.haltung(), true, buffer);
         }
     }
 
-    /** Ob der Spieler noch da und noch das Auto ist und noch dieselbe Rüstung trägt. Sonst entsteht im nächsten Takt eine neue Figur. */
+    /** Ob der Spieler noch da und noch das Fahrzeug ist und noch dieselbe Rüstung trägt. Sonst entsteht im nächsten Takt eine neue Figur. */
     private static boolean gehoert(MountedComponent sitz, Fahrer daten, Store<EntityStore> store) {
         if (sitz == null || !daten.auto.isValid() || daten.auto.getStore() != store) return false;
         var effekte = store.getComponent(daten.auto, EffectControllerComponent.getComponentType());
-        return effekte != null && RaketenautoSystem.faehrt(effekte) && daten.ruestung.equals(ruestung(daten.auto, store));
+        return effekte != null && SelbstfahrSystem.art(effekte) == daten.art && daten.ruestung.equals(ruestung(daten.auto, store));
     }
 
-    private static Vector3d sitzplatz(TransformComponent auto) {
+    private static Vector3d sitzplatz(Selbstfahrer art, TransformComponent auto) {
         double richtung = auto.getRotation().yaw();
-        return new Vector3d(auto.getPosition()).add(-Math.sin(richtung) * SITZ_VOR, SITZ_HOCH, -Math.cos(richtung) * SITZ_VOR);
+        return new Vector3d(auto.getPosition()).add(-Math.sin(richtung) * art.sitzVor, art.sitzHoch, -Math.cos(richtung) * art.sitzVor);
     }
 
-    private Ref<EntityStore> stelleFigur(Ref<EntityStore> auto, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
+    private Ref<EntityStore> stelleFigur(Selbstfahrer art, Ref<EntityStore> auto, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
         var vorlage = ModelAsset.getAssetMap().getAsset(SPIELER);
         if (vorlage == null) return null;
-        var aussehen = sitzend(Model.createUnitScaleModel(vorlage));
+        var aussehen = sitzend(art, Model.createUnitScaleModel(vorlage));
         var ort = store.getComponent(auto, TransformComponent.getComponentType());
         var richtung = new Rotation3f(0, ort.getRotation().yaw(), 0);
-        var daten = new Fahrer(auto, ruestung(auto, store));
+        var daten = new Fahrer(art, auto, ruestung(auto, store));
         daten.haltung = HALTUNG_ANFANG;
 
         var figur = EntityStore.REGISTRY.newHolder();
         figur.addComponent(fahrer, daten);
-        figur.addComponent(TransformComponent.getComponentType(), new TransformComponent(sitzplatz(ort), richtung));
+        figur.addComponent(TransformComponent.getComponentType(), new TransformComponent(sitzplatz(art, ort), richtung));
         figur.addComponent(HeadRotation.getComponentType(), new HeadRotation(new Rotation3f(richtung)));
         figur.addComponent(UUIDComponent.getComponentType(), new UUIDComponent(UUID.randomUUID()));
         figur.addComponent(NetworkId.getComponentType(), new NetworkId(store.getExternalData().takeNextNetworkId()));
@@ -154,9 +160,9 @@ final class FahrerSystem extends EntityTickingSystem<EntityStore> {
         return buffer.addEntity(figur, AddReason.SPAWN);
     }
 
-    /** Dieselbe Figur, aber bei jeder Bewegung in der Haltung am Lenkrad. So sitzt sie auch, bevor die Haltung zum ersten Mal gesendet ist. */
-    private static Model sitzend(Model m) {
-        var sitzen = new ModelAsset.AnimationSet(new ModelAsset.Animation[] {new ModelAsset.Animation(HALTUNG, HALTUNG_DATEI, 1, .2f, true, 1, new int[0], null)}, null);
+    /** Dieselbe Figur, aber bei jeder Bewegung in der Haltung beim Fahren. So sitzt sie auch, bevor die Haltung zum ersten Mal gesendet ist. */
+    private static Model sitzend(Selbstfahrer art, Model m) {
+        var sitzen = new ModelAsset.AnimationSet(new ModelAsset.Animation[] {new ModelAsset.Animation(art.haltung(), ORDNER + art.haltung() + ".blockyanim", 1, .2f, true, 1, new int[0], null)}, null);
         var bewegungen = new HashMap<>(m.getAnimationSetMap());
         bewegungen.replaceAll((name, alt) -> sitzen);
         return new Model(m.getModelAssetId(), m.getScale(), m.getRandomAttachmentIds(), m.getConditionalAttachmentIds(), m.getAttachments(), m.getBoundingBox(), m.getModel(), m.getTexture(), m.getGradientSet(), m.getGradientId(),

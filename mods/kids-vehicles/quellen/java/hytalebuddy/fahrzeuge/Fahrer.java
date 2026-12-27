@@ -5,9 +5,10 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.List;
 
-/** Kennzeichnet die Figur, die im Raketenauto sitzt und aussieht wie der Spieler. Sie wird nie gespeichert. */
+/** Kennzeichnet die Figur, die im Raketenauto oder auf dem BMX-Rad sitzt und aussieht wie der Spieler. Sie wird nie gespeichert. */
 final class Fahrer implements Component<EntityStore> {
-    /** Der Spieler, der gerade das Auto ist. */
+    final Selbstfahrer art;
+    /** Der Spieler, der gerade das Fahrzeug ist. */
     final Ref<EntityStore> auto;
     /** Die Rüstung, die der Spieler trug, als die Figur entstand. */
     final List<String> ruestung;
@@ -15,16 +16,17 @@ final class Fahrer implements Component<EntityStore> {
     float haltung;
 
     Fahrer() {
-        this(null, List.of());
+        this(null, null, List.of());
     }
 
-    Fahrer(Ref<EntityStore> auto, List<String> ruestung) {
+    Fahrer(Selbstfahrer art, Ref<EntityStore> auto, List<String> ruestung) {
+        this.art = art;
         this.auto = auto;
         this.ruestung = ruestung;
     }
 
     @Override
     public Fahrer clone() {
-        return new Fahrer(auto, ruestung);
+        return new Fahrer(art, auto, ruestung);
     }
 }
