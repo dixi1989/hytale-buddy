@@ -1,0 +1,27 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "BMX_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "Condition",
+    "Crouching": true,
+    "Next": "BMX_Aussteigen",
+    "Failed": {
+      "Type": "Charging",
+      "AllowIndefiniteHold": false,
+      "DisplayProgress": true,
+      "FailOnDamage": false,
+      "Next": {
+        "0": {
+          "Type": "SendMessage",
+          "Key": "server.bmx.start"
+        },
+        "0.6": "BMX_Aussteigen"
+      }
+    }
+  },
+  "Failed": "BMX_Hinstellen"
+}

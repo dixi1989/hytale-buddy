@@ -1,0 +1,42 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "Simple",
+      "Effects": {
+        "LocalSoundEventId": "SFX_BMX_Start",
+        "WorldSoundEventId": "SFX_BMX_Start"
+      }
+    },
+    {
+      "Type": "ApplyEffect",
+      "EffectId": "BMX_Fallschutz",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "BMX_Turbo",
+      "Entity": "User"
+    },
+    {
+      "Type": "ClearEntityEffect",
+      "EntityEffectId": "BMX_Drin",
+      "Entity": "User"
+    },
+    {
+      "Type": "SpawnNPC",
+      "EntityId": "BMX",
+      "SpawnOffset": {
+        "X": 0,
+        "Y": 0.5,
+        "Z": 0
+      },
+      "AlternateSpawnMaxSearchDistance": 4,
+      "RequireFullCubeClearance": false,
+      "Failed": {
+        "Type": "SendMessage",
+        "Key": "server.bmx.eingepackt"
+      }
+    }
+  ]
+}

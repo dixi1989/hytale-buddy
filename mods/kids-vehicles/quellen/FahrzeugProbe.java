@@ -17,10 +17,10 @@ import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.hypixel.hytale.component.*; import com.hypixel.hytale.math.vector.*;
 import com.hypixel.hytale.server.core.inventory.*; import com.hypixel.hytale.server.core.entity.effect.*; import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
 import java.lang.reflect.*; import java.nio.file.*; import java.util.*; import java.util.concurrent.*;
-/** Prüft alle Fahrzeuge in einer echten Testwelt mit einer Spieler-Attrappe: hinstellen, einsteigen, fahren, Haltung, Raketen, aussteigen.
+/** Prüft alle Fahrzeuge in einer echten Testwelt mit einer Spieler-Attrappe: hinstellen, einsteigen, fahren, Haltung, Raketen, Tricks, aussteigen.
  *  -Dfahrzeuge=RocketCar prüft nur dieses. -Dmodus=alt legt mit den alten Mods eine Welt mit geparkten Fahrzeugen an, -Dmodus=neu öffnet sie mit der neuen Mod. */
 public class FahrzeugProbe extends JavaPlugin {
-  static final String[] ALLE=System.getProperty("fahrzeuge","Sportwagen,Traktor,Motorcycle,EScooter,RocketCar").split(","); static final String MODUS=System.getProperty("modus","");
+  static final String[] ALLE=System.getProperty("fahrzeuge","Sportwagen,Traktor,Motorcycle,EScooter,RocketCar,BMX").split(","); static final String MODUS=System.getProperty("modus","");
   World w; Ref<EntityStore> spieler; com.hypixel.hytale.server.core.io.handlers.game.GamePacketHandler griff; final List<String> hinweise=Collections.synchronizedList(new ArrayList<>()); final List<String> pakete=Collections.synchronizedList(new ArrayList<>());
   public FahrzeugProbe(JavaPluginInit i){super(i);}
   @Override protected void setup(){ getEventRegistry().registerGlobal(com.hypixel.hytale.server.core.event.events.player.PlayerConnectEvent.class,e->e.setWorld(w)); Thread t=new Thread(()->{try{Thread.sleep(5000);}catch(Exception e){} run();}); t.setDaemon(true); t.start(); }
@@ -29,7 +29,7 @@ public class FahrzeugProbe extends JavaPlugin {
   Store<EntityStore> s(){return w.getEntityStore().getStore();}
   Object kanal(Object self,Method m,Object[] a){
     if(m.getName().startsWith("write")) for(Object o:a[0] instanceof Object[] x?x:new Object[]{a[0]}){ if(o instanceof EntityUpdates q&&q.updates!=null) for(var u:q.updates) if(u.updates!=null) for(var k:u.updates){ if(k instanceof InteractableUpdate i) hinweise.add(u.networkId+" F-Hinweis "+i.interactionHint); if(k instanceof InteractionsUpdate i) hinweise.add(u.networkId+" F "+(i.interactions==null?null:i.interactions.get(InteractionType.Use))+" "+i.interactionHint); }
-      if(o.getClass().getSimpleName().equals("ServerMessage")) nachrichten.add(text(o)); if(o instanceof PlayAnimation q) pakete.add(q.slot+":"+q.itemAnimationsId+"/"+q.animationId); if(o instanceof CachedPacket<?> q&&(q.getPacketType()==PlayAnimation.class||q.getPacketType()==MountNPC.class)) pakete.add(q.getPacketType()==MountNPC.class?"AUFSTEIGEN":"HALTUNG ENDE"); }
+      if(o.getClass().getSimpleName().equals("ServerMessage")) nachrichten.add(text(o)); if(o.getClass().getSimpleName().equals("Notification")) meldungen.add(text(o)); if(o instanceof ChangeVelocity q) stoesse.add(q.changeType+" "+q.y); if(o instanceof PlayAnimation q) pakete.add(q.slot+":"+q.itemAnimationsId+"/"+q.animationId); if(o instanceof CachedPacket<?> q&&(q.getPacketType()==PlayAnimation.class||q.getPacketType()==MountNPC.class)) pakete.add(q.getPacketType()==MountNPC.class?"AUFSTEIGEN":"HALTUNG ENDE"); }
     if(m.getName().equals("setupAuxiliaryChannels")) { for(NetworkChannel n:NetworkChannel.values()) ((java.util.function.BiConsumer<NetworkChannel,ChannelConnection>)a[1]).accept(n,(ChannelConnection)self); return CompletableFuture.completedFuture(null); }
     if(m.getName().equals("setChannelHandler")) griff=(com.hypixel.hytale.server.core.io.handlers.game.GamePacketHandler)a[0];
     if(m.getName().equals("execute")) { ((Runnable)a[0]).run(); return null; }
@@ -40,8 +40,9 @@ public class FahrzeugProbe extends JavaPlugin {
   int sitz(){ return s().getComponent(spieler,Player.getComponentType()).getMountEntityId(); }
   float tempo(){ return s().getComponent(spieler,MovementManager.getComponentType()).getSettings().baseSpeed; }
   void weg()throws Exception{ on(()->{ var l=new ArrayList<Ref<EntityStore>>(); s().forEachChunk(NPCComponent.getComponentType(),(c,b)->{for(int i=0;i<c.size();i++) l.add(c.getReferenceTo(i));}); for(var r:l) s().removeEntity(r,RemoveReason.REMOVE); return 0;}); }
+  final List<String> meldungen=Collections.synchronizedList(new ArrayList<>()),stoesse=Collections.synchronizedList(new ArrayList<>());
   final List<String> nachrichten=Collections.synchronizedList(new ArrayList<>());
-  String text(Object o){ try{ for(Field f:o.getClass().getFields()) if(f.getName().equals("message")){ Object m=f.get(o); return String.valueOf(m.getClass().getField("messageId").get(m)).replace("server.rocketcar.",""); } }catch(Exception e){return e.toString();} return "?"; }
+  String text(Object o){ try{ for(Field f:o.getClass().getFields()) if(f.getName().equals("message")){ Object m=f.get(o); return String.valueOf(m.getClass().getField("messageId").get(m)).replace("server.rocketcar.","").replace("server.bmx.",""); } }catch(Exception e){return e.toString();} return "?"; }
   /** So lange haelt die Attrappe den Knopf gedrueckt (Sekunden). */
   volatile float halten=.1f;
   Object laden(Object ziel,Method m,Object[] a)throws Throwable{ if(m.getName().equals("isCharging")) return (Float)a[1]<halten; if(m.getName().equals("getChargeValue")) return a[1]; return m.invoke(ziel,a); }
@@ -61,6 +62,25 @@ public class FahrzeugProbe extends JavaPlugin {
   int rollen(String name){ int[] n={0}; s().forEachChunk(NPCComponent.getComponentType(),(c,b)->{for(int i=0;i<c.size();i++) if(c.getComponent(i,NPCComponent.getComponentType()).getRoleName().equals(name)) n[0]++;}); return n[0]; }
   /** Figuren am Lenkrad: alles, was mitfaehrt. */
   int figuren(){ int[] n={0}; s().forEachChunk(com.hypixel.hytale.builtin.mounts.MountedComponent.getComponentType(),(c,b)->{n[0]+=c.size();}); return n[0]; }
+  /** Das BMX-Rad: einsteigen wie beim Raketenauto, links klicken macht einen Trick nach dem anderen. */
+  String rad()throws Exception{ return on(()->(hat("BMX_Drin")?"drin":"draussen")+" "+rollen("BMX")+" "+figuren()+" "+s().getComponent(spieler,ModelComponent.getComponentType()).getModel().getModelAssetId()+" "+tempo()); }
+  void boden(boolean ja)throws Exception{ on(()->{ var m=new MovementStates(); m.onGround=ja; m.running=true; s().getComponent(spieler,com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent.getComponentType()).setMovementStates(m); return 0;}); }
+  void aufsRad()throws Exception{ aufraeumen(); inFach(0,"Vehicle_BMX"); fach(0); stelleHin("BMX",12.5,8.5); einsteigen(); }
+  void bmxrad()throws Exception{ String drin="drin 0 1 BMX_Fahrt 10.0",draussen="draussen 1 0 Warp 5.5",weg="draussen 0 0 Warp 5.5";
+    for(var g:new GameMode[]{GameMode.Adventure,GameMode.Creative}){ modus(g); aufraeumen(); inFach(0,"Vehicle_BMX"); fach(0); neu(); meldungen.clear();
+      knopf(InteractionType.Primary,null); Thread.sleep(300); gleich(g+" Trick zu Fuss",nachrichten+" "+neu()+" "+meldungen,"[hinweis] [] []"); nachrichten.clear();
+      knopf(InteractionType.Secondary,BODEN); Thread.sleep(1500); gleich("hingestellt",rad(),draussen); einsteigen(); gleich("aufgestiegen",rad()+" "+nachrichten,drin+" [start]");
+      knopf(InteractionType.Use,null); Thread.sleep(700); gleich("Benutzen-Taste steigt ab",rad(),draussen); }
+    modus(GameMode.Adventure); aufsRad(); Thread.sleep(500); String[] tricks={"Wheelie","Spin360","Backflip","Tailwhip","Barspin","Superman","Wheelie"};
+    for(int i=0;i<tricks.length;i++){ boden(true); neu(); stoesse.clear(); meldungen.clear(); boolean halb=i==1; knopf(InteractionType.Primary,null); Thread.sleep(350); if(halb){ knopf(InteractionType.Primary,null); Thread.sleep(350); }
+      String t=tricks[i]; var p=new ArrayList<>(neu()); p.removeIf(x->x.endsWith("BMX_Fahren")); gleich("Trick "+(i+1)+(halb?", zweiter Druck mittendrin zaehlt nicht":""),p+" "+meldungen+" "+stoesse,"[Action:HytaleBuddy_Fahrer/BMX_Rad_"+t+", Action:HytaleBuddy_Fahrer/BMX_"+t+"] [trick."+t+"] "+(t.equals("Wheelie")?"[]":"[Add 15.0]"));
+      Thread.sleep(1500); p("  danach "+neu()); }
+    boden(false); stoesse.clear(); neu(); knopf(InteractionType.Primary,null); Thread.sleep(1400); gleich("Trick in der Luft: kein zweiter Sprung",stoesse+" "+neu().size(),"[] 3"); boden(true);
+    knopf(InteractionType.Primary,null); Thread.sleep(300); neu(); fach(1); on(()->{ effekte().clearEffects(spieler,s()); return 0;}); Thread.sleep(300); gleich("Absteigen mitten im Trick",rad()+" "+neu(),weg+" [HALTUNG ENDE]"); fach(0);
+    aufsRad(); knopf(InteractionType.Ability1,null); Thread.sleep(500); gleich("Turbo",on(this::tempo),"20.0"); Thread.sleep(2700); gleich("Turbo vorbei",on(this::tempo),"10.0");
+    halten=5; knopf(InteractionType.Secondary,BODEN); Thread.sleep(1500); gleich("rechts halten",rad(),draussen); halten=.1f;
+    aufsRad(); fach(1); Thread.sleep(3600); gleich("laenger weggelegt",rad(),draussen); fach(0);
+    aufsRad(); stelleHin("RocketCar",4.5,8.5); einsteigen(); gleich("auf dem Rad ins Raketenauto",rad()+" "+on(()->hat("RocketCar_Drin")),drin+" false"); aufraeumen(); inFach(0,null); }
   /** Drin, geparkte Raketenautos, Figuren am Lenkrad, Aussehen, Tempo. */
   String auto()throws Exception{ return on(()->(hat("RocketCar_Drin")?"drin":"draussen")+" "+rollen("RocketCar")+" "+figuren()+" "+s().getComponent(spieler,ModelComponent.getComponentType()).getModel().getModelAssetId()+" "+tempo()); }
   static final String DRIN="drin 0 1 RocketCar_Fahrt 14.5",DRAUSSEN="draussen 1 0 Warp 5.5",EINGEPACKT="draussen 0 0 Warp 5.5";
@@ -140,7 +160,7 @@ public class FahrzeugProbe extends JavaPlugin {
       s().putComponent(spieler,InteractionModule.get().getInteractionManagerComponent(),new InteractionManager(null,knopfdruck()));
       s().getComponent(spieler,TransformComponent.getComponentType()).setPosition(new org.joml.Vector3d(8.5,10,8.5)); return 0;});
     p("zu Fuss: Tempo "+on(this::tempo));
-    for(var g:new GameMode[]{GameMode.Adventure,GameMode.Creative}) for(String n:ALLE){ modus(g); if(n.equals("RocketCar")){ if(g==GameMode.Adventure){ p("---- "+n); raketenauto(); } continue; } p("---- "+n+" "+g); neu(); hinweise.clear();
+    for(var g:new GameMode[]{GameMode.Adventure,GameMode.Creative}) for(String n:ALLE){ modus(g); if(n.equals("RocketCar")){ if(g==GameMode.Adventure){ p("---- "+n); raketenauto(); } continue; } if(n.equals("BMX")){ if(g==GameMode.Adventure){ p("---- "+n); bmxrad(); } continue; } p("---- "+n+" "+g); neu(); hinweise.clear();
       on(()->{ var m=s().getComponent(spieler,InteractionModule.get().getInteractionManagerComponent()); var c=InteractionContext.forInteraction(m,spieler,InteractionType.Secondary,s()); var b=new BlockPosition(12,9,8);
         c.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK,b); c.getMetaStore().putMetaObject(Interaction.TARGET_BLOCK_RAW,b); m.queueExecuteChain(m.initChain(InteractionType.Secondary,c,RootInteraction.getRootInteractionOrUnknown("Root_"+n+"_Hinstellen"),false)); return 0;});
       Thread.sleep(1500); p("hingestellt: "+on(this::npcs));

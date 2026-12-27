@@ -5,10 +5,10 @@ import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import java.util.Set;
 
-/** Lässt Spieler einsteigen, gibt dem Spieler auf Motorrad und E-Scooter die passende Haltung und verwandelt ihn ins Raketenauto. Alles andere (Aussehen, Fahren, Klang) steht in den Spieldaten. */
+/** Lässt Spieler einsteigen, gibt dem Spieler auf Motorrad und E-Scooter die passende Haltung und verwandelt ihn ins Raketenauto oder ins BMX-Rad. Alles andere (Aussehen, Fahren, Klang) steht in den Spieldaten. */
 public class Fahrzeuge extends JavaPlugin {
     /** So heißen die NPC-Rollen aller Fahrzeuge. */
-    static final Set<String> NAMEN = Set.of("Sportwagen", "Traktor", "Motorcycle", "EScooter", "RocketCar");
+    static final Set<String> NAMEN = Set.of("Sportwagen", "Traktor", "Motorcycle", "EScooter", "RocketCar", "BMX");
 
     public Fahrzeuge(JavaPluginInit init) {
         super(init);
@@ -21,7 +21,7 @@ public class Fahrzeuge extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new HaltungSystem());
         var fahrer = new FahrerSystem(getEntityStoreRegistry().registerComponent(Fahrer.class, Fahrer::new));
         getEntityStoreRegistry().registerSystem(fahrer);
-        getEntityStoreRegistry().registerSystem(new RaketenautoSystem(fahrer));
+        getEntityStoreRegistry().registerSystem(new SelbstfahrSystem(fahrer));
         getEntityStoreRegistry().registerSystem(new EigeneRaketen());
     }
 }

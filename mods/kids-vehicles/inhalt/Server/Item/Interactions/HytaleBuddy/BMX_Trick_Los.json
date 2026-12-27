@@ -1,0 +1,17 @@
+{
+  "Type": "EffectCondition",
+  "EntityEffectIds": [
+    "BMX_Drin"
+  ],
+  "Match": "All",
+  "Entity": "User",
+  "Next": {
+    "Type": "ApplyEffect",
+    "EffectId": "BMX_Trick",
+    "Entity": "User"
+  },
+  "Failed": {
+    "Type": "SendMessage",
+    "Key": "server.bmx.hinweis"
+  }
+}
