@@ -2,6 +2,7 @@
 Es funktioniert wie der Mech: Wer einsteigt, wird selbst zum Auto und feuert mit dem Gegenstand in der Hand."""
 import fahrer
 from baukasten import *
+from verwandlung import Verwandlung,reihe,warte
 neu('RocketCar')
 BLUE=(28,62,150);NIGHT=(20,30,66);ORANGE=(255,128,24);DARK=(42,45,56);BLACK=(20,20,24);TIRE=(28,28,32);STEEL=(150,158,172);SEAT=(66,68,80)
 WHITE=(236,240,246);RED=(226,40,34);LAMP=(190,240,255);TAIL=(255,40,40);FIRE=(255,150,40);KERN=(255,232,130)
@@ -79,17 +80,8 @@ out(IA+'Rakete_Weg.json',{'Type':'RemoveEntity','Entity':'User'})
 out(IA+'Explosion.json',{'Type':'Explode','Config':{'DamageEntities':True,'DamageBlocks':False,'DetonateExplosiveBlocks':False,'EntityDamageRadius':4,'EntityDamage':60,'EntityDamageFalloff':.5,
   'Knockback':{'Type':'Radial','Force':9,'VelocityY':5},'Particles':[{'SystemId':'Explosion_Medium','Scale':.8}],'SoundEventId':'SFX_RocketCar_Explosion'}})
 treffer={'Interactions':['RocketCar_Explosion','RocketCar_Rakete_Weg']}
-# ---------------------------------------------------------------- Fahren wie im Mech: Der Effekt RocketCar_Drin macht den Spieler zum Auto (RaketenautoSystem.java)
-AUGEN,HALTEN=2.15,.6 # Augenhöhe beim Fahren: knapp über dem Kopf der Figur am Lenkrad, damit sie in der Ich-Ansicht nicht im Weg ist. HALTEN: so viele Sekunden rechts drücken zum Aussteigen
-auto=json.load(open(f'{R}/Server/Models/HytaleBuddy/RocketCar.json')); auto['EyeHeight']=AUGEN; auto['HitBox']['Max']['Y']=1.9; auto['AnimationSets']['CrouchSlide']=auto['AnimationSets']['Run']
-out('Server/Models/HytaleBuddy/RocketCar_Fahrt.json',auto)
-os.remove(f'{R}/Server/Entity/MovementConfig/RocketCar_Fahren.json') # Das Raketenauto ist kein Reittier, sein Tempo steht in RaketenautoSystem.java.
-E='Server/Entity/Effects/HytaleBuddy/RocketCar_'; schutz=lambda a:[{'CalculationType':'Percent','Amount':a}]; toene=lambda s:{'LocalSoundEventId':'SFX_RocketCar_'+s,'WorldSoundEventId':'SFX_RocketCar_'+s}
-out(E+'Drin.json',{'Name':'server.npcRoles.RocketCar.name','Infinite':True,'ModelChange':'RocketCar_Fahrt','StatusEffectIcon':'Icons/ItemsGenerated/Vehicle_RocketCar.png',
-  'DamageResistance':{'Physical':schutz(.5),'Projectile':schutz(.5),'Fire':schutz(.5),'Environment':schutz(.5),'Fall':schutz(1.0)},'ApplicationEffects':{'KnockbackMultiplier':0,**toene('Start')}})
-out(E+'Turbo.json',{'Name':'server.rocketcar.turbo','Duration':2.5,'OverlapBehavior':'Overwrite','ApplicationEffects':toene('Turbo')})
-out(E+'Raus.json',{'Name':'server.npcRoles.RocketCar.name','Duration':.5,'OverlapBehavior':'Overwrite'}) # Zeichen an RaketenautoSystem: Der Fahrer hat die Benutzen-Taste gedrückt.
-out(E+'Fallschutz.json',{'Name':'server.rocketcar.fallschutz','Duration':15,'OverlapBehavior':'Overwrite','DamageResistance':{'Fall':schutz(1.0)}})
+# ---------------------------------------------------------------- Fahren wie im Mech: Der Effekt RocketCar_Drin macht den Spieler zum Auto (verwandlung.py)
+AUGEN=2.15 # Augenhöhe beim Fahren: knapp über dem Kopf der Figur am Lenkrad, damit sie in der Ich-Ansicht nicht im Weg ist.
 # Je Werfer eine Rakete, vom Blick des Fahrers aus: x rechts, y oben, z nach HINTEN. Sie kreuzen die Blicklinie nach ungefähr 22 Blöcken.
 # Sie starten noch innerhalb des Autos (halbe Breite .8), sonst flögen sie durch eine Wand, die direkt vor dem Auto steht.
 ziel=lambda x,y:{'Yaw':round(math.degrees(math.atan(x/22)),2),'Pitch':round(-math.degrees(math.atan(y/22)),2),'Roll':0}
@@ -97,32 +89,9 @@ for n,s in(('L',-1),('R',1)):
     x,y=s*WX/64,WY/64-AUGEN
     out(f'Server/ProjectileConfigs/HytaleBuddy/RocketCar_Rakete_{n}.json',{'Model':'RocketCar_Rakete','Physics':{'Type':'Standard','Gravity':0,'TerminalVelocityAir':150,'TerminalVelocityWater':150,'RotationMode':'Velocity','Bounciness':0.0,'SticksVertically':False,'ComputeYaw':True,'ComputePitch':True},
       'LaunchForce':70,'HitSphere':{'Radius':.4},'SpawnOffset':P(x,y,-.6),'SpawnRotationOffset':ziel(x,y),'LaunchLocalSoundEventId':'SFX_RocketCar_Rakete','LaunchWorldSoundEventId':'SFX_RocketCar_Rakete','Interactions':{'ProjectileHit':treffer,'ProjectileMiss':treffer}})
-warte=lambda t:{'Type':'Simple','RunTime':t}
-reihe=lambda *x:{'Type':'Serial','Interactions':list(x)}
-drin=lambda ja,nein=None:{'Type':'EffectCondition','EntityEffectIds':['RocketCar_Drin'],'Match':'All','Entity':'User','Next':ja,**({'Failed':nein} if nein else {})}
-sag=lambda k:{'Type':'SendMessage','Key':f'server.rocketcar.{k}'}
-gib=lambda e:{'Type':'ApplyEffect','EffectId':f'RocketCar_{e}','Entity':'User'}
-nimm=lambda e:{'Type':'ClearEntityEffect','EntityEffectId':f'RocketCar_{e}','Entity':'User'}
+v=Verwandlung('RocketCar')
 schuss=lambda n,pause:{'Type':'Projectile','Config':f'RocketCar_Rakete_{n}','Lifetime':4,'Next':warte(pause)}
-out(IA+'Feuern.json',drin(reihe(schuss('L',.15),schuss('R',.65)),sag('hinweis')))
-stell=json.load(open(f'{R}/{IA}Hinstellen.json')); del stell['RunTime'],stell['Effects']
-# Aussteigen klappt immer: zuerst zurückverwandeln, danach das Auto auf den angeschauten Block stellen. Geht das nicht, bleibt es als Gegenstand in der Hand.
-out(IA+'Aussteigen.json',reihe({'Type':'Simple','Effects':toene('Start')},gib('Fallschutz'),nimm('Turbo'),nimm('Drin'),{**stell,'Failed':sag('eingepackt')}))
-out(IA+'Rechtsklick.json',drin({'Type':'Condition','Crouching':True,'Next':'RocketCar_Aussteigen','Failed':
-  {'Type':'Charging','AllowIndefiniteHold':False,'DisplayProgress':True,'FailOnDamage':False,'Next':{'0':sag('start'),str(HALTEN):'RocketCar_Aussteigen'}}},'RocketCar_Hinstellen'))
-out(IA+'Turbo_Start.json',drin(reihe(gib('Turbo'),warte(.2))))
-# Benutzen-Taste mit dem Auto in der Hand: zuerst wie im Spiel Türen, Knöpfe und andere Dinge. Ist da nichts, steigt der Fahrer aus. BreakBlock ist der letzte Schritt des Spiels selbst.
-out(IA+'Benutzen.json',{'Type':'UseBlock','Failed':{'Type':'UseEntity','Failed':drin(gib('Raus'),{'Type':'BreakBlock','Harvest':True})}})
-for n,neu_,pause in(('Feuern',False,.05),('Rechtsklick',True,.6),('Turbo_Start',True,6),('Benutzen',True,.3)):
-    out(f'Server/Item/RootInteractions/HytaleBuddy/Root_RocketCar_{n}.json',{'RequireNewClick':neu_,'Cooldown':{'Id':f'RocketCar_{n}','Cooldown':pause},'Interactions':[f'RocketCar_{n}']})
-ding=json.load(open(f'{R}/Server/Item/Items/HytaleBuddy/Vehicle_RocketCar.json'))
-ding.update(Tags={'Type':['Weapon']},Weapon={},Interactions={'Primary':'Root_RocketCar_Feuern','Secondary':'Root_RocketCar_Rechtsklick','Ability1':'Root_RocketCar_Turbo_Start','Use':'Root_RocketCar_Benutzen'})
-out('Server/Item/Items/HytaleBuddy/Vehicle_RocketCar.json',ding)
-TEXTE.update({'rocketcar.start':'Rocket Car: left click fires rockets, Q is turbo. To get out: press the use button again, hold right click, or take another item in your hand.','rocketcar.turbo':'Turbo','rocketcar.fallschutz':'Safe Landing',
-  'rocketcar.hinweis':'Right click the ground to park the Rocket Car, then get in.','rocketcar.eingepackt':'The Rocket Car is back in your hand. Right click the ground to park it again.',
-  'rocketcar.weggelegt':'You are getting out. To stay in, take the Rocket Car in your hand again.','rocketcar.voll':'Make room in your inventory first, then get in.',
-  'interactionHints.rocketcar':'Press [{key}] to get in',
-  'items.Vehicle_RocketCar.description':'Right click the ground to park it, then get in. Inside: left click fires rockets, Q is turbo. To get out: press the use button again, hold right click, or take another item in your hand.'})
+v.baue('Rocket Car',AUGEN,1.9,.5,reihe(schuss('L',.15),schuss('R',.65)),'Feuern',.05,'left click fires rockets','Inside')
 # ---------------------------------------------------------------- Figur am Lenkrad (FahrerSystem.java)
 def am_steuer(b): return fahrer.haltung((0,6+b,-1),12,fahrer.spiegel((10,-32,24,6,0)),fahrer.spiegel((9,13,33)),knie=(.2,1,.4),kopf=4)
 sitzen=[am_steuer(.35*math.sin(2*math.pi*i/8)) for i in range(8)]

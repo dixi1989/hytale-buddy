@@ -1,0 +1,47 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Vehicle_BMX.name",
+    "Description": "server.items.Vehicle_BMX.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Quality": "Epic",
+  "ItemLevel": 50,
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Vehicles/HytaleBuddy/BMX_Item.blockymodel",
+  "Texture": "Items/Vehicles/HytaleBuddy/BMX_Item_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Vehicle_BMX.png",
+  "Interactions": {
+    "Primary": "Root_BMX_Trick_Los",
+    "Secondary": "Root_BMX_Rechtsklick",
+    "Ability1": "Root_BMX_Turbo_Start",
+    "Use": "Root_BMX_Benutzen"
+  },
+  "Recipe": {
+    "TimeSeconds": 5,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 6
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Workbench",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Weapon"
+    ]
+  },
+  "Weapon": {}
+}

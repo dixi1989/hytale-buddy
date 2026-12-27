@@ -55,6 +55,110 @@
       "Speed": 1,
       "BlendingDuration": 0.18,
       "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Fahren": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Fahren.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Fahren.blockyanim",
+      "Looping": true,
+      "Speed": 1,
+      "BlendingDuration": 0.18,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Rad_Wheelie": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Wheelie.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Wheelie.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Wheelie": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Wheelie.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Wheelie.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Rad_Spin360": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Spin360.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Spin360.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Spin360": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Spin360.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Spin360.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Rad_Backflip": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Backflip.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Backflip.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Backflip": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Backflip.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Backflip.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Rad_Tailwhip": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Tailwhip.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Tailwhip.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Tailwhip": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Tailwhip.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Tailwhip.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Rad_Barspin": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Barspin.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Barspin.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Barspin": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Barspin.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Barspin.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Rad_Superman": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Superman.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Rad_Superman.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
+    },
+    "BMX_Superman": {
+      "ThirdPerson": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Superman.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/HytaleBuddy/Fahrzeuge/BMX_Superman.blockyanim",
+      "Looping": false,
+      "Speed": 1,
+      "BlendingDuration": 0.1,
+      "KeepPreviousFirstPersonAnimation": true
     }
   },
   "Camera": {

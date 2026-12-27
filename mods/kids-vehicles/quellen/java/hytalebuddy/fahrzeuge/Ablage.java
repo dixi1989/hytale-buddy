@@ -1,7 +1,7 @@
 package hytalebuddy.fahrzeuge;
 
 /**
- * Zählt, wie lange jemand im Raketenauto schon einen anderen Gegenstand in der Hand hat.
+ * Zählt, wie lange jemand im Raketenauto oder auf dem BMX-Rad schon einen anderen Gegenstand in der Hand hat.
  * Das ist der Weg nach draußen, der keine besondere Taste braucht. Wer nur kurz oder aus Versehen wechselt, bleibt drin.
  */
 final class Ablage {
@@ -29,7 +29,7 @@ final class Ablage {
         return !vorher && seit >= HINWEIS;
     }
 
-    /** Seit wie vielen Sekunden jemand schon im Auto sitzt. */
+    /** Seit wie vielen Sekunden jemand schon fährt. */
     float drin() {
         return drin;
     }
