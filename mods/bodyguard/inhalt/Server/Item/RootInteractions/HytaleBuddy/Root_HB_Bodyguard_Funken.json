@@ -1,0 +1,25 @@
+{
+  "RequireNewClick": true,
+  "Cooldown": {
+    "Id": "HB_Bodyguard_Funken",
+    "Cooldown": 0.8
+  },
+  "Interactions": [
+    {
+      "Type": "Charging",
+      "AllowIndefiniteHold": false,
+      "DisplayProgress": true,
+      "FailOnDamage": false,
+      "Next": {
+        "0": {
+          "Type": "HB_BodyguardKnopf",
+          "Action": "Rufen"
+        },
+        "0.6": {
+          "Type": "HB_BodyguardKnopf",
+          "Action": "Heim"
+        }
+      }
+    }
+  ]
+}

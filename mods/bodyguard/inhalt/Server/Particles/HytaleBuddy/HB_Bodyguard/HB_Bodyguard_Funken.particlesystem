@@ -1,0 +1,16 @@
+{
+  "Spawners": [
+    {
+      "SpawnerId": "HB_Bodyguard_Funken",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      }
+    }
+  ],
+  "LifeSpan": 0.5,
+  "CullDistance": 64,
+  "BoundingRadius": 3,
+  "IsImportant": true
+}

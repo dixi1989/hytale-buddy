@@ -1,0 +1,30 @@
+{
+  "name": "Bodyguard",
+  "kategorie": "helfer",
+  "reihenfolge": 1,
+  "kurz": "Call a bodyguard with your radio. He follows you everywhere and fights the monsters that attack you, with his fists and with laser sunglasses.",
+  "status": "New, not yet tested in the game",
+  "farbe": "#a9c4dc",
+  "bildtext": "The bodyguard three times: in the middle he stands with folded hands in a dark suit with a red tie and sunglasses, on the left he shoots a red laser from his sunglasses, on the right he throws a punch",
+  "befehl": "/give HB_Bodyguard",
+  "kreativ": "Search the inventory for “Bodyguard Radio”.",
+  "bauen": "At the workbench, in the Survival section, for 10 iron bars.",
+  "bedienung": [
+    ["Right click", "Calls your bodyguard. From then on he follows you and protects you."],
+    ["Right click again", "He stays and guards the place where you stand. One more right click, and he follows you again."],
+    ["Hold right click", "After a little over half a second he goes home."]
+  ],
+  "hinweise": [
+    "Once he is here, you can put the radio away and take any other item in your hand.",
+    "He fights monsters that attack you or have spotted you. Farm animals and monsters that have not noticed you are left alone.",
+    "In Creative Mode most monsters ignore you, so he has little to do. The command /gamemode adventure changes that.",
+    "He never dies. If he takes too many hits, he sits down for twelve seconds. Then he is fit again.",
+    "You cannot hurt him by accident.",
+    "If you are too fast for him, for example in a car, he shows up next to you again. If you fly, he waits on the ground.",
+    "He comes with you into other worlds. After you quit the game, just call him again.",
+    "Every player can have one bodyguard. He protects your friends near you too.",
+    "This mod is a .jar file. Your browser may ask whether you want to keep it."
+  ],
+  "vor_entfernen": "First send your bodyguard home in the game (hold right click with the radio).",
+  "entfernen": "First send your bodyguard home. Then untick the mod in your world and delete the JAR file from the Mods folder."
+}

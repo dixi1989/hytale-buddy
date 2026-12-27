@@ -1,0 +1,14 @@
+{
+  "Group": "HytaleBuddy",
+  "Name": "Bodyguard",
+  "Version": "1.0.0",
+  "Description": "Call a bodyguard who follows you and fights the monsters that attack you.",
+  "Authors": [
+    {
+      "Name": "Hytale-Buddy"
+    }
+  ],
+  "Main": "hytalebuddy.bodyguard.Bodyguard",
+  "ServerVersion": "^0.8.0",
+  "IncludesAssetPack": true
+}
